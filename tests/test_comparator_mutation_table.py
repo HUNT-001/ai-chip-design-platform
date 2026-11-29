@@ -138,6 +138,20 @@ def m_extra_write(rtl, iss, base):
     rtl[i]["regs"] = {"x31": "0x00000001"}
 
 
+#: A value x0 can never hold: x0 reads zero architecturally (#196).
+X0_NONZERO = "0x00000005"
+
+
+def _x0_nonzero(first):
+    """The RTL record also shows x0 written non-zero, before or after its
+    real register write (#196)."""
+    def mutant(rtl, iss, base):
+        i = _first(base, lambda e: e.get("regs"))
+        regs = rtl[i]["regs"]
+        rtl[i]["regs"] = {"x0": X0_NONZERO, **regs} if first else {**regs, "x0": X0_NONZERO}
+    return mutant
+
+
 def m_csr_value(rtl, iss, base):
     i = _first(base, lambda e: e["csrs"])
     name = next(iter(rtl[i]["csrs"]))
@@ -230,6 +244,8 @@ ROWS = {
     "missing_write_rtl":       ("smoke",    m_missing_write_rtl),
     "missing_write_iss":       ("smoke",    m_missing_write_iss),
     "extra_write":             ("smoke",    m_extra_write),
+    "x0_nonzero_first":        ("smoke",    _x0_nonzero(first=True)),
+    "x0_nonzero_not_first":    ("smoke",    _x0_nonzero(first=False)),
     "csr_value":               ("csr_trap", m_csr_value),
     "csr_name":                ("csr_trap", m_csr_name),
     "csr_missing_rtl":         ("csr_trap", m_csr_missing_rtl),
@@ -345,7 +361,7 @@ def test_an_unmutated_log_passes_both_comparators(tmp_path, fixture, comparator)
 
 
 def test_the_table_has_a_floor_and_every_gap_names_a_real_row():
-    assert len(ROWS) >= 23, "rows were deleted"
+    assert len(ROWS) >= 25, "rows were deleted"
     assert FINDING_ROWS <= set(ROWS)
     assert len(COMPARATORS) == 2
     for (row, comparator), issue in KNOWN_GAPS.items():
