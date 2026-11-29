@@ -171,11 +171,19 @@ def test_a_non_zero_capability_half_is_refused(conv):
         conv.convert_lines([au])
 
 
-def test_a_non_zero_write_to_x0_is_refused_not_dropped(conv):
-    """Dropping it would hide exactly the bug the x0 rule exists to catch."""
+def test_a_non_zero_write_to_x0_is_kept_not_dropped(conv):
+    """Dropping it would hide exactly the bug the x0 rule exists to catch.
+    It is kept in regs, not refused, so both comparators report it as a
+    finding (#196); a refusal would make the same evidence "could not check"."""
     bad = line(0x100080, 0x00100013, "addi\tx0,x0,1", rs(0, 0) + rd(0, 1))
-    with pytest.raises(ValueError, match="x0"):
-        conv.convert_lines([bad])
+    rec, = conv.convert_lines([bad])
+    assert rec["regs"] == {"x0": "0x00000001"}
+
+
+def test_a_zero_write_to_x0_is_no_write(conv):
+    ok = line(0x100080, 0x00100013, "addi\tx0,x0,0", rs(0, 0) + rd(0, 0))
+    rec, = conv.convert_lines([ok])
+    assert rec["regs"] == {}
 
 
 # ── stores ───────────────────────────────────────────────────────────────────

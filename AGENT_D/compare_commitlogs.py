@@ -778,7 +778,8 @@ class CommitEntry:
     reg_writes:      Optional[Dict[Any, int]] = None
 
     # Set by reader
-    x0_violation:    bool = False  # rd==0 but rd_val != 0
+    x0_violation:    bool = False  # x0 written non-zero, anywhere in the record
+    x0_val:          Optional[int] = None  # the value it was written with (#196)
     schema_violation: bool = False  # record failed optional-field type checks
     schema_errors:   List[str] = field(default_factory=list)  # human-readable reasons
 
@@ -890,8 +891,17 @@ class CommitEntry:
             store_addrs = _store_addrs(d, mask, c_op or d.get("mem_op"),
                                        c_addr if c_op else _h("mem_addr")),
         )
-        if e.rd == 0 and e.rd_val is not None and e.rd_val != 0:
-            e.x0_violation = True
+        # x0 written non-zero, in any position of regs, not only the first
+        # register (#196).  reg_writes has dropped x0, so it is read here.
+        if isinstance(d.get("regs"), dict):
+            for reg_name, hex_val in d["regs"].items():
+                if _REG_NAME_TO_IDX.get(str(reg_name).lower()) == 0:
+                    v = _parse_hex(hex_val, "regs." + str(reg_name)) & mask
+                    if v != 0:
+                        e.x0_val = v
+        elif e.rd == 0 and e.rd_val is not None and e.rd_val != 0:
+            e.x0_val = e.rd_val
+        e.x0_violation = e.x0_val is not None
 
         # ── Schema validation: optional-field type/range checks ───────────────
         schema_errs: List[str] = list(mem_errs)
@@ -1636,10 +1646,11 @@ class _FieldComparator:
                     issues.append((
                         MismatchType.X0_WRITTEN,
                         f"[{side_name}] x0 written with "
-                        f"{_fmt_hex(entry.rd_val)} at {entry.fmt_pc()}",
+                        f"{_fmt_hex(entry.x0_val)} at {entry.fmt_pc()}"
+                        + (" (a reference problem)" if side_name == "ISS" else ""),
                         "rd_val",
-                        _fmt_hex(entry.rd_val) if side_name == "RTL" else "0x00000000",
-                        "0x00000000" if side_name == "RTL" else _fmt_hex(entry.rd_val),
+                        _fmt_hex(entry.x0_val) if side_name == "RTL" else "0x00000000",
+                        "0x00000000" if side_name == "RTL" else _fmt_hex(entry.x0_val),
                     ))
 
         # ── 3. PC ─────────────────────────────────────────────────────────────
