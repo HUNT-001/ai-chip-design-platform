@@ -4,7 +4,9 @@ run_iss.py  —  AVA Agent C: Spike Golden Backend
 =================================================
 
 Runs Spike (RISC-V ISS) for a given ELF and produces:
-  <run_dir>/iss.commitlog.jsonl      — schema v2.0.0 JSONL commit log
+  <run_dir>/iss.commitlog.jsonl      — schema 2.2.0 JSONL commit log, with a
+                                       fields_reported header, written by
+                                       validation/ibex/spike_to_commitlog (#197)
   <run_dir>/outputs/iss_commitlog.jsonl  (manifest mode path)
   <run_dir>/manifest.json            — run metadata (updated / created)
   <run_dir>/logs/iss.log             — raw Spike stdout+stderr
@@ -46,7 +48,8 @@ End-to-end example (legacy mode)
 
 Definition of done
 ------------------
-* iss.commitlog.jsonl created with schema_version=2.1.0 records
+* iss.commitlog.jsonl created with schema_version=2.2.0 records that pass
+  AGENT_A/commitlog_validator.py
 * For the same ELF as the RTL runner the instruction count matches
   (verify: wc -l iss.commitlog.jsonl == wc -l rtl.commitlog.jsonl)
 """
@@ -72,7 +75,6 @@ from typing import Dict, List, Optional, Tuple
 # ── Local import from same package ─────────────────────────────────────────
 _SELF_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SELF_DIR))
-from spike_parser import parse_spike_log_streaming, detect_format, SCHEMA_VERSION  # noqa: E402
 from iss_efficiency import record_manifest_run  # noqa: E402
 
 # Shared code lives at the repo root.  Appended, not inserted at 0, so nothing
@@ -82,6 +84,15 @@ from ava_shared.manifest_io import atomic_update_manifest  # noqa: E402,F401
 from AGENT_A.commitlog_header import (  # noqa: E402
     HEADER_SCHEMA_VERSION, MalformedLogError, check_record, is_header, parse_header,
 )
+# The one Spike parser (#197): AGENT_F.coverage_pipeline.parse_spike_log, shaped
+# into schema records by the converter the comparators are tested against.
+from validation.ibex.spike_to_commitlog import (  # noqa: E402
+    SCHEMA_VERSION, convert as convert_spike_log, declared_log,
+)
+
+#: The version a headerless log is checked against.  run_iss writes a header
+#: now; this is only for validating an older log.
+HEADERLESS_SCHEMA_VERSION = "2.1.0"
 
 # ── Logging setup ───────────────────────────────────────────────────────────
 logging.basicConfig(
@@ -224,7 +235,8 @@ def build_spike_cmd(
         log.warning(
             "Spike does not support --log-commits or --enable-commitlog. "
             "Falling back to -l (FORMAT A — no register values). "
-            "Upgrade Spike for full differential verification."
+            "A log with no commit lines cannot be converted, so the run "
+            "will end as infra_error. Upgrade Spike."
         )
 
     # ── Instruction count cap ──────────────────────────────────────────────
@@ -327,28 +339,28 @@ def run_spike_process(
 def write_commitlog(
     spike_output: str,
     out_file:     Path,
-    fmt_hint:     Optional[str],
+    elf_path:     Path,
     max_records:  Optional[int],
 ) -> int:
     """
-    Parse the raw Spike output and write JSONL to out_file.
+    Convert the raw Spike output (--log-commits -l) into a 2.2.0 commit log
+    with a fields_reported header, and write it to out_file.
 
-    Returns the number of records written.
+    The ELF gives the entry PC the log is aligned to.  ValueError when the log
+    cannot be represented (no commit lines, an unparsed line, a trap with no
+    mtvec logged before it); nothing is written then.
+
+    Returns the number of records written, not counting the header.
     """
+    records = convert_spike_log(spike_output, Path(elf_path))
+    if max_records is not None and len(records) > max_records:
+        log.warning("Capped at %d records (--max-records)", max_records)
+        records = records[:max_records]
     out_file.parent.mkdir(parents=True, exist_ok=True)
-    count = 0
-
-    with open(out_file, "w", encoding="utf-8") as fout:
-        for record in parse_spike_log_streaming(
-            spike_output, source="iss", fmt=fmt_hint
-        ):
+    with open(out_file, "w", encoding="utf-8", newline="\n") as fout:
+        for record in declared_log(records):
             fout.write(json.dumps(record, separators=(",", ":")) + "\n")
-            count += 1
-            if max_records is not None and count >= max_records:
-                log.warning("Capped at %d records (--max-records)", max_records)
-                break
-
-    return count
+    return len(records)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -407,12 +419,14 @@ def validate_commitlog(path: Path, sample_size: int = 200) -> List[str]:
                 seq_expected = i - offset
                 n_records += 1
 
-                # Mandatory v2.1.0 fields
-                for fld in ("schema_version", "seq", "pc", "instr", "src", "hart"):
+                # Mandatory fields.  2.2.0 names the source `_src`; 2.1.0 `src`.
+                src = "_src" if declared is not None else "src"
+                for fld in ("schema_version", "seq", "pc", "instr", src, "hart"):
                     if fld not in rec:
                         errors.append(f"Line {i}: missing '{fld}'")
 
-                want_version = HEADER_SCHEMA_VERSION if declared is not None else SCHEMA_VERSION
+                want_version = (HEADER_SCHEMA_VERSION if declared is not None
+                                else HEADERLESS_SCHEMA_VERSION)
                 if "schema_version" in rec and rec["schema_version"] != want_version:
                     errors.append(f"Line {i}: schema_version='{rec['schema_version']}' "
                                   f"expected '{want_version}'")
@@ -422,8 +436,8 @@ def validate_commitlog(path: Path, sample_size: int = 200) -> List[str]:
                     errors.append(f"Line {i}: invalid instr='{rec['instr']}'")
                 if "seq" in rec and rec["seq"] != seq_expected:
                     errors.append(f"Line {i}: seq={rec['seq']} expected {seq_expected}")
-                if "src" in rec and rec["src"] not in ("rtl", "iss", "formal"):
-                    errors.append(f"Line {i}: invalid src='{rec['src']}'")
+                if src in rec and rec[src] not in ("rtl", "iss", "formal"):
+                    errors.append(f"Line {i}: invalid {src}='{rec[src]}'")
                 if "hart" in rec and not isinstance(rec["hart"], int):
                     errors.append(f"Line {i}: hart must be int, got {type(rec['hart']).__name__}")
     except OSError as exc:
@@ -600,9 +614,8 @@ def run_iss_manifest(manifest_path: Path) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     commitlog   = out_dir / "iss_commitlog.jsonl"
 
-    fmt_hint = "B" if log_mode in ("log_commits", "enable_cl") else None
     try:
-        count = write_commitlog(spike_output, commitlog, fmt_hint, max_records=None)
+        count = write_commitlog(spike_output, commitlog, elf_path, max_records=None)
     except Exception as exc:
         log.error("Parser failed: %s", exc, exc_info=True)
         atomic_update_manifest(manifest_path, {
@@ -697,7 +710,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--extra-spike-args", default="",
                    help="Additional Spike flags (space-separated, quote the whole string)")
     p.add_argument("--force-format", choices=["A", "B"], default=None,
-                   help="Force Spike log format: A=trace-only, B=commitlog")
+                   help="Force Spike's logging flags: A=-l only (cannot be "
+                        "converted: no commit lines), B=--log-commits")
     p.add_argument("--seed", type=int, default=None,
                    help="Seed stored in manifest (Spike itself is deterministic per ELF)")
     p.add_argument("--validate", action="store_true",
@@ -832,17 +846,17 @@ def main(argv: Optional[List[str]] = None) -> int:
     # ── Parse commit log (library call — no subprocess overhead) ───────────
     commitlog_path = run_dir / COMMITLOG_FILENAME
 
-    fmt_hint: Optional[str]
-    if args.force_format:
-        fmt_hint = args.force_format
-    elif log_mode in ("log_commits", "enable_cl"):
-        fmt_hint = "B"
-    else:
-        fmt_hint = None
-
-    log.info("Parsing Spike log (hint=%s) → %s", fmt_hint or "auto", commitlog_path)
-    count = write_commitlog(spike_output, commitlog_path, fmt_hint=fmt_hint,
-                            max_records=args.max_records)
+    log.info("Converting Spike log → %s", commitlog_path)
+    try:
+        count = write_commitlog(spike_output, commitlog_path, elf_path,
+                                max_records=args.max_records)
+    except ValueError as exc:
+        # The log cannot be represented as commit records: that is no evidence
+        # about the DUT either way, so it is infra, never a pass.
+        log.error("Cannot convert the Spike log: %s", exc)
+        manifest["status"] = "infra_error"
+        save_manifest(run_dir, manifest)
+        return EXIT_INFRA
     log.info("Commit records written: %d", count)
 
     if count == 0:
@@ -884,7 +898,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     print(bar)
     print(f"  ELF         : {elf_path.name}")
     print(f"  ISA         : {isa_upper}")
-    print(f"  Schema      : v{__import__('spike_parser').SCHEMA_VERSION}")
+    print(f"  Schema      : v{SCHEMA_VERSION}")
     print(f"  Log mode    : {log_mode}")
     print(f"  Commits     : {count:,}")
     print(f"  Elapsed     : {elapsed:.2f}s")

@@ -222,13 +222,14 @@ def _run_iss():
 
 
 def _agent_c_log(run_iss, tmp_path):
-    """A real Spike log (tests/fixtures/spike) through AGENT_C's own writer."""
+    """A real Spike log (tests/fixtures/spike) through AGENT_C's own writer,
+    which writes the fields_reported header itself (#197)."""
     out = tmp_path / "iss_commitlog.jsonl"
     text = (fc.SPIKE_FIX / "rv32im_smoke.log").read_text(encoding="utf-8")
-    assert run_iss.write_commitlog(text, out, None, 60) > 0
-    recs = [json.loads(l) for l in out.read_text(encoding="utf-8").splitlines() if l.strip()]
-    assert run_iss.validate_commitlog(out) == [], "the headerless log must be valid first"
-    return recs
+    assert run_iss.write_commitlog(text, out, fc.SPIKE_FIX / "rv32im_smoke.elf", 60) > 0
+    log = [json.loads(l) for l in out.read_text(encoding="utf-8").splitlines() if l.strip()]
+    assert "_header" in log[0], "AGENT_C's log must open with its header"
+    return log
 
 
 def _write(path, log):
@@ -238,9 +239,8 @@ def _write(path, log):
 
 def test_run_iss_validate_commitlog_accepts_a_headered_log(tmp_path):
     run_iss = _run_iss()
-    recs = _agent_c_log(run_iss, tmp_path)
-    p = _write(tmp_path / "declared.jsonl", fc.declare(recs, fc.fields_on_every_record(recs)))
-    assert run_iss.validate_commitlog(p) == []
+    log = _agent_c_log(run_iss, tmp_path)
+    assert run_iss.validate_commitlog(_write(tmp_path / "declared.jsonl", log)) == []
 
 
 @pytest.mark.parametrize("mutation,needle", [
@@ -249,10 +249,7 @@ def test_run_iss_validate_commitlog_accepts_a_headered_log(tmp_path):
 ])
 def test_run_iss_validate_commitlog_rejects_a_malformed_one(tmp_path, mutation, needle):
     run_iss = _run_iss()
-    recs = _agent_c_log(run_iss, tmp_path)
-    # Only what AGENT_C writes on every record (priv, disasm): it leaves regs
-    # off a record with no register write, so regs cannot be listed.
-    log = fc.declare(recs, fc.fields_on_every_record(recs))
+    log = _agent_c_log(run_iss, tmp_path)
     assert "priv" in log[0]["_header"]["fields_reported"]
     if mutation == "drop_listed":
         del log[4]["priv"]

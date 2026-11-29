@@ -15,14 +15,16 @@ import pytest
 
 import run_iss
 
-# Spike -l (FORMAT A) lines: five distinct (pc, instr) pairs.
-RECORDS = (
-    "core   0: 0x80000000 (0x00000297) auipc   t0, 0x0\n"
-    "core   0: 0x80000004 (0x02028593) addi    a1, t0, 32\n"
-    "core   0: 0x80000008 (0x00002223) sw      zero, 4(zero)\n"
-    "core   0: 0x8000000c (0x30200073) mret\n"
-    "core   0: 0x80000010 (0x00000013) nop\n"
-)
+from pathlib import Path
+
+# A real Spike --log-commits -l log and its ELF (tests/fixtures/spike).  run_iss
+# converts through validation/ibex/spike_to_commitlog (#197), which aligns the
+# log to the ELF entry, so the ELF must be the real one too.
+_FIX = Path(__file__).resolve().parent / "fixtures" / "spike"
+ELF = _FIX / "csr_trap.elf"
+RECORDS = (_FIX / "csr_trap.log").read_text(encoding="utf-8")
+#: Records the converter writes for that log, from the ELF entry on.
+N_RECORDS = 5016
 
 pytestmark = pytest.mark.skipif(os.name == "nt", reason="stub is a shebang script")
 
@@ -46,8 +48,7 @@ def _stub_spike(tmp_path, exit_code):
 
 
 def _run(tmp_path, exit_code):
-    elf = tmp_path / "test.elf"
-    elf.write_bytes(b"\x7fELF" + b"\x00" * 60)
+    elf = ELF
     manifest = tmp_path / "manifest.json"
     manifest.write_text(json.dumps({
         "rundir": str(tmp_path / "run"), "binary": str(elf), "isa": "rv32im",
@@ -60,7 +61,7 @@ def _run(tmp_path, exit_code):
 def test_control_a_stub_that_exits_zero_is_passed(tmp_path):
     rc, iss = _run(tmp_path, 0)
     assert iss["status"] == "passed"
-    assert iss["commit_count"] == 5
+    assert iss["commit_count"] == N_RECORDS
     assert rc == run_iss.EXIT_PASS
 
 
@@ -96,8 +97,7 @@ def _hanging_stub(tmp_path):
 
 
 def _run_legacy(tmp_path, spike):
-    elf = tmp_path / "test.elf"
-    elf.write_bytes(b"\x7fELF" + b"\x00" * 60)
+    elf = ELF
     out = tmp_path / "run"
     rc = run_iss.main(["--isa", "RV32IM", "--elf", str(elf), "--out", str(out),
                        "--spike", str(spike), "--timeout", "1"])

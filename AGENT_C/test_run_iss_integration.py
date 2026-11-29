@@ -2,14 +2,17 @@
 """
 tests/test_run_iss_integration.py
 ==================================
-Integration tests for Agent C pipeline — schema v2.0.0.
+Integration tests for Agent C pipeline.
 
-All assertions use v2.0.0 wire names:
-  src, regs, csrs, mem, schema_version, hart, fpregs
+run_iss writes its commit log through validation/ibex/spike_to_commitlog
+(#197): schema 2.2.0, a fields_reported header, aligned to the ELF entry.  So
+the Spike output here is a real Spike log with its real ELF
+(tests/fixtures/spike), and every log written is checked with
+AGENT_A/commitlog_validator.py.
 
 Tests cover:
   - write_commitlog() end-to-end (parser → JSONL)
-  - validate_commitlog() schema v2.0.0 checks
+  - validate_commitlog() checks
   - atomic_update_manifest() dotted-key writes + crash-safe rename
   - run_iss_manifest() full contract: EXIT_CONFIG / EXIT_INFRA / EXIT_PASS
   - Exit code constants
@@ -20,7 +23,7 @@ Run: python tests/test_run_iss_integration.py
 """
 from __future__ import annotations
 
-import json, os, re, sys, tempfile, unittest
+import json, os, sys, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
 
@@ -32,30 +35,13 @@ from iss_efficiency import ISSEfficiencyTracker
 
 # ── Fixtures ──────────────────────────────────────────────────────────────────
 
-# 20 Spike --log-commits lines → 11 distinct (pc,instr) pairs → 11 commits
-FIXTURE_B = """\
-core   0: 3 0x80000000 (0x00000297) auipc   t0, 0x0
-core   0: 3 0x80000000 (0x00000297) x5  0x80000000
-core   0: 3 0x80000004 (0x02028593) addi    a1, t0, 32
-core   0: 3 0x80000004 (0x02028593) x11 0x80000020
-core   0: 3 0x80000008 (0x00002223) sw      zero, 4(zero)
-core   0: 3 0x80000008 (0x00002223) mem 0x00000004 0x00000000
-core   0: 3 0x8000000c (0x00500513) li      a0, 5
-core   0: 3 0x8000000c (0x00500513) x10 0x00000005
-core   0: 3 0x80000010 (0x00700593) li      a1, 7
-core   0: 3 0x80000010 (0x00700593) x11 0x00000007
-core   0: 3 0x80000014 (0x02b50633) mul     a2, a0, a1
-core   0: 3 0x80000014 (0x02b50633) x12 0x00000023
-core   0: 3 0x80000018 (0x02b54633) div     a2, a0, a1
-core   0: 3 0x80000018 (0x02b54633) x12 0x00000000
-core   0: 3 0x8000001c (0x02b56633) rem     a2, a0, a1
-core   0: 3 0x8000001c (0x02b56633) x12 0x00000005
-core   0: 3 0x80000020 (0x00000013) nop
-core   0: 3 0x80000024 (0x00100513) li      a0, 1
-core   0: 3 0x80000024 (0x00100513) x10 0x00000001
-core   0: 3 0x80000028 (0x00100073) ebreak
-"""
+_SPIKE_FIX = REPO_ROOT / "tests" / "fixtures" / "spike"
+# A real Spike --log-commits -l log, and the ELF it was recorded from.
+FIXTURE_B = (_SPIKE_FIX / "csr_trap.log").read_text(encoding="utf-8")
+ELF = _SPIKE_FIX / "csr_trap.elf"
 
+# Spike -l only: disassembly, no commit lines.  Nothing in it says what any
+# instruction wrote, so it cannot be converted to commit records.
 FIXTURE_A = """\
 core   0: 0x80000000 (0x00000297) auipc   t0, 0x0
 core   0: 0x80000004 (0x02028593) addi    a1, t0, 32
@@ -64,40 +50,21 @@ core   0: 0x8000000c (0x30200073) mret
 core   0: 0x80000010 (0x00000013) nop
 """
 
-EXPECTED_B = 11   # distinct (pc,instr) pairs in FIXTURE_B
-EXPECTED_A = 5
-
-PC_RE    = re.compile(r"^0x[0-9a-fA-F]{1,16}$")
-INSTR_RE = re.compile(r"^0x[0-9a-fA-F]{4,8}$")
-V2_REQUIRED = {"schema_version", "seq", "pc", "instr", "src", "hart", "fpregs"}
-V2_OLD_KEYS = {"source", "reg_writes", "csr_writes", "mem_access"}
-
+EXPECTED_B = 5016   # records from the ELF entry on, as spike_to_commitlog writes them
 
 def assert_v2_commitlog(tc: unittest.TestCase, path: Path) -> list:
-    """Full v2.0.0 structural validation of a JSONL file."""
-    records = []
+    """The log at path passes AGENT_A's validator; returns its records."""
+    from AGENT_A import commitlog_validator
+    report = commitlog_validator.validate_file(path)
+    tc.assertEqual(report["errors"], [])
+    tc.assertTrue(report["valid"])
+    tc.assertNotEqual(report["fields_reported"], commitlog_validator.UNDECLARED)
     with open(path, encoding="utf-8") as f:
-        for i, raw in enumerate(f):
-            raw = raw.strip()
-            if not raw:
-                continue
-            r = json.loads(raw)
-            # Mandatory fields
-            missing = V2_REQUIRED - r.keys()
-            tc.assertFalse(missing, f"Line {i} missing: {missing}")
-            # New mandatory values
-            tc.assertEqual(r["schema_version"], "2.1.0", f"Line {i} schema_version")
-            tc.assertEqual(r["hart"], 0, f"Line {i} hart")
-            tc.assertIsNone(r["fpregs"], f"Line {i} fpregs")
-            tc.assertEqual(r["src"], "iss", f"Line {i} src")
-            # No old key leakage
-            leaked = V2_OLD_KEYS & r.keys()
-            tc.assertFalse(leaked, f"Line {i} old keys leaked: {leaked}")
-            # Format checks
-            tc.assertRegex(r["pc"],    PC_RE)
-            tc.assertRegex(r["instr"], INSTR_RE)
-            tc.assertEqual(r["seq"], len(records))
-            records.append(r)
+        records = [json.loads(l) for l in f if l.strip()]
+    records = [r for r in records if "_header" not in r]
+    for i, r in enumerate(records):
+        tc.assertEqual(r["seq"], i)
+        tc.assertEqual(r["_src"], "iss")
     return records
 
 
@@ -105,62 +72,62 @@ def assert_v2_commitlog(tc: unittest.TestCase, path: Path) -> list:
 
 class TestWriteCommitlog(unittest.TestCase):
 
-    def _run(self, fixture, fmt, expected):
+    def _run(self, fixture, expected):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "iss.commitlog.jsonl"
-            count = run_iss.write_commitlog(fixture, p, fmt, None)
+            count = run_iss.write_commitlog(fixture, p, ELF, None)
             self.assertEqual(count, expected, f"Expected {expected} records, got {count}")
             records = assert_v2_commitlog(self, p)
             self.assertEqual(len(records), expected)
             return records
 
-    def test_format_b(self):    self._run(FIXTURE_B, "B", EXPECTED_B)
-    def test_format_a(self):    self._run(FIXTURE_A, "A", EXPECTED_A)
+    def test_format_b(self):    self._run(FIXTURE_B, EXPECTED_B)
+
+    def test_format_a_is_refused(self):
+        """An -l-only log has no commit lines: an error, and nothing written."""
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "out.jsonl"
+            with self.assertRaises(ValueError):
+                run_iss.write_commitlog(FIXTURE_A, p, ELF, None)
+            self.assertFalse(p.exists())
 
     def test_max_records_cap(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "out.jsonl"
-            count = run_iss.write_commitlog(FIXTURE_B, p, "B", max_records=3)
+            count = run_iss.write_commitlog(FIXTURE_B, p, ELF, max_records=3)
             self.assertEqual(count, 3)
+            self.assertEqual(len(assert_v2_commitlog(self, p)), 3)
 
     def test_regs_have_values(self):
-        """regs must carry {name: value} — not just index (v2.1.0 dict form)."""
-        records = self._run(FIXTURE_B, "B", EXPECTED_B)
+        """regs carries {name: value}.  csr_trap.log, at the ELF entry:
+        core   0: 3 0x80000000 (0x00000297) x5  0x80000000"""
+        records = self._run(FIXTURE_B, EXPECTED_B)
         auipc = records[0]
-        self.assertIn("regs", auipc)
-        self.assertEqual(auipc["regs"]["x5"], "0x80000000",
+        self.assertEqual(auipc["pc"], "0x80000000")
+        self.assertEqual(auipc["regs"], {"x5": "0x80000000"},
                          "reg value must be preserved — Agent D needs it")
 
-    def test_mem_renamed(self):
-        records = self._run(FIXTURE_B, "B", EXPECTED_B)
-        sw_rec = records[2]   # sw zero,4(zero)
-        self.assertIn("mem", sw_rec)
-        self.assertNotIn("mem_access", sw_rec)
-        self.assertEqual(sw_rec["mem"]["addr"], "0x00000004")
-
-    def test_no_regs_in_fmt_a(self):
-        records = self._run(FIXTURE_A, "A", EXPECTED_A)
-        for r in records:
-            self.assertNotIn("regs", r)
+    def test_store_is_a_mem_write(self):
+        """csr_trap.log: core   0: 3 0x80000034 (0x00652023) mem 0x80000090 0x00005a5a
+        (sw: funct3 2, four bytes)."""
+        records = self._run(FIXTURE_B, EXPECTED_B)
+        sw_rec = next(r for r in records if r["pc"] == "0x80000034")
+        self.assertEqual(sw_rec["mem_writes"],
+                         [{"addr": "0x80000090", "size": 4, "data": "0x00005a5a"}])
 
 
 # ── validate_commitlog v2.0.0 ────────────────────────────────────────────────
 
 class TestValidateCommitlog(unittest.TestCase):
 
-    def _write(self, d, fixture, fmt):
+    def _write(self, d, fixture):
         p = Path(d) / "out.jsonl"
-        run_iss.write_commitlog(fixture, p, fmt, None)
+        run_iss.write_commitlog(fixture, p, ELF, None)
         return p
 
     def test_valid_b_passes(self):
         with tempfile.TemporaryDirectory() as d:
-            errs = run_iss.validate_commitlog(self._write(d, FIXTURE_B, "B"))
-            self.assertEqual(errs, [])
-
-    def test_valid_a_passes(self):
-        with tempfile.TemporaryDirectory() as d:
-            errs = run_iss.validate_commitlog(self._write(d, FIXTURE_A, "A"))
+            errs = run_iss.validate_commitlog(self._write(d, FIXTURE_B))
             self.assertEqual(errs, [])
 
     def test_missing_schema_version_fails(self):
@@ -273,8 +240,7 @@ class TestRunIssManifest(unittest.TestCase):
 
     def _make_manifest(self, **extra) -> Path:
         run_dir = self.tmpdir / "run"
-        elf     = self.tmpdir / "test.elf"
-        elf.write_bytes(b"\x7fELF" + b"\x00" * 60)
+        elf     = ELF
         data = {"rundir": str(run_dir), "binary": str(elf), "isa": "rv32im", **extra}
         p = self.tmpdir / "manifest.json"
         p.write_text(json.dumps(data), encoding="utf-8")
@@ -366,18 +332,19 @@ class TestRunIssManifest(unittest.TestCase):
         rc = run_iss.run_iss_manifest(self.tmpdir / "nonexistent.json")
         self.assertEqual(rc, run_iss.EXIT_CONFIG)
 
-    def test_fmt_a_fallback(self):
-        """When Spike lacks --log-commits, FORMAT A is parsed."""
+    def test_fmt_a_fallback_is_infra_error(self):
+        """When Spike lacks --log-commits, its -l log cannot be converted: the
+        run is infra_error, never passed with records that say nothing."""
         mp = self._make_manifest()
         caps = {"found": True, "version": "mock", "has_log_commits": False,
                 "has_commit_log": False, "has_l_flag": True, "spike_path": "spike"}
         with patch.object(run_iss, "probe_spike", return_value=caps), \
              patch.object(run_iss, "run_spike_process", return_value=(0, FIXTURE_A)):
             rc = run_iss.run_iss_manifest(mp)
-        self.assertEqual(rc, run_iss.EXIT_PASS)
-        run_dir = Path(json.loads(mp.read_text(encoding="utf-8"))["rundir"])
-        records = assert_v2_commitlog(self, run_dir / "outputs" / "iss_commitlog.jsonl")
-        self.assertEqual(len(records), EXPECTED_A)
+        self.assertEqual(rc, run_iss.EXIT_INFRA)
+        m = json.loads(mp.read_text(encoding="utf-8"))
+        self.assertEqual(m["phases"]["iss"]["status"], "infra_error")
+        self.assertNotIn("iss_commitlog", m.get("outputs", {}))
 
 
 # ── Full CLI main() with --manifest ──────────────────────────────────────────
@@ -393,8 +360,7 @@ class TestCLIManifestMode(unittest.TestCase):
 
     def test_manifest_flag_routes_to_manifest_mode(self):
         run_dir = self.tmpdir / "run"
-        elf     = self.tmpdir / "t.elf"
-        elf.write_bytes(b"\x7fELF" + b"\x00" * 60)
+        elf     = ELF
         mp = self.tmpdir / "manifest.json"
         mp.write_text(json.dumps({"rundir": str(run_dir), "binary": str(elf), "isa": "rv32im"}), encoding="utf-8")
 
@@ -419,8 +385,7 @@ class TestCLILegacyMode(unittest.TestCase):
 
     def _run_legacy(self, fixture=FIXTURE_B, extra_argv=None):
         run_dir = self.tmpdir / "run"
-        elf     = self.tmpdir / "t.elf"
-        elf.write_bytes(b"\x7fELF" + b"\x00" * 60)
+        elf     = ELF
         caps = {"found": True, "version": "mock", "has_log_commits": True,
                 "has_commit_log": False, "has_l_flag": True, "spike_path": "spike"}
         argv = ["--isa", "RV32IM", "--elf", str(elf), "--out", str(run_dir),
@@ -530,8 +495,7 @@ class TestManifestEfficiencyIntegration(unittest.TestCase):
 
     def test_db_created_after_manifest_run(self):
         run_dir = self.tmpdir / "run"
-        elf = self.tmpdir / "t.elf"
-        elf.write_bytes(b"\x7fELF" + b"\x00" * 60)
+        elf = ELF
         mp = self.tmpdir / "manifest.json"
         mp.write_text(json.dumps({"rundir": str(run_dir), "binary": str(elf), "isa": "rv32im"}), encoding="utf-8")
         caps = {"found": True, "version": "mock", "has_log_commits": True,
@@ -567,7 +531,7 @@ class TestRealSpike(unittest.TestCase):
             self.assertEqual(rc, run_iss.EXIT_PASS)
             records = assert_v2_commitlog(self, Path(d) / "iss.commitlog.jsonl")
             self.assertGreater(len(records), 0)
-            print(f"\n  Real Spike: {len(records)} v2.0.0 commit records")
+            print(f"\n  Real Spike: {len(records)} commit records")
 
 
 if __name__ == "__main__":

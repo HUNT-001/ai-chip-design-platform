@@ -30,11 +30,13 @@ Agent C is the **golden ISS (Instruction Set Simulator) runner** for the AVA RIS
 
 That log — `iss.commitlog.jsonl` — is the **mathematical ground truth** for the entire verification campaign. Every bug report, every coverage gap, every formal proof ultimately traces back to the question: *"Does the RTL agree with this file?"*
 
-Agent C consists of three Python modules:
+Agent C consists of two Python modules.  It has no Spike parser of its own
+(#197): `run_iss.py` writes its log through
+`validation/ibex/spike_to_commitlog.py`, which uses the repo's one Spike parser,
+`AGENT_F/coverage_pipeline.parse_spike_log`.
 
 | Module | Role |
 |--------|------|
-| `spike_parser.py` | Converts raw Spike stderr/stdout into schema v2.0.0 JSONL records |
 | `run_iss.py` | CLI and orchestrator contract: runs Spike, writes the log, manages manifests |
 | `iss_efficiency.py` | SQLite-backed metrics tracker + coverage plateau detection |
 
@@ -176,39 +178,22 @@ The schema went through one major revision (v1.x → v2.0.0) during this impleme
 
 ## 5. File Reference
 
-### `spike_parser.py` — The Parser Engine
+### Spike log conversion
 
-**What it does:** Converts raw text from Spike's stderr/stdout into a list of Python dicts conforming to schema v2.0.0, ready for JSONL serialisation.
-
-**Key public API:**
-
-```python
-from spike_parser import parse_spike_log, parse_spike_log_streaming, SCHEMA_VERSION
-
-# Parse entire log into memory
-records = parse_spike_log(spike_output_text, source="iss", fmt=None)
-# → [{"schema_version": "2.0.0", "seq": 0, "pc": "0x80000000", ...}, ...]
-
-# Streaming variant (large runs, lower memory)
-for record in parse_spike_log_streaming(spike_output_text, source="iss"):
-    write_to_file(record)
-```
-
-**Internal components:**
-- `RawCommit` dataclass — intermediate representation before serialisation
-- `detect_format()` — auto-detects FORMAT A vs FORMAT B from first 200 lines
-- `_parse_format_a()` — handles `-l` flag output
-- `_parse_format_b()` — state machine for `--log-commits` output
-- `_parse_rest_b()` — classifies each line's "rest" as reg/mem/csr/disasm/inline-wb
-- `_ABI_TO_IDX` — maps all 32 ABI register names to integer indices
-- `_CSR_NAMES` — maps 18 standard CSR addresses to mnemonics
-- `_EXC_NAMES` — maps Spike exception name strings to RISC-V mcause codes
+`run_iss.write_commitlog(spike_output, path, elf, max_records)` converts
+Spike's `--log-commits -l` output with
+`validation/ibex/spike_to_commitlog.convert` and writes it with a
+`fields_reported` header (schema 2.2.0, `docs/dut_commit_log.md`).  The ELF
+gives the entry PC the log is aligned to, which drops Spike's boot ROM.  A log
+the converter cannot represent raises `ValueError` and the run ends as
+`infra_error`: an `-l`-only log (no commit lines), an unparsed line such as an
+interrupt, or a trap with no `mtvec` write logged before it.
 
 ---
 
 ### `run_iss.py` — The Runner and CLI
 
-**What it does:** Orchestrates the entire ISS pipeline — probes Spike capabilities, builds the command, executes the subprocess, calls the parser (as a library call, not a subprocess), validates output, and writes the manifest.
+**What it does:** Orchestrates the entire ISS pipeline — probes Spike capabilities, builds the command, executes the subprocess, converts the log (as a library call, not a subprocess), validates output, and writes the manifest.
 
 **Two operating modes:**
 
@@ -229,7 +214,7 @@ python run_iss.py --isa RV32IM --elf ./prog.elf --out ./runs/run_001
 | `probe_spike(bin)` | Runs `spike --help`, detects `--log-commits`/`--enable-commitlog` support |
 | `build_spike_cmd(...)` | Constructs argv list with correct flags for detected Spike version |
 | `run_spike_process(cmd, log, timeout)` | Popen + stream to file + return code |
-| `write_commitlog(output, path, fmt, max)` | Parser → JSONL write loop |
+| `write_commitlog(output, path, elf, max)` | Spike log → 2.2.0 JSONL with a header |
 | `validate_commitlog(path, n)` | Schema v2.0.0 field checks on first n records |
 | `atomic_update_manifest(path, updates)` | Dotted-key write + POSIX-atomic rename |
 | `run_iss_manifest(path)` | Full orchestrator contract, returns EXIT_PASS/INFRA/CONFIG |
@@ -572,28 +557,15 @@ ls -la /tmp/run_001/outputs/
 
 ```python
 import sys
-sys.path.insert(0, "./")   # directory containing spike_parser.py and run_iss.py
+sys.path.insert(0, "./")   # the AGENT_C directory
 
-from spike_parser import parse_spike_log, SCHEMA_VERSION
 from run_iss import run_iss_manifest, write_commitlog, validate_commitlog
 from pathlib import Path
 
-# Parse Spike output directly (e.g., from a captured log file)
-spike_log = Path("captured_spike.log").read_text()
-records = parse_spike_log(spike_log, source="iss", fmt=None)  # auto-detect format
-
-print(f"Schema: {SCHEMA_VERSION}")
-print(f"Records: {len(records)}")
-print(f"First PC: {records[0]['pc']}")
-
-# Find all register writes to x10 (a0)
-a0_writes = [
-    (r["seq"], r["pc"], rw["value"])
-    for r in records
-    for rw in r.get("regs", [])
-    if rw["rd"] == 10
-]
-print(f"a0 write history: {a0_writes}")
+# Convert a captured Spike log (needs the ELF it ran)
+n = write_commitlog(Path("captured_spike.log").read_text(), Path("iss.commitlog.jsonl"),
+                    Path("prog.elf"), None)
+print(f"Records: {n}")
 
 # Run via manifest from Python
 rc = run_iss_manifest(Path("./runs/run_001/manifest.json"))
@@ -677,8 +649,8 @@ The database uses Write-Ahead Logging (`PRAGMA journal_mode=WAL`) which allows o
 ### Running the tests
 
 ```bash
-# Unit tests (64 tests — no Spike required)
-python test_spike_parser.py
+# run_iss on the real Spike fixtures (no Spike required)
+bash run_tests.sh AGENT_C/test_spike_parser.py
 
 # Integration tests (43 tests — Spike subprocess mocked)
 python test_run_iss_integration.py
@@ -689,35 +661,20 @@ RV32IM_ELF=./rv32im_smoke.elf python test_run_iss_integration.py
 
 ### What is tested
 
-**`test_spike_parser.py` (64 tests):**
-
-| Test class | What it verifies |
-|-----------|-----------------|
-| `TestHelpers` | `_hex()`, `_reg_idx()`, `SCHEMA_VERSION` value |
-| `TestSchemaV2Mandatory` | All 7 mandatory fields present on every record, for every format variant |
-| `TestSrcField` | `src` present, old `source` key explicitly absent |
-| `TestRegsField` | `regs` present, `reg_writes` absent, `{rd, value}` structure preserved, x0 suppressed |
-| `TestCsrsField` | `csrs` present, `csr_writes` absent, `{addr, name, value}` preserved |
-| `TestMemField` | `mem` present, `mem_access` absent |
-| `TestFormatA` | 4-record parse, disasm, no regs |
-| `TestFormatBBasic` | Count, priv=M, reg writes, mem access |
-| `TestFormatBDisasmThenWB` | Continuation rule merges disasm+wb lines |
-| `TestFormatBCSR` | CSR addr/name/value |
-| `TestFormatBTrap` | Trap cause code, is_interrupt flag |
-| `TestFormatBInline` | Inline writeback parsing, disasm cleanup |
-| `TestPrivDecode` | M/U/S privilege digit decoding |
-| `TestEdgeCases` | Empty input, noise lines, JSON round-trip, auto-detect |
-| `TestFullSchemaConformance` | No old keys leaked, all formats |
+**`test_spike_parser.py`:** run_iss, both entry points, on the committed Spike
+logs in `tests/fixtures/spike`: the log passes `AGENT_A/commitlog_validator.py`,
+the `csr_trap` trap is on the ecall, and every record matches
+`validation/ibex/spike_to_commitlog.convert` (#197).
 
 **`test_run_iss_integration.py` (43 tests):**
 
 | Test class | What it verifies |
 |-----------|-----------------|
-| `TestWriteCommitlog` | B/A format, max_records cap, regs have values, mem renamed, no regs in A |
+| `TestWriteCommitlog` | Real Spike log converted, -l-only log refused, max_records cap, regs have values, store is a mem_write |
 | `TestValidateCommitlog` | Valid passes, missing schema_version fails, wrong version fails, missing src fails, invalid pc fails |
 | `TestAtomicUpdateManifest` | Simple key, dotted nesting, no .tmp left, idempotent |
 | `TestExitCodes` | PASS=0, INFRA=2, CONFIG=3 |
-| `TestRunIssManifest` | EXIT_PASS, commitlog created, phases written, v2.0.0 output, missing binary, missing ELF, Spike not found, empty Spike output, manifest not found, FORMAT A fallback |
+| `TestRunIssManifest` | EXIT_PASS, commitlog created, phases written, validator-clean output, missing binary, missing ELF, Spike not found, empty Spike output, manifest not found, FORMAT A fallback is infra_error |
 | `TestCLIManifestMode` | `--manifest` flag routes correctly |
 | `TestCLILegacyMode` | Legacy pass, v2.0.0 output, missing ELF, Spike not found |
 | `TestISSEfficiencyTracker` | Record + retrieve, no plateau with insufficient data, plateau detected, no plateau with high variance, stats, ISA isolation, context manager |
