@@ -172,9 +172,12 @@ def test_run_iss_from_the_repo_root_writes_a_valid_log(tmp_path):
     script = tmp_path / "probe.py"
     script.write_text(_ROOT_PROBE, encoding="utf-8")
     env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+    # The child's console text is in its locale encoding (cp1252 on Windows),
+    # so decode leniently: the only line read here is RESULT, which json.dumps
+    # keeps ASCII.
     proc = subprocess.run([sys.executable, str(script), str(_REPO), str(tmp_path / "run")],
                           cwd=_REPO, env=env, capture_output=True, text=True,
-                          encoding="utf-8", timeout=300)
+                          encoding="utf-8", errors="replace", timeout=300)
     lines = [l for l in proc.stdout.splitlines() if l.startswith("RESULT ")]
     assert proc.returncode == 0 and lines, proc.stderr[-3000:]
     res = json.loads(lines[-1][len("RESULT "):])
