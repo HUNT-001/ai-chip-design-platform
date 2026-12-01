@@ -685,6 +685,26 @@ class CommitLogComparator:
             rtl_e = rtl_log[rtl_idx]
             iss_e = iss_log[iss_idx]
 
+            # x0 written non-zero (#196): one-sided, so before the PC check
+            # and whatever the other side reports.
+            for side, entry in (("RTL", rtl_e), ("ISS", iss_e)):
+                x0 = self._x0_written(entry)
+                if x0 is not None:
+                    bugs.append(BugReport(
+                        kind=MismatchKind.REGISTER,
+                        severity="critical",
+                        pc=entry.get("pc", "?"),
+                        instr=entry.get("instr", "?"),
+                        register="x0",
+                        rtl_value=str(x0) if side == "RTL" else "0x00000000",
+                        iss_value=str(x0) if side == "ISS" else "0x00000000",
+                        description=(
+                            f"[{side}] x0 written with {x0} at PC {entry.get('pc')}"
+                            + (" (a reference problem)" if side == "ISS" else "")
+                        ),
+                        repro=rtl_log[max(0, rtl_idx - context_before): rtl_idx + 1],
+                    ))
+
             # PC check
             if rtl_e.get("pc") != iss_e.get("pc"):
                 ctx = rtl_log[max(0, rtl_idx - context_before): rtl_idx + 1]
@@ -860,8 +880,25 @@ class CommitLogComparator:
         does not know is kept lowercased), each as (value, name, raw value):
         the value is a number, so `0xa` equals `0x0000000a`.  A write to x0
         is dropped on every side: x0 is architecturally zero and the schema
-        forbids it in `regs` (#159).
+        forbids it in `regs` (#159).  A non-zero one is not lost: it is
+        reported on its own by _x0_written (#196).
         """
+        writes = cls._all_reg_writes(entry)
+        return None if writes is None else {k: v for k, v in writes.items() if k != 0}
+
+    @classmethod
+    def _x0_written(cls, entry: Dict[str, Any]) -> Optional[Any]:
+        """The raw value x0 is shown written with, if it is not zero (#196).
+
+        x0 reads zero architecturally, so this is a finding on the side that
+        carries it whatever the other side reports.  Every register of the
+        record is looked at, not only the first."""
+        x0 = (cls._all_reg_writes(entry) or {}).get(0)
+        return None if x0 is None or x0[0] == 0 else x0[2]
+
+    @classmethod
+    def _all_reg_writes(cls, entry: Dict[str, Any]) -> Optional[Dict[Any, Tuple[Any, str, Any]]]:
+        """_reg_writes with x0 kept."""
         regs = entry.get("regs")
         if regs is None:
             rd = entry.get("rd")
@@ -876,8 +913,6 @@ class CommitLogComparator:
             n = str(name).strip().lower()
             m = re.fullmatch(r"x(\d+)", n)
             key = cls._REG_ABI.get(n, int(m.group(1)) if m and int(m.group(1)) < 32 else n)
-            if key == 0:
-                continue
             num = val
             if isinstance(val, str):
                 try:

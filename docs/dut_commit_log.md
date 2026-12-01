@@ -57,7 +57,7 @@ other record property, and the only names a header may list:
 
 | field | what it is | compared by |
 |---|---|---|
-| `regs` | register delta `{"x10": "0x…"}`, at most one entry, never `x0` | both comparators |
+| `regs` | register delta `{"x10": "0x…"}`, at most one entry, never `x0` (but see section 3: a non-zero x0 write is kept) | both comparators |
 | `csrs` | CSR delta `{"mepc": "0x…"}` | AGENT_D |
 | `mem_writes` | stores `[{addr, size, data}]`, or null | both (as "stores") |
 | `priv` | `M`/`S`/`U`/`D` | AGENT_D ("privilege") |
@@ -100,6 +100,28 @@ omitted)" means no trap, and AGENT_D reads an absent `trap` as `False`
 cannot see traps looks like a core that never traps. A headerless log has no way
 to say otherwise. A header can (section 4), and AGENT_D honours it: under a
 header that does not list `trap`, the trap channel is not reported.
+
+### x0 (#196)
+
+x0 reads zero architecturally. Both comparators apply one rule to it, on each
+side separately:
+
+- **x0 written with zero** is no write. It is dropped before the register
+  comparison, so `{"x0": "0x00000000"}` equals `{}`.
+- **x0 written non-zero** is a finding, wherever it sits in `regs` (or in a
+  legacy `rd`). It is one-sided: it is reported whatever the other side says,
+  even when that side reports no register writes, and it outranks "could not
+  compare" (exit 1, not 3). On the RTL side it is a DUT bug. On the ISS side it
+  is a reference problem, reported as `[ISS] x0 written with …`, still a
+  finding and never a pass.
+
+Producers keep a non-zero x0 write in `regs` and drop a zero one
+(`validation/ibex/trace_to_commitlog.py`, and `AGENT_F/coverage_pipeline.py`'s
+Spike readers, which `validation/ibex/spike_to_commitlog.py` and so
+`AGENT_C/run_iss.py` use). A refusal would turn the same
+evidence into "could not check", and dropping it would hide the bug. Such a
+record breaks the schema's "never `x0`" on purpose: the schema says what a
+correct log holds, and this record is evidence that the log is not correct.
 
 ## 4. `fields_reported`: the log header (schema 2.2.0)
 
@@ -273,6 +295,9 @@ reads them:
 - **CSR values.** The tracer prints the CSR name in the disassembly, never the
   value written. Records have no `csrs`.
 - **Privilege.** No record has `priv`.
+- **x0 written non-zero** is not a limit: the converter keeps it in `regs`
+  (section 3), and x0 written with zero (as the tracer prints for `jalr x0`)
+  is dropped.
 - **Trap cause, tval, epc.** A trapped instruction is marked `-->` and an
   interrupt `==>`, with nothing else. The converter refuses such a line rather
   than guessing.

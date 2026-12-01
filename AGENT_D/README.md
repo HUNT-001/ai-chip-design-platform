@@ -238,7 +238,7 @@ These are the **canonical wire-format strings** that appear in `bug_report.json`
 | `TRAPMISMATCH` | ERROR | One side took a trap/exception and the other didn't. |
 | `LENGTHMISMATCH` | CRITICAL | One log ended before the other — one side executed fewer instructions. An RTL log that ends before the ISS's terminal self-loop is accepted only on a declared halt write (see "Program end" in section 6); a declaration the logs do not bear out is reported as a `LENGTHMISMATCH` of its own. |
 | `SEQGAP` | CRITICAL | Step numbers are not monotone: a gap, duplicate, or reorder was detected. |
-| `X0WRITTEN` | ERROR | The x0 register (hardwired to zero in RISC-V) was written with a non-zero value. Always a hardware bug. |
+| `X0WRITTEN` | ERROR | The x0 register (hardwired to zero in RISC-V) was written with a non-zero value, in any position of the record's `regs` (not only the first). One-sided: reported whatever the other side says, even when it reports no register writes. On the RTL side a hardware bug; on the ISS side a reference problem, still a finding (exit 1). x0 written with zero is no write. |
 | `ALIGNMENTERROR` | ERROR | A memory access was not naturally aligned to its access size (e.g., a 4-byte load at address 0x2002). |
 | `SCHEMAINVALID` | CRITICAL | A commit record fails schema validation: register index > 31, invalid privilege mode, negative step, etc. Usually a log-writer bug. |
 | `BINARYHASHMISMATCH` | CRITICAL | The log file's SHA-256 digest doesn't match the expected hash pinned in the manifest. Indicates the wrong log is being compared. |

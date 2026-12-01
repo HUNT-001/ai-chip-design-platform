@@ -11,7 +11,8 @@ first four and the last tab field are fixed and the decoded text is whatever
 lies between them.
 
 What the trace reports, and so what a record carries: pc, instr, the rd write
-(`regs`, x0 dropped), stores (`mem_writes`, size from funct3, data masked to
+(`regs`; x0 written with zero is dropped, x0 written non-zero is kept so a
+comparator reports it, #196), stores (`mem_writes`, size from funct3, data masked to
 it), cycle, and the disassembly.  What it does not report stays ABSENT from
 the record: `csrs` (the tracer prints a CSR's name, never its value), `priv`,
 `trap` (a trap is marked with "-->" but carries no cause, tval or epc), and
@@ -32,8 +33,8 @@ The tracer prints `auipc` in its CHERIoT capability form,
 write.  A non-zero capability half is refused.
 
 The converter refuses -- raises ValueError naming the PC -- rather than
-skipping anything it cannot represent honestly: a trap or interrupt line, a
-non-zero write to x0, non-zero capability metadata, a store opcode without
+skipping anything it cannot represent honestly: a trap or interrupt line,
+non-zero capability metadata, a store opcode without
 store data, store data narrower than its funct3 width, or a line that does
 not parse.
 
@@ -108,10 +109,9 @@ def convert_line(text: str, seq: int) -> Dict[str, Any]:
         if cap_s and int(cap_s, 16) != 0:
             raise ValueError(f"{pc}: x{n} written with non-zero capability metadata "
                              f"0x{cap_s}; this schema has no field for it")
-        if n == 0:
-            if val != 0:
-                raise ValueError(f"{pc}: the trace shows x0 written with 0x{val:08x}")
-            continue
+        if n == 0 and val == 0:
+            continue        # x0 written with zero is no write
+        # A non-zero x0 write is kept, so a comparator reports it (#196).
         if regs:
             raise ValueError(f"{pc}: more than one register write in {contents!r}")
         regs[f"x{n}"] = f"0x{val:08x}"
