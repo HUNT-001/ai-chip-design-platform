@@ -116,8 +116,9 @@ side separately:
   finding and never a pass.
 
 Producers keep a non-zero x0 write in `regs` and drop a zero one
-(`validation/ibex/trace_to_commitlog.py`, `AGENT_C/spike_parser.py`, and
-`AGENT_F/coverage_pipeline.py`'s Spike readers). A refusal would turn the same
+(`validation/ibex/trace_to_commitlog.py`, and `AGENT_F/coverage_pipeline.py`'s
+Spike readers, which `validation/ibex/spike_to_commitlog.py` and so
+`AGENT_C/run_iss.py` use). A refusal would turn the same
 evidence into "could not check", and dropping it would hide the bug. Such a
 record breaks the schema's "never `x0`" on purpose: the schema says what a
 correct log holds, and this record is evidence that the log is not correct.

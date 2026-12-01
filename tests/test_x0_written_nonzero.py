@@ -21,6 +21,7 @@ still dropped, as before.
 """
 import copy
 import importlib.util
+import json
 import sys
 import tempfile
 from pathlib import Path
@@ -253,12 +254,62 @@ def test_the_spike_readers_keep_a_nonzero_x0_write():
     assert any(r["regs"].get("x0") == X0 for r in recs)
 
 
-def test_agent_c_spike_parser_keeps_a_nonzero_x0_write():
-    sys.path.insert(0, str(REPO_ROOT / "AGENT_C"))
-    import spike_parser
-    log = ("core   0: 0x80000004 (0x00000013) addi    zero, zero, 5\n"
-           f"core   0: 3 0x80000004 (0x00000013) x0  {X0}\n"
-           "core   0: 0x80000008 (0x00000013) addi    zero, zero, 0\n"
-           "core   0: 3 0x80000008 (0x00000013) x0  0x00000000\n")
-    recs = spike_parser.parse_spike_log(log)
-    assert [r.get("regs") for r in recs] == [{"x0": X0}, None], recs
+# ── run_iss (AGENT_C): its log is written by spike_to_commitlog since #197 ──
+
+SPIKE_FIX = REPO_ROOT / "tests" / "fixtures" / "spike"
+#: csr_trap.log, the first commit at the ELF entry; a real write to x5.
+CSR_TRAP_LINE = "core   0: 3 0x80000000 (0x00000297) x5  0x80000000"
+
+
+def _run_iss(tmp_path, monkeypatch, log, entry):
+    """run_iss on `log` as if Spike had printed it, from either entry point."""
+    agent_c = str(REPO_ROOT / "AGENT_C")
+    if agent_c not in sys.path:
+        sys.path.insert(0, agent_c)
+    import run_iss
+    monkeypatch.setattr(run_iss, "probe_spike", lambda spike_bin: {
+        "found": True, "version": "Spike RISC-V ISA Simulator 1.1.1-dev",
+        "has_log_commits": True, "has_commit_log": False, "has_l_flag": True,
+        "spike_path": spike_bin})
+    monkeypatch.setattr(run_iss, "run_spike_process", lambda cmd, log_path, timeout_s: (0, log))
+    elf = SPIKE_FIX / "csr_trap.elf"
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    if entry == "legacy":
+        out = tmp_path / "run"
+        rc = run_iss.main(["--isa", "RV32IM", "--elf", str(elf), "--out", str(out),
+                           "--spike", "spike"])
+        path = out / run_iss.COMMITLOG_FILENAME
+    else:
+        manifest = tmp_path / "manifest.json"
+        manifest.write_text(json.dumps({"rundir": str(tmp_path / "run"), "binary": str(elf),
+                                        "isa": "rv32im", "spikebin": "spike"}),
+                            encoding="utf-8")
+        rc = run_iss.run_iss_manifest(manifest)
+        path = tmp_path / "run" / "outputs" / "iss_commitlog.jsonl"
+    log_records = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines()
+                   if l.strip()] if path.exists() else None
+    return rc, log_records
+
+
+@pytest.mark.parametrize("comparator", COMPARATORS)
+@pytest.mark.parametrize("entry", ("legacy", "manifest"))
+def test_run_iss_on_a_real_spike_log_with_x0_nonzero_is_a_finding(tmp_path, monkeypatch,
+                                                                    entry, comparator):
+    """csr_trap.log with x0 written non-zero beside a real write, through run_iss
+    (which delegates to validation/ibex/spike_to_commitlog): the write is kept,
+    run_iss does not error, and both comparators report it on the ISS side."""
+    text = (SPIKE_FIX / "csr_trap.log").read_text(encoding="utf-8")
+    assert text.count(CSR_TRAP_LINE + "\n") == 1
+    mutant = text.replace(CSR_TRAP_LINE + "\n", f"{CSR_TRAP_LINE} x0  {X0}\n")
+    rc_ref, ref = _run_iss(tmp_path / "ref", monkeypatch, text, entry)
+    rc, iss = _run_iss(tmp_path / "mut", monkeypatch, mutant, entry)
+    assert (rc_ref, rc) == (0, 0) and ref and iss
+    kept = [r for r in iss if (r.get("regs") or {}).get("x0") == X0]
+    assert [(r["pc"], r["regs"]) for r in kept] == [
+        ("0x80000000", {"x5": "0x80000000", "x0": X0})], kept
+    assert len(iss) == len(ref)
+    res = run(comparator, ref, iss)
+    assert outcome(comparator, res) == "finding", res
+    assert x0_findings(comparator, res) == {"ISS"}, res
+    # Not vacuous: the unmutated run_iss log against itself passes.
+    assert outcome(comparator, run(comparator, ref, copy.deepcopy(ref))) == "pass"
