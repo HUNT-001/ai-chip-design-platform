@@ -1251,6 +1251,7 @@ class VerilatorCoverageBackend:
 #              core   0: 3 0x80000080 (0x30200073) c768_mstatus 0x00000080 c784_mstatush 0x00000000
 #   disasm     core   0: 0x80000004 (0x07028293) addi    t0, t0, 112      (-l)
 #   exception  core   0: exception trap_machine_ecall, epc 0x8000003c     (no commit line)
+#   interrupt  core   0: exception interrupt #3, epc 0x80000028           (#191)
 #   symbol     core   0: >>>>  trap_handler
 #
 # The digit after "core N:" is the privilege level the instruction retired in.
@@ -1265,6 +1266,16 @@ _SPIKE_DISASM_RE = re.compile(
     r"^core\s+\d+:\s+(?P<pc>0x[0-9a-f]+)\s+\((?P<instr>0x[0-9a-f]+)\)\s+\S", re.ASCII)
 _SPIKE_EXCEPTION_RE = re.compile(
     r"^core\s+\d+:\s+exception\s+(?P<name>trap_[a-z_]+),\s+epc\s+(?P<epc>0x[0-9a-f]+)\s*$",
+    re.ASCII)
+#: An interrupt, as Spike 1.1.1-dev prints it (#191, real runs quoted in
+#: tests/test_spike_interrupt_lines.py):
+#:   core   0: exception interrupt #3, epc 0x80000028            (rv32)
+#:   core   0: exception interrupt #3, epc 0x0000000080000028    (rv64)
+#: The code is mcause without the interrupt bit.  epc is printed XLEN/4 digits
+#: wide, which gives the bit, so any other width is "unknown".
+_SPIKE_INTERRUPT_RE = re.compile(
+    r"^core\s+\d+:\s+exception\s+interrupt\s+#(?P<code>\d+),\s+"
+    r"epc\s+(?P<epc>0x(?:[0-9a-f]{8}|[0-9a-f]{16}))\s*$",
     re.ASCII)
 _SPIKE_SYMBOL_RE = re.compile(r"^core\s+\d+:\s+>>>>\s+\S+\s*$", re.ASCII)
 _SPIKE_HEX_RE = re.compile(r"^0x[0-9a-f]+$", re.ASCII)
@@ -1337,7 +1348,7 @@ def _spike_commit_fields(rest: str):
 
 
 def classify_spike_line(line: str) -> str:
-    """One of commit / disasm / exception / symbol / blank, or "unknown"."""
+    """One of commit / disasm / exception / interrupt / symbol / blank, or "unknown"."""
     if not line.strip():
         return "blank"
     m = _SPIKE_COMMIT_RE.match(line)
@@ -1348,6 +1359,8 @@ def classify_spike_line(line: str) -> str:
     m = _SPIKE_EXCEPTION_RE.match(line)
     if m:
         return "exception" if m.group("name") in _SPIKE_TRAP_CODES else "unknown"
+    if _SPIKE_INTERRUPT_RE.match(line):
+        return "interrupt"
     if _SPIKE_SYMBOL_RE.match(line):
         return "symbol"
     return "unknown"
@@ -1365,7 +1378,8 @@ def parse_spike_log(text: str) -> SpikeLog:
     """Parse Spike `--log-commits -l` output.
 
     One entry per retired instruction (a commit line), plus one per trapped
-    instruction (an exception line: Spike prints no commit line for it).
+    instruction (an exception line: Spike prints no commit line for it), plus
+    one per interrupt taken (no instruction word: the one at epc has not run).
     Each entry carries pc, instr, rd/rd_val (the first register write), regs,
     csrs, mem (stores and loads), priv and trap.  Disassembly and symbol lines
     are read but emit nothing; any other line is kept in `unclassified`.
@@ -1402,15 +1416,33 @@ def parse_spike_log(text: str) -> SpikeLog:
                 "trap": {"name": name, "exception_code": code, "cause": f"0x{code:08x}",
                          "is_interrupt": False, "epc": epc},
             })
+        elif kind == "interrupt":
+            # Taken before the instruction at epc executes: no instruction word.
+            m = _SPIKE_INTERRUPT_RE.match(line)
+            epc, code = m.group("epc"), int(m.group("code"))
+            xlen = 4 * (len(epc) - 2)
+            entries.append({
+                "pc": epc, "instr": "",
+                "rd": "", "rd_val": "", "regs": {}, "csrs": {}, "mem": [],
+                "priv": None,
+                "trap": {"name": f"interrupt #{code}", "exception_code": code,
+                         "cause": f"0x{(1 << (xlen - 1)) | code:0{xlen // 4}x}",
+                         "is_interrupt": True, "epc": epc},
+            })
         elif kind == "unknown":
             unclassified.append(line)
     return SpikeLog(entries, counts, unclassified)
 
 
 def parse_spike_commit_log(stdout: str) -> List[Dict[str, Any]]:
-    """The entries of parse_spike_log (unknown lines are dropped here; call
-    parse_spike_log to see them)."""
-    return parse_spike_log(stdout).entries
+    """The entries of parse_spike_log.  A line it leaves unclassified raises
+    ValueError naming the line, rather than being dropped (#191); call
+    parse_spike_log to get the entries and the unclassified lines instead."""
+    log = parse_spike_log(stdout)
+    if log.unclassified:
+        raise ValueError(f"{len(log.unclassified)} Spike line(s) the parser does not "
+                         f"recognise, the first: {log.unclassified[0]!r}")
+    return log.entries
 
 
 def elf_entry_pc(path: Union[str, Path]) -> Optional[int]:
@@ -1461,9 +1493,7 @@ def with_trap_vectors(entries: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
     Exceptions only.  In vectored mode (MODE = 1) an exception still goes to
     BASE, but an interrupt goes to BASE + 4 * cause, so BASE would be the wrong
-    vector for it: an interrupt entry gets no tvec, never BASE.  (Spike's
-    interrupt lines are not parsed into entries today; this guards the day
-    they are.)
+    vector for it: an interrupt entry gets no tvec, never BASE (#191).
     """
     out: List[Dict[str, Any]] = []
     mtvec: Optional[int] = None
