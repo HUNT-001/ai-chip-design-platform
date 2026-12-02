@@ -28,8 +28,9 @@ record carries every listed field:
   `0x00000000`, as the mutation table's does.
 
 `cycle` is not reported: an ISS has none.  A line the parser does not
-recognise (an interrupt line, for one) makes the converter raise, so nothing
-is dropped silently.
+recognise makes the converter raise, so nothing is dropped silently.  So does
+an interrupt: the parser reads it (#191), but it gets no tvec, and a trap
+record needs one.
 
 `convert` returns the records; `declared_log` puts the header in front of
 them, and that is the log.
@@ -80,6 +81,12 @@ def convert(log_text: str, elf: Path) -> List[Dict[str, Any]]:
     if parsed.unclassified:
         raise ValueError(f"{len(parsed.unclassified)} Spike line(s) this converter cannot "
                          f"represent, the first: {parsed.unclassified[0]!r}")
+    irq = next((e for e in parsed.entries if e["trap"] and e["trap"]["is_interrupt"]), None)
+    if irq:
+        raise ValueError(f"{irq['trap']['name']} at epc {irq['trap']['epc']}: "
+                         f"a trap record needs tvec, "
+                         f"and an interrupt gets none (in vectored mode it is not mtvec's "
+                         f"BASE), so this converter cannot represent it")
     entries = cp.with_trap_vectors(parsed.entries)
     entries = [{**e, "priv": _trap_priv(entries, i)} if e["trap"] else e
                for i, e in enumerate(entries)]

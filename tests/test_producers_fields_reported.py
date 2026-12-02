@@ -215,12 +215,22 @@ def test_a_trap_with_no_earlier_mtvec_write_is_refused():
 
 
 def test_an_unrecognised_spike_line_is_refused_not_dropped():
-    """A stand-in for an interrupt line: Spike names interrupts outside
-    `trap_*`, so the parser files such a line as unknown."""
-    line = "core   0: exception interrupt #7, epc 0x80000038"
+    """A trap name Spike's parser does not know: the line stays unknown, and
+    the converter refuses it.  (This used an interrupt line as the stand-in
+    until #191 taught the parser to read interrupts; see the test below.)"""
+    line = "core   0: exception trap_made_up_name, epc 0x80000038"
     assert cp.classify_spike_line(line) == "unknown"
     log = CSR_TRAP_LOG.replace(BEFORE_TRAP + "\n", BEFORE_TRAP + "\n" + line + "\n")
-    with pytest.raises(ValueError, match="interrupt #7"):
+    with pytest.raises(ValueError, match="trap_made_up_name"):
+        SPIKE.convert(log, CSR_TRAP_ELF)
+
+
+def test_an_interrupt_is_refused_not_dropped():
+    """The parser reads an interrupt since #191, but it gets no tvec, which a
+    trap record needs, so the converter still refuses it, naming it."""
+    line = "core   0: exception interrupt #7, epc 0x80000038"
+    log = CSR_TRAP_LOG.replace(BEFORE_TRAP + "\n", BEFORE_TRAP + "\n" + line + "\n")
+    with pytest.raises(ValueError, match=r"interrupt #7 at epc 0x80000038"):
         SPIKE.convert(log, CSR_TRAP_ELF)
 
 

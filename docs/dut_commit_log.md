@@ -259,10 +259,20 @@ reads it (recorded examples: `tests/fixtures/spike/`):
   log does not show. `validation/ibex/spike_to_commitlog.py` then refuses the
   log with a `ValueError` naming the epc. It does not invent a `tvec` or drop
   the trap (#184, #177).
+- **Interrupts.** Spike prints an interrupt as
+  `core   0: exception interrupt #<code>, epc <pc>`, with no commit line and no
+  disassembly line, because the instruction at epc has not run. Recorded from
+  Spike 1.1.1-dev: `exception interrupt #3, epc 0x80000028` on rv32im, and
+  `epc 0x0000000080000028` on rv64im. In both runs the handler read mcause back
+  as the interrupt bit OR'd with the code. The parser reads the line into a
+  trap record: `cause` is `1 << (XLEN-1) | code`, `epc` is as printed, and
+  `instr` is empty. XLEN comes from the epc width, which is 8 or 16 hex
+  digits. An epc of any other width leaves the line unrecognised (#191).
 - **`tvec` for an interrupt.** `with_trap_vectors` handles exceptions only. In
   vectored mode an interrupt goes to BASE + 4 × cause, not BASE, so an interrupt
-  gets no `tvec`. Spike's interrupt lines do not match the exception pattern,
-  so the converter refuses them as unrecognised lines (below).
+  gets no `tvec`. A schema trap record needs one, so
+  `validation/ibex/spike_to_commitlog.py` refuses an interrupt with a
+  `ValueError` naming the epc.
 - **The privilege of a trapping instruction.** Spike prints an exception line
   instead of a commit line, and that line has no privilege digit. The digit on
   a commit line is the mode the instruction ran in, saved before it executes.
@@ -278,14 +288,16 @@ reads it (recorded examples: `tests/fixtures/spike/`):
   semantics for this are #190.
 - **Lines it does not recognise.** `validation/ibex/spike_to_commitlog.py` reads
   the log with `parse_spike_log` and refuses any line that log leaves
-  unclassified, so nothing is dropped without notice. (`parse_spike_commit_log`,
-  on the orchestrator's path, still drops them: #191.)
+  unclassified, so nothing is dropped without notice. `parse_spike_commit_log`
+  raises a `ValueError` naming the first such line. The orchestrator reads
+  `parse_spike_log` and reports them as `iss_log:unclassified_lines_<n>`, so
+  the run is incomplete (exit 3) (#158, #191).
 - **`cycle` and perf counters.** An ISS has neither. It emits null, or omits
   them.
 - Spike also retires the terminal self-loop until it polls `tohost` (section 5).
 
 Spike does report register writes, CSR writes, privilege on every commit line,
-stores, loads, and trap cause and epc.
+stores, loads, and trap cause and epc, for exceptions and interrupts.
 
 ## 7. What Ibex's text trace cannot provide
 

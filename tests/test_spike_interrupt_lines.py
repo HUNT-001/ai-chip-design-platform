@@ -103,6 +103,20 @@ def test_a_real_interrupt_line_is_a_trap_record_with_the_interrupt_bit(line, epc
     assert t["exception_code"] == 3
 
 
+@pytest.mark.parametrize("digits", [7, 9, 12, 15, 17])
+def test_an_epc_of_neither_width_is_refused_not_given_a_guessed_xlen(digits):
+    """XLEN is read from the epc width, and only the two widths Spike was seen
+    to print (8 for rv32, 16 for rv64) say which.  Any other width is refused,
+    naming the line; no record is made with a guessed interrupt bit."""
+    line = f"core   0: exception interrupt #3, epc 0x{'8'.ljust(digits, '0')}"
+    assert cp.classify_spike_line(line) == "unknown"
+    log = cp.parse_spike_log(line)
+    assert (log.entries, log.unclassified) == ([], [line])
+    with pytest.raises(ValueError) as exc:
+        cp.parse_spike_commit_log(line)
+    assert line in str(exc.value)
+
+
 # ── never dropped: parse_spike_commit_log and the orchestrator ──────────────
 
 def test_parse_spike_commit_log_keeps_an_interrupt_in_csr_trap():
