@@ -65,7 +65,18 @@ other record property, and the only names a header may list:
 | `mem_reads` | loads, off by default | no |
 | `cycle`, `perf_counters`, `clk_domain`, `reset_event`, `power_state`, `mem_seq`, `mem_order_tag`, `fp_regs`, `disasm`, `_run_id` | annotations for other agents | no, ignored by design |
 
-The orchestrator does not compare `instr`, `csrs` or `priv` at all (#159). It
+Both comparators compare `instr` once the PCs agree, as a hex number: case, the
+`0x` prefix and a compressed parcel written with 4 or 8 digits are spelling, not
+a difference. A different word is a finding (`INSTRMISMATCH` in AGENT_D,
+`instr_mismatch` in the orchestrator), and the rest of that record is not
+compared. `instr` is required, so no header can leave it out. A record that
+gives no readable word anyway (a Spike interrupt record has `instr: ""`, section
+6) is handled differently by the two. The orchestrator names it
+`field_not_reported:instr:<side>`, so the run is incomplete, and counts a record
+with no word on either side as not compared. AGENT_D cannot read the record, so
+it drops it and reports the step gap that leaves.
+
+The orchestrator does not compare `csrs` or `priv` at all (#159). It
 compares `trap` only when at least one side's log has a header (section 4).
 Between two headerless logs it still does not compare traps.
 
