@@ -58,7 +58,7 @@ other record property, and the only names a header may list:
 | field | what it is | compared by |
 |---|---|---|
 | `regs` | register delta `{"x10": "0x…"}`, at most one entry, never `x0` (but see section 3: a non-zero x0 write is kept) | both comparators |
-| `csrs` | CSR delta `{"mepc": "0x…"}` | AGENT_D |
+| `csrs` | CSR delta `{"mepc": "0x…"}`, keyed by CSR name or `0x` address | both comparators (see below) |
 | `mem_writes` | stores `[{addr, size, data}]`, or null | both (as "stores") |
 | `priv` | `M`/`S`/`U`/`D` | AGENT_D ("privilege") |
 | `trap` | `{cause, tval, tvec, epc, …}` or null | AGENT_D |
@@ -76,9 +76,31 @@ gives no readable word anyway (a Spike interrupt record has `instr: ""`, section
 with no word on either side as not compared. AGENT_D cannot read the record, so
 it drops it and reports the step gap that leaves.
 
-The orchestrator does not compare `csrs` or `priv` at all (#159). It
+The orchestrator does not compare `priv` at all (#159). It
 compares `trap` only when at least one side's log has a header (section 4).
 Between two headerless logs it still does not compare traps.
+
+**CSR writes (#159, #173).** Both comparators apply one rule:
+
+- A CSR write is one entry of `csrs`. A CSR is its 12-bit address: a key is a
+  standard CSR name (any case, `ava_shared/csr_names.py`) or `0x` and at most
+  three hex digits, so `mscratch` and `0x340` are one CSR. Values are compared
+  as numbers.
+- When both sides report `csrs` on a record, they must write the same CSRs
+  with the same values, in any order. A different value, a CSR written on one
+  side only, or a different CSR with the same value is a CSR mismatch.
+- `csrs` reported by one side only is "not reported" (section 3) in AGENT_D,
+  and in the orchestrator when at least one side's log has a header. Between
+  two headerless logs the orchestrator says nothing about it, as before #159.
+- A key that names no CSR is never read as another one (before #173 AGENT_D
+  read it as address 0). It is not compared, and it is reported as
+  `csr_name_unknown:<name>:<side>`, so the run is incomplete (exit 3) unless
+  something else is a mismatch.
+- On a record where either side traps, the orchestrator does not compare
+  `csrs` and counts the record as `csrs_on_trap` in `fields_not_compared`;
+  AGENT_D compares them as on any record. What a trap entry's implicit CSR
+  writes mean is #190 (section 6), and neither comparator's handling of them
+  is changed until it is decided.
 
 Before 2.2.0 the schema also required `regs`, `csrs` and `priv`. Both
 comparators already treated an absent `regs`/`csrs` as not reported (#164,
@@ -98,8 +120,8 @@ An empty value is a report. An absent key is not.
 - **Exactly one side reports a field:** AGENT_D exits 3 with
   `incomplete_reasons: ["field_not_reported:<field>:<side>"]`. This covers
   register write, `csrs`, privilege, store address/data/size and trap
-  cause/tval/epc. The orchestrator does the same for stores and puts the reason
-  in `unobserved`. Exit 3 is never a pass.
+  cause/tval/epc. The orchestrator does the same for stores, and for `csrs`
+  under a header, and puts the reason in `unobserved`. Exit 3 is never a pass.
 - **Neither side reports it:** the field is counted per entry in `not_compared`
   (AGENT_D) or `fields_not_compared` (orchestrator). It is not treated as equal.
 - `--skip-fields` (AGENT_D) records a deliberate gap in `config.skip_fields`.

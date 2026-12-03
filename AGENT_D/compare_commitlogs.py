@@ -455,13 +455,8 @@ _REG_NAME_TO_IDX.update({
     "t5":  30, "t6": 31,
 })
 
-_CSR_NAME_TO_ADDR: Dict[str, int] = {
-    "mstatus": 0x300, "misa": 0x301, "mie": 0x304, "mtvec": 0x305,
-    "mepc": 0x341,    "mcause": 0x342, "mtval": 0x343, "mip": 0x344,
-    "mhartid": 0xF14, "satp": 0x180, "sstatus": 0x100, "sie": 0x104,
-    "stvec": 0x105,   "sepc": 0x141, "scause": 0x142, "stval": 0x143,
-    "sip": 0x144,     "cycle": 0xC00, "instret": 0xC02,
-}
+# CSR names resolve through the table the orchestrator reads too (#173).
+from ava_shared.csr_names import csr_address  # noqa: E402
 
 
 def _regs_dict_to_rd(regs: Dict[str, Any], mask: int):
@@ -486,21 +481,24 @@ def _regs_dict_to_map(regs: Dict[str, Any], mask: int) -> Dict[Any, int]:
 
 
 def _csrs_dict_to_list(csrs: Dict[str, Any], xlen: int):
-    """Convert canonical csrs object to a list of CsrWrite."""
+    """Convert canonical csrs object to (list of CsrWrite, unknown names).
+
+    A key that names no CSR is returned as unknown and is not a CsrWrite:
+    it was once read as address 0, so two different unknown names compared
+    equal (#173)."""
     mask = (1 << xlen) - 1
     result = []
+    unknown = []
     for name_or_addr, hex_val in csrs.items():
-        addr = _CSR_NAME_TO_ADDR.get(name_or_addr.lower())
+        addr = csr_address(name_or_addr)
         if addr is None:
-            try:
-                addr = int(name_or_addr, 16)
-            except ValueError:
-                addr = 0
+            unknown.append(str(name_or_addr))
+            continue
         result.append(CsrWrite(
             csr=addr,
-            val=_parse_hex(hex_val, "csrs." + name_or_addr) & mask,
+            val=_parse_hex(hex_val, "csrs." + str(name_or_addr)) & mask,
         ))
-    return result
+    return result, tuple(unknown)
 
 
 def _parse_hex(value: Any, field_name: str = "?") -> int:
@@ -759,6 +757,9 @@ class CommitEntry:
 
     # CSR side-effects
     csr_writes: List[CsrWrite] = field(default_factory=list)
+    # `csrs` keys that name no CSR (#173).  Not in csr_writes, never compared:
+    # each is reported as csr_name_unknown:<name>:<side>.
+    unknown_csrs: Tuple[str, ...] = ()
 
     # Trap / interrupt
     trap_cause: Optional[int] = None
@@ -820,8 +821,12 @@ class CommitEntry:
                 )
 
         # CSR list: canonical "csrs" dict OR legacy "csr_writes" list
+        unknown_csrs: Tuple[str, ...] = ()
         if "csrs" in d and isinstance(d["csrs"], dict):
-            csr_list = _csrs_dict_to_list(d["csrs"], xlen)
+            csr_list, unknown_csrs = _csrs_dict_to_list(d["csrs"], xlen)
+            for name in unknown_csrs:
+                _log.warning("%s:%d: csrs names %r, which is no CSR: reported as unknown (#173)",
+                             source or "?", lineno, name)
         else:
             raw_csrs = d.get("csr_writes") or []
             if not isinstance(raw_csrs, list):
@@ -874,6 +879,7 @@ class CommitEntry:
             mem_size    = (c_size if c_op else
                            (lambda v: int(v) if v is not None else None)(d.get("mem_size"))),
             csr_writes  = csr_list,
+            unknown_csrs = unknown_csrs,
             trap_cause  = c_cause if c_cause is not None else _h("trap_cause"),
             trap_tval   = c_tval  if c_tval  is not None else _h("trap_tval"),
             trap_pc     = c_epc   if c_epc   is not None else _h("trap_pc"),
@@ -2309,6 +2315,12 @@ def compare(
                     not_reported.add(f"field_not_reported:{fname_}:{side_}")
                 for fname_ in neither:
                     not_compared[fname_] = not_compared.get(fname_, 0) + 1
+
+            # ── csrs keys that name no CSR: never compared, never CSR 0 (#173)
+            if "csr_writes" not in cfg.skip_fields:
+                for side_, e_ in (("rtl", r), ("iss", i)):
+                    for name_ in e_.unknown_csrs:  # type: ignore[union-attr]
+                        not_reported.add(f"csr_name_unknown:{name_}:{side_}")
 
             # ── field comparison ──────────────────────────────────────────────
             for (mtype, desc, fname, rval, ival) in comparator.compare(r, i):  # type: ignore[arg-type]

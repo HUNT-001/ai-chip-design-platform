@@ -185,15 +185,36 @@ CASES = {
     "name_against_other_address": ({"mscratch": A}, {"0x341": A}, "finding"),
     "upper_case_name":        ({"MSCRATCH": A}, {"mscratch": A}, "pass"),
     "short_hex_same_value":   ({"mscratch": "0xa"}, {"mscratch": A}, "pass"),
+    # Declared logs: the side whose header leaves csrs out carries no csrs key.
     "unreported_rtl":         (None, {"mscratch": A}, "incomplete"),
     "unreported_iss":         ({"mscratch": A}, None, "incomplete"),
 }
+
+#: The cases whose pair is a declared log (a fields_reported header on each side).
+DECLARED_CASES = frozenset({"unreported_rtl", "unreported_iss"})
+FIELDS = ["csrs", "mem_writes", "priv", "regs", "trap"]
+
+
+def _declared_pair(rtl_csrs, iss_csrs):
+    """_pair as declared 2.2.0 logs.  A side whose csrs is None has a header
+    without csrs and records without the key: an honest header."""
+    out = []
+    for log, csrs in zip(_pair(rtl_csrs or {}, iss_csrs or {}), (rtl_csrs, iss_csrs)):
+        fields = [f for f in FIELDS if csrs is not None or f != "csrs"]
+        recs = []
+        for r in log:
+            r = dict(r, schema_version="2.2.0", mem_writes=None)
+            if csrs is None:
+                del r["csrs"]
+            recs.append(r)
+        out.append([{"_header": {"schema_version": "2.2.0", "fields_reported": fields}}] + recs)
+    return out
 
 
 @pytest.mark.parametrize("name", sorted(CASES))
 def test_both_comparators_apply_the_rule(name):
     rtl_csrs, iss_csrs, expect = CASES[name]
-    rtl, iss = _pair(rtl_csrs, iss_csrs)
+    rtl, iss = (_declared_pair if name in DECLARED_CASES else _pair)(rtl_csrs, iss_csrs)
     res = {c: run(c, rtl, iss) for c in COMPARATORS}
     got = {c: outcome(c, r) for c, r in res.items()}
     assert got == {c: expect for c in COMPARATORS}, (name, got, res)
@@ -203,6 +224,20 @@ def test_both_comparators_apply_the_rule(name):
         if expect == "incomplete":
             side = "rtl" if rtl_csrs is None else "iss"
             assert f"field_not_reported:csrs:{side}" in reasons(c, res[c]), (name, c, res[c])
+
+
+@pytest.mark.parametrize("side", ("rtl", "iss"))
+def test_headerless_one_sided_csrs_is_unchanged(side):
+    """Decided for #159: between two headerless (legacy) logs the orchestrator
+    stays quiet on csrs reported by one side only, as it was before; AGENT_D
+    names it, as it already did.  Under a header both name it (above)."""
+    rtl, iss = _pair(None if side == "rtl" else {"mscratch": A},
+                     None if side == "iss" else {"mscratch": A})
+    orch, agent_d = run("orchestrator", rtl, iss), run("agent_d", rtl, iss)
+    assert outcome("orchestrator", orch) == "pass", orch
+    assert not any("csrs" in u for u in orch["unobserved"]), orch
+    assert outcome("agent_d", agent_d) == "incomplete", agent_d
+    assert f"field_not_reported:csrs:{side}" in reasons("agent_d", agent_d), agent_d
 
 
 def test_the_cases_are_not_vacuous():

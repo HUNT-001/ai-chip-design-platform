@@ -232,6 +232,8 @@ from AGENT_A.commitlog_header import (
     split_log,
     strip_header,
 )
+# CSR names to addresses, the table AGENT_D reads too (#159, #173).
+from ava_shared.csr_names import csr_address
 
 # ── Logging ───────────────────────────────────────────────────────────────────
 _LOG_FMT = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
@@ -821,6 +823,46 @@ class CommitLogComparator:
                         repro=ctx,
                     ))
 
+            # CSR writes (#159, #173): a set keyed by address, compared by
+            # value when both sides report them.  A key that names no
+            # CSR is reported as unknown, never read as another CSR.  Not
+            # compared on a record where either side traps: what a trap entry
+            # writes to CSRs is #190, undecided, so it is counted, not judged.
+            c_rtl, c_iss = self._csr_writes(rtl_e), self._csr_writes(iss_e)
+            for side, c in (("rtl", c_rtl), ("iss", c_iss)):
+                for name in (c or ({}, ()))[1]:
+                    not_reported.add(f"csr_name_unknown:{name}:{side}")
+            if c_rtl is None or c_iss is None:
+                # Under a header, csrs reported by one side only is named as
+                # not reported, as AGENT_D does.  Between two headerless logs
+                # the orchestrator stays quiet on it, as before #159.
+                if declared:
+                    note("csrs", c_rtl is not None, c_iss is not None)
+            elif self._traps(rtl_e) or self._traps(iss_e):
+                if c_rtl[0] or c_iss[0]:
+                    not_compared["csrs_on_trap"] = not_compared.get("csrs_on_trap", 0) + 1
+            else:
+                for addr in sorted(set(c_rtl[0]) | set(c_iss[0])):
+                    r, i = c_rtl[0].get(addr), c_iss[0].get(addr)
+                    if r is not None and i is not None and r[0] == i[0]:
+                        continue
+                    rv = r[1] if r else "no write"
+                    iv = i[1] if i else "no write"
+                    bugs.append(BugReport(
+                        kind=MismatchKind.CSR,
+                        severity="high",
+                        pc=rtl_e.get("pc", "?"),
+                        instr=rtl_e.get("instr", "?"),
+                        register=f"csr[0x{addr:03x}]",
+                        rtl_value=rv,
+                        iss_value=iv,
+                        description=(
+                            f"CSR 0x{addr:03x} ({(r or i)[2]}) mismatch at PC {rtl_e.get('pc')}: "
+                            f"RTL={rv} ISS={iv}"
+                        ),
+                        repro=rtl_log[max(0, rtl_idx - context_before): rtl_idx + 1],
+                    ))
+
             if declared:
                 # A register write is reported when the record carries one
                 # (`regs`, or the legacy `rd` of a headerless side).  The value
@@ -963,6 +1005,54 @@ class CommitLogComparator:
                     num = val.lower()
             out[key] = (num, str(name), val)
         return out
+
+    @staticmethod
+    def _traps(entry: Dict[str, Any]) -> bool:
+        """The record takes a trap (the rule _trap_issues reads)."""
+        return isinstance(entry.get("trap"), dict) or bool(entry.get("trap", False))
+
+    @staticmethod
+    def _csr_writes(entry: Dict[str, Any]) -> Optional[Tuple[Dict[int, Tuple[Any, str, str]], Tuple[str, ...]]]:
+        """The entry's CSR writes and the keys that name no CSR, or None if
+        it does not report CSRs (#159, #173).
+
+        `csrs` {name-or-address: value} (the schema) wins; otherwise AGENT_D's
+        legacy `csr_writes` [{csr, val}].  A list or dict, even empty, is a
+        report; null or no key is not.  Writes are keyed by address
+        (ava_shared.csr_names), each as (value, raw value, key): the value is
+        a number, so `0xa` equals `0x0000000a`.  Two keys for one address in a
+        record keep both values, so they equal only the same two values."""
+        raw = entry.get("csrs")
+        if raw is None:
+            legacy = entry.get("csr_writes")
+            if legacy is None:
+                return None
+            if not isinstance(legacy, list):
+                return {-1: (object(), repr(legacy), "csr_writes")}, ()
+            raw = {w.get("csr") if isinstance(w, dict) else repr(w):
+                   w.get("val") if isinstance(w, dict) else None for w in legacy}
+        if not isinstance(raw, dict):
+            # malformed evidence never equals anything
+            return {-1: (object(), repr(raw), "csrs")}, ()
+        out: Dict[int, Tuple[Any, str, str]] = {}
+        unknown: List[str] = []
+        for key, val in raw.items():
+            addr = csr_address(key)
+            if addr is None:
+                unknown.append(str(key))
+                continue
+            num: Any = val
+            if isinstance(val, str):
+                try:
+                    num = int(val, 0)
+                except ValueError:
+                    num = val.lower()
+            if addr in out:
+                prev = out[addr]
+                num = tuple(sorted(map(repr, (prev[0], num))))
+                val = f"{prev[1]},{val}"
+            out[addr] = (num, str(val), str(key))
+        return out, tuple(unknown)
 
     @classmethod
     def _stores(cls, entry: Dict[str, Any]) -> Optional[List[Any]]:
