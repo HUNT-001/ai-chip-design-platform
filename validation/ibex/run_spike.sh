@@ -48,7 +48,12 @@ if [ ! -r "$SPIKE_PATH" ]; then
   exit 1
 fi
 
+# GNU sha256sum prefixes the line with "\" when the path needs escaping (e.g.
+# a Windows path with backslashes under Git Bash); strip that marker, not
+# just whitespace, so the comparison below isn't comparing against a hash
+# with a stray leading backslash.
 ACTUAL_SHA256=$(sha256sum "$SPIKE_PATH" | cut -d' ' -f1)
+ACTUAL_SHA256=${ACTUAL_SHA256#\\}
 EXPECTED_SHA256=$PINNED_SPIKE_SHA256
 [ -n "$OVERRIDE_SHA256" ] && EXPECTED_SHA256=$OVERRIDE_SHA256
 

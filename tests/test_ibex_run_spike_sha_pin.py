@@ -29,6 +29,30 @@ SCRIPT = REPO_ROOT / "validation" / "ibex" / "run_spike.sh"
 
 FAKE_SPIKE = b"#!/usr/bin/env bash\necho 'stand-in commit log' >&2\nexit 0\n"
 
+# On Windows, a bare "bash" on PATH resolves to the WSL launcher stub at
+# C:\Windows\System32\bash.exe before it reaches Git for Windows' real bash
+# -- System32 comes first on PATH, and Python's subprocess does a plain PATH
+# search, unlike the Actions runner's own `shell: bash` resolution. That stub
+# prints a UTF-16 "install WSL" message and exits 1 instead of running the
+# script, which is exactly what failed the Windows CI leg here. Walk PATH for
+# a bash.exe outside system32 first; fall back to the standard Git for
+# Windows locations, then to plain "bash" (e.g. inside WSL, where it is
+# already the real one).
+def _bash_exe() -> str:
+    if os.name != "nt":
+        return "bash"
+    for d in os.environ.get("PATH", "").split(os.pathsep):
+        candidate = Path(d) / "bash.exe"
+        if candidate.is_file() and "system32" not in str(d).lower():
+            return str(candidate)
+    for p in (r"C:\Program Files\Git\bin\bash.exe", r"C:\Program Files\Git\usr\bin\bash.exe"):
+        if Path(p).is_file():
+            return p
+    return "bash"
+
+
+BASH = _bash_exe()
+
 
 @pytest.fixture
 def fake_spike(tmp_path):
@@ -40,7 +64,7 @@ def fake_spike(tmp_path):
 
 def _run(spike, out, *extra):
     env = dict(os.environ, OUT=str(out), SPIKE=str(spike))
-    return subprocess.run(["bash", str(SCRIPT), *extra], cwd=REPO_ROOT, env=env,
+    return subprocess.run([BASH, str(SCRIPT), *extra], cwd=REPO_ROOT, env=env,
                            capture_output=True, text=True, timeout=60)
 
 
