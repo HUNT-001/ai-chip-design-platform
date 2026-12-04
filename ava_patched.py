@@ -673,17 +673,6 @@ class CommitLogComparator:
             side_fr = fr.get(side)
             return not isinstance(side_fr, list) or "trap" in side_fr
 
-        # Quick length check
-        if abs(n_rtl - n_iss) > max(n_rtl, n_iss) * 0.05:
-            bugs.append(BugReport(
-                kind=MismatchKind.INSTR_CNT,
-                severity="high",
-                description=(
-                    f"Instruction count diverges: RTL={n_rtl} ISS={n_iss} "
-                    f"(delta={abs(n_rtl-n_iss)})"
-                ),
-            ))
-
         while rtl_idx < n_rtl and iss_idx < n_iss and len(bugs) < self.MAX_MISMATCHES:
             rtl_e = rtl_log[rtl_idx]
             iss_e = iss_log[iss_idx]
@@ -1287,6 +1276,35 @@ def _declaration_finding(
         instr=str(last.get("instr", "")),
         rtl_value=str(len(rtl_log)),
         description=rejected,
+    )
+
+
+def one_sided_remainder_finding(
+    rtl_cut: List[Dict[str, Any]], iss_cut: List[Dict[str, Any]],
+) -> Optional[BugReport]:
+    """A record on one side only past where the logs line up is a finding
+    (#159's length group), the rule AGENT_D already applies (LENGTHMISMATCH)
+    the instant one reader empties while the other still has entries.
+
+    Call only when `align_program_end` found no finding of its own: the
+    self-loop, declared or not, already aligned the two logs there, or there
+    is none to align to, so any leftover length here is unexplained by it.
+    `align_program_end`'s own findings (a short RTL log, a misplaced
+    self-loop, a rejected declaration) already account for the length gaps
+    they cover; this would only double them, so it is never called alongside
+    one.
+    """
+    n_rtl, n_iss = len(rtl_cut), len(iss_cut)
+    if n_rtl == n_iss:
+        return None
+    longer, extra = ("RTL", n_rtl - n_iss) if n_rtl > n_iss else ("ISS", n_iss - n_rtl)
+    return BugReport(
+        kind=MismatchKind.INSTR_CNT,
+        severity="high",
+        description=(
+            f"{longer} log has {extra} more entr{'y' if extra == 1 else 'ies'} "
+            f"than the other after the common prefix."
+        ),
     )
 
 
@@ -2209,6 +2227,8 @@ class SpikeISS:
             # the comparator checks that against the log (#178).
             rtl_cmp, iss_cmp, program_end, end_finding = align_program_end(
                 rtl_log, iss_log, rtl_results.get("rtl_ended"))
+            if end_finding is None:
+                end_finding = one_sided_remainder_finding(rtl_cmp, iss_cmp)
             if program_end:
                 logger.info(
                     "Program ends at %s (entry %d): dropped %d ISS and %d RTL "

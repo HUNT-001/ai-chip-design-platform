@@ -249,8 +249,20 @@ testbench that halts on a store, as Ibex's SimCtrl does, stops before it retires
 that loop at all. The RTL log is then shorter than the ISS log, and an
 undeclared early end is a finding: `instruction_count_mismatch` in the
 orchestrator, `LENGTHMISMATCH` (exit 1) in AGENT_D. It has to be. A core that
-stops a few instructions short of a short program would otherwise pass. The
-orchestrator's 5% length tolerance alone would let it through.
+stops a few instructions short of a short program would otherwise pass.
+
+**A record on one side only after the common prefix is a finding (#159),
+whether it is missing or extra.** This is the same rule AGENT_D applies the
+moment one reader empties while the other still has entries. In the
+orchestrator this is checked once, after `align_program_end` has done its
+self-loop and declared-halt alignment: if that alignment already explains the
+length gap (a short RTL log, a self-loop at the wrong index, a declaration the
+log does not bear out), it has already raised `instruction_count_mismatch` and
+nothing else is added. If the alignment leaves the two logs at unequal lengths
+with no finding of its own — a self-loop that aligns correctly but the RTL log
+runs past it, or no self-loop on either side to align to — `instruction_count_mismatch`
+is raised there instead. There is no length tolerance: a single extra or
+missing record is caught exactly the way AGENT_D catches it, not approximately.
 
 The DUT side can declare why its log stopped:
 
