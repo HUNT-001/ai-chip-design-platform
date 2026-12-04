@@ -296,11 +296,7 @@ def mutant(row):
 
 
 #: (row, comparator) whose detection here differs from the Spike table.
-DIFFERS_FROM_SPIKE = {
-    ("short_log_1", "orchestrator"): xfail(
-        "#178", "with no Spike self-loop left at the halt, only the 5% length tolerance "
-                "remains, and one entry short of 29 is 3.4%"),
-}
+DIFFERS_FROM_SPIKE = {}
 
 
 def _c_params():
