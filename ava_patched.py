@@ -260,6 +260,7 @@ class VerificationPhase(str, Enum):
 
 class MismatchKind(str, Enum):
     PC         = "pc_mismatch"
+    INSTR      = "instr_mismatch"
     REGISTER   = "register_mismatch"
     CSR        = "csr_mismatch"
     MEMORY     = "memory_mismatch"
@@ -727,6 +728,30 @@ class CommitLogComparator:
                 )
                 continue
 
+            # Instruction word (#159), as AGENT_D compares it: the hex
+            # number, so case, the 0x prefix and a compressed parcel's
+            # padding are spelling.  A word one side does not give is not
+            # reported there.  A different word is a fetch divergence: the
+            # rest of the entry is not comparable, so it is not compared.
+            w_rtl, w_iss = self._instr_word(rtl_e), self._instr_word(iss_e)
+            if note("instr", w_rtl is not None, w_iss is not None) and w_rtl != w_iss:
+                bugs.append(BugReport(
+                    kind=MismatchKind.INSTR,
+                    severity="critical",
+                    pc=rtl_e.get("pc", "?"),
+                    instr=rtl_e.get("instr", "?"),
+                    rtl_value=f"0x{w_rtl:08x}",
+                    iss_value=f"0x{w_iss:08x}",
+                    description=(
+                        f"Instruction word mismatch at PC {rtl_e.get('pc')}: "
+                        f"RTL=0x{w_rtl:08x} ISS=0x{w_iss:08x}"
+                    ),
+                    repro=rtl_log[max(0, rtl_idx - context_before): rtl_idx + 1],
+                ))
+                rtl_idx += 1
+                iss_idx += 1
+                continue
+
             # Register writes (#159): when both sides report them, the
             # record's writes are compared as a whole -- the same registers
             # with the same values.  A write on one side only is a finding.
@@ -885,6 +910,23 @@ class CommitLogComparator:
         """
         writes = cls._all_reg_writes(entry)
         return None if writes is None else {k: v for k, v in writes.items() if k != 0}
+
+    @staticmethod
+    def _instr_word(entry: Dict[str, Any]) -> Optional[int]:
+        """The entry's instruction word as a number, or None if it gives none.
+
+        Read as AGENT_D reads it (`_parse_hex`): an int as is, a string as
+        hex with or without 0x.  Absent, null, empty or not hex is no word:
+        a Spike interrupt record carries `instr: ""` (#191)."""
+        v = entry.get("instr")
+        if isinstance(v, int) and not isinstance(v, bool):
+            return v
+        if isinstance(v, str) and v.strip():
+            try:
+                return int(v.strip(), 16)
+            except ValueError:
+                return None
+        return None
 
     @classmethod
     def _x0_written(cls, entry: Dict[str, Any]) -> Optional[Any]:

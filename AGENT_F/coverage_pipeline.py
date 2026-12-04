@@ -1306,7 +1306,6 @@ SPIKE_BOOT_ROM = (0x00001000, 0x00001020)
 #: list equal to what the comparator really ignores, in both directions, so a
 #: field cannot be parsed and silently ignored, and the list cannot go stale.
 PARSED_NOT_COMPARED: Dict[str, str] = {
-    "instr":  "reported in findings, never compared (#159)",
     "rd":     "register names are not compared, only the first value in regs (#159)",
     "rd_val": "duplicates regs, which the comparator reads first; kept for legacy readers",
     "csrs":   "CSR writes are not compared (#159)",

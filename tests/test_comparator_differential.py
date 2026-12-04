@@ -116,6 +116,77 @@ def test_orchestrator_and_agent_d_agree(tmp_path, name):
         f"{name}: expected fail={expect_fail}, orchestrator fail={ava}, AGENT_D fail={agent_d}")
 
 
+# ── the instruction word (#159) ──────────────────────────────────────────────
+#
+# Pairs that differ only in `instr`, on one entry.  The schema's `instr` is the
+# raw encoding as hex: 8 digits, or 4 for a compressed parcel (instr_width 2).
+# So a different number is a different instruction wherever it sits, and a
+# different spelling of the same number (case, 0x prefix, a compressed parcel
+# zero-padded to 8 digits, as validation/ibex/spike_to_commitlog.py writes it
+# while the Ibex trace keeps 4) is not.
+
+def _instr_pair(rtl_word, iss_word="0x00a12023", at=3):
+    rtl = [_e(i) for i in range(N)]
+    iss = [_e(i) for i in range(N)]
+    rtl[at]["instr"], iss[at]["instr"] = rtl_word, iss_word
+    return rtl, iss
+
+
+# name -> (rtl, iss, expected_to_fail)  -- expectation from the schema.
+INSTR_CASES = {
+    "instr_equal": (*_instr_pair("0x00a12023"), False),
+    "instr_differs_first": (*_instr_pair("0x00a12423", at=0), True),
+    "instr_differs_mid": (*_instr_pair("0x00a12423"), True),
+    "instr_differs_last": (*_instr_pair("0x00a12423", at=N - 1), True),
+    "instr_upper_case": (*_instr_pair("0x00A12023"), False),
+    "instr_no_prefix": (*_instr_pair("00a12023"), False),
+    "instr_compressed_padded": (*_instr_pair("0x4501", "0x00004501"), False),
+    "instr_compressed_vs_word": (*_instr_pair("0x4501", "0x00014501"), True),
+}
+
+
+def _orchestrator_outcome(tmp_path, rtl, iss):
+    """The orchestrator the way a real run runs it: 'finding', 'incomplete' or 'pass'."""
+    sim = SpikeISS(timeout=30, run_dir=tmp_path / "orch")
+    c = asyncio.run(sim._compare_results(
+        {"commit_log": copy.deepcopy(rtl), "instructions": len(rtl)},
+        {"commit_log": copy.deepcopy(iss), "instructions": len(iss)}))
+    if c["bugs"]:
+        return "finding", c
+    return ("incomplete" if c.get("unobserved") else "pass"), c
+
+
+@pytest.mark.parametrize("name", sorted(INSTR_CASES))
+def test_orchestrator_and_agent_d_agree_on_the_instruction_word(tmp_path, name):
+    rtl, iss, expect_fail = INSTR_CASES[name]
+    ava, c = _orchestrator_outcome(tmp_path, rtl, iss)
+    paths = []
+    for tag, log in (("rtl", rtl), ("iss", iss)):
+        p = tmp_path / f"instr_{tag}.jsonl"
+        p.write_bytes(("\n".join(json.dumps(e) for e in log) + "\n").encode("utf-8"))
+        paths.append(str(p))
+    r = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "AGENT_D" / "compare_commitlogs.py"), *paths],
+        cwd=REPO_ROOT, capture_output=True, text=True, timeout=120)
+    out = (r.stdout or "") + (r.stderr or "")
+    want = "finding" if expect_fail else "pass"
+    assert r.returncode == (1 if expect_fail else 0), f"AGENT_D on {name}: rc={r.returncode}\n{out[-1200:]}"
+    assert ("INSTRMISMATCH" in out) == expect_fail, f"AGENT_D on {name}:\n{out[-1200:]}"
+    assert ava == want, (
+        f"{name}: orchestrator expected {want}, got {ava}; "
+        f"bugs={[b['description'][:120] for b in c['bugs']]} unobserved={c.get('unobserved')}")
+    if expect_fail:
+        assert [b["kind"] for b in c["bugs"]] == ["instr_mismatch"], c["bugs"]
+
+
+def test_the_instruction_word_cases_are_not_vacuous():
+    outcomes = [f for *_, f in INSTR_CASES.values()]
+    assert set(outcomes) == {True, False} and len(INSTR_CASES) >= 8
+    for name, (rtl, iss, _) in INSTR_CASES.items():
+        want = 0 if name == "instr_equal" else 1
+        assert sum(a != b for a, b in zip(rtl, iss)) == want, f"{name}: differs on one entry at most"
+
+
 def test_the_pairs_are_not_vacuous():
     """At least one pair must fail and one must pass, or agreement means nothing."""
     outcomes = {f for *_, f in CASES.values()}
