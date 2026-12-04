@@ -104,3 +104,32 @@ The `.ibex.log` line counts include the tracer's header line.
 
 - **`auipc` capability form.** `auipc` is printed in the CHERIoT capability form, `x8=0x00110080+0x000000000`, even with CHERIoT off. `decode_cheriot_auipcc_insn` sets `CD` unconditionally. The converter reads the integer half and refuses a non-zero capability half.
 - **Store data.** The tracer prints store data by `rvfi_mem_wmask`, and Ibex sets that mask by access type, not shifted by the byte offset: `sb` prints `0x??????NN` and `sh` prints `0x????NNNN`. `PA:` is the unaligned byte address. The converter takes the size from funct3 and keeps only those bytes.
+
+## C2 mutation runner (round 2, #203)
+
+`run_mutations.py` applies every row of the mutation table (`ROWS` in `tests/test_comparator_mutation_table.py`, with the length rows from `_length_rows` and the `INEXPRESSIBLE` list in `tests/test_ibex_comparator_validation.py`) to each real pair. It runs every mutant through `compare.py`'s `orchestrator` and `agent_d`, with `IBEX_RTL_ENDED` and no `--skip-fields`. It imports the rows; it does not copy them.
+
+It reads `<program>.ibex.jsonl` and `<program>.spike.jsonl` from `--dir`, as the converters write them. Run it after the per-program loop in #203, from the repo root:
+
+```bash
+python3 validation/ibex/run_mutations.py arith_branch csr loadstore muldiv \
+  --dir "$OUT" --spike "$SPIKE" -o "$OUT/mutations.json" \
+  --allowed-misses privilege:orchestrator trap_cause:orchestrator trap_missing_rtl:orchestrator long_log_1:orchestrator
+```
+
+The `--allowed-misses` are exactly the `KNOWN_GAPS` entries, as `ROW:COMPARATOR`. A name that is not a table row or a comparator is refused.
+
+- **Classes**, per (program, row, comparator):
+  - `detected`: exit 1, and only exit 1.
+  - `missed`: exit 0 or 3.
+  - `inexpressible`: the row is in `INEXPRESSIBLE`. It is not run, and it is never counted as detected.
+  - `error`: the comparator gave no verdict, or a row that `INEXPRESSIBLE` does not name could not be expressed on the pair. A row cannot be expressed if its mutant fails, changes nothing, or changes a field the Ibex header does not list.
+  - The orchestrator's verdict maps `pass` → 0, `mismatch` → 1 and `incomplete` → 3.
+- **The unmutated pair** is recorded as `base`, with each comparator's exit and reasons (C1).
+- **Exit codes:**
+  - 0: every row is detected, inexpressible, or an allowed miss.
+  - 1: any other miss.
+  - 3: a pair could not be run (a missing or unreadable log), or any row is `error`. A pair that cannot be run is recorded with its error, and is never counted as a miss or a detection. 3 outranks 1.
+- **Output:** the JSON records the setup SHA (`git rev-parse HEAD`), the Spike binary's sha256, the program list, each input's sha256, and the exit, reasons and class for every (pair, row, comparator).
+  - Keys are sorted. There are no timestamps and no paths.
+  - Two runs on the same inputs are therefore byte-identical, even from different directories (C6): `cmp work/ibex_r2/run1/mutations.json work/ibex_r2/run2/mutations.json`.
