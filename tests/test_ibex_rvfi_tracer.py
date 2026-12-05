@@ -321,7 +321,7 @@ def test_the_text_trace_path_is_unchanged(tmp_path):
         f"{n} ibex rc=0 trace_lines=1 halted=1" for n in PROGRAMS]
     for n in PROGRAMS:
         assert (out / f"{n}.ibex.log").read_bytes() == b"text trace\n"
-        args = (out / f"{n}.ibex" / "args.txt").read_text()
+        args = (out / f"{n}.ibex" / "args.txt").read_text(encoding="utf-8")
         assert args.startswith("--term-after-cycles=100000 --meminit=ram,")
 
 
