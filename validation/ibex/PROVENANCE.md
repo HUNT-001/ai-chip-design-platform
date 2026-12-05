@@ -133,3 +133,15 @@ The `--allowed-misses` are exactly the `KNOWN_GAPS` entries, as `ROW:COMPARATOR`
 - **Output:** the JSON records the setup SHA (`git rev-parse HEAD`), the Spike binary's sha256, the program list, each input's sha256, and the exit, reasons and class for every (pair, row, comparator).
   - Keys are sorted. There are no timestamps and no paths.
   - Two runs on the same inputs are therefore byte-identical, even from different directories (C6): `cmp work/ibex_r2/run1/mutations.json work/ibex_r2/run2/mutations.json`.
+
+## Spike binary pin
+
+`/usr/local/bin/spike` (the Spike this page already names above, `1.1.1-dev`, no `--version`), recorded 2026-12-05:
+
+| file | sha256 |
+|---|---|
+| `/usr/local/bin/spike` | `e2c2f472585620acae0915a1925e8daa8f68470edba71c0de544efb43b45c478` |
+
+`run_spike.sh` hardcodes this value as `PINNED_SPIKE_SHA256` and hashes `$SPIKE` before running anything. A binary whose sha256 doesn't match is refused: a clear message to stderr naming both hashes, non-zero exit, nothing written, nothing run. To run a different, verified build (an upgrade, a second host), pass `--spike-sha <that binary's own sha256>` — the run then checks against the override instead of the pin. Either way the actual hash, the pin and any override used are recorded in `$OUT/spike.sha256` so the run can be audited afterwards. `tests/test_ibex_run_spike_sha_pin.py` covers refusal, a matching override, and a mismatched override, all against a fake stand-in binary — no Spike needed to run the test.
+
+`run_mutations.py` never executes Spike — `--spike` there only names a path whose sha256 is read and recorded in the output JSON (see above); the binary itself is never run through it, so there's no second call site needing this check.
