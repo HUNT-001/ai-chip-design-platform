@@ -13,7 +13,7 @@ Recorded 2026-11-22 under WSL (Ubuntu), from the repo root, at repo commit `a7fe
 
 | tool | version | path |
 |---|---|---|
-| Ibex | `lowRISC/ibex` commit `041098fe2380124dea536a0985cb85469fb206c4` (2026-11-20, master), cloned into `work/ibex` (gitignored) | |
+| Ibex | lowRISC Ibex 041098fe, simple_system, CHERIoT-capable build with CHERIoT disabled at runtime (cheriot_enable_i = off). `lowRISC/ibex` commit `041098fe2380124dea536a0985cb85469fb206c4` (2026-11-20, master), cloned into `work/ibex` (gitignored) | |
 | Verilator | `Verilator 5.020 2024-01-01 rev (Debian 5.020-1)` (Ibex requires >= 4.210) | `/usr/bin/verilator` |
 | fusesoc / edalize | `2.4.3` / `0.6.8`, in a venv at `~/.cache/ava-ibex-venv` (outside the repo, because `tests/test_atomic_publish.py` scans every `.py` under the tree) | |
 | gcc | `riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0` | `/usr/bin/riscv64-unknown-elf-gcc` |
@@ -31,6 +31,7 @@ bash validation/ibex/run_spike.sh      # work/ibex_val/<name>.spike.log
 
 **Ibex.** `build_ibex.sh` runs `fusesoc --cores-root=. run --target=sim --setup --build lowrisc:ibex:ibex_simple_system $(util/ibex_config.py small fusesoc_opts)`.
 
+- The core is lowRISC Ibex 041098fe, simple_system, CHERIoT-capable build with CHERIoT disabled at runtime (cheriot_enable_i = off). The `small` config asks for `BaseIsaRV32I` and `-DBaseIsa=…RV32I` is passed, but `ibex_simple_system.sv:29-30` reads `` `BASE_ISA ``, which defaults to `BaseIsaRV32IorCHERIoT`, so the CHERIoT logic is in the model (`g_cheriot_ex`). `cheriot_enable_i` is tied to `IbexMuBiOff` (#207).
 - The build took 7m09s wall time on `/mnt/e`.
 - Ibex's pre-build check runs a bare `python3` and imports `edalize` and `packaging`, so the venv has to come first on `PATH`.
 - Each program runs as `Vibex_simple_system --term-after-cycles=100000 --meminit=ram,<elf>` in its own directory.
