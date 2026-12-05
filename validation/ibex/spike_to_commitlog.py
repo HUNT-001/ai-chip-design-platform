@@ -10,9 +10,9 @@ docs/dut_commit_log.md section 4) listing exactly FIELDS_REPORTED, and every
 record carries every listed field:
 
 * `regs` is the register write, `{}` when there is none.
-* `csrs` is the CSR writes Spike logs, `{}` when there are none.  Those are
-  the explicit writes only: Spike logs no implicit trap-entry write (mepc,
-  mcause, mstatus, ...), so a trapping record's `{}` means "none logged".
+* `csrs` is what an explicit CSR instruction wrote, `{}` otherwise (#190).
+  Spike logs no trap-entry write, but it does log the mstatus writes of an
+  mret (c768_mstatus, c784_mstatush): those are dropped by the same rule.
 * `mem_writes` is the store, its size taken from funct3 (Spike prints none),
   and null on every other record.
 * `priv` is the privilege Spike prints on a commit line: the mode the
@@ -54,6 +54,11 @@ SCHEMA_VERSION = "2.2.0"
 FIELDS_REPORTED = ("csrs", "mem_writes", "priv", "regs", "trap")
 
 _STORE_OPCODE = 0b0100011
+def _is_csr_instruction(word: int) -> bool:
+    """The one rule for `csrs` (#190): SYSTEM with a non-zero funct3."""
+    return word & 0x7f == 0x73 and (word >> 12) & 7 != 0
+
+
 #: Instructions that leave the privilege mode different from the one they ran in.
 _XRET = {0x30200073: "mret", 0x10200073: "sret", 0x7b200073: "dret", 0x70200073: "mnret"}
 
@@ -102,7 +107,8 @@ def convert(log_text: str, elf: Path) -> List[Dict[str, Any]]:
             "schema_version": SCHEMA_VERSION, "hart": 0, "seq": seq,
             "pc": f"0x{int(e['pc'], 16):08x}", "instr": f"0x{word:08x}", "instr_width": 4,
             "priv": e["priv"], "trap": None,
-            "regs": dict(e["regs"]), "csrs": dict(e["csrs"]), "mem_writes": None,
+            "regs": dict(e["regs"]),
+            "csrs": dict(e["csrs"]) if _is_csr_instruction(word) else {}, "mem_writes": None,
             "_src": "iss",
         }
         if e["trap"]:
