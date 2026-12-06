@@ -26,7 +26,12 @@ from pathlib import Path
 from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Tuple, Union
 
 HEADER_KEY = "_header"
+#: What a producer writes, unless its log holds an interrupt record.
 HEADER_SCHEMA_VERSION = "2.2.0"
+#: The version that has the interrupt record form.
+INTERRUPT_SCHEMA_VERSION = "2.3.0"
+#: What a header may carry.
+HEADER_SCHEMA_VERSIONS = (HEADER_SCHEMA_VERSION, INTERRUPT_SCHEMA_VERSION)
 #: What a verdict records for a side whose log has no header.
 LEGACY_FIELDS_REPORTED = "undeclared (legacy)"
 
@@ -98,8 +103,8 @@ def parse_header(obj: Dict[str, Any], side: str = "log", line: Optional[int] = 1
     """The sorted fields_reported of a header record, or MalformedLogError.
 
     The shape is the schema's `$defs.log_header`: exactly
-    `{"_header": {"schema_version": "2.2.0", "fields_reported": [...]}}`, the
-    list holding distinct declarable names."""
+    `{"_header": {"schema_version": "2.2.0" or "2.3.0", "fields_reported": [...]}}`,
+    the list holding distinct declarable names."""
     def bad(why: str, field: str = "header") -> MalformedLogError:
         return MalformedLogError(side, line, field, f"header {why}")
 
@@ -114,8 +119,8 @@ def parse_header(obj: Dict[str, Any], side: str = "log", line: Optional[int] = 1
     for k in ("schema_version", "fields_reported"):
         if k not in h:
             raise bad(f"has no {k!r}", k)
-    if h["schema_version"] != HEADER_SCHEMA_VERSION:
-        raise bad(f"schema_version is {h['schema_version']!r}, not {HEADER_SCHEMA_VERSION!r}",
+    if h["schema_version"] not in HEADER_SCHEMA_VERSIONS:
+        raise bad(f"schema_version is {h['schema_version']!r}, not one of {HEADER_SCHEMA_VERSIONS}",
                   "schema_version")
     fr = h["fields_reported"]
     if not isinstance(fr, list):

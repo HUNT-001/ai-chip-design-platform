@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a commit log (JSONL) against commitlog.schema.json 2.2.0 (#177).
+"""Validate a commit log (JSONL) against commitlog.schema.json 2.3.0 (#177).
 
 A log is a sequence of JSONL lines.  It may open with one header record,
 
@@ -33,8 +33,8 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence
 
 SCHEMA_PATH = Path(__file__).resolve().with_name("commitlog.schema.json")
-SCHEMA_VERSION = "2.2.0"
-LEGACY_VERSIONS = ("2.1.0", "2.2.0")
+SCHEMA_VERSION = "2.3.0"
+LEGACY_VERSIONS = ("2.1.0", "2.2.0", "2.3.0")
 HEADER_KEY = "_header"
 UNDECLARED = "undeclared"
 
@@ -129,9 +129,11 @@ def validate_records(objs: Sequence[Any], linenos: Optional[Sequence[int]] = Non
         if not isinstance(obj, dict):
             continue
         if has_header:
-            if obj.get("schema_version") != SCHEMA_VERSION:
+            h = objs[0][HEADER_KEY]
+            version = h.get("schema_version") if isinstance(h, dict) else None
+            if obj.get("schema_version") != version:
                 errors.append(f"line {line}: schema_version {obj.get('schema_version')!r} under a "
-                              f"{SCHEMA_VERSION} header; a declared log is {SCHEMA_VERSION} throughout")
+                              f"{version} header; a declared log is one version throughout")
             if declared is not None:
                 for f in declared:
                     if f not in obj:

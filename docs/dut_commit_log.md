@@ -4,7 +4,7 @@ This is what a DUT's commit log must contain for AVA to compare it against the
 ISS. It also covers what each producer in the tree can and cannot report, and
 how to check a log before you compare it.
 
-The schema is `AGENT_A/commitlog.schema.json` (2.2.0). The validator is
+The schema is `AGENT_A/commitlog.schema.json` (2.3.0). The validator is
 `AGENT_A/commitlog_validator.py`.
 
 ## 1. Two formats
@@ -44,7 +44,7 @@ the schema's `required` lists exactly them:
 
 | field | meaning |
 |---|---|
-| `schema_version` | `"2.2.0"`; `"2.1.0"` only in a headerless (legacy) log |
+| `schema_version` | `"2.2.0"`; `"2.3.0"` for a log with an interrupt record; `"2.1.0"` only in a headerless (legacy) log |
 | `hart` | hart id, 0 for single-core |
 | `seq` | retirement sequence number, from 0, +1 per record |
 | `pc` | `0x` + 8 lowercase hex digits |
@@ -172,11 +172,11 @@ JSONL:
 The header is a line of the log, not a sidecar file or a CLI argument. Copying,
 cutting or attaching a log therefore keeps its declaration. The schema defines
 the header as `$defs.log_header`. `_header` holds exactly `schema_version`
-(`"2.2.0"`) and `fields_reported`, a list of distinct names from the optional
+(`"2.2.0"` or `"2.3.0"`) and `fields_reported`, a list of distinct names from the optional
 fields in section 2. Any other key, an unknown name, an identity field such as
 `pc`, a comparator label such as `stores`, `privilege` or `csr_writes`, or a
 duplicate is a malformed header. Only one header is allowed, and only as the
-first line. Every record under a header is 2.2.0.
+first line. Every record under a header has the header's version.
 
 The four rules:
 
@@ -245,6 +245,27 @@ the headerless side's null is still "not reported". That pair gives
 headerless side against the declared null is a finding.
 
 `AGENT_C/spike_parser.py` does not write a header yet. That is a separate issue.
+
+### Interrupt records (schema 2.3.0)
+
+An interrupt taken before an instruction ran is a record of its own:
+
+```json
+{"schema_version": "2.3.0", "hart": 0, "seq": 7, "pc": "0x001000b0", "instr": "", "instr_width": 4, "priv": "M", "trap": {"cause": "0x80000007", "epc": "0x001000b0", "is_interrupt": true, "exception_code": 7}, "regs": {}, "csrs": {}, "mem_writes": null, "_src": "rtl"}
+```
+
+`instr` is empty, because no instruction ran. `trap` has `cause` with the
+interrupt bit (bit 31) and `epc`, and no `tvec`: in vectored mode mtvec's BASE
+is not where an interrupt goes. `tval` is optional, and `is_interrupt`, if
+given, is true. `instr_width` is still required.
+
+Nothing else may have an empty `instr` or leave out `tvec`. An exception record
+needs `cause`, `tval`, `tvec`, `epc` and an instruction word, as before. What
+2.2.0 accepted is still accepted.
+
+A producer writes 2.2.0 unless its log holds an interrupt record. Then the
+header and every record are 2.3.0. Today only the RVFI converter (section 7)
+writes one.
 
 ## 5. The declared halt write (#178, #180, #181)
 
@@ -324,9 +345,9 @@ reads it (recorded examples: `tests/fixtures/spike/`):
   digits. An epc of any other width leaves the line unrecognised (#191).
 - **`tvec` for an interrupt.** `with_trap_vectors` handles exceptions only. In
   vectored mode an interrupt goes to BASE + 4 × cause, not BASE, so an interrupt
-  gets no `tvec`. A schema trap record needs one, so
-  `validation/ibex/spike_to_commitlog.py` refuses an interrupt with a
-  `ValueError` naming the epc.
+  gets no `tvec`. The schema has a record for that since 2.3.0 (section 4), but
+  `validation/ibex/spike_to_commitlog.py` does not write it: it refuses an
+  interrupt with a `ValueError` naming the epc.
 - **The privilege of a trapping instruction.** Spike prints an exception line
   instead of a commit line, and that line has no privilege digit. The digit on
   a commit line is the mode the instruction ran in, saved before it executes.
@@ -390,9 +411,8 @@ traps. Cause, tval and epc are taken from the `cs_registers` save event, and
 are not used. Not compared: the implicit trap-entry and `mret` CSR writes
 (section 2).
 
-**Interrupts.** An interrupt the DUT takes is a record in the #191 shape: the
-interrupt bit in `cause`, `epc`, no `tvec`, `instr: ""`. The schema has no such
-record, so the validator rejects a log that holds one. Both comparators compare
+**Interrupts.** An interrupt the DUT takes is an interrupt record (section 4),
+so a log that holds one is 2.3.0 throughout and validates. Both comparators compare
 only what comes before the first such RTL record and report
 `interrupt_timing_not_modelled`: the run is incomplete, never a pass, because
 the ISS is not interrupt-injected.
@@ -418,7 +438,7 @@ The validator checks:
 
 - every record against the record schema (Draft 2020-12, via `jsonschema`);
 - the header's shape, and that it is the only header and comes first;
-- that every record under a header is 2.2.0;
+- that every record under a header has the header's version;
 - rules 1 and 4.
 
 A line that is not JSON is an error, and so is a log with no records. Blank
@@ -433,7 +453,8 @@ it as an instruction or a record, and hold the records to it:
   The "RTL=n ISS=m" counts and the program-end alignment (section 5) see
   records only.
 - `AGENT_C/run_iss.validate_commitlog`: `seq` is counted from the first
-  record, and records under a header must be 2.2.0.
+  record, records under a header must have its version, and only a 2.3.0
+  interrupt record may have an empty `instr`.
 - `AGENT_A.semantic_analyzer`: `validate_record` accepts a well-formed header
   as the first record, and `SemanticAnalyzer.analyze` holds the log to it.
 
@@ -448,8 +469,8 @@ against a headered log, they would read the header as a record.
 
 ## 9. Legacy logs and deprecation
 
-A log with no header is a legacy log. It is valid in 2.2.0, with records at
-2.1.0 or 2.2.0. It is checked against the record schema only, and the report
+A log with no header is a legacy log. It is valid in 2.3.0, with records at
+2.1.0, 2.2.0 or 2.3.0. It is checked against the record schema only, and the report
 says `fields_reported: "undeclared"`. Comparators keep today's per-field
 inference for it (section 3). AGENT_D records `"fields_reported": {"rtl": …,
 "iss": …}` in its result, with `"undeclared (legacy)"` for a headerless side.

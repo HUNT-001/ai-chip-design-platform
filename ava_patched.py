@@ -1191,9 +1191,9 @@ def declared_stop_problems(
 INTERRUPT_NOT_MODELLED = "interrupt_timing_not_modelled"
 
 
-def first_interrupt(log: List[Dict[str, Any]]) -> Optional[int]:
+def first_interrupt(log: List[Dict[str, Any]], xlen: int = 32) -> Optional[int]:
     """Index of the first interrupt record (#191: no instruction word, a trap
-    whose cause has the interrupt bit), or None."""
+    whose cause has the interrupt bit, bit XLEN-1), or None."""
     for n, e in enumerate(log):
         trap = e.get("trap") if isinstance(e, dict) else None
         if not isinstance(trap, dict) or e.get("instr") != "":
@@ -1203,7 +1203,7 @@ def first_interrupt(log: List[Dict[str, Any]]) -> Optional[int]:
             value = int(cause, 16)
         except ValueError:
             continue
-        if value >> (4 * len(cause.lower().removeprefix("0x")) - 1) & 1:
+        if value >> (xlen - 1) & 1:
             return n
     return None
 
@@ -2247,7 +2247,8 @@ class SpikeISS:
             # Compare the program, not Spike's tohost spin after it (#165).
             # A DUT whose testbench halts on a store says so beside its log;
             # the comparator checks that against the log (#178).
-            irq = first_interrupt(rtl_log)
+            irq = first_interrupt(rtl_log,
+                                  64 if self.isa.lower().startswith("rv64") else 32)
             if irq is None:
                 rtl_cmp, iss_cmp, program_end, end_finding = align_program_end(
                     rtl_log, iss_log, rtl_results.get("rtl_ended"))
