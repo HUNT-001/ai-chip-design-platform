@@ -321,8 +321,12 @@ reads it (recorded examples: `tests/fixtures/spike/`):
 - **Store size.** Spike prints the address and data of a store but not its
   width. Compare with `--skip-fields mem_size`. The Ibex validation converter
   derives the size from funct3.
-- **`tval`.** It is not printed on an exception line. The converters write
-  `0x00000000`.
+- **`tval`.** An exception that has one (an illegal instruction, for one) gets
+  a second line, `core   0:           tval 0xc0001073`, XLEN/4 digits wide
+  (riscv-isa-sim `riscv/processor.cc`, `take_trap`). The parser puts it in the
+  trap of the exception line right before it; a tval line anywhere else is
+  unrecognised. An `ecall` prints none, and there the converters write
+  `0x00000000` (#209).
 - **`tvec` at the trap.** `mtvec` is not printed at a trap, but every write to
   it is logged. The converters take the last `mtvec` logged before the
   exception line, mode bits cleared (`AGENT_F/coverage_pipeline.with_trap_vectors`).
@@ -351,7 +355,9 @@ reads it (recorded examples: `tests/fixtures/spike/`):
   of the line before it, which is the mode the trap was taken from. If that
   line is an mret, sret, dret or mnret (each changes the mode), or is itself a
   trap, priv cannot be derived and the converter raises `ValueError` naming the
-  epc. It never writes null.
+  epc. It never writes null. One case is derivable: an mret that logs mstatus
+  with MPP = M. mret sets MPP to U where U exists, so M is then the only mode,
+  and the trap was taken from it (#209).
 - **Implicit CSR writes.** Spike logs no trap-entry write, but it does log an
   `mret`'s `c768_mstatus` and `c784_mstatush`.
   `validation/ibex/spike_to_commitlog.py` keeps `csrs` only on an explicit CSR

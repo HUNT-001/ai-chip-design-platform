@@ -19,13 +19,15 @@ record carries every listed field:
   instruction ran in, stashed before it executes.  An exception line prints
   none, so a trapping record takes the mode of the line before it, which is the
   mode the trap was taken from, unless that line is an mret/sret/dret/mnret
-  (which change the mode) or itself a trap.  Then it is not derivable and the
+  (which change the mode) or itself a trap.  One exception: an mret that logs
+  mstatus with MPP = M leaves M as the only mode (it sets MPP to U wherever U
+  exists), so the trap was taken from M.  Otherwise it is not derivable and the
   converter raises ValueError naming the epc.  It never writes null.
 * `trap` is an object on an exception line and null otherwise.  Its `tvec` is
   the last mtvec Spike logged before the trap, mode bits cleared (#184).  With
   no mtvec write before the trap the converter raises ValueError naming the
-  epc rather than invent one.  Spike prints no `tval`, so a trap carries
-  `0x00000000`, as the mutation table's does.
+  epc rather than invent one.  Its `tval` is the one Spike prints on the line
+  after the exception (#209), and `0x00000000` where it prints none.
 
 `cycle` is not reported: an ISS has none.  A line the parser does not
 recognise makes the converter raise, so nothing is dropped silently.  So does
@@ -60,7 +62,8 @@ def _is_csr_instruction(word: int) -> bool:
 
 
 #: Instructions that leave the privilege mode different from the one they ran in.
-_XRET = {0x30200073: "mret", 0x10200073: "sret", 0x7b200073: "dret", 0x70200073: "mnret"}
+_MRET, _MPP = 0x30200073, 0x1800          # mstatus.MPP, 0b11 = M
+_XRET = {_MRET: "mret", 0x10200073: "sret", 0x7b200073: "dret", 0x70200073: "mnret"}
 
 
 def _trap_priv(entries: List[Dict[str, Any]], i: int) -> str:
@@ -71,6 +74,9 @@ def _trap_priv(entries: List[Dict[str, Any]], i: int) -> str:
         why = "it is the first line of the log"
     elif prev["trap"]:
         why = "the line before it is a trap too"
+    elif (prev["instr"] and int(prev["instr"], 16) == _MRET
+          and int(prev["csrs"].get("mstatus", "0x0"), 16) & _MPP == _MPP):
+        return "M"       # MPP = M after an mret: there is no other mode to be in
     elif prev["instr"] and int(prev["instr"], 16) in _XRET:
         why = f"the line before it is an {_XRET[int(prev['instr'], 16)]}, which changes the mode"
     elif prev["priv"] is None:
@@ -114,7 +120,8 @@ def convert(log_text: str, elf: Path) -> List[Dict[str, Any]]:
                 raise ValueError(f"trap at epc {e['trap']['epc']}: no mtvec write is logged "
                                  f"before it, so mtvec is its reset value, which the log "
                                  f"does not show; no tvec can be given")
-            rec["trap"] = {"cause": e["trap"]["cause"], "tval": "0x00000000",
+            rec["trap"] = {"cause": e["trap"]["cause"],
+                           "tval": f"0x{int(e['trap'].get('tval', '0x0'), 16):08x}",
                            "tvec": e["trap"]["tvec"], "epc": e["trap"]["epc"]}
         elif (word & 0x7f) == _STORE_OPCODE:
             size = 1 << ((word >> 12) & 3)
