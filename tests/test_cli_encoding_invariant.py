@@ -120,6 +120,7 @@ EXCLUDED = {
     'phase3/evidence_channels.py': 'research track, VOE on hold (#149); never executed',
     'scripts/acceptance_e2e.py': 'repo tooling: runs four full pipeline runs on any invocation; not driven',
     'validation/ibex/compare.py': 'validation tooling (#175), not a product CLI: prints only json.dumps, which escapes non-ASCII; its functions are driven by tests/test_ibex_comparator_validation.py',
+    'validation/ibex/rvfi/rvfi_to_commitlog.py': 'validation tooling (#159, #190), not a product CLI: writes JSONL via json.dumps, which escapes non-ASCII; driven by tests/test_ibex_rvfi_tracer.py',
     'validation/ibex/run_mutations.py': 'validation tooling (#203), not a product CLI: writes its JSON via json.dumps, which escapes non-ASCII, and prints one ASCII summary line; driven by tests/test_ibex_mutation_runner.py',
     'validation/ibex/spike_to_commitlog.py': 'validation tooling (#175), not a product CLI: writes JSONL to a file or stdout via json.dumps, which escapes non-ASCII; driven by tests/test_ibex_comparator_validation.py',
     'validation/ibex/trace_to_commitlog.py': 'validation tooling (#175), not a product CLI: writes JSONL via json.dumps, which escapes non-ASCII; its CLI is run by tests/test_ibex_trace_to_commitlog.py',

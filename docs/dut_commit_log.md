@@ -98,9 +98,13 @@ Between two headerless logs it still does not compare traps.
   something else is a mismatch.
 - On a record where either side traps, the orchestrator does not compare
   `csrs` and counts the record as `csrs_on_trap` in `fields_not_compared`;
-  AGENT_D compares them as on any record. What a trap entry's implicit CSR
-  writes mean is #190 (section 6), and neither comparator's handling of them
-  is changed until it is decided.
+  AGENT_D compares them as on any record.
+- **`csrs` is explicit writes only (#190).** It holds what an explicit CSR
+  instruction (opcode SYSTEM, funct3 not 0) wrote on that record, with the value
+  written. The writes a trap entry performs (`mepc`, `mcause`, `mtval`,
+  `mstatus`) and the `mstatus`/`mstatush` writes of an `mret` are not in
+  `csrs`, and **are not compared**. A trap's cause, tval, tvec and epc are
+  compared through `trap`.
 
 Before 2.2.0 the schema also required `regs`, `csrs` and `priv`. Both
 comparators already treated an absent `regs`/`csrs` as not reported (#164,
@@ -224,6 +228,7 @@ passing as "no traps".
 |---|---|
 | `validation/ibex/trace_to_commitlog.py` (Ibex text trace) | `cycle`, `disasm`, `mem_writes`, `regs` |
 | `validation/ibex/spike_to_commitlog.py` (Spike `--log-commits`) | `csrs`, `mem_writes`, `priv`, `regs`, `trap` |
+| `validation/ibex/rvfi/rvfi_to_commitlog.py` (Ibex RVFI, section 7) | `csrs`, `mem_writes`, `priv`, `regs`, `trap` |
 
 Each list is what the source log prints (sections 6 and 7), and the CLI writes
 it as the log's first line. Every listed field is on every record. A record
@@ -326,11 +331,12 @@ reads it (recorded examples: `tests/fixtures/spike/`):
   line is an mret, sret, dret or mnret (each changes the mode), or is itself a
   trap, priv cannot be derived and the converter raises `ValueError` naming the
   epc. It never writes null.
-- **Implicit CSR writes.** Spike's `csrs` are the explicit CSR writes it logs.
-  It does not log the implicit trap-entry writes (`mepc`, `mcause`, `mstatus`,
-  ...), so a trap record's `"csrs": {}` means "none logged", not "none
-  happened". A DUT that reports those writes would mismatch it. The comparators'
-  semantics for this are #190.
+- **Implicit CSR writes.** Spike logs no trap-entry write, but it does log an
+  `mret`'s `c768_mstatus` and `c784_mstatush`.
+  `validation/ibex/spike_to_commitlog.py` keeps `csrs` only on an explicit CSR
+  instruction (section 2, #190), so those are dropped.
+- **Trap lines need `-l`.** With `--log-commits` alone Spike prints no exception
+  or interrupt line at all, so a pair with a trap must be recorded with `-l`.
 - **Lines it does not recognise.** `validation/ibex/spike_to_commitlog.py` reads
   the log with `parse_spike_log` and refuses any line that log leaves
   unclassified, so nothing is dropped without notice. `parse_spike_commit_log`
@@ -365,6 +371,25 @@ appears masked, as `store:0x??????NN`), loads (not logged by default), cycle and
 disassembly. Its header lists `cycle`, `disasm`, `mem_writes` and `regs`
 (section 4), so CSRs, privilege and trap are named as not reported in every
 comparison.
+
+### Ibex over RVFI
+
+`validation/ibex/run_ibex.sh --rvfi` binds a recorder onto `ibex_core`
+(`validation/ibex/rvfi/ava_rvfi_tracer.sv`; no Ibex RTL is edited) and
+`rvfi_to_commitlog.py` assembles the canonical log from what it records. It
+reports pc, instr, register writes, stores (only when `wmask` is not 0), the
+privilege mode, explicit CSR writes with the value the register then holds, and
+traps. Cause, tval and epc are taken from the `cs_registers` save event, and
+`tvec` is `mtvec` with the mode bits cleared. `rvfi_intr` and `rvfi_pc_wdata`
+are not used. Not compared: the implicit trap-entry and `mret` CSR writes
+(section 2).
+
+**Interrupts.** An interrupt the DUT takes is a record in the #191 shape: the
+interrupt bit in `cause`, `epc`, no `tvec`, `instr: ""`. The schema has no such
+record, so the validator rejects a log that holds one. Both comparators compare
+only what comes before the first such RTL record and report
+`interrupt_timing_not_modelled`: the run is incomplete, never a pass, because
+the ISS is not interrupt-injected.
 
 ## 8. How to validate a DUT log
 

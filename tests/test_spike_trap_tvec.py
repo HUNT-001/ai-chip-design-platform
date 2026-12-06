@@ -207,12 +207,14 @@ def test_a_log_without_a_trap_converts_as_before_apart_from_the_header_changes(n
 
 #: sha256 of each declared log (header, then records) as the CLI writes it,
 #: recorded at #177 PR 4, so a later change to the output is still caught.
+#: csr_trap was re-recorded for #190: its mret record no longer carries the
+#: mstatus/mstatush writes Spike logs, which are implicit.  No other record moved.
 DECLARED = {
     "ibex-spike/arith_branch": "8b07a75cdba6a21536520a89c91d60a80f64a57ad6b34a8ed0f85218ffd1d37c",
     "ibex-spike/csr": "f81021b2d218e6f496313cb5101c01b29f8c132c627c01582230be9a535132f3",
     "ibex-spike/loadstore": "b834310270ef8039d1636c23446b711fd1984641cb681db74dcb3dd204e03a16",
     "ibex-spike/muldiv": "0385bee77ac4c8cb14b35f367cb397f70f5852ccb6ea215fe16689670e8c100f",
-    "spike/csr_trap": "c29ab23ebf7cc707cdc69c9b0e4b7a69d3ccf9e8da1c2267502549bb8d79fe3b",
+    "spike/csr_trap": "74de5bf8b0f0489d936c59e3bcc199cb0476549f8454591b2e02f6a84e7405cd",
     "spike/rv32im_smoke": "3eb581c2b127f4eec848f5e062ff52827976766d59a4626ab24dc0091063377a",
 }
 

@@ -287,6 +287,8 @@ A source that never prints a field is skipped by name, so the gap is a recorded 
 
 The result JSON records what each side declared: `"fields_reported": {"rtl": [...], "iss": [...]}`, with `"undeclared (legacy)"` in place of the list for a headerless log.
 
+**Interrupts.** From the first RTL record of an interrupt taken (`instr: ""` and the interrupt bit in `trap.cause`) nothing is compared, and `interrupt_timing_not_modelled` is an incomplete reason: exit 3 unless an earlier record is a mismatch.
+
 **Program end.** Spike keeps retiring the program's terminal self-loop (`j .`) until it next polls `tohost`, so its log ends in thousands of copies of one commit. A testbench that halts on a store, as Ibex's SimCtrl does, stops before it retires that loop at all. An RTL log that ends before the ISS log is a `LENGTHMISMATCH` (exit 1), unless the RTL side declares why it stopped:
 
 ```bash

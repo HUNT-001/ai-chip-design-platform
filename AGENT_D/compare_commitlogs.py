@@ -1376,6 +1376,22 @@ def _check_declared(d: Any, declared: FrozenSet[str], where: str) -> None:
                 f"spelling of {_LEGACY_KEYS[k]!r}; a declared log uses the schema's names")
 
 
+#: Why a run whose DUT took an interrupt is never a pass.
+INTERRUPT_NOT_MODELLED = "interrupt_timing_not_modelled"
+
+
+def _is_interrupt_record(d: Any, xlen: int) -> bool:
+    """A record of an interrupt taken (#191): no instruction word, and a trap
+    whose cause has the interrupt bit."""
+    trap = d.get("trap") if isinstance(d, dict) else None
+    if not isinstance(trap, dict) or d.get("instr") != "":
+        return False
+    try:
+        return bool(_parse_hex(trap.get("cause"), "trap.cause") >> (xlen - 1) & 1)
+    except (ValueError, TypeError):
+        return False
+
+
 def _iter_commits(
     fh:               io.TextIOBase,
     *,
@@ -1445,6 +1461,14 @@ def _iter_commits(
             box["fields"] = LEGACY_FIELDS_REPORTED
         if declared is not None:
             _check_declared(d, declared, where)
+
+        # An interrupt the DUT took: nothing from here on can be compared, the
+        # ISS is not interrupt-injected.  The rest of a declared log is still
+        # held to its header.
+        if side == "RTL" and (box.get("interrupted") or _is_interrupt_record(d, xlen)):
+            box["interrupted"] = True
+            n_records += 1
+            continue
 
         try:
             entry = CommitEntry.from_dict(d, xlen=xlen, lineno=lineno, source=path)
@@ -2237,6 +2261,8 @@ def compare(
                     ) from err_box[0]
 
             # ── one side ended early ──────────────────────────────────────────
+            if rtl_done and rtl_hdr.get("interrupted"):
+                break       # the RTL log stops at its interrupt, not early
             if rtl_done or iss_done:
                 which   = "RTL" if rtl_done else "ISS"
                 present = i if rtl_done else r
@@ -2358,7 +2384,8 @@ def compare(
         # Both logs ended together: a declaration is still checked against them,
         # or one that did not hold (the last RTL entry is not the halt store)
         # would pass because no length check could see it (#180).
-        if stop is not None and both_ended and not stop_checked and not _limit():
+        if (stop is not None and both_ended and not stop_checked and not _limit()
+                and not rtl_hdr.get("interrupted")):
             stop_checked = True
             rejected = stop.rejection()
             if rejected is not None:
@@ -2384,6 +2411,9 @@ def compare(
                     break
         rtl_thread.join(timeout=5)
         iss_thread.join(timeout=5)
+
+    if rtl_hdr.get("interrupted"):
+        not_reported.add(INTERRUPT_NOT_MODELLED)
 
     stats.elapsed_s = time.perf_counter() - t0
     _log.info(

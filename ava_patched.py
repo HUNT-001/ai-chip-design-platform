@@ -1186,6 +1186,28 @@ def declared_stop_problems(
     return problems
 
 
+#: Why a run whose DUT took an interrupt is never a pass: the ISS is not
+#: interrupt-injected, so nothing from there on can be compared.
+INTERRUPT_NOT_MODELLED = "interrupt_timing_not_modelled"
+
+
+def first_interrupt(log: List[Dict[str, Any]]) -> Optional[int]:
+    """Index of the first interrupt record (#191: no instruction word, a trap
+    whose cause has the interrupt bit), or None."""
+    for n, e in enumerate(log):
+        trap = e.get("trap") if isinstance(e, dict) else None
+        if not isinstance(trap, dict) or e.get("instr") != "":
+            continue
+        cause = str(trap.get("cause", ""))
+        try:
+            value = int(cause, 16)
+        except ValueError:
+            continue
+        if value >> (4 * len(cause.lower().removeprefix("0x")) - 1) & 1:
+            return n
+    return None
+
+
 def align_program_end(
     rtl_log: List[Dict[str, Any]], iss_log: List[Dict[str, Any]],
     rtl_ended: Any = None,
@@ -2225,8 +2247,14 @@ class SpikeISS:
             # Compare the program, not Spike's tohost spin after it (#165).
             # A DUT whose testbench halts on a store says so beside its log;
             # the comparator checks that against the log (#178).
-            rtl_cmp, iss_cmp, program_end, end_finding = align_program_end(
-                rtl_log, iss_log, rtl_results.get("rtl_ended"))
+            irq = first_interrupt(rtl_log)
+            if irq is None:
+                rtl_cmp, iss_cmp, program_end, end_finding = align_program_end(
+                    rtl_log, iss_log, rtl_results.get("rtl_ended"))
+            else:
+                # Only what came before the interrupt; the program's end is
+                # past it and is not looked for.
+                rtl_cmp, iss_cmp, end_finding = rtl_log[:irq], iss_log[:irq], None
             if end_finding is None:
                 end_finding = one_sided_remainder_finding(rtl_cmp, iss_cmp)
             if program_end:
@@ -2246,6 +2274,8 @@ class SpikeISS:
                         isinstance(v, list) for v in fields_reported.values()) else {})),
             )
             unobserved = list(field_report["not_reported"])
+            if irq is not None:
+                unobserved.append(INTERRUPT_NOT_MODELLED)
             fields_not_compared = dict(field_report["not_compared"])
             if end_finding is not None:
                 bug_reports = [end_finding] + list(bug_reports)

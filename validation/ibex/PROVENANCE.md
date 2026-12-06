@@ -106,6 +106,16 @@ The `.ibex.log` line counts include the tracer's header line.
 - **`auipc` capability form.** `auipc` is printed in the CHERIoT capability form, `x8=0x00110080+0x000000000`, even with CHERIoT off. `decode_cheriot_auipcc_insn` sets `CD` unconditionally. The converter reads the integer half and refuses a non-zero capability half.
 - **Store data.** The tracer prints store data by `rvfi_mem_wmask`, and Ibex sets that mask by access type, not shifted by the byte offset: `sb` prints `0x??????NN` and `sh` prints `0x????NNNN`. `PA:` is the unaligned byte address. The converter takes the size from funct3 and keeps only those bytes.
 
+## RVFI channel
+
+`bash validation/ibex/run_ibex.sh --rvfi` is a second way to record the same programs. It does not touch the text-trace build or its outputs, so the fixtures above and #203's commands are unchanged.
+
+- `rvfi/build_rvfi.sh` copies the fusesoc-generated sources of the build above to `work/ibex_rvfi`, appends `rvfi/ava_rvfi_tracer.sv` to the file list and runs `make`. The recorder is bound onto `ibex_core`; no Ibex RTL is edited.
+- The recorder writes `rvfi_events.jsonl`; `rvfi/rvfi_to_commitlog.py` turns it into `<name>.rvfi.jsonl` (field rules: `docs/dut_commit_log.md` section 7).
+- `PROGRAMS` names the programs. `rvfi/trap.S` (ecall, illegal instruction, mret) and `rvfi/irq.S` (a timer interrupt) are built like the others, with `-I validation/ibex/programs`.
+- A pair with a trap needs Spike run with `-l` as well as `--log-commits`; `run_spike.sh` does not pass it.
+- Recorded event streams and their hashes: `tests/fixtures/rvfi/PROVENANCE.md`.
+
 ## C2 mutation runner (round 2, #203)
 
 `run_mutations.py` applies every row of the mutation table (`ROWS` in `tests/test_comparator_mutation_table.py`, with the length rows from `_length_rows` and the `INEXPRESSIBLE` list in `tests/test_ibex_comparator_validation.py`) to each real pair. It runs every mutant through `compare.py`'s `orchestrator` and `agent_d`, with `IBEX_RTL_ENDED` and no `--skip-fields`. It imports the rows; it does not copy them.
