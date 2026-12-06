@@ -130,7 +130,7 @@ EXIT_INCOMPLETE = EXIT_CONFIG
 # ── The log header: fields_reported (#177, schema 2.2.0) ──────────────────────
 #: A log may open with {"_header": {"schema_version": "2.2.0", "fields_reported": [...]}}.
 HEADER_KEY = "_header"
-HEADER_SCHEMA_VERSION = "2.2.0"
+HEADER_SCHEMA_VERSIONS = ("2.2.0", "2.3.0")
 #: What the result records for a side whose log has no header.
 LEGACY_FIELDS_REPORTED = "undeclared (legacy)"
 #: The names a header may list: every record property but the identity fields
@@ -1318,8 +1318,8 @@ def _parse_header(obj: Dict[str, Any], where: str) -> List[str]:
     """The sorted fields_reported of a header record, or MalformedLogError.
 
     The header's shape is the schema's `$defs.log_header`: exactly
-    `{"_header": {"schema_version": "2.2.0", "fields_reported": [...]}}`, the
-    list holding distinct declarable names (docs/dut_commit_log.md section 4)."""
+    `{"_header": {"schema_version": "2.2.0" or "2.3.0", "fields_reported": [...]}}`,
+    the list holding distinct declarable names (docs/dut_commit_log.md section 4)."""
     def bad(why: str) -> MalformedLogError:
         return MalformedLogError(f"{where}: malformed log: header {why}")
 
@@ -1334,8 +1334,8 @@ def _parse_header(obj: Dict[str, Any], where: str) -> List[str]:
     for k in ("schema_version", "fields_reported"):
         if k not in h:
             raise bad(f"has no {k!r}")
-    if h["schema_version"] != HEADER_SCHEMA_VERSION:
-        raise bad(f"schema_version is {h['schema_version']!r}, not {HEADER_SCHEMA_VERSION!r}")
+    if h["schema_version"] not in HEADER_SCHEMA_VERSIONS:
+        raise bad(f"schema_version is {h['schema_version']!r}, not one of {HEADER_SCHEMA_VERSIONS}")
     fr = h["fields_reported"]
     if not isinstance(fr, list):
         raise bad(f"fields_reported is a {type(fr).__name__}, not a list")

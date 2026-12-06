@@ -121,9 +121,10 @@ def mentions(errors, *words):
 
 # ── the schema ───────────────────────────────────────────────────────────────
 
-def test_the_schema_is_2_2_0(schema):
-    assert schema["$id"].endswith("/v2.2.0")
-    assert "2.2.0" in json.dumps(schema["$defs"]["schema_version"])
+def test_the_schema_still_takes_2_2_0(schema):
+    """The header format arrived in 2.2.0.  The schema's own version moved on to
+    2.3.0 (tests/test_interrupt_records_schema.py)."""
+    assert "2.2.0" in schema["$defs"]["schema_version"]["enum"]
 
 
 def test_every_record_must_carry_exactly_the_identity_fields(schema):

@@ -1040,3 +1040,16 @@ Agent L synthesises the RTL design to a gate-level netlist using Yosys and verif
 - `AGENT_A/commitlog_validator.py` validates a whole log. Comparator and producer support is planned in later PRs of #177.
 
 Full description: `docs/dut_commit_log.md`.
+
+---
+
+## 25. Commit-log schema 2.3.0: interrupt records
+
+**Schema bump:** commit log `2.2.0` -> `2.3.0`. The run manifest stays at `2.1.0`.
+
+- A record with `instr: ""` is an interrupt record: its `trap` is `$defs.interrupt_trap_object` (`cause` with bit 31 set, `epc`, no `tvec`), and its `schema_version` is `2.3.0`.
+- Exception records are unchanged: `cause`, `tval`, `tvec`, `epc` and an instruction word. Everything valid in 2.2.0 stays valid.
+- A header carries `2.2.0` or `2.3.0`, and every record under it carries the same.
+- Producers write `2.2.0` unless the log holds an interrupt record.
+
+Full description: `docs/dut_commit_log.md`.

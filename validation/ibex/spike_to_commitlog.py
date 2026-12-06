@@ -29,8 +29,8 @@ record carries every listed field:
 
 `cycle` is not reported: an ISS has none.  A line the parser does not
 recognise makes the converter raise, so nothing is dropped silently.  So does
-an interrupt: the parser reads it (#191), but it gets no tvec, and a trap
-record needs one.
+an interrupt: the parser reads it (#191), but this converter does not write
+the schema's 2.3.0 interrupt record.
 
 `convert` returns the records; `declared_log` puts the header in front of
 them, and that is the log.
@@ -89,9 +89,7 @@ def convert(log_text: str, elf: Path) -> List[Dict[str, Any]]:
     irq = next((e for e in parsed.entries if e["trap"] and e["trap"]["is_interrupt"]), None)
     if irq:
         raise ValueError(f"{irq['trap']['name']} at epc {irq['trap']['epc']}: "
-                         f"a trap record needs tvec, "
-                         f"and an interrupt gets none (in vectored mode it is not mtvec's "
-                         f"BASE), so this converter cannot represent it")
+                         f"this converter does not write interrupt records")
     entries = cp.with_trap_vectors(parsed.entries)
     entries = [{**e, "priv": _trap_priv(entries, i)} if e["trap"] else e
                for i, e in enumerate(entries)]

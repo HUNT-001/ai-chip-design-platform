@@ -1,16 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://ava-rv/schemas/commitlog/v2.2.0",
+  "$id": "https://ava-rv/schemas/commitlog/v2.3.0",
   "title": "AVA Commit Log Entry",
-  "description": "One JSONL record per retired instruction, emitted in strict program order by both RTL harness (Agent B) and ISS golden backend (Agent C). Consumer: Agent D (comparator), Agent F (coverage director), red-team agents. Schema version 2.2.0. New in v2.2: a log may open with one header record ($defs.log_header) that declares fields_reported, the fields its producer reports; only the identity fields stay required on every record. A log without a header is a legacy log. See docs/dut_commit_log.md. New in v2.1: mem_seq/mem_order_tag (Agent I), perf_counters (Agent K), clk_domain/reset_event/power_state (Agent J).",
+  "description": "One JSONL record per retired instruction, emitted in strict program order by both RTL harness (Agent B) and ISS golden backend (Agent C). Consumer: Agent D (comparator), Agent F (coverage director), red-team agents. Schema version 2.3.0. New in v2.3: an interrupt record (instr \"\", no tvec, $defs.interrupt_trap_object). New in v2.2: a log may open with one header record ($defs.log_header) that declares fields_reported, the fields its producer reports; only the identity fields stay required on every record. A log without a header is a legacy log. See docs/dut_commit_log.md. New in v2.1: mem_seq/mem_order_tag (Agent I), perf_counters (Agent K), clk_domain/reset_event/power_state (Agent J).",
   "$defs": {
     "schema_version": {
       "type": "string",
       "enum": [
+        "2.3.0",
         "2.2.0",
         "2.1.0"
       ],
-      "description": "Commit-log schema version. A log with a header ($defs.log_header) MUST carry 2.2.0 on the header and on every record. 2.1.0 is accepted only in a headerless (legacy) log, which is what every producer in the tree writes until it emits a header (#177). Consumers MUST reject any other version."
+      "description": "Commit-log schema version. A log with a header ($defs.log_header) MUST carry one version, 2.2.0 or 2.3.0, on the header and on every record. 2.3.0 is needed only for a log that holds an interrupt record, and producers write 2.2.0 otherwise. 2.1.0 is accepted only in a headerless (legacy) log, which is what every producer in the tree writes until it emits a header (#177). Consumers MUST reject any other version."
     },
     "hex8": {
       "type": "string",
@@ -93,6 +94,37 @@
         "dscratch1"
       ],
       "description": "Canonical lowercase CSR name. The permitted set is the complete M-mode + debug CSR space for RV32IM. Extend this enum (and bump schema version) when adding S/U/H/V modes."
+    },
+    "interrupt_trap_object": {
+      "type": "object",
+      "description": "An interrupt taken before an instruction ran (#191, schema 2.3.0): the trap of a record whose instr is empty. No tvec: in vectored mode mtvec's BASE is not where an interrupt goes.",
+      "required": [
+        "cause",
+        "epc"
+      ],
+      "properties": {
+        "cause": {
+          "type": "string",
+          "pattern": "^0x[89a-f][0-9a-f]{7}$",
+          "description": "mcause, with the interrupt bit (bit 31) set."
+        },
+        "tval": {
+          "$ref": "#/$defs/hex8"
+        },
+        "epc": {
+          "$ref": "#/$defs/hex8",
+          "description": "mepc: the PC of the instruction the interrupt was taken before."
+        },
+        "is_interrupt": {
+          "const": true
+        },
+        "exception_code": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "unevaluatedProperties": false
     },
     "trap_object": {
       "type": "object",
@@ -335,7 +367,10 @@
           "properties": {
             "schema_version": {
               "type": "string",
-              "const": "2.2.0"
+              "enum": [
+                "2.2.0",
+                "2.3.0"
+              ]
             },
             "fields_reported": {
               "type": "array",
@@ -439,8 +474,8 @@
     },
     "instr": {
       "type": "string",
-      "pattern": "^0x[0-9a-f]{4}([0-9a-f]{4})?$",
-      "description": "Raw instruction encoding. Full 32-bit instructions: 8 hex digits (0xNNNNNNNN). Compressed 16-bit: 4 hex digits (0xNNNN). Width must match instr_width."
+      "pattern": "^(0x[0-9a-f]{4}([0-9a-f]{4})?)?$",
+      "description": "Raw instruction encoding. Full 32-bit instructions: 8 hex digits (0xNNNNNNNN). Compressed 16-bit: 4 hex digits (0xNNNN). Width must match instr_width. Empty only on an interrupt record (2.3.0), where no instruction ran."
     },
     "instr_width": {
       "type": "integer",
@@ -469,6 +504,9 @@
       "oneOf": [
         {
           "$ref": "#/$defs/trap_object"
+        },
+        {
+          "$ref": "#/$defs/interrupt_trap_object"
         },
         {
           "type": "null"
@@ -633,17 +671,58 @@
   "then": {
     "properties": {
       "instr": {
-        "pattern": "^0x[0-9a-f]{8}$"
+        "pattern": "^(0x[0-9a-f]{8})?$"
       }
     }
   },
   "else": {
     "properties": {
       "instr": {
-        "pattern": "^0x[0-9a-f]{4}$"
+        "pattern": "^(0x[0-9a-f]{4})?$"
       }
     }
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "instr": {
+            "const": ""
+          }
+        },
+        "required": [
+          "instr"
+        ]
+      },
+      "then": {
+        "required": [
+          "trap"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": "2.3.0"
+          },
+          "trap": {
+            "$ref": "#/$defs/interrupt_trap_object"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "trap": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/trap_object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
   "examples": [
     {
       "schema_version": "2.2.0",

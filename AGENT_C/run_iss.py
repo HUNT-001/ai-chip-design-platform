@@ -82,7 +82,8 @@ from iss_efficiency import record_manifest_run  # noqa: E402
 sys.path.append(str(_SELF_DIR.parent))
 from ava_shared.manifest_io import atomic_update_manifest  # noqa: E402,F401
 from AGENT_A.commitlog_header import (  # noqa: E402
-    HEADER_SCHEMA_VERSION, MalformedLogError, check_record, is_header, parse_header,
+    INTERRUPT_SCHEMA_VERSION, MalformedLogError, check_record, is_header,
+    parse_header,
 )
 # The one Spike parser (#197): AGENT_F.coverage_pipeline.parse_spike_log, shaped
 # into schema records by the converter the comparators are tested against.
@@ -369,6 +370,16 @@ def write_commitlog(
 
 _PC_RE    = re.compile(r"^0x[0-9a-fA-F]{1,16}$")
 _INSTR_RE = re.compile(r"^0x[0-9a-fA-F]{4,8}$")
+_INTERRUPT_CAUSE_RE = re.compile(r"^0x[89a-f][0-9a-f]{7}$")
+
+
+def _is_interrupt_record(rec: dict) -> bool:
+    """The schema's 2.3.0 interrupt form: no instruction word, no tvec, and a
+    cause with the interrupt bit."""
+    trap = rec.get("trap")
+    return (rec.get("instr") == "" and rec.get("schema_version") == INTERRUPT_SCHEMA_VERSION
+            and isinstance(trap, dict) and "tvec" not in trap
+            and bool(_INTERRUPT_CAUSE_RE.match(str(trap.get("cause")))))
 
 def validate_commitlog(path: Path, sample_size: int = 200) -> List[str]:
     """
@@ -379,8 +390,8 @@ def validate_commitlog(path: Path, sample_size: int = 200) -> List[str]:
 
     A log may open with a fields_reported header (#177, docs/dut_commit_log.md
     section 4).  It is not a record: it is skipped, `seq` is counted from the
-    first record, and every record under it must be 2.2.0 and follow the
-    header.  A header that is malformed, repeated or not first, or a record
+    first record, and every record under it must be the header's version and
+    follow the header.  Only a 2.3.0 interrupt record may have an empty instr.  A header that is malformed, repeated or not first, or a record
     that breaks it, is an error naming the line and the field.
 
     Returns list of error strings (empty means OK).
@@ -407,6 +418,7 @@ def validate_commitlog(path: Path, sample_size: int = 200) -> List[str]:
                                 "log", i + 1, "header", "a header record must be the first "
                                 "line, and only one is allowed")
                         declared = frozenset(parse_header(rec, "log", i + 1))
+                        header_version = rec["_header"]["schema_version"]
                         offset = 1
                     except MalformedLogError as exc:
                         errors.append(f"Line {i}: {exc}")
@@ -425,14 +437,15 @@ def validate_commitlog(path: Path, sample_size: int = 200) -> List[str]:
                     if fld not in rec:
                         errors.append(f"Line {i}: missing '{fld}'")
 
-                want_version = (HEADER_SCHEMA_VERSION if declared is not None
+                want_version = (header_version if declared is not None
                                 else HEADERLESS_SCHEMA_VERSION)
                 if "schema_version" in rec and rec["schema_version"] != want_version:
                     errors.append(f"Line {i}: schema_version='{rec['schema_version']}' "
                                   f"expected '{want_version}'")
                 if "pc" in rec and not _PC_RE.match(str(rec["pc"])):
                     errors.append(f"Line {i}: invalid pc='{rec['pc']}'")
-                if "instr" in rec and not _INSTR_RE.match(str(rec["instr"])):
+                if ("instr" in rec and not _INSTR_RE.match(str(rec["instr"]))
+                        and not _is_interrupt_record(rec)):
                     errors.append(f"Line {i}: invalid instr='{rec['instr']}'")
                 if "seq" in rec and rec["seq"] != seq_expected:
                     errors.append(f"Line {i}: seq={rec['seq']} expected {seq_expected}")

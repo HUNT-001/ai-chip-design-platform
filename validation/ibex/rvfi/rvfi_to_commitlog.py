@@ -42,6 +42,8 @@ if str(REPO_ROOT) not in sys.path:
 from ava_shared.csr_names import CSR_NAME_TO_ADDR  # noqa: E402
 
 SCHEMA_VERSION = "2.2.0"
+#: Only a log that holds an interrupt record needs this, and then all of it is.
+INTERRUPT_SCHEMA_VERSION = "2.3.0"
 FIELDS_REPORTED = ("csrs", "mem_writes", "priv", "regs", "trap")
 
 _ADDR_TO_NAME = {addr: name for name, addr in CSR_NAME_TO_ADDR.items()}
@@ -159,6 +161,9 @@ def convert_events(events: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]:
         raise ValueError(f"CSR {writes[0]['addr']} written with no RVFI record after it")
     if not out:
         raise ValueError("no RVFI record in the event stream")
+    if any(rec["instr"] == "" for rec in out):
+        for rec in out:
+            rec["schema_version"] = INTERRUPT_SCHEMA_VERSION
     for seq, rec in enumerate(out):
         rec["seq"] = seq
     return out
@@ -177,13 +182,13 @@ def convert_file(path: str) -> List[Dict[str, Any]]:
     return convert_events(events)
 
 
-def header_record() -> Dict[str, Any]:
-    return {"_header": {"schema_version": SCHEMA_VERSION,
+def header_record(version: str = SCHEMA_VERSION) -> Dict[str, Any]:
+    return {"_header": {"schema_version": version,
                         "fields_reported": list(FIELDS_REPORTED)}}
 
 
 def declared_log(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    return [header_record(), *records]
+    return [header_record(records[0]["schema_version"]), *records]
 
 
 def main(argv=None) -> int:
