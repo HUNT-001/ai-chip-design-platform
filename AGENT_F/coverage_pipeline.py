@@ -1252,6 +1252,7 @@ class VerilatorCoverageBackend:
 #   disasm     core   0: 0x80000004 (0x07028293) addi    t0, t0, 112      (-l)
 #   exception  core   0: exception trap_machine_ecall, epc 0x8000003c     (no commit line)
 #   interrupt  core   0: exception interrupt #3, epc 0x80000028           (#191)
+#   tval       core   0:           tval 0xc0001073                    (#209)
 #   symbol     core   0: >>>>  trap_handler
 #
 # The digit after "core N:" is the privilege level the instruction retired in.
@@ -1277,6 +1278,10 @@ _SPIKE_INTERRUPT_RE = re.compile(
     r"^core\s+\d+:\s+exception\s+interrupt\s+#(?P<code>\d+),\s+"
     r"epc\s+(?P<epc>0x(?:[0-9a-f]{8}|[0-9a-f]{16}))\s*$",
     re.ASCII)
+#: The second line of an exception that has a tval, printed straight after the
+#: exception line (riscv-isa-sim riscv/processor.cc, take_trap), XLEN/4 digits wide.
+_SPIKE_TVAL_RE = re.compile(
+    r"^core\s+\d+:\s+tval\s+(?P<tval>0x(?:[0-9a-f]{8}|[0-9a-f]{16}))\s*$", re.ASCII)
 _SPIKE_SYMBOL_RE = re.compile(r"^core\s+\d+:\s+>>>>\s+\S+\s*$", re.ASCII)
 _SPIKE_HEX_RE = re.compile(r"^0x[0-9a-f]+$", re.ASCII)
 _SPIKE_REG_RE = re.compile(r"^[xf]\d+$", re.ASCII)
@@ -1346,7 +1351,7 @@ def _spike_commit_fields(rest: str):
 
 
 def classify_spike_line(line: str) -> str:
-    """One of commit / disasm / exception / interrupt / symbol / blank, or "unknown"."""
+    """One of commit / disasm / exception / interrupt / tval / symbol / blank, or "unknown"."""
     if not line.strip():
         return "blank"
     m = _SPIKE_COMMIT_RE.match(line)
@@ -1359,6 +1364,8 @@ def classify_spike_line(line: str) -> str:
         return "exception" if m.group("name") in _SPIKE_TRAP_CODES else "unknown"
     if _SPIKE_INTERRUPT_RE.match(line):
         return "interrupt"
+    if _SPIKE_TVAL_RE.match(line):
+        return "tval"
     if _SPIKE_SYMBOL_RE.match(line):
         return "symbol"
     return "unknown"
@@ -1379,17 +1386,25 @@ def parse_spike_log(text: str) -> SpikeLog:
     instruction (an exception line: Spike prints no commit line for it), plus
     one per interrupt taken (no instruction word: the one at epc has not run).
     Each entry carries pc, instr, rd/rd_val (the first register write), regs,
-    csrs, mem (stores and loads), priv and trap.  Disassembly and symbol lines
-    are read but emit nothing; any other line is kept in `unclassified`.
+    csrs, mem (stores and loads), priv and trap.  A tval line goes into the trap
+    of the exception line right before it, and is unclassified anywhere else;
+    a trap Spike printed no tval for has no `tval` key.  Disassembly and symbol
+    lines are read but emit nothing; any other line is kept in `unclassified`.
     """
     entries: List[Dict[str, Any]] = []
     counts: Dict[str, int] = {}
     unclassified: List[str] = []
     last_disasm: Optional[Tuple[str, str]] = None
+    previous = ""
     for line in text.splitlines():
         kind = classify_spike_line(line)
         counts[kind] = counts.get(kind, 0) + 1
-        if kind == "commit":
+        after, previous = previous, kind
+        if kind == "tval" and after == "exception":
+            entries[-1]["trap"]["tval"] = _SPIKE_TVAL_RE.match(line).group("tval")
+        elif kind == "tval":
+            unclassified.append(line)
+        elif kind == "commit":
             m = _SPIKE_COMMIT_RE.match(line)
             regs, csrs, mem = _spike_commit_fields(m.group("rest"))
             rd, rd_val = next(iter(regs.items()), ("", ""))
