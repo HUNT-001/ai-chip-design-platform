@@ -462,8 +462,8 @@ def test_a_null_both_sides_list_is_compared_as_no_store(tmp_path):
 #
 # The rule is AGENT_D's.  `priv` is compared when both records give it.  A trap
 # on one side only is a finding, and `trap: null` is "no trap".  When both trap,
-# cause, tval and epc are compared as hex numbers; a value one side does not
-# give is "not reported".  The two tools differ only where a headerless log
+# cause, tval, epc and tvec are compared as hex numbers; a value one side does
+# not give is "not reported".  The two tools differ only where a headerless log
 # leaves a field out (STATED_DIVERGENCES, #214).
 
 TRAP = {"cause": "0x0000000b", "tval": "0x00000000", "epc": "0x8000000c"}
@@ -550,6 +550,29 @@ STATED_DIVERGENCES = {
 }
 
 
+VEC = dict(TRAP, tvec="0x80000070")
+
+PRIV_TRAP_CASES.update({
+    "trap_tvec_equal": (_pt(trap=VEC), "pass", "pass", None),
+    "trap_tvec_differs": (
+        _pt(trap=VEC, rtl={"trap": dict(VEC, tvec="0x80000080")}), "finding", "finding", None),
+    "trap_tvec_differs_declared": (
+        _pt(trap=VEC, rtl={"trap": dict(VEC, tvec="0x80000080")}, declared=(ALL, ALL)),
+        "finding", "finding", None),
+    "trap_tvec_spelling": (
+        _pt(trap=VEC, rtl={"trap": dict(VEC, tvec="80000070")}), "pass", "pass", None),
+    "trap_tvec_one_sided_iss": (
+        _pt(trap=VEC, iss={"trap": TRAP}), "incomplete", "incomplete",
+        "field_not_reported:trap_tvec:iss"),
+    "trap_tvec_one_sided_rtl": (
+        _pt(trap=VEC, rtl={"trap": TRAP}), "incomplete", "incomplete",
+        "field_not_reported:trap_tvec:rtl"),
+    "trap_flat_legacy_tvec_differs": (
+        _pt(rtl={"trap": True, "trap_tvec": "0x80000080"},
+            iss={"trap": True, "trap_tvec": "0x80000070"}), "finding", "finding", None),
+})
+
+
 def _agent_d_outcome(tmp_path, rtl, iss):
     paths = []
     for tag, log in (("rtl", rtl), ("iss", iss)):
@@ -583,7 +606,7 @@ def test_orchestrator_and_agent_d_agree_on_privilege_and_traps(tmp_path, name):
 
 def test_the_privilege_and_trap_cases_are_not_vacuous():
     assert {c[1] for c in PRIV_TRAP_CASES.values()} == {"pass", "finding", "incomplete"}
-    assert len(PRIV_TRAP_CASES) >= 14, "cases were deleted"
+    assert len(PRIV_TRAP_CASES) >= 23, "cases were deleted"
     assert {n for n, c in PRIV_TRAP_CASES.items() if c[1] != c[2]} == set(STATED_DIVERGENCES)
 
 
