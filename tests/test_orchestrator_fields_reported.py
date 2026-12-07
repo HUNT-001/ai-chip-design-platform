@@ -167,10 +167,9 @@ def test_a_field_neither_side_lists_is_recorded_as_not_compared(tmp_path):
 
 
 def test_legacy_logs_are_judged_as_before(tmp_path):
-    """No header on either side: the legacy marker on both, nothing added to
-    fields_not_compared from a declaration, and no trap comparison (#159 keeps
-    that gap open for legacy logs; tests/test_comparator_mutation_table.py
-    holds it)."""
+    """No header on either side: the legacy marker on both, and nothing added to
+    fields_not_compared from a declaration.  Traps are compared as AGENT_D
+    compares them (#159): a different cause is a finding."""
     rtl, iss = fc.ibex_pair("loadstore")
     ended = {"reason": "halt_write", "addr": rtl[-1]["mem_writes"][-1]["addr"]}
     rc, c = orchestrate(tmp_path, rtl, iss, ended)
@@ -182,7 +181,8 @@ def test_legacy_logs_are_judged_as_before(tmp_path):
     mutant = copy.deepcopy(trap_log)
     mutant[t]["trap"]["cause"] = "0x00000002"
     rc, c = orchestrate(tmp_path, mutant, trap_log)
-    assert rc == 0 and c["fields_reported"] == {"rtl": LEGACY, "iss": LEGACY}
+    assert rc == 1 and c["fields_reported"] == {"rtl": LEGACY, "iss": LEGACY}
+    assert [b["kind"] for b in c["bugs"]] == ["trap_mismatch"], c["bugs"]
 
 
 def test_a_malformed_reason_names_side_line_and_field(tmp_path):
