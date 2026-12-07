@@ -1315,8 +1315,8 @@ PARSED_NOT_COMPARED: Dict[str, str] = {
     "rd_val": "duplicates regs, which the comparator reads first; kept for legacy readers",
     "mem":    "Spike loads are not compared. Its stores are, on address and data "
               "(Spike prints no size), against the DUT's mem_writes (#164)",
-    "priv":   "privilege is not compared (#159)",
-    "trap":   "traps are not compared (#159)",
+    "trap":   "the trap's name, exception_code and is_interrupt are not compared; "
+              "cause, tval and epc are",
 }
 
 

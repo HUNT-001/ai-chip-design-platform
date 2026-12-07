@@ -60,8 +60,8 @@ other record property, and the only names a header may list:
 | `regs` | register delta `{"x10": "0x…"}`, at most one entry, never `x0` (but see section 3: a non-zero x0 write is kept) | both comparators |
 | `csrs` | CSR delta `{"mepc": "0x…"}`, keyed by CSR name or `0x` address | both comparators (see below) |
 | `mem_writes` | stores `[{addr, size, data}]`, or null | both (as "stores") |
-| `priv` | `M`/`S`/`U`/`D` | AGENT_D ("privilege") |
-| `trap` | `{cause, tval, tvec, epc, …}` or null | AGENT_D |
+| `priv` | `M`/`S`/`U`/`D` | both (as "privilege", see below) |
+| `trap` | `{cause, tval, tvec, epc, …}` or null | both (see below) |
 | `mem_reads` | loads, off by default | no |
 | `cycle`, `perf_counters`, `clk_domain`, `reset_event`, `power_state`, `mem_seq`, `mem_order_tag`, `fp_regs`, `disasm`, `_run_id` | annotations for other agents | no, ignored by design |
 
@@ -76,9 +76,37 @@ gives no readable word anyway (a Spike interrupt record has `instr: ""`, section
 with no word on either side as not compared. AGENT_D cannot read the record, so
 it drops it and reports the step gap that leaves.
 
-The orchestrator does not compare `priv` at all (#159). It
-compares `trap` only when at least one side's log has a header (section 4).
-Between two headerless logs it still does not compare traps.
+**Privilege and traps (#159).** Both comparators apply one rule:
+
+- `priv` is compared on every record where both sides give it. A different mode
+  is a finding.
+- A trap on one side only is a finding. `"trap": null` is a report of "no trap".
+- When both sides trap, cause, tval and epc are compared as hex numbers. A value
+  one side does not give is "not reported" (`trap_cause`, `trap_tval`,
+  `trap_pc`).
+- Under a header, `priv` or `trap` reported by one side only is
+  `field_not_reported:<privilege|trap>:<side>` (exit 3).
+- Nothing is compared past the first interrupt (section 7), and the CSR writes a
+  trap entry performs are not compared (#190).
+
+**Where the two differ (#214).** Both cases need two headerless logs, and both
+close when an undeclared log becomes incomplete (section 9):
+
+- **(a)** one side gives `priv` and the other does not: the orchestrator says
+  nothing, AGENT_D exits 3.
+- **(b)** a record has no `trap` key: the orchestrator compares no trap field
+  for that record, and names it in `fields_not_compared` as
+  `trap: "undeclared (legacy)"`. The verdict does not change. AGENT_D reads the
+  absent key as "no trap", so a trap on the other side is a finding.
+
+Because of (b), **a core that misses a trap passes the orchestrator** when its
+log is headerless and has no `trap` key. COMMIT text is such a log. To have
+traps checked, write the key on every record (`"trap": null` when none is
+taken) or declare `trap` in a header.
+
+This changes one earlier behaviour: two headerless logs that do carry `trap` are
+now compared, so a run that passed with a different cause, tval or epc, or a
+trap on one side only, is now a finding. The same holds for a different `priv`.
 
 **CSR writes (#159, #173).** Both comparators apply one rule:
 
@@ -124,8 +152,9 @@ An empty value is a report. An absent key is not.
 - **Exactly one side reports a field:** AGENT_D exits 3 with
   `incomplete_reasons: ["field_not_reported:<field>:<side>"]`. This covers
   register write, `csrs`, privilege, store address/data/size and trap
-  cause/tval/epc. The orchestrator does the same for stores, and for `csrs`
-  under a header, and puts the reason in `unobserved`. Exit 3 is never a pass.
+  cause/tval/epc. The orchestrator does the same for stores and for trap
+  cause/tval/epc, and under a header for register writes, `csrs`, privilege and
+  `trap`. It puts the reason in `unobserved`. Exit 3 is never a pass.
 - **Neither side reports it:** the field is counted per entry in `not_compared`
   (AGENT_D) or `fields_not_compared` (orchestrator). It is not treated as equal.
 - `--skip-fields` (AGENT_D) records a deliberate gap in `config.skip_fields`.
@@ -136,7 +165,9 @@ omitted)" means no trap, and AGENT_D reads an absent `trap` as `False`
 (`AGENT_D/compare_commitlogs.py`, `CommitEntry.from_dict`). So a producer that
 cannot see traps looks like a core that never traps. A headerless log has no way
 to say otherwise. A header can (section 4), and AGENT_D honours it: under a
-header that does not list `trap`, the trap channel is not reported.
+header that does not list `trap`, the trap channel is not reported. The
+orchestrator honours the header too, and between two headerless logs it does
+not read an absent `trap` as `False` (section 2, (b)).
 
 ### x0 (#196)
 
@@ -195,8 +226,9 @@ The four rules:
 2. **A field one side lists and the other does not** gives exit 3 with
    `field_not_reported:<field>:<side>`. This is the existing behaviour, and the
    header makes it cover `trap` too. AGENT_D does this (PR 2 of #177). The
-   orchestrator does it for `regs`, stores and `trap`, the fields it compares
-   (PR 3 of #177), and puts the reason in `unobserved`.
+   orchestrator does it for `regs`, `csrs`, privilege, stores and `trap`, the
+   fields it compares (PR 3 of #177, #159), and puts the reason in
+   `unobserved`.
 3. **A field neither side lists** is recorded in the verdict as
    `fields_not_compared`. AGENT_D does this (PR 2 of #177), and so does the
    orchestrator (PR 3 of #177). The orchestrator's `fields_not_compared`
@@ -482,4 +514,5 @@ Both `validation/ibex` converters write declared 2.2.0 logs (section 4).
 
 **Deprecation (decided).** One release after headers are supported end to end,
 an undeclared log will be treated as incomplete (exit 3) rather than inferred.
-That cutoff is decided but not implemented yet.
+That cutoff is decided but not implemented yet. For `priv` and `trap` it is
+#214, and it closes the two differences in section 2.
