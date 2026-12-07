@@ -112,9 +112,33 @@ The `.ibex.log` line counts include the tracer's header line.
 
 - `rvfi/build_rvfi.sh` copies the fusesoc-generated sources of the build above to `work/ibex_rvfi`, appends `rvfi/ava_rvfi_tracer.sv` to the file list and runs `make`. The recorder is bound onto `ibex_core`; no Ibex RTL is edited.
 - The recorder writes `rvfi_events.jsonl`; `rvfi/rvfi_to_commitlog.py` turns it into `<name>.rvfi.jsonl` (field rules: `docs/dut_commit_log.md` section 7).
-- `PROGRAMS` names the programs. `rvfi/trap.S` (ecall, illegal instruction, mret) and `rvfi/irq.S` (a timer interrupt) are built like the others, with `-I validation/ibex/programs`.
-- A pair with a trap needs Spike run with `-l` as well as `--log-commits`; `run_spike.sh` does not pass it.
+- `PROGRAMS` names the programs. The default is the four above plus `rvfi/trap.S` (ecall, illegal instruction, mret) and `rvfi/irq.S` (a timer interrupt); `build_programs.sh` builds all six.
+- A pair with a trap needs Spike run with `-l` as well as `--log-commits`. `run_spike_rvfi.sh` does that; `run_spike.sh` does not.
 - Recorded event streams and their hashes: `tests/fixtures/rvfi/PROVENANCE.md`.
+
+### Commands
+
+From the repo root, into a fresh `OUT`, so that no log from an earlier run can stand in for one that failed:
+
+```bash
+export OUT=work/ibex_rvfi_val SPIKE=/usr/local/bin/spike
+bash validation/ibex/build_ibex.sh
+bash validation/ibex/build_programs.sh   # six ELFs
+bash validation/ibex/run_ibex.sh --rvfi  # <name>.rvfi.jsonl
+bash validation/ibex/run_spike_rvfi.sh   # <name>.spike_rvfi.log
+for p in arith_branch muldiv loadstore csr trap irq; do
+  python3 validation/ibex/spike_to_commitlog.py "$OUT/$p.spike_rvfi.log" "$OUT/$p.elf" -o "$OUT/$p.spike_rvfi.jsonl"
+done
+for p in arith_branch muldiv loadstore csr trap; do
+  python3 validation/ibex/compare.py "$OUT/$p.rvfi.jsonl" "$OUT/$p.spike_rvfi.jsonl" -o "$OUT/$p.rvfi.verdict.json"
+done
+python3 validation/ibex/run_mutations.py arith_branch muldiv loadstore csr trap --channel rvfi \
+  --dir "$OUT" --spike "$SPIKE" -o "$OUT/mutations_rvfi.json"
+```
+
+- `run_spike_rvfi.sh` runs `spike --isa=rv32imc --priv=m -m0x20000:0x1000,0x30000:0x1000,0x100000:0x100000 --pc=0x100080 -l --log-commits <elf>`. It checks the same sha256 pin as `run_spike.sh` (below), takes the same `--spike-sha`, records `$OUT/spike_rvfi.sha256`, and exits 1 if Spike fails on any program.
+- `irq` has no Spike pair today: Spike takes its own CLINT interrupt, and `spike_to_commitlog.py` exits non-zero on it and writes nothing. That is why the last two commands list five programs. Naming `irq` there is a pair that cannot be run (`run_mutations.py` exits 3).
+- No `--allowed-misses` is given here. Which misses a run may have is for that run's issue to fix beforehand.
 
 ## C2 mutation runner (round 2, #203)
 
@@ -145,6 +169,15 @@ The `--allowed-misses` are exactly the `KNOWN_GAPS` entries, as `ROW:COMPARATOR`
   - Keys are sorted. There are no timestamps and no paths.
   - Two runs on the same inputs are therefore byte-identical, even from different directories (C6): `cmp work/ibex_r2/run1/mutations.json work/ibex_r2/run2/mutations.json`.
 
+### The runner on the RVFI channel
+
+`--channel rvfi` reads `<program>.rvfi.jsonl` and `<program>.spike_rvfi.jsonl`. The classes and exit codes are as above, with two differences:
+
+- `INEXPRESSIBLE` is the text trace's list and is not consulted: the RVFI header lists `csrs`, `priv` and `trap`, so those rows run.
+- `not_applicable`: neither log of the pair holds a record of the kind the row changes (a register write, a store, a CSR write, a write to `mscratch`, a trap; `RECORD_KINDS` in the runner). The mutant is not built or run, and it does not fail the run. If either header does not list the field, if only one side holds such a record, or if the row cannot be expressed for any other reason, it is `error` (exit 3).
+
+The JSON adds `channel`, `not_applicable` (each program/row/comparator) and `not_applicable_counts` per program. The default text channel writes the same bytes as in round 2.
+
 ## Spike binary pin
 
 `/usr/local/bin/spike` (the Spike this page already names above, `1.1.1-dev`, no `--version`), recorded 2026-12-05:
@@ -153,6 +186,6 @@ The `--allowed-misses` are exactly the `KNOWN_GAPS` entries, as `ROW:COMPARATOR`
 |---|---|
 | `/usr/local/bin/spike` | `e2c2f472585620acae0915a1925e8daa8f68470edba71c0de544efb43b45c478` |
 
-`run_spike.sh` hardcodes this value as `PINNED_SPIKE_SHA256` and hashes `$SPIKE` before running anything. A binary whose sha256 doesn't match is refused: a clear message to stderr naming both hashes, non-zero exit, nothing written, nothing run. To run a different, verified build (an upgrade, a second host), pass `--spike-sha <that binary's own sha256>` — the run then checks against the override instead of the pin. Either way the actual hash, the pin and any override used are recorded in `$OUT/spike.sha256` so the run can be audited afterwards. `tests/test_ibex_run_spike_sha_pin.py` covers refusal, a matching override, and a mismatched override, all against a fake stand-in binary — no Spike needed to run the test.
+`run_spike.sh` and `run_spike_rvfi.sh` hardcode this value as `PINNED_SPIKE_SHA256` and hashes `$SPIKE` before running anything. A binary whose sha256 doesn't match is refused: a clear message to stderr naming both hashes, non-zero exit, nothing written, nothing run. To run a different, verified build (an upgrade, a second host), pass `--spike-sha <that binary's own sha256>` — the run then checks against the override instead of the pin. Either way the actual hash, the pin and any override used are recorded in `$OUT/spike.sha256` so the run can be audited afterwards. `tests/test_ibex_run_spike_sha_pin.py` covers refusal, a matching override, and a mismatched override, all against a fake stand-in binary — no Spike needed to run the test.
 
 `run_mutations.py` never executes Spike — `--spike` there only names a path whose sha256 is read and recorded in the output JSON (see above); the binary itself is never run through it, so there's no second call site needing this check.
