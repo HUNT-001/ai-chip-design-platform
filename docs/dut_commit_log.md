@@ -81,9 +81,9 @@ it drops it and reports the step gap that leaves.
 - `priv` is compared on every record where both sides give it. A different mode
   is a finding.
 - A trap on one side only is a finding. `"trap": null` is a report of "no trap".
-- When both sides trap, cause, tval and epc are compared as hex numbers. A value
-  one side does not give is "not reported" (`trap_cause`, `trap_tval`,
-  `trap_pc`).
+- When both sides trap, cause, tval, epc and tvec are compared as hex numbers.
+  A value one side does not give is "not reported" (`trap_cause`, `trap_tval`,
+  `trap_pc`, `trap_tvec`).
 - Under a header, `priv` or `trap` reported by one side only is
   `field_not_reported:<privilege|trap>:<side>` (exit 3).
 - Nothing is compared past the first interrupt (section 7), and the CSR writes a
@@ -105,8 +105,8 @@ traps checked, write the key on every record (`"trap": null` when none is
 taken) or declare `trap` in a header.
 
 This changes one earlier behaviour: two headerless logs that do carry `trap` are
-now compared, so a run that passed with a different cause, tval or epc, or a
-trap on one side only, is now a finding. The same holds for a different `priv`.
+now compared, so a run that passed with a different cause, tval, epc or tvec, or
+a trap on one side only, is now a finding. The same holds for a different `priv`.
 
 **CSR writes (#159, #173).** Both comparators apply one rule:
 
@@ -152,8 +152,8 @@ An empty value is a report. An absent key is not.
 - **Exactly one side reports a field:** AGENT_D exits 3 with
   `incomplete_reasons: ["field_not_reported:<field>:<side>"]`. This covers
   register write, `csrs`, privilege, store address/data/size and trap
-  cause/tval/epc. The orchestrator does the same for stores and for trap
-  cause/tval/epc, and under a header for register writes, `csrs`, privilege and
+  cause/tval/epc/tvec. The orchestrator does the same for stores and for trap
+  cause/tval/epc/tvec, and under a header for register writes, `csrs`, privilege and
   `trap`. It puts the reason in `unobserved`. Exit 3 is never a pass.
 - **Neither side reports it:** the field is counted per entry in `not_compared`
   (AGENT_D) or `fields_not_compared` (orchestrator). It is not treated as equal.
@@ -362,6 +362,8 @@ reads it (recorded examples: `tests/fixtures/spike/`):
 - **`tvec` at the trap.** `mtvec` is not printed at a trap, but every write to
   it is logged. The converters take the last `mtvec` logged before the
   exception line, mode bits cleared (`AGENT_F/coverage_pipeline.with_trap_vectors`).
+  The orchestrator's own Spike run does not add it, so a DUT that gives `tvec`
+  there is `field_not_reported:trap_tvec:iss`.
   With no `mtvec` write before the trap, `mtvec` is its reset value, which the
   log does not show. `validation/ibex/spike_to_commitlog.py` then refuses the
   log with a `ValueError` naming the epc. It does not invent a `tvec` or drop

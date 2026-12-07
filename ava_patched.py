@@ -905,12 +905,12 @@ class CommitLogComparator:
         """Trap findings for a pair where both sides report traps (#177, #159).
 
         `trap: null` (or no key, on a headerless side) is "no trap taken here".
-        A trap on one side only is a finding.  When both trap, cause, tval
-        and epc are compared where both sides give them, as hex numbers.  A
-        value that only one side gives is not reported (`trap_cause`,
-        `trap_tval`, `trap_pc`), the labels AGENT_D uses.  As in AGENT_D, a
-        value is read from the trap object, else from the legacy top-level
-        `trap_cause`/`trap_tval`/`trap_pc`."""
+        A trap on one side only is a finding.  When both trap, cause, tval,
+        epc and tvec are compared where both sides give them, as hex numbers.
+        A value that only one side gives is not reported (`trap_cause`,
+        `trap_tval`, `trap_pc`, `trap_tvec`), the labels AGENT_D uses.  As in
+        AGENT_D, a value is read from the trap object, else from the legacy
+        top-level field of that name."""
         def trapped(e: Dict[str, Any]) -> bool:
             return isinstance(e.get("trap"), dict) or bool(e.get("trap", False))
 
@@ -940,7 +940,8 @@ class CommitLogComparator:
         if not trapped(rtl_e):
             return []
         issues: List[BugReport] = []
-        for key, label in (("cause", "trap_cause"), ("tval", "trap_tval"), ("epc", "trap_pc")):
+        for key, label in (("cause", "trap_cause"), ("tval", "trap_tval"),
+                           ("epc", "trap_pc"), ("tvec", "trap_tvec")):
             rv, iv = value(rtl_e, key, label), value(iss_e, key, label)
             if rv is None and iv is None:
                 continue
