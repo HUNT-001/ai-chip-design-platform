@@ -167,22 +167,38 @@ def test_a_field_neither_side_lists_is_recorded_as_not_compared(tmp_path):
 
 
 def test_legacy_logs_are_judged_as_before(tmp_path):
-    """No header on either side: the legacy marker on both, nothing added to
-    fields_not_compared from a declaration, and no trap comparison (#159 keeps
-    that gap open for legacy logs; tests/test_comparator_mutation_table.py
-    holds it)."""
+    """No header on either side: the legacy marker on both, and nothing added to
+    fields_not_compared from a declaration.  Traps are compared as AGENT_D
+    compares them (#159): a different cause is a finding."""
     rtl, iss = fc.ibex_pair("loadstore")
     ended = {"reason": "halt_write", "addr": rtl[-1]["mem_writes"][-1]["addr"]}
     rc, c = orchestrate(tmp_path, rtl, iss, ended)
     assert rc == 0, (c["bugs"], c["unobserved"])
     assert c["fields_reported"] == {"rtl": LEGACY, "iss": LEGACY}
+    # The Ibex text log has no `trap` key: the gap is named (#214).
+    assert c["fields_not_compared"].pop("trap", None) == LEGACY, c["fields_not_compared"]
     assert set(c["fields_not_compared"]) <= {"stores", "store_size"}, c["fields_not_compared"]
     trap_log = fc.spike_canonical("csr_trap", 18)
     t = next(n for n, e in enumerate(trap_log) if e["trap"])
     mutant = copy.deepcopy(trap_log)
     mutant[t]["trap"]["cause"] = "0x00000002"
     rc, c = orchestrate(tmp_path, mutant, trap_log)
-    assert rc == 0 and c["fields_reported"] == {"rtl": LEGACY, "iss": LEGACY}
+    assert rc == 1 and c["fields_reported"] == {"rtl": LEGACY, "iss": LEGACY}
+    assert [b["kind"] for b in c["bugs"]] == ["trap_mismatch"], c["bugs"]
+
+
+def test_a_headerless_log_without_a_trap_key_is_labelled_not_judged(tmp_path):
+    """A COMMIT-text DUT cannot express a trap: no finding against a trapping
+    ISS, and the verdict says traps were not compared.  With the key on every
+    record of both logs, traps are compared and there is no label."""
+    iss = fc.spike_canonical("csr_trap", 18)
+    assert any(e["trap"] for e in iss)
+    dut = [{k: v for k, v in e.items() if k != "trap"} for e in iss]
+    rc, c = orchestrate(tmp_path, dut, iss)
+    assert rc == 0 and c["bugs"] == [], (c["bugs"], c["unobserved"])
+    assert c["fields_not_compared"].get("trap") == LEGACY, c["fields_not_compared"]
+    rc, c = orchestrate(tmp_path, copy.deepcopy(iss), iss)
+    assert rc == 0 and "trap" not in c["fields_not_compared"], c["fields_not_compared"]
 
 
 def test_a_malformed_reason_names_side_line_and_field(tmp_path):

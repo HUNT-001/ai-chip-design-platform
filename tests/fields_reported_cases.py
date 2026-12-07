@@ -33,8 +33,8 @@ SPIKE_FIX = REPO_ROOT / "tests" / "fixtures" / "spike"
 SCHEMA = REPO_ROOT / "AGENT_A" / "commitlog.schema.json"
 
 LEGACY = "undeclared (legacy)"
-#: What validation/ibex/compare.py skips in AGENT_D: the fields an Ibex trace
-#: cannot report and the orchestrator does not compare.
+#: The fields an Ibex text trace cannot report, skipped in AGENT_D here.  The
+#: orchestrator has no skip list.
 IBEX_SKIPS = ("--skip-fields", "privilege", "csr_writes")
 
 _schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
