@@ -165,7 +165,8 @@ def test_the_base_pair_is_recorded_with_its_exit_and_reasons(full):
     base = doc["pairs"]["good"]["base"]
     assert base["orchestrator"]["exit"] == 3 and base["agent_d"]["exit"] == 3, base
     assert set(base["orchestrator"]["unobserved"]) == {
-        "field_not_reported:trap:rtl", "field_not_reported:csrs:rtl"}
+        "field_not_reported:trap:rtl", "field_not_reported:csrs:rtl",
+        "field_not_reported:privilege:rtl"}
     assert base["orchestrator"]["findings"] == []
     assert set(base["agent_d"]["incomplete_reasons"]) == {
         "field_not_reported:trap:rtl", "field_not_reported:csrs:rtl",

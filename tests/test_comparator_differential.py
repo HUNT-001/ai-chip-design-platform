@@ -461,9 +461,10 @@ def test_a_null_both_sides_list_is_compared_as_no_store(tmp_path):
 # -- privilege and traps (#159) -----------------------------------------------
 #
 # The rule is AGENT_D's.  `priv` is compared when both records give it.  A trap
-# on one side only is a finding, and `trap: null` or, with no header, an absent
-# key is "no trap".  When both trap, cause, tval and epc are compared as hex
-# numbers; a value one side does not give is "not reported".
+# on one side only is a finding, and `trap: null` is "no trap".  When both trap,
+# cause, tval and epc are compared as hex numbers; a value one side does not
+# give is "not reported".  The two tools differ only where a headerless log
+# leaves a field out (STATED_DIVERGENCES, #214).
 
 TRAP = {"cause": "0x0000000b", "tval": "0x00000000", "epc": "0x8000000c"}
 
@@ -511,8 +512,6 @@ PRIV_TRAP_CASES = {
                               "finding", "finding", None),
     "priv_listed_by_rtl_only": (_pt(declared=(ALL, NO_PRIV)), "incomplete", "incomplete",
                                 "field_not_reported:privilege:iss"),
-    # Decided for #159: between two headerless logs the orchestrator is quiet
-    # about a field one side does not give, as it is for csrs.  AGENT_D is not.
     "priv_absent_headerless": (_pt(drop_rtl=("priv",)), "pass", "incomplete", None),
     "trap_equal": (_pt(trap=TRAP), "pass", "pass", None),
     "trap_cause_differs": (_pt(trap=TRAP, rtl=_changed(cause="0x00000002")),
@@ -522,13 +521,32 @@ PRIV_TRAP_CASES = {
     "trap_epc_differs": (_pt(trap=TRAP, rtl=_changed(epc="0x80000010")),
                          "finding", "finding", None),
     "trap_null_on_rtl": (_pt(trap=TRAP, rtl={"trap": None}), "finding", "finding", None),
-    "trap_key_absent_on_rtl": (_pt(trap=TRAP, drop_rtl=("trap",)), "finding", "finding", None),
+    "trap_key_absent_on_rtl": (_pt(trap=TRAP, drop_rtl=("trap",)), "pass", "finding", None),
+    # A header anywhere: the headerless side's absent key is "no trap" for both.
+    "trap_key_absent_on_rtl_iss_declared": (
+        (_pt(trap=TRAP, drop_rtl=("trap",))[0], _pt(trap=TRAP, declared=(ALL, ALL))[1]),
+        "finding", "finding", None),
+    "trap_listed_by_rtl_only": (
+        _pt(declared=(ALL, ("csrs", "priv", "regs"))), "incomplete", "incomplete",
+        "field_not_reported:trap:iss"),
     "trap_spelling": (_pt(trap=TRAP, rtl=_changed(cause="0000000B")), "pass", "pass", None),
     "trap_tval_one_sided": (_pt(trap=TRAP, iss=_without("tval")), "incomplete", "incomplete",
                             "field_not_reported:trap_tval:iss"),
     "trap_flat_legacy_cause_differs": (
         _pt(rtl={"trap": True, "trap_cause": "0x00000002"},
             iss={"trap": True, "trap_cause": "0x0000000b"}), "finding", "finding", None),
+}
+
+
+#: case -> why the two tools differ.  Both are closed when an undeclared log
+#: becomes incomplete (#214).
+STATED_DIVERGENCES = {
+    "priv_absent_headerless":
+        "(a) headerless, `priv` on one side only: the orchestrator is quiet, "
+        "AGENT_D is incomplete (#214)",
+    "trap_key_absent_on_rtl":
+        "(b) headerless, no `trap` key: the orchestrator compares no trap and "
+        "names it undeclared (legacy), AGENT_D reads 'no trap' (#214)",
 }
 
 
@@ -566,4 +584,10 @@ def test_orchestrator_and_agent_d_agree_on_privilege_and_traps(tmp_path, name):
 def test_the_privilege_and_trap_cases_are_not_vacuous():
     assert {c[1] for c in PRIV_TRAP_CASES.values()} == {"pass", "finding", "incomplete"}
     assert len(PRIV_TRAP_CASES) >= 14, "cases were deleted"
-    assert [n for n, c in PRIV_TRAP_CASES.items() if c[1] != c[2]] == ["priv_absent_headerless"]
+    assert {n for n, c in PRIV_TRAP_CASES.items() if c[1] != c[2]} == set(STATED_DIVERGENCES)
+
+
+def test_the_headerless_trap_divergence_is_named_in_the_verdict(tmp_path):
+    (rtl, iss), *_ = PRIV_TRAP_CASES["trap_key_absent_on_rtl"]
+    _, c = _orchestrator_outcome(tmp_path, rtl, iss)
+    assert c["fields_not_compared"].get("trap") == "undeclared (legacy)", c["fields_not_compared"]
