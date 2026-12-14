@@ -1,0 +1,13 @@
+diff --git a/rtl/ibex_cs_registers.sv b/rtl/ibex_cs_registers.sv
+index 156df93..5ae116e 100644
+--- a/rtl/ibex_cs_registers.sv
++++ b/rtl/ibex_cs_registers.sv
+@@ -924,7 +924,7 @@ module ibex_cs_registers import ibex_pkg::*, ibex_cheriot_pkg::*; #(
+           mstatus_d.mpie = mstatus_q.mie;
+           mstatus_d.mpp  = priv_lvl_q;
+           mepc_en        = 1'b1;
+-          mepc_d         = exception_pc;
++          mepc_d         = exception_pc + 32'd4;
+           mcause_en      = 1'b1;
+           mcause_d       = csr_mcause_i;
+           // save previous status for recoverable NMI

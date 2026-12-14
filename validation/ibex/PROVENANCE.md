@@ -199,3 +199,29 @@ python3 validation/ibex/replay_evidence.py -o work/evidence
 ```
 
 It first checks every fixture against the sha256 table on this page and replays nothing if one is missing or differs (exit 3). It then converts the logs with the two converters, runs the base pair and every mutation-table row through both comparators with `run_mutations.run_pair`, and writes `evidence.json` (sorted keys, no timestamps, no absolute paths, byte-identical across runs) and a static `evidence.html`. Exit codes are `run_mutations.py`'s: 0 if no row is missed, 1 if any is, 3 if the evidence cannot be read or a comparator gives no verdict. It records `simulators_run: false` and `spike_sha256: null`, because it shows what the comparators make of these logs, not that the logs are current.
+
+## Real RTL bugs (RVFI channel)
+
+The mutation rows edit commit logs. `rtl_bugs/` holds one-line bugs in Ibex's own RTL at the pinned commit, one patch each, and `run_rtl_bugs.sh` builds Ibex once per bug, plus once unpatched as the control. Each build is the RVFI build (`rvfi/build_rvfi.sh`'s copy of the fusesoc sources, the recorder bound in), with the patch applied to the copy of the file that the build's file list names. Ibex's own tree and build are never touched.
+
+| bug | file | program that reaches it |
+|---|---|---|
+| `alu_shift_arith_on_srl` | `rtl/ibex_alu.sv` | `arith_branch` (`srli s4, a1, 3` on a1 = -7) |
+| `alu_sltu_compares_signed` | `rtl/ibex_alu.sv` | `arith_branch` (`sltu s2, a1, a0`) |
+| `lsu_lb_byte3_zero_extends` | `rtl/ibex_load_store_unit.sv` | `loadstore` (`lb s1, 11(s0)` loads 0xca) |
+| `lsu_sb_offset1_wrong_lane` | `rtl/ibex_load_store_unit.sv` | `loadstore` (`sb a1, 1(s0)`, then `lw t0, 0(s0)`) |
+| `div_by_zero_returns_zero` | `rtl/ibex_multdiv_fast.sv` | `muldiv` (`div s8, a0, zero`) |
+| `csr_clear_sets_bits` | `rtl/ibex_cs_registers.sv` | `csr` (`csrrc s2, mscratch, a0`) |
+| `trap_mepc_saves_next_pc` | `rtl/ibex_cs_registers.sv` | `trap` (`ecall`, then `csrr t4, mepc`) |
+
+Run, from the repo root in WSL, after the RVFI channel's Spike side above (`<program>.spike_rvfi.jsonl` in `$OUT` for the five programs):
+
+```bash
+export OUT=work/ibex_val BUGS_OUT=work/ibex_bugs
+bash validation/ibex/run_rtl_bugs.sh       # writes $BUGS_OUT/rtl_bugs.json
+```
+
+- **Judging** (`rtl_bugs.py`): a bug is caught by a comparator only if it gives exit 1 on one of the bug's target programs; exit 0 or 3 there is a miss. The unpatched control must give no exit 1 on any program. A patch that does not apply, a failed build, or a program with no verdict is an error.
+- **Exit:** 0 when both comparators catch all seven bugs and the control raises nothing; 1 on any miss or false alarm; 3 on any error (3 outranks 1).
+- **Cost:** eight full Verilator builds. `JOBS` (default: one job per 2 GB of free RAM, at most one per core) sets `make -j`. Builds are deleted after their programs run unless `KEEP_BUILDS=1`, so disk use stays at one build.
+- **Output:** `rtl_bugs.json` records the Ibex commit, each patch's sha256, each Spike log's sha256, and every (variant, program, comparator) exit. Keys are sorted, with no timestamps and no paths.
