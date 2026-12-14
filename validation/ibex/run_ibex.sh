@@ -5,7 +5,8 @@
 #
 # --rvfi runs the same programs on the simulator with the RVFI recorder bound
 # in (validation/ibex/rvfi/), and writes work/ibex_val/<name>.rvfi.jsonl.  It
-# writes nothing the text-trace path writes.  PROGRAMS names the programs.
+# writes nothing the text-trace path writes.  PROGRAMS names the programs; by
+# default these are the four and trap and irq.
 set -euo pipefail
 OUT=${OUT:-work/ibex_val}
 SIM=$(pwd)/work/ibex/build/lowrisc_ibex_ibex_simple_system_0/sim-verilator/Vibex_simple_system
@@ -19,7 +20,7 @@ if [ $# -gt 0 ]; then
          [ "$RVFI_SIM" -nt "$SIM" ]; }; then
     bash "$HERE/rvfi/build_rvfi.sh"
   fi
-  for name in ${PROGRAMS:-arith_branch muldiv loadstore csr}; do
+  for name in ${PROGRAMS:-arith_branch muldiv loadstore csr trap irq}; do
     d="$OUT/$name.rvfi"
     rm -rf "$d" "$OUT/$name.rvfi.jsonl"; mkdir -p "$d"
     elf=$(realpath "$OUT/$name.elf")
