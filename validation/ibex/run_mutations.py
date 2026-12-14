@@ -2,7 +2,8 @@
 """Run the mutation table on real Ibex/Spike pairs, through both comparators (#203, C2).
 
 For each program, PAIR_DIR holds `<program>.ibex.jsonl` and
-`<program>.spike.jsonl`, as the converters write them.  Every row of the
+`<program>.spike.jsonl`, as the converters write them; with --channel rvfi,
+`<program>.rvfi.jsonl` and `<program>.spike_rvfi.jsonl`.  Every row of the
 mutation table (`ROWS` in tests/test_comparator_mutation_table.py, with the
 length rows from `_length_rows` in tests/test_ibex_comparator_validation.py)
 is applied to the raw pair, and each mutant goes through compare.py's
@@ -16,10 +17,17 @@ Per (program, row, comparator) the class is:
   inexpressible  the row is in INEXPRESSIBLE: the Ibex trace never carries the
                  field it changes.  It is not run and never counts as detected.
   error          the comparator gave no verdict (another exit, or a crash)
+  not_applicable (RVFI only) neither log holds a record of the kind the row
+                 changes (RECORD_KINDS), so there is no mutant to run
+
+INEXPRESSIBLE is the text trace's list and is not consulted for RVFI, whose
+header lists those fields.  A row that cannot be expressed for any other
+reason, an unlisted field included, is an error on either channel.
 
 The unmutated pair is run too and recorded as `base` (C1).
 
-Exit: 0 if every row is detected, inexpressible or named in --allowed-misses;
+Exit: 0 if every row is detected, inexpressible, not_applicable or named in
+--allowed-misses;
 1 if any other row is missed; 3 if any pair could not be run (a missing or
 unreadable log), a comparator gave no verdict, or a row that INEXPRESSIBLE
 does not name could not be expressed on a pair.  3 outranks 1.  A pair that
@@ -29,7 +37,7 @@ The JSON has sorted keys, no timestamps and no paths, so two runs on the same
 inputs from different directories are byte-identical (C6).
 
 Usage: run_mutations.py PROGRAM... --dir PAIR_DIR --spike SPIKE -o OUT.json
-                        [--allowed-misses ROW:COMPARATOR ...]
+                        [--channel text|rvfi] [--allowed-misses ROW:COMPARATOR ...]
 """
 import argparse
 import copy
@@ -67,6 +75,62 @@ INEXPRESSIBLE: Dict[str, str] = _val.INEXPRESSIBLE
 
 COMPARATORS = ("orchestrator", "agent_d")
 ORCH_EXIT = {"pass": 0, "mismatch": 1, "incomplete": 3}
+#: channel -> the (RTL, ISS) file suffixes of a program's pair.
+CHANNELS = {"text": ("ibex.jsonl", "spike.jsonl"),
+            "rvfi": ("rvfi.jsonl", "spike_rvfi.jsonl")}
+
+
+def _writes_register(i, e):
+    return bool(e.get("regs"))
+
+
+def _stores(i, e):
+    return bool(e.get("mem_writes"))
+
+
+def _traps(i, e):
+    return bool(e.get("trap"))
+
+
+def _writes_csr(i, e):
+    return bool(e.get("csrs"))
+
+
+#: row -> (field, kind, test of record i): the record the table's mutant looks
+#: for.  A row not listed here is never not_applicable.
+RECORD_KINDS = {
+    **{row: ("regs", "register_write", _writes_register) for row in (
+        "register_name", "first_register_value", "later_register_write", "missing_write_rtl",
+        "missing_write_iss", "x0_nonzero_first", "x0_nonzero_not_first")},
+    "extra_write": ("regs", "no_register_write", lambda i, e: not e.get("regs")),
+    "csr_value": ("csrs", "csr_write", _writes_csr),
+    "csr_missing_rtl": ("csrs", "csr_write", _writes_csr),
+    "csr_name": ("csrs", "mscratch_write", lambda i, e: "mscratch" in (e.get("csrs") or {})),
+    "trap_cause": ("trap", "trap", _traps),
+    "trap_missing_rtl": ("trap", "trap", _traps),
+    **{row: ("mem_writes", "store", _stores) for row in (
+        "store_address", "store_data", "store_missing_rtl", "store_missing_iss",
+        "store_dropped_declared")},
+    # m_spurious_store looks from the fourth record on.
+    "spurious_store_declared": ("mem_writes", "plain_record",
+                                lambda i, e: i >= 3 and not e.get("mem_writes")
+                                and not e.get("trap")),
+}
+
+
+def no_record_of_kind(rtl, iss, row: str) -> Optional[str]:
+    """Why `row` is not applicable to this pair, or None.  Both headers must
+    list the field (an unreported field proves nothing about the records) and
+    neither log may hold a record of the kind."""
+    if row not in RECORD_KINDS:
+        return None
+    field, kind, test = RECORD_KINDS[row]
+    for header, records in (cmp_.split(rtl), cmp_.split(iss)):
+        if field not in header["_header"]["fields_reported"]:
+            return None
+        if any(test(i, e) for i, e in enumerate(records)):
+            return None
+    return f"no_record:{kind}"
 
 
 def all_rows() -> List[str]:
@@ -180,18 +244,18 @@ def _run_both(rtl, iss) -> Dict[str, Dict[str, Any]]:
     return out
 
 
-def run_pair(pair_dir: Path, prog: str, rows: Sequence[str]) -> Dict[str, Any]:
-    paths = {"ibex.jsonl": pair_dir / f"{prog}.ibex.jsonl",
-             "spike.jsonl": pair_dir / f"{prog}.spike.jsonl"}
+def run_pair(pair_dir: Path, prog: str, rows: Sequence[str],
+             channel: str = "text") -> Dict[str, Any]:
+    paths = {s: pair_dir / f"{prog}.{s}" for s in CHANNELS[channel]}
     try:
-        rtl, iss = _read_log(paths["ibex.jsonl"]), _read_log(paths["spike.jsonl"])
+        rtl, iss = (_read_log(p) for p in paths.values())
     except (PairError, OSError, UnicodeDecodeError) as exc:
         return {"error": str(exc) if isinstance(exc, PairError) else f"{type(exc).__name__}"}
     rtl_fields = set(rtl[0]["_header"]["fields_reported"])
     out: Dict[str, Any] = {"inputs": {k: _sha256(p) for k, p in paths.items()},
                            "base": _run_both(rtl, iss), "rows": {}}
     for row in rows:
-        if row in INEXPRESSIBLE:
+        if channel == "text" and row in INEXPRESSIBLE:
             field = INEXPRESSIBLE[row]
             if field in rtl_fields:
                 why = f"INEXPRESSIBLE names {field}, but the Ibex header lists it"
@@ -199,6 +263,10 @@ def run_pair(pair_dir: Path, prog: str, rows: Sequence[str]) -> Dict[str, Any]:
             else:
                 why = f"field_not_reported:{field}:rtl"
                 out["rows"][row] = {c: {"class": "inexpressible", "why": why} for c in COMPARATORS}
+            continue
+        why = no_record_of_kind(rtl, iss, row) if channel == "rvfi" else None
+        if why:
+            out["rows"][row] = {c: {"class": "not_applicable", "why": why} for c in COMPARATORS}
             continue
         try:
             m_rtl, m_iss = _mutant(rtl, iss, row)
@@ -224,6 +292,8 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("programs", nargs="+", help="program names, e.g. arith_branch csr loadstore muldiv")
     ap.add_argument("--dir", required=True, type=Path,
                     help="directory holding <program>.ibex.jsonl and <program>.spike.jsonl")
+    ap.add_argument("--channel", choices=sorted(CHANNELS), default="text",
+                    help="rvfi reads <program>.rvfi.jsonl and <program>.spike_rvfi.jsonl")
     ap.add_argument("--spike", required=True, type=Path,
                     help="the Spike binary the logs came from; only its sha256 is recorded")
     ap.add_argument("-o", "--output", required=True, type=Path, help="where to write the JSON")
@@ -258,9 +328,9 @@ def main(argv=None, rows: Optional[Sequence[str]] = None) -> int:
         "rtl_ended": cmp_.IBEX_RTL_ENDED, "skip_fields": [],
         "allowed_misses": sorted(allowed), "pairs": {},
     }
-    missed, allowed_missed, errors = [], [], []
+    missed, allowed_missed, errors, not_applicable = [], [], [], []
     for prog in args.programs:
-        res = run_pair(args.dir, prog, rows)
+        res = run_pair(args.dir, prog, rows, args.channel)
         doc["pairs"][prog] = res
         if "error" in res:
             errors.append(prog)
@@ -272,13 +342,21 @@ def main(argv=None, rows: Optional[Sequence[str]] = None) -> int:
                     (allowed_missed if f"{row}:{c}" in allowed else missed).append(label)
                 elif got["class"] == "error":
                     errors.append(label)
+                elif got["class"] == "not_applicable":
+                    not_applicable.append(label)
     rc = 3 if errors else (1 if missed else 0)
     doc.update(missed=sorted(missed), allowed_missed=sorted(allowed_missed),
                errors=sorted(errors), exit=rc)
+    note = ""
+    if args.channel == "rvfi":   # the text channel's JSON stays as round 2 wrote it
+        doc.update(channel="rvfi", not_applicable=sorted(not_applicable),
+                   not_applicable_counts={p: sum(n.startswith(f"{p}/") for n in not_applicable)
+                                          for p in args.programs})
+        note = f", {len(not_applicable)} not applicable"
     text = json.dumps(doc, indent=2, sort_keys=True) + "\n"
     args.output.write_text(text, encoding="utf-8", newline="\n")
     print(f"run_mutations: exit {rc}: {len(missed)} missed, {len(allowed_missed)} allowed, "
-          f"{len(errors)} could not be run -> {args.output}")
+          f"{len(errors)} could not be run{note} -> {args.output}")
     return rc
 
 
