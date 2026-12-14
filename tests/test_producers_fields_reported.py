@@ -308,6 +308,8 @@ TRAP_RTL = "field_not_reported:trap:rtl"
 #: The orchestrator compares CSRs since #159's CSR group, so under a header it
 #: names a side whose header leaves csrs out, as AGENT_D does.
 CSRS_RTL = "field_not_reported:csrs:rtl"
+#: And privilege, which it compares since #159's privilege-and-trap group.
+PRIV_RTL = "field_not_reported:privilege:rtl"
 
 
 def _ibex_rows(orch, agent_d):
@@ -331,7 +333,7 @@ BEFORE = {
 #: `mem_writes: null` is "no store", compared and equal, and `stores` leaves
 #: not_compared in every cell (#192).
 AFTER = {
-    **_ibex_rows(_o("incomplete", [CSRS_RTL, TRAP_RTL], not_compared=()),
+    **_ibex_rows(_o("incomplete", [CSRS_RTL, PRIV_RTL, TRAP_RTL], not_compared=()),
                  _d(3, sorted(RTL_UNDECLARED + [TRAP_RTL]), not_compared=())),
     **{f"spike-self/{s}/orchestrator": _o("pass", not_compared=()) for s in SPIKE_STEMS},
     **{f"spike-self/{s}/agent_d": _d(0, not_compared=()) for s in SPIKE_STEMS},
@@ -398,7 +400,7 @@ def test_every_field_the_ibex_side_does_not_report_is_named(prog):
         assert {"field_not_reported:csrs:rtl", "field_not_reported:privilege:rtl",
                 TRAP_RTL} <= set(AFTER[f"{prog}/{v}"]["incomplete"])
     for v in ("orchestrator", "orchestrator_at_halt"):
-        assert {TRAP_RTL, CSRS_RTL} <= set(AFTER[f"{prog}/{v}"]["unobserved"])
+        assert {TRAP_RTL, CSRS_RTL, PRIV_RTL} <= set(AFTER[f"{prog}/{v}"]["unobserved"])
 
 
 def test_the_converted_logs_round_trip_through_both_comparators():

@@ -456,3 +456,161 @@ def test_a_null_both_sides_list_is_compared_as_no_store(tmp_path):
     assert declared == (0, 0), declared
     legacy = _stores_not_compared(tmp_path, rtl, iss, fc.IBEX_SKIPS)
     assert legacy == (nulls, nulls), legacy
+
+
+# -- privilege and traps (#159) -----------------------------------------------
+#
+# The rule is AGENT_D's.  `priv` is compared when both records give it.  A trap
+# on one side only is a finding, and `trap: null` is "no trap".  When both trap,
+# cause, tval, epc and tvec are compared as hex numbers; a value one side does
+# not give is "not reported".  The two tools differ only where a headerless log
+# leaves a field out (STATED_DIVERGENCES, #214).
+
+TRAP = {"cause": "0x0000000b", "tval": "0x00000000", "epc": "0x8000000c"}
+
+
+def _pt(rtl=None, iss=None, drop_rtl=(), drop_iss=(), trap=None, declared=None):
+    """Six records per side.  `trap` goes on record 3 of both; `rtl`/`iss` then
+    change record 3 of one side.  `declared` is (rtl fields, iss fields)."""
+    logs = []
+    for change, drop in ((rtl, drop_rtl), (iss, drop_iss)):
+        log = [_e(i) for i in range(N)]
+        if trap is not None:
+            log[3]["trap"] = dict(trap)
+        log[3].update(copy.deepcopy(change or {}))
+        for key in drop:
+            del log[3][key]
+        logs.append(log)
+    if declared is not None:
+        for n, fields in enumerate(declared):
+            recs = [{k: v for k, v in e.items() if k not in ("priv", "trap") or k in fields}
+                    for e in logs[n]]
+            for e in recs:
+                e["schema_version"] = "2.2.0"
+            logs[n] = [{"_header": {"schema_version": "2.2.0",
+                                    "fields_reported": list(fields)}}] + recs
+    return logs[0], logs[1]
+
+
+ALL = ("csrs", "priv", "regs", "trap")
+NO_PRIV = ("csrs", "regs", "trap")
+
+
+def _changed(**kv):
+    return {"trap": dict(TRAP, **kv)}
+
+
+def _without(key):
+    return {"trap": {k: v for k, v in TRAP.items() if k != key}}
+
+
+# name -> (pair, orchestrator outcome, AGENT_D outcome, label both must name)
+PRIV_TRAP_CASES = {
+    "priv_equal": (_pt(), "pass", "pass", None),
+    "priv_differs": (_pt(rtl={"priv": "U"}), "finding", "finding", None),
+    "priv_differs_declared": (_pt(rtl={"priv": "U"}, declared=(ALL, ALL)),
+                              "finding", "finding", None),
+    "priv_listed_by_rtl_only": (_pt(declared=(ALL, NO_PRIV)), "incomplete", "incomplete",
+                                "field_not_reported:privilege:iss"),
+    "priv_absent_headerless": (_pt(drop_rtl=("priv",)), "pass", "incomplete", None),
+    "trap_equal": (_pt(trap=TRAP), "pass", "pass", None),
+    "trap_cause_differs": (_pt(trap=TRAP, rtl=_changed(cause="0x00000002")),
+                           "finding", "finding", None),
+    "trap_tval_differs": (_pt(trap=TRAP, rtl=_changed(tval="0x00000004")),
+                          "finding", "finding", None),
+    "trap_epc_differs": (_pt(trap=TRAP, rtl=_changed(epc="0x80000010")),
+                         "finding", "finding", None),
+    "trap_null_on_rtl": (_pt(trap=TRAP, rtl={"trap": None}), "finding", "finding", None),
+    "trap_key_absent_on_rtl": (_pt(trap=TRAP, drop_rtl=("trap",)), "pass", "finding", None),
+    # A header anywhere: the headerless side's absent key is "no trap" for both.
+    "trap_key_absent_on_rtl_iss_declared": (
+        (_pt(trap=TRAP, drop_rtl=("trap",))[0], _pt(trap=TRAP, declared=(ALL, ALL))[1]),
+        "finding", "finding", None),
+    "trap_listed_by_rtl_only": (
+        _pt(declared=(ALL, ("csrs", "priv", "regs"))), "incomplete", "incomplete",
+        "field_not_reported:trap:iss"),
+    "trap_spelling": (_pt(trap=TRAP, rtl=_changed(cause="0000000B")), "pass", "pass", None),
+    "trap_tval_one_sided": (_pt(trap=TRAP, iss=_without("tval")), "incomplete", "incomplete",
+                            "field_not_reported:trap_tval:iss"),
+    "trap_flat_legacy_cause_differs": (
+        _pt(rtl={"trap": True, "trap_cause": "0x00000002"},
+            iss={"trap": True, "trap_cause": "0x0000000b"}), "finding", "finding", None),
+}
+
+
+#: case -> why the two tools differ.  Both are closed when an undeclared log
+#: becomes incomplete (#214).
+STATED_DIVERGENCES = {
+    "priv_absent_headerless":
+        "(a) headerless, `priv` on one side only: the orchestrator is quiet, "
+        "AGENT_D is incomplete (#214)",
+    "trap_key_absent_on_rtl":
+        "(b) headerless, no `trap` key: the orchestrator compares no trap and "
+        "names it undeclared (legacy), AGENT_D reads 'no trap' (#214)",
+}
+
+
+VEC = dict(TRAP, tvec="0x80000070")
+
+PRIV_TRAP_CASES.update({
+    "trap_tvec_equal": (_pt(trap=VEC), "pass", "pass", None),
+    "trap_tvec_differs": (
+        _pt(trap=VEC, rtl={"trap": dict(VEC, tvec="0x80000080")}), "finding", "finding", None),
+    "trap_tvec_differs_declared": (
+        _pt(trap=VEC, rtl={"trap": dict(VEC, tvec="0x80000080")}, declared=(ALL, ALL)),
+        "finding", "finding", None),
+    "trap_tvec_spelling": (
+        _pt(trap=VEC, rtl={"trap": dict(VEC, tvec="80000070")}), "pass", "pass", None),
+    "trap_tvec_one_sided_iss": (
+        _pt(trap=VEC, iss={"trap": TRAP}), "incomplete", "incomplete",
+        "field_not_reported:trap_tvec:iss"),
+    "trap_tvec_one_sided_rtl": (
+        _pt(trap=VEC, rtl={"trap": TRAP}), "incomplete", "incomplete",
+        "field_not_reported:trap_tvec:rtl"),
+    "trap_flat_legacy_tvec_differs": (
+        _pt(rtl={"trap": True, "trap_tvec": "0x80000080"},
+            iss={"trap": True, "trap_tvec": "0x80000070"}), "finding", "finding", None),
+})
+
+
+def _agent_d_outcome(tmp_path, rtl, iss):
+    paths = []
+    for tag, log in (("rtl", rtl), ("iss", iss)):
+        p = tmp_path / f"pt_{tag}.jsonl"
+        p.write_bytes("".join(json.dumps(e) + "\n" for e in log).encode("utf-8"))
+        paths.append(str(p))
+    r = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "AGENT_D" / "compare_commitlogs.py"), *paths],
+        cwd=REPO_ROOT, capture_output=True, text=True, timeout=120)
+    out = (r.stdout or "") + (r.stderr or "")
+    assert r.returncode in (0, 1, 3), f"AGENT_D could not run: rc={r.returncode}\n{out[-800:]}"
+    return {0: "pass", 1: "finding", 3: "incomplete"}[r.returncode], out
+
+
+def _held_equal(tmp_path, case):
+    (rtl, iss), want_orch, want_d, label = case
+    orch, c = _orchestrator_outcome(tmp_path, rtl, iss)
+    agent_d, out = _agent_d_outcome(tmp_path, rtl, iss)
+    assert agent_d == want_d, f"AGENT_D expected {want_d}, got {agent_d}\n{out[-1000:]}"
+    assert orch == want_orch, (
+        f"orchestrator expected {want_orch}, got {orch}; "
+        f"bugs={[b['description'][:120] for b in c['bugs']]} unobserved={c.get('unobserved')}")
+    if label is not None:
+        assert label in c["unobserved"] and label in out, (label, c["unobserved"])
+
+
+@pytest.mark.parametrize("name", sorted(PRIV_TRAP_CASES))
+def test_orchestrator_and_agent_d_agree_on_privilege_and_traps(tmp_path, name):
+    _held_equal(tmp_path, PRIV_TRAP_CASES[name])
+
+
+def test_the_privilege_and_trap_cases_are_not_vacuous():
+    assert {c[1] for c in PRIV_TRAP_CASES.values()} == {"pass", "finding", "incomplete"}
+    assert len(PRIV_TRAP_CASES) >= 23, "cases were deleted"
+    assert {n for n, c in PRIV_TRAP_CASES.items() if c[1] != c[2]} == set(STATED_DIVERGENCES)
+
+
+def test_the_headerless_trap_divergence_is_named_in_the_verdict(tmp_path):
+    (rtl, iss), *_ = PRIV_TRAP_CASES["trap_key_absent_on_rtl"]
+    _, c = _orchestrator_outcome(tmp_path, rtl, iss)
+    assert c["fields_not_compared"].get("trap") == "undeclared (legacy)", c["fields_not_compared"]

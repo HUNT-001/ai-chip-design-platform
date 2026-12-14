@@ -72,6 +72,7 @@ LEGACY_KEYS: Dict[str, str] = {
     "rd": "regs", "rd_val": "regs", "csr_writes": "csrs", "privilege": "priv",
     "mem_addr": "mem_writes", "mem_val": "mem_writes", "mem_op": "mem_writes",
     "mem_size": "mem_writes", "trap_cause": "trap", "trap_tval": "trap", "trap_pc": "trap",
+    "trap_tvec": "trap",
 }
 
 FieldsReported = Union[List[str], str]

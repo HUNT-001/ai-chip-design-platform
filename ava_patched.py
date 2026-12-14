@@ -267,6 +267,7 @@ class MismatchKind(str, Enum):
     CSR        = "csr_mismatch"
     MEMORY     = "memory_mismatch"
     TRAP       = "trap_mismatch"
+    PRIVILEGE  = "privilege_mismatch"
     INSTR_CNT  = "instruction_count_mismatch"
     TERMINATION= "termination_mismatch"
 
@@ -647,15 +648,20 @@ class CommitLogComparator:
 
         `fields_reported` is each side's header list, or LEGACY_FIELDS_REPORTED
         (#177).  The logs passed here are records only: the caller has already
-        split the header off (`split_log`).  When at least one side has a
-        header, register writes and traps follow the same reported/absent rule
-        as stores, as AGENT_D does.  An unlisted trap is not reported, and a
-        headerless side's absent trap means "no trap".  With no header on
-        either side, the comparison is unchanged: traps are not compared (#159).
+        split the header off (`split_log`).  Privilege and traps are compared
+        as AGENT_D compares them (#159).  A trap a header does not list is not
+        reported.  When at least one side has a header, a headerless side's
+        absent trap means "no trap", and privilege and register writes one
+        side does not give are not reported, as stores are.
+
+        Between two headerless logs, two things differ from AGENT_D (#214):
+        privilege on one side only stays quiet, and a record with no `trap`
+        key on either side has no trap compared.  The latter is named, as
+        not_compared["trap"] = "undeclared (legacy)".
         """
         bugs: List[BugReport] = []
         not_reported: set = set()
-        not_compared: Dict[str, int] = {}
+        not_compared: Dict[str, Any] = {}
         rtl_idx = iss_idx = 0
         n_rtl, n_iss = len(rtl_log), len(iss_log)
         fr = fields_reported or {}
@@ -852,6 +858,34 @@ class CommitLogComparator:
                         repro=rtl_log[max(0, rtl_idx - context_before): rtl_idx + 1],
                     ))
 
+            # Privilege (#159): compared when both records give it.
+            p_rtl = rtl_e.get("privilege") or rtl_e.get("priv")
+            p_iss = iss_e.get("privilege") or iss_e.get("priv")
+            if declared or (p_rtl is None) == (p_iss is None):
+                note("privilege", p_rtl is not None, p_iss is not None)
+            if p_rtl is not None and p_iss is not None and p_rtl != p_iss:
+                bugs.append(BugReport(
+                    kind=MismatchKind.PRIVILEGE,
+                    severity="high",
+                    pc=rtl_e.get("pc", "?"),
+                    instr=rtl_e.get("instr", "?"),
+                    rtl_value=str(p_rtl),
+                    iss_value=str(p_iss),
+                    description=(
+                        f"Privilege mismatch at PC {rtl_e.get('pc')}: "
+                        f"RTL={p_rtl} ISS={p_iss}"
+                    ),
+                    repro=rtl_log[max(0, rtl_idx - context_before): rtl_idx + 1],
+                ))
+
+            if not declared and ("trap" not in rtl_e or "trap" not in iss_e):
+                # A COMMIT-text log cannot say whether a trap was taken (#214).
+                not_compared["trap"] = LEGACY_FIELDS_REPORTED
+            elif note("trap", trap_reported("rtl"), trap_reported("iss")):
+                bugs.extend(self._trap_issues(
+                    rtl_e, iss_e, not_reported,
+                    rtl_log[max(0, rtl_idx - context_before): rtl_idx + 1]))
+
             if declared:
                 # A register write is reported when the record carries one
                 # (`regs`, or the legacy `rd` of a headerless side).  The value
@@ -859,10 +893,6 @@ class CommitLogComparator:
                 note("regs",
                      rtl_e.get("regs") is not None or rtl_e.get("rd") is not None,
                      iss_e.get("regs") is not None or iss_e.get("rd") is not None)
-                if note("trap", trap_reported("rtl"), trap_reported("iss")):
-                    bugs.extend(self._trap_issues(
-                        rtl_e, iss_e, not_reported,
-                        rtl_log[max(0, rtl_idx - context_before): rtl_idx + 1]))
 
             rtl_idx += 1
             iss_idx += 1
@@ -872,23 +902,30 @@ class CommitLogComparator:
     @staticmethod
     def _trap_issues(rtl_e: Dict[str, Any], iss_e: Dict[str, Any],
                      not_reported: set, ctx: List[Dict[str, Any]]) -> List[BugReport]:
-        """Trap findings for a pair where both sides report traps (#177).
+        """Trap findings for a pair where both sides report traps (#177, #159).
 
         `trap: null` (or no key, on a headerless side) is "no trap taken here".
-        A trap on one side only is a finding.  When both trap, cause, tval
-        and epc are compared where both sides give them.  A value that only
-        one side gives is not reported (`trap_cause`, `trap_tval`, `trap_pc`),
-        the labels AGENT_D uses."""
+        A trap on one side only is a finding.  When both trap, cause, tval,
+        epc and tvec are compared where both sides give them, as hex numbers.
+        A value that only one side gives is not reported (`trap_cause`,
+        `trap_tval`, `trap_pc`, `trap_tvec`), the labels AGENT_D uses.  As in
+        AGENT_D, a value is read from the trap object, else from the legacy
+        top-level field of that name."""
         def trapped(e: Dict[str, Any]) -> bool:
             return isinstance(e.get("trap"), dict) or bool(e.get("trap", False))
 
         def num(v: Any) -> Any:
             if isinstance(v, str):
                 try:
-                    return int(v, 0)
+                    return int(v.strip(), 16)
                 except ValueError:
                     return v.lower()
             return v
+
+        def value(e: Dict[str, Any], key: str, label: str) -> Any:
+            t = e.get("trap")
+            v = t.get(key) if isinstance(t, dict) else None
+            return e.get(label) if v is None else v
 
         def bug(what: str, rv: Any, iv: Any) -> BugReport:
             return BugReport(
@@ -902,12 +939,10 @@ class CommitLogComparator:
             return [bug("a trap on one side only", rtl_e.get("trap"), iss_e.get("trap"))]
         if not trapped(rtl_e):
             return []
-        rt, it = rtl_e["trap"], iss_e["trap"]
-        if not (isinstance(rt, dict) and isinstance(it, dict)):
-            return []
         issues: List[BugReport] = []
-        for key, label in (("cause", "trap_cause"), ("tval", "trap_tval"), ("epc", "trap_pc")):
-            rv, iv = rt.get(key), it.get(key)
+        for key, label in (("cause", "trap_cause"), ("tval", "trap_tval"),
+                           ("epc", "trap_pc"), ("tvec", "trap_tvec")):
+            rv, iv = value(rtl_e, key, label), value(iss_e, key, label)
             if rv is None and iv is None:
                 continue
             if rv is None or iv is None:
@@ -2240,7 +2275,7 @@ class SpikeISS:
 
         program_end: Optional[Dict[str, Any]] = None
         unobserved: List[str] = []
-        fields_not_compared: Dict[str, int] = {}
+        fields_not_compared: Dict[str, Any] = {}
         if malformed:
             unobserved = sorted(malformed)
         elif rtl_log and iss_log:

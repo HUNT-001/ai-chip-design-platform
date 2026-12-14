@@ -50,6 +50,7 @@ Optional:
   trap_cause  hex-string
   trap_tval   hex-string
   trap_pc     hex-string
+  trap_tvec   hex-string
   privilege   "M"|"S"|"U"
 
 Exit codes: 0=PASS  1=MISMATCH  2=ERROR
@@ -157,6 +158,7 @@ _LEGACY_KEYS = {
     "rd": "regs", "rd_val": "regs", "csr_writes": "csrs", "privilege": "priv",
     "mem_addr": "mem_writes", "mem_val": "mem_writes", "mem_op": "mem_writes",
     "mem_size": "mem_writes", "trap_cause": "trap", "trap_tval": "trap", "trap_pc": "trap",
+    "trap_tvec": "trap",
 }
 
 
@@ -336,7 +338,8 @@ class CompareConfig:
     # ── Comparison rules ─────────────────────────────────────────────────────
     skip_fields: FrozenSet[str] = field(default_factory=frozenset)
     """Field names to exclude.  Valid names: pc instr rd rd_val csr_writes
-    mem_addr mem_val mem_size mem_op trap trap_cause trap_tval trap_pc privilege.
+    mem_addr mem_val mem_size mem_op trap trap_cause trap_tval trap_pc trap_tvec
+    privilege.
 
     A field one side reports and the other does not makes the run incomplete
     (exit 3) unless it is listed here, so skipping is always an explicit choice.
@@ -710,20 +713,20 @@ def _store_addrs(d: Dict[str, Any], mask: int, mem_op: Optional[str],
 
 
 def _trap_from_canonical(d: Dict[str, Any], mask: int):
-    """Extract (cause, tval, epc) from a canonical nested trap object.
+    """Extract (cause, tval, epc, tvec) from a canonical nested trap object.
 
-    Returns (None, None, None) when `trap` is absent or is not a dict, so the
-    caller falls back to the legacy top-level trap_cause/trap_tval/trap_pc.
+    Returns four Nones when `trap` is absent or is not a dict, so the caller
+    falls back to the legacy top-level trap_cause/trap_tval/trap_pc/trap_tvec.
     """
     t = d.get("trap")
     if not isinstance(t, dict):
-        return None, None, None
+        return None, None, None, None
 
     def _g(k: str):
         v = t.get(k)
         return None if v is None else _parse_hex(v, f"trap.{k}") & mask
 
-    return _g("cause"), _g("tval"), _g("epc")
+    return _g("cause"), _g("tval"), _g("epc"), _g("tvec")
 
 
 @dataclass
@@ -765,6 +768,7 @@ class CommitEntry:
     trap_cause: Optional[int] = None
     trap_tval:  Optional[int] = None
     trap_pc:    Optional[int] = None
+    trap_tvec:  Optional[int] = None
 
     # Privilege
     privilege: Optional[str] = None   # "M" | "S" | "U"
@@ -845,7 +849,7 @@ class CommitEntry:
         c_addr, c_val, c_op, c_size, mem_errs = _mem_from_canonical(d, mask)
 
         # ── Trap: canonical nested object OR legacy top-level fields.
-        c_cause, c_tval, c_epc = _trap_from_canonical(d, mask)
+        c_cause, c_tval, c_epc, c_tvec = _trap_from_canonical(d, mask)
 
         # Register writeback: canonical "regs" dict OR legacy "rd"/"rd_val"
         if "regs" in d and isinstance(d["regs"], dict):
@@ -883,6 +887,7 @@ class CommitEntry:
             trap_cause  = c_cause if c_cause is not None else _h("trap_cause"),
             trap_tval   = c_tval  if c_tval  is not None else _h("trap_tval"),
             trap_pc     = c_epc   if c_epc   is not None else _h("trap_pc"),
+            trap_tvec   = c_tvec  if c_tvec  is not None else _h("trap_tvec"),
             privilege   = d.get("privilege") or d.get("priv"),
             disasm      = d.get("disasm"),
             lineno      = lineno,
@@ -953,6 +958,7 @@ class CommitEntry:
             "trap_cause": _h(self.trap_cause),
             "trap_tval":  _h(self.trap_tval),
             "trap_pc":    _h(self.trap_pc),
+            "trap_tvec":  _h(self.trap_tvec),
             "privilege":  self.privilege,
             "lineno":     self.lineno,
             "schema_violation": self.schema_violation if self.schema_violation else None,
@@ -1639,6 +1645,7 @@ class _FieldComparator:
             note("trap_cause", rtl.trap_cause is None, iss.trap_cause is None, ("trap_cause",))
             note("trap_tval", rtl.trap_tval is None, iss.trap_tval is None, ("trap_tval",))
             note("trap_pc", rtl.trap_pc is None, iss.trap_pc is None, ("trap_pc",))
+            note("trap_tvec", rtl.trap_tvec is None, iss.trap_tvec is None, ("trap_tvec",))
         return one_sided, neither
 
     def compare(self, rtl: CommitEntry, iss: CommitEntry) -> List[_Issue]:
@@ -1719,6 +1726,7 @@ class _FieldComparator:
                     ("trap_cause", "trap_cause"),
                     ("trap_tval",  "trap_tval"),
                     ("trap_pc",    "trap_pc"),
+                    ("trap_tvec",  "trap_tvec"),
                 ):
                     if attr in self._skip:
                         continue

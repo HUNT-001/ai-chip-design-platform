@@ -909,6 +909,7 @@ Each line of a JSONL commit log is one JSON object with the following fields:
 | `trap_cause` | hex string | `"0x0000000b"` | mcause value on trap |
 | `trap_tval` | hex string | `"0x00000000"` | mtval value on trap |
 | `trap_pc` | hex string | `"0x00001004"` | mepc value (return PC) on trap |
+| `trap_tvec` | hex string | `"0x80000070"` | trap vector taken: mtvec with the mode bits cleared |
 | `privilege` | string | `"M"` | `"M"` \| `"S"` \| `"U"` |
 
 ### Schema validation

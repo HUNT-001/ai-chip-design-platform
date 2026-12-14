@@ -269,17 +269,7 @@ FINDING_ROWS = frozenset({"spurious_store_declared", "store_dropped_declared"})
 
 #: (row, comparator) -> issue.  Rows the comparator does not detect today.
 #: Strict xfail: when one is fixed the build fails until the entry is removed.
-KNOWN_GAPS = {
-    # orchestrator: no comparison of privilege or traps (#159).  Register
-    # writes are compared as a whole, register names included, since #159's
-    # register-writes group, the instruction word since its instruction-word
-    # group, CSR writes by address and value since its CSR group (#173), and
-    # a record on one side only after the common prefix since its length
-    # group.
-    ("privilege", "orchestrator"): "#159",
-    ("trap_cause", "orchestrator"): "#159",
-    ("trap_missing_rtl", "orchestrator"): "#159",
-}
+KNOWN_GAPS = {}
 
 
 # ── the two comparators, run the way a real run runs them ────────────────────

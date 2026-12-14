@@ -215,11 +215,13 @@ def _b_params():
                 # both comparators name it; its two strict xfails are removed.
                 # csrs: the orchestrator names it under a header since #159's
                 # CSR group, so its strict xfail is removed too.
-                if field in ("trap", "csrs"):
+                # priv: the orchestrator compares it since #159's
+                # privilege-and-trap group, so it names the gap too.
+                if field in ("trap", "csrs", "priv"):
                     marks = []
                 elif c == "orchestrator":
-                    marks = [xfail("#159", "the orchestrator compares no privilege "
-                                           "or perf, and says so nowhere")]
+                    marks = [xfail("#159", "the orchestrator never looks at perf "
+                                           "counters, and says so nowhere")]
                 elif field == "perf_counters":
                     marks = [xfail("#177", "ignored by design, but never named as not compared")]
                 else:
@@ -311,12 +313,12 @@ def _c_params():
 
 
 #: The orchestrator has no --skip-fields.  Its counterpart of AGENT_D_EXTRA is
-#: the gaps the declared Ibex log always reports there: trap, and csrs since
-#: #159's CSR group (the Ibex header lists neither; the orchestrator still
-#: compares no privilege, #159).  A mutant is detected only by a finding or by
-#: a gap beyond them.  Held exact, by name, by
-#: test_c_the_orchestrators_declared_gaps_are_exactly_trap_and_csrs.
-ORCH_DECLARED_GAPS = frozenset({"field_not_reported:trap:rtl", "field_not_reported:csrs:rtl"})
+#: the gaps the declared Ibex log always reports there: trap, csrs and
+#: privilege (the Ibex header lists none of them).  A mutant is detected only by
+#: a finding or by a gap beyond them.  Held exact, by name, by
+#: test_c_the_orchestrators_declared_gaps_are_exactly_trap_csrs_and_privilege.
+ORCH_DECLARED_GAPS = frozenset({"field_not_reported:trap:rtl", "field_not_reported:csrs:rtl",
+                                "field_not_reported:privilege:rtl"})
 
 
 def detects(comparator, rtl, iss):
@@ -326,7 +328,7 @@ def detects(comparator, rtl, iss):
     return res["exit"] in (1, 3)
 
 
-def test_c_the_orchestrators_declared_gaps_are_exactly_trap_and_csrs():
+def test_c_the_orchestrators_declared_gaps_are_exactly_trap_csrs_and_privilege():
     res = run("orchestrator", *pair(BASE_PROG, "halt"))
     assert not res["findings"] and set(res["unobserved"]) == ORCH_DECLARED_GAPS, res
 
