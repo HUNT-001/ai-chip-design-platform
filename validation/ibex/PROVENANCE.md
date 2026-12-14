@@ -189,3 +189,13 @@ The JSON adds `channel`, `not_applicable` (each program/row/comparator) and `not
 `run_spike.sh` and `run_spike_rvfi.sh` hardcode this value as `PINNED_SPIKE_SHA256` and hashes `$SPIKE` before running anything. A binary whose sha256 doesn't match is refused: a clear message to stderr naming both hashes, non-zero exit, nothing written, nothing run. To run a different, verified build (an upgrade, a second host), pass `--spike-sha <that binary's own sha256>` — the run then checks against the override instead of the pin. Either way the actual hash, the pin and any override used are recorded in `$OUT/spike.sha256` so the run can be audited afterwards. `tests/test_ibex_run_spike_sha_pin.py` covers refusal, a matching override, and a mismatched override, all against a fake stand-in binary — no Spike needed to run the test.
 
 `run_mutations.py` never executes Spike — `--spike` there only names a path whose sha256 is read and recorded in the output JSON (see above); the binary itself is never run through it, so there's no second call site needing this check.
+
+## Offline replay (no simulators)
+
+`replay_evidence.py` replays the recordings above without Spike, Verilator or an Ibex build, so anyone with Python can check what the comparators conclude from them:
+
+```bash
+python3 validation/ibex/replay_evidence.py -o work/evidence
+```
+
+It first checks every fixture against the sha256 table on this page and replays nothing if one is missing or differs (exit 3). It then converts the logs with the two converters, runs the base pair and every mutation-table row through both comparators with `run_mutations.run_pair`, and writes `evidence.json` (sorted keys, no timestamps, no absolute paths, byte-identical across runs) and a static `evidence.html`. Exit codes are `run_mutations.py`'s: 0 if no row is missed, 1 if any is, 3 if the evidence cannot be read or a comparator gives no verdict. It records `simulators_run: false` and `spike_sha256: null`, because it shows what the comparators make of these logs, not that the logs are current.
