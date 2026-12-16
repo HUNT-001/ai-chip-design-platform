@@ -164,7 +164,10 @@ def test_symlink_out_of_base_is_refused(tmp_path):
     base = tmp_path / "base"
     base.mkdir()
     (tmp_path / "secret").write_text("x", encoding="utf-8")
-    (base / "link").symlink_to(tmp_path / "secret")
+    try:
+        (base / "link").symlink_to(tmp_path / "secret")
+    except (OSError, NotImplementedError):
+        pytest.skip("this account cannot create symlinks (Windows without developer mode)")
     with pytest.raises(m.RecordError):
         m.resolve_inside(base, "link")
 
