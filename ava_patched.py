@@ -2651,6 +2651,7 @@ class AVA:
 
             if save_results:
                 self._save_results(final, run_dir)
+                self._write_execution_record(final, run_dir)
 
             self._print_summary(final)
             logger.info("AVA run completed in %.2fs", exec_time)
@@ -4415,6 +4416,32 @@ endclass
 
         except OSError as exc:
             logger.error("Failed to save results: %s", exc)
+
+    def _write_execution_record(self, results: Dict[str, Any], run_dir: Path) -> None:
+        """Seal an ava-evidence/1.0 execution record beside the results.
+
+        Observational only: it never changes `results`, the status or the exit
+        code, and a failure to write it is logged, not raised.  AVA does not
+        know its simulator versions, so it asks Verilator here and records
+        Spike as unknown; such a record is INCOMPLETE by design until the
+        Spike build is recorded (see TRUST_MODEL_IMPLEMENTATION.md).
+        """
+        try:
+            from ava_evidence.ava_adapter import write_record_for_run
+            from ava_evidence.manifest import tool_version
+        except ImportError as exc:
+            logger.warning("Execution record skipped: %s", exc)
+            return
+        try:
+            tools = [tool_version("verilator"),
+                     {"name": "spike", "version": None,
+                      "unavailable": "spike has no version flag; record the build commit"}]
+            out = write_record_for_run(
+                run_dir, repo=Path(__file__).resolve().parent, results=results,
+                rtl_sources=[str(s) for s in self.rtl_sources], tools=tools)
+            logger.info("Execution record -> %s", out)
+        except (OSError, ValueError) as exc:
+            logger.warning("Execution record not written: %s", exc)
 
     # ── Summary printer ────────────────────────────────────────────────────
 
