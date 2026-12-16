@@ -168,3 +168,14 @@ def test_unknown_schema_is_invalid(run):
     rec, _ = run
     assert v.validate(reseal({**rec, "schema": "ava-evidence/9.0"})).state == v.INVALID
     assert v.validate(reseal({k: x for k, x in rec.items() if k != "schema"})).state == v.INVALID
+
+
+def test_directed_simulation_needs_no_seed(tmp_path):
+    rec, work = make_run(tmp_path, seed=None)
+    assert "missing:seed" in v.validate(rec, base_dir=work).codes("missing")
+    cfg = {**rec["test"]["config"], "directed": True}
+    rec2 = reseal({**rec, "test": {**rec["test"], "config": cfg,
+                                    "config_sha256": m.config_digest(cfg)}})
+    res = v.validate(rec2, base_dir=work)
+    assert "missing:seed" not in res.codes("missing")
+    assert "info:seed_not_applicable" in res.codes("info")

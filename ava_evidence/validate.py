@@ -182,8 +182,14 @@ def validate(record: Any, base_dir: m.Bases = None,
 
     # seed
     seed = record.get("seed")
+    test_cfg = (record.get("test") or {}).get("config") if isinstance(record.get("test"), dict) else None
+    directed = isinstance(test_cfg, dict) and test_cfg.get("directed") is True
     if seed is None:
-        if profile["seed"]:
+        if profile["seed"] and directed:
+            # a fixed program has no seed; the declaration is part of the
+            # hashed test config, so a re-run must declare the same
+            add("info:seed_not_applicable", "info", "test.config.directed is true")
+        elif profile["seed"]:
             add("missing:seed", "missing")
     elif not _is_int(seed) or seed < 0:
         add("invalid:seed", "invalid", repr(seed))
