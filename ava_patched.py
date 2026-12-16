@@ -4102,6 +4102,7 @@ endclass
                 reports["confidence"] = {
                     "score": r.get("score"),
                     "band": r.get("band"),
+                    "evidence_band": r.get("evidence_band"),
                 }
                 logger.info("  Confidence score: %.3f (%s)",
                             r.get("score", 0), r.get("band"))
@@ -4299,6 +4300,33 @@ endclass
             with open(mpath, "w", encoding="utf-8") as f:
                 json.dump(manifest_dict, f, indent=2)
                 f.write("\n")
+
+        # The confidence band cannot claim more than the run did.  It was scored
+        # before the later stages ran, so cap it now with the run's verdict.
+        if (isinstance(reports.get("confidence"), dict) and _confidence is not None
+                and callable(getattr(_confidence, "apply_verdict", None))):
+            final_status = verdict_from_reports(
+                {
+                    **reports,
+                    VERDICT_KEY: {"violations": sorted(set(_violations)),
+                                  "incomplete": sorted(set(_incomplete))},
+                },
+                results.bugs,
+            )
+            with run_stage("Confidence verdict cap", _incomplete):
+                rp = run_dir / "confidence_report.json"
+                with open(rp, encoding="utf-8") as f:
+                    r = _confidence.apply_verdict(json.load(f), final_status)
+                with open(rp, "w", encoding="utf-8") as f:
+                    json.dump(r, f, indent=2)
+                reports["confidence"] = {
+                    "score": r.get("score"),
+                    "band": r.get("band"),
+                    "evidence_band": r.get("evidence_band"),
+                    "verdict": r.get("verdict"),
+                }
+                logger.info("  Confidence band after verdict: %s (evidence %s)",
+                            r.get("band"), r.get("evidence_band"))
 
         # Published last: verification_twin and the dashboards walk `reports`,
         # and this entry is not a module report.

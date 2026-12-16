@@ -4,17 +4,20 @@ AGENT_H/confidence_scorer.py
 T12 — Formalized Verification Confidence Score
 
 Aggregates verification evidence from all agents (A–L + H) into a single
-scalar confidence score [0.0, 1.0] that represents the probability that the
-RTL implementation is correct given the evidence collected.
+scalar [0.0, 1.0] that says how much evidence the run produced and how good it
+was.  It is an evidence-strength summary, not a probability that the RTL is
+correct and not a sign-off: the run's verdict (completed / failed /
+incomplete) is the gate, and the band can never claim more than the verdict.
 
 Scoring model
 -------------
-The score is a weighted product of sub-scores:
+The score is a weighted arithmetic mean over the *active* evidence sources,
+the ones whose report exists:
 
-  score = Π  w_i × s_i   (for all active evidence sources i)
+  score = Σ w_i × s_i / Σ w_i   (for all active evidence sources i)
 
-where each sub-score s_i ∈ [0, 1] captures one dimension of verification
-quality.  The product is normalised to [0, 1] by geometric mean.
+A source whose report is missing contributes nothing, not a default.  The
+mismatch rate is a source only when commits were compared (total_commits > 0).
 
 Evidence sources and their weights:
 
@@ -23,19 +26,29 @@ Evidence sources and their weights:
   coverage_completeness   0.30    Line/branch/toggle coverage vs thresholds
   mismatch_rate           0.25    (1 - bugs/commits) across all runs
   intent_checks           0.15    Fraction of intent specs passing
-  formal_depth            0.10    BMC depth achieved by Agent L (0 if skipped)
+  formal_depth            0.10    BMC depth achieved by Agent L
   cdc_clean               0.05    0 HIGH CDC violations
-  equiv_verified          0.10    Equivalence check passed (0 if skipped)
+  equiv_verified          0.10    Equivalence check passed
   perf_healthy            0.05    No performance regressions
-  tests_generated         0.03    Causal tests written / 100 (capped)
+  tests_generated         0.03    Causal tests written / 30 (capped)
   minimizer_coverage      0.02    Minimization runs / distinct mismatch classes
 
-Confidence bands:
-  ≥ 0.90  → VERIFIED    (production-ready)
-  ≥ 0.70  → HIGH        (ready for tape-out sign-off review)
-  ≥ 0.50  → MEDIUM      (regressions identified, further testing needed)
-  ≥ 0.30  → LOW         (significant gaps, active bug hunting needed)
+The weights are set by hand and have not been calibrated against outcomes.
+
+Evidence bands (from the score alone):
+  ≥ 0.90  → VERIFIED    (strong evidence, every active source near clean)
+  ≥ 0.70  → HIGH        (good evidence, minor gaps)
+  ≥ 0.50  → MEDIUM      (partial evidence, more testing advised)
+  ≥ 0.30  → LOW         (significant gaps)
   < 0.30  → CRITICAL    (major functional issues present)
+
+The reported band is then capped (see `apply_verdict`):
+  verdict failed                         → CRITICAL
+  verdict incomplete                     → INCOMPLETE
+  no active source                       → INSUFFICIENT_EVIDENCE
+  fewer than MIN_ACTIVE_SOURCES active,
+  and the evidence band is MEDIUM or up  → INSUFFICIENT_EVIDENCE
+The uncapped band stays in the report as `evidence_band`.
 
 Usage
 -----
@@ -64,6 +77,30 @@ else:
     from manifest_merge import commit_manifest, snapshot_manifest
 
 SCHEMA_VERSION = "2.1.0"
+
+#: Fewer active sources than this cannot support MEDIUM or better: one clean
+#: number is not a body of evidence.
+MIN_ACTIVE_SOURCES = 3
+
+BAND_INCOMPLETE   = "INCOMPLETE"
+BAND_INSUFFICIENT = "INSUFFICIENT_EVIDENCE"
+
+#: Evidence bands that say something good about the RTL.  These are the ones a
+#: thin evidence base must not be allowed to claim; LOW and CRITICAL are bad
+#: news and stand on any evidence.
+_FAVOURABLE_BANDS = frozenset({"VERIFIED", "HIGH", "MEDIUM"})
+
+#: Manifest statuses that settle the run's verdict.  The orchestrator writes
+#: completed/failed/incomplete; the schema's lifecycle also has passed, timeout
+#: and infra_error.  A running_* status settles nothing.
+_STATUS_VERDICT = {
+    "completed":   "completed",
+    "passed":      "completed",
+    "failed":      "failed",
+    "incomplete":  "incomplete",
+    "timeout":     "incomplete",
+    "infra_error": "incomplete",
+}
 
 
 # ─────────────────────────────────────────────────────────
@@ -190,6 +227,63 @@ def _minimizer_score(knowledge: Dict) -> Tuple[float, str]:
     return round(score, 4), f"minimized={min_count}/{bugs}"
 
 
+def _evidence_band(score: float) -> str:
+    if score >= 0.90:
+        return "VERIFIED"
+    if score >= 0.70:
+        return "HIGH"
+    if score >= 0.50:
+        return "MEDIUM"
+    if score >= 0.30:
+        return "LOW"
+    return "CRITICAL"
+
+
+def verdict_of(manifest: Optional[Dict]) -> Optional[str]:
+    """The run verdict a manifest records, or None if it records none yet."""
+    status = str((manifest or {}).get("status", "") or "").lower()
+    return _STATUS_VERDICT.get(status)
+
+
+def apply_verdict(report: Dict[str, Any], verdict: Optional[str]) -> Dict[str, Any]:
+    """Cap a confidence report's band so it never claims more than the run did.
+
+    Pure and idempotent: it always starts from `evidence_band` (the band the
+    score alone earns), so calling it again with the final verdict re-caps
+    rather than stacking.  A report without `evidence_band` -- one written
+    before this field existed -- is capped from its `band`.
+    """
+    out = dict(report)
+    evidence_band = out.get("evidence_band") or out.get("band") or "CRITICAL"
+    active = out.get("active_sources")
+
+    band, reason = evidence_band, None
+    if verdict == "failed":
+        band, reason = "CRITICAL", "the run failed: a check found a violation"
+    elif verdict == "incomplete":
+        band, reason = BAND_INCOMPLETE, "the run is incomplete: a check could not verify"
+    elif isinstance(active, int) and active == 0:
+        band, reason = BAND_INSUFFICIENT, "no evidence source produced a report"
+    elif (isinstance(active, int) and active < MIN_ACTIVE_SOURCES
+          and evidence_band in _FAVOURABLE_BANDS):
+        band, reason = BAND_INSUFFICIENT, (
+            f"only {active} evidence source(s) active; "
+            f"{MIN_ACTIVE_SOURCES} needed for {evidence_band}")
+
+    out["evidence_band"] = evidence_band
+    out["band"]          = band
+    out["verdict"]       = verdict
+    out["cap_reason"]    = reason
+    score = out.get("score")
+    score_txt = f"{score:.3f}" if isinstance(score, (int, float)) else "n/a"
+    out["explanation"] = (
+        f"Confidence {band} (evidence {evidence_band}, score {score_txt}, "
+        f"{active if isinstance(active, int) else '?'} active source(s))"
+        + (f": {reason}" if reason else "")
+    )
+    return out
+
+
 # ─────────────────────────────────────────────────────────
 # Main scorer
 # ─────────────────────────────────────────────────────────
@@ -203,11 +297,15 @@ class ConfidenceScorer:
     ----------
     run_dir  : path to the AVA run directory (contains all JSON reports)
     manifest : optional pre-loaded manifest dict; loaded from run_dir if None
+    verdict  : the run's verdict (completed / failed / incomplete).  Defaults
+               to what the manifest's status records; None caps nothing.
     """
 
-    def __init__(self, run_dir: Path, manifest: Optional[Dict] = None) -> None:
+    def __init__(self, run_dir: Path, manifest: Optional[Dict] = None,
+                 verdict: Optional[str] = None) -> None:
         self.run_dir  = Path(run_dir)
         self.manifest = manifest or _load_json(self.run_dir / "run_manifest.json") or {}
+        self.verdict  = verdict if verdict is not None else verdict_of(self.manifest)
 
     def compute(self) -> Dict[str, Any]:
         started = datetime.now(timezone.utc)
@@ -231,9 +329,11 @@ class ConfidenceScorer:
              _coverage_score, 0.3)
 
         # Mismatch rate from manifest metrics
+        # Only a source when commits were compared: with none, there is no rate.
         mismatch_score, mismatch_detail = _mismatch_rate_score(self.manifest)
-        sources.append(EvidenceSource("mismatch_rate", 0.25, mismatch_score, True,
-                                      mismatch_detail))
+        compared = (self.manifest.get("metrics") or {}).get("total_commits", 0) or 0
+        sources.append(EvidenceSource("mismatch_rate", 0.25, mismatch_score,
+                                      compared > 0, mismatch_detail))
 
         # Intent violations (Agent H T11)
         _add("intent_checks", 0.15, "intent_report.json", _intent_score, 0.5)
@@ -267,16 +367,8 @@ class ConfidenceScorer:
 
         score = round(min(max(weighted_avg, 0.0), 1.0), 4)
 
-        if score >= 0.90:
-            band = "VERIFIED"
-        elif score >= 0.70:
-            band = "HIGH"
-        elif score >= 0.50:
-            band = "MEDIUM"
-        elif score >= 0.30:
-            band = "LOW"
-        else:
-            band = "CRITICAL"
+        evidence_band = _evidence_band(score)
+        active_count  = sum(1 for s in sources if s.active)
 
         finished = datetime.now(timezone.utc)
 
@@ -285,7 +377,9 @@ class ConfidenceScorer:
             "agent":          "confidence_scorer",
             "run_id":         self.manifest.get("run_id", "unknown"),
             "score":          score,
-            "band":           band,
+            "band":           evidence_band,
+            "evidence_band":  evidence_band,
+            "active_sources": active_count,
             "weighted_avg":   round(weighted_avg, 4),
             "sources": [
                 {
@@ -297,17 +391,13 @@ class ConfidenceScorer:
                 }
                 for s in sources
             ],
-            "explanation": (
-                f"Confidence {band} ({score:.3f}): "
-                f"{sum(1 for s in sources if s.active and s.score >= 0.7)}/{len(sources)} "
-                f"evidence sources scoring ≥ 0.70"
-            ),
             "started_at":  started.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "finished_at": finished.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "duration_s":  round((finished - started).total_seconds(), 3),
         }
 
-        logger.info("ConfidenceScorer: score=%.3f band=%s", score, band)
+        report = apply_verdict(report, self.verdict)
+        logger.info("ConfidenceScorer: score=%.3f band=%s", score, report["band"])
         return report
 
 

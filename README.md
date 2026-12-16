@@ -348,16 +348,25 @@ orchestrator carries its own `CommitLogComparator`, a copy of AGENT_D's.
 
 ### Verification confidence score
 
+The confidence score summarises how much evidence a run produced and how good
+it was. It is not a sign-off: the run's verdict (exit 0 / 1 / 3) is the gate,
+and the band never claims more than the verdict.
+
 | Band | Score | Meaning |
 |---|---|---|
-| **VERIFIED** | ≥ 0.90 | Ready for sign-off |
-| **HIGH** | ≥ 0.70 | Strong evidence, minor gaps |
-| **MEDIUM** | ≥ 0.50 | Partial coverage, more testing advised |
+| **VERIFIED** | ≥ 0.90 | Strong evidence, every active source near clean |
+| **HIGH** | ≥ 0.70 | Good evidence, minor gaps |
+| **MEDIUM** | ≥ 0.50 | Partial evidence, more testing advised |
 | **LOW** | ≥ 0.30 | Significant gaps |
-| **CRITICAL** | < 0.30 | Do not tape out |
+| **CRITICAL** | < 0.30, or the run failed | Major functional issues present |
+| **INCOMPLETE** | any | A check could not verify (exit 3) |
+| **INSUFFICIENT_EVIDENCE** | any | No source ran, or fewer than 3 ran for MEDIUM or better |
 
-A score is an aggregate of evidence from agents that actually ran. Agents that
-could not run contribute nothing rather than contributing a default.
+The score is a weighted mean over the evidence sources that actually ran.
+Sources that could not run contribute nothing rather than contributing a
+default; the mismatch rate counts only when commits were compared. The weights
+are hand-set and not yet calibrated. `confidence_report.json` keeps the band
+the score alone earned as `evidence_band`, next to the capped `band`.
 
 ### Command reference
 
