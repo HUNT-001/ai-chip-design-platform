@@ -48,6 +48,10 @@ The reported band is then capped (see `apply_verdict`):
   no active source                       → INSUFFICIENT_EVIDENCE
   fewer than MIN_ACTIVE_SOURCES active,
   and the evidence band is MEDIUM or up  → INSUFFICIENT_EVIDENCE
+  active sources carry less than
+  MIN_ACTIVE_WEIGHT_SHARE of the weight,
+  and the evidence band is MEDIUM or up  → INSUFFICIENT_EVIDENCE
+A skipped report is not a source: it observed nothing (#161).
 The uncapped band stays in the report as `evidence_band`.
 
 Usage
@@ -81,6 +85,12 @@ SCHEMA_VERSION = "2.1.0"
 #: Fewer active sources than this cannot support MEDIUM or better: one clean
 #: number is not a body of evidence.
 MIN_ACTIVE_SOURCES = 3
+
+#: The share of the total source weight that active sources must carry for
+#: MEDIUM or better.  Without it, dropping skipped reports (#161) would raise
+#: a score: three clean numbers over 41% of the weight read as VERIFIED, with
+#: no formal, equivalence or CDC evidence at all.
+MIN_ACTIVE_WEIGHT_SHARE = 0.5
 
 BAND_INCOMPLETE   = "INCOMPLETE"
 BAND_INSUFFICIENT = "INSUFFICIENT_EVIDENCE"
@@ -245,6 +255,19 @@ def verdict_of(manifest: Optional[Dict]) -> Optional[str]:
     return _STATUS_VERDICT.get(status)
 
 
+def _active_weight_share(report: Dict[str, Any]) -> Optional[float]:
+    """Active weight over total weight, or None if the report has no sources."""
+    sources = report.get("sources")
+    if not isinstance(sources, list) or not sources:
+        return None
+    try:
+        total  = sum(float(s.get("weight", 0)) for s in sources)
+        active = sum(float(s.get("weight", 0)) for s in sources if s.get("active"))
+    except (TypeError, ValueError, AttributeError):
+        return None
+    return active / total if total > 0 else None
+
+
 def apply_verdict(report: Dict[str, Any], verdict: Optional[str]) -> Dict[str, Any]:
     """Cap a confidence report's band so it never claims more than the run did.
 
@@ -269,6 +292,12 @@ def apply_verdict(report: Dict[str, Any], verdict: Optional[str]) -> Dict[str, A
         band, reason = BAND_INSUFFICIENT, (
             f"only {active} evidence source(s) active; "
             f"{MIN_ACTIVE_SOURCES} needed for {evidence_band}")
+    elif (_active_weight_share(out) is not None
+          and _active_weight_share(out) < MIN_ACTIVE_WEIGHT_SHARE
+          and evidence_band in _FAVOURABLE_BANDS):
+        band, reason = BAND_INSUFFICIENT, (
+            f"active sources carry {_active_weight_share(out):.0%} of the weight; "
+            f"{MIN_ACTIVE_WEIGHT_SHARE:.0%} needed for {evidence_band}")
 
     out["evidence_band"] = evidence_band
     out["band"]          = band
@@ -320,6 +349,13 @@ class ConfidenceScorer:
             if data is None:
                 sources.append(EvidenceSource(name, weight, fallback_score, False,
                                               "file not found"))
+            elif str(data.get("status", "")).lower() == "skipped":
+                # A skipped report observed nothing.  It is missing evidence,
+                # not a clean result: a skipped cdc_report.json used to score
+                # 1.0, "no HIGH CDC violations" (#161).
+                reason = data.get("reason") or "no reason given"
+                sources.append(EvidenceSource(name, weight, fallback_score, False,
+                                              f"skipped: {reason}"))
             else:
                 score, detail = fn(data)
                 sources.append(EvidenceSource(name, weight, score, True, detail))

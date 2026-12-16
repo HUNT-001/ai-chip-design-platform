@@ -68,12 +68,40 @@ def test_failed_run_is_critical_whatever_the_evidence(tmp_path):
     assert r["band"] == "CRITICAL"
 
 
+def _equiv_report(run_dir):
+    """Formal and equivalence evidence, so active sources carry over half the weight."""
+    (run_dir / "equiv_report.json").write_text(
+        json.dumps({"combinational_result": "PASS", "sequential_result": "PASS",
+                    "bmc_depth_achieved": 20}), encoding="utf-8")
+
+
 def test_completed_run_with_enough_clean_evidence_keeps_its_band(tmp_path):
+    _clean_reports(tmp_path)
+    _equiv_report(tmp_path)
+    r = _score(tmp_path, {"status": "completed", "metrics": dict(CLEAN)})
+    assert r["active_sources"] == 5
+    assert r["band"] == r["evidence_band"] == "VERIFIED"
+    assert r["cap_reason"] is None
+
+
+def test_three_clean_sources_on_too_little_weight_are_insufficient(tmp_path):
+    # mismatch 0.25 + intent 0.15 + cdc 0.05 = 0.45 of 1.10 (#161).
     _clean_reports(tmp_path)
     r = _score(tmp_path, {"status": "completed", "metrics": dict(CLEAN)})
     assert r["active_sources"] == 3
-    assert r["band"] == r["evidence_band"] == "VERIFIED"
-    assert r["cap_reason"] is None
+    assert r["evidence_band"] == "VERIFIED"
+    assert r["band"] == cs.BAND_INSUFFICIENT
+    assert "of the weight" in r["cap_reason"]
+
+
+def test_a_skipped_report_is_not_a_source(tmp_path):
+    (tmp_path / "cdc_report.json").write_text(
+        json.dumps({"status": "skipped", "reason": "no cdc_trace", "pass": True}),
+        encoding="utf-8")
+    r = _score(tmp_path, {"metrics": dict(CLEAN)})
+    cdc = next(s for s in r["sources"] if s["name"] == "cdc_clean")
+    assert cdc["active"] is False
+    assert cdc["detail"] == "skipped: no cdc_trace"
 
 
 def test_explicit_verdict_overrides_the_manifest(tmp_path):
