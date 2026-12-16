@@ -100,7 +100,7 @@ def test_changed_package_input_is_refused(env):
     store.put(rec)
     _, d = _package(tmp, rec, work)
     gen = d / "inputs" / "gen.py"
-    gen.write_text(gen.read_text() + "open('out.txt','a').write('x')\n", encoding="utf-8")
+    gen.write_text(gen.read_text(encoding="utf-8") + "open('out.txt','a').write('x')\n", encoding="utf-8")
     res = repro.reproduce(d, tmp / "att", repo=repo, store=store, confirm=True)
     assert not res["ran"] and "gen.py" in res["refused"]
 
@@ -161,13 +161,13 @@ def test_reproduce_refusals(env):
     _, d = _package(tmp, rec, work)
     assert "not confirmed" in repro.reproduce(d, tmp / "a1", repo=repo)["refused"]
     (tmp / "a2").mkdir()
-    (tmp / "a2" / "junk").write_text("x")
+    (tmp / "a2" / "junk").write_text("x", encoding="utf-8")
     assert "not empty" in repro.reproduce(d, tmp / "a2", repo=repo, confirm=True)["refused"]
     (repo / "core.sv").write_text("dirty\n", encoding="utf-8")
     assert "not clean" in repro.reproduce(d, tmp / "a3", repo=repo, confirm=True)["refused"]
     git(repo, "commit", "-qam", "next")
     assert "the run used" in repro.reproduce(d, tmp / "a4", repo=repo, confirm=True)["refused"]
-    rec_json = json.loads((d / "record.json").read_text())
+    rec_json = json.loads((d / "record.json").read_text(encoding="utf-8"))
     rec_json["seed"] = 99
     (d / "record.json").write_bytes(m.dumps(rec_json))
     assert "altered" in repro.reproduce(d, tmp / "a5", confirm=True)["refused"]

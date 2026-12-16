@@ -174,7 +174,7 @@ def test_intake_quarantines_what_it_cannot_trust(tmp_path):
     bad = tmp_path / "bad.json"
     bad.write_text("{not json", encoding="utf-8")
     assert intake.ingest(bad).reason == "not JSON"
-    reasons = sorted(p.read_text() for p in (tmp_path / "voe-store/quarantine").glob("*.reason.txt"))
+    reasons = sorted(p.read_text(encoding="utf-8") for p in (tmp_path / "voe-store/quarantine").glob("*.reason.txt"))
     assert len(reasons) == 3
     assert intake.lookup(rec["execution_id"]) is None
     assert intake.report("missing-record-01") is None
@@ -183,10 +183,10 @@ def test_intake_quarantines_what_it_cannot_trust(tmp_path):
 def test_ava_hook_writes_a_record_and_never_raises(tmp_path, monkeypatch):
     ava_patched = pytest.importorskip("ava_patched")
     run = ava_run_dir(tmp_path)
-    results = json.loads(next(run.glob("ava_results_*.json")).read_text())
+    results = json.loads(next(run.glob("ava_results_*.json")).read_text(encoding="utf-8"))
     fake = SimpleNamespace(rtl_sources=[])
     ava_patched.AVA._write_execution_record(fake, results, run)
-    rec = json.loads((run / "execution_record.json").read_text())
+    rec = json.loads((run / "execution_record.json").read_text(encoding="utf-8"))
     assert rec["record_digest"] == m.record_digest(rec) and rec["producer"] == "ava"
     assert {"verilator", "spike"} <= {x["name"] for x in rec["tools"]}
     (run / "execution_record.json").unlink()

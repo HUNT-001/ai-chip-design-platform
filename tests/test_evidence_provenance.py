@@ -250,7 +250,7 @@ def test_bundle_with_altered_record_or_artifact_is_refused(tmp_path):
 def test_deeply_nested_json_is_refused_not_crashing(tmp_path):
     store = EvidenceStore(tmp_path / "s")
     store.records_dir.mkdir(parents=True)
-    (store.records_dir / "deep-record-1.json").write_text("[" * 100000 + "]" * 100000)
+    (store.records_dir / "deep-record-1.json").write_text("[" * 100000 + "]" * 100000, encoding="utf-8")
     assert store.get("deep-record-1") is None
     _bundle(tmp_path / "b.zip", {"bundle.json": "[" * 100000 + "]" * 100000})
     with pytest.raises(StoreError):
