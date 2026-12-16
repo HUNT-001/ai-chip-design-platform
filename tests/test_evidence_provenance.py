@@ -252,3 +252,24 @@ def test_deeply_nested_json_is_refused_not_crashing(tmp_path):
     _bundle(tmp_path / "b.zip", {"bundle.json": "[" * 100000 + "]" * 100000})
     with pytest.raises(StoreError):
         store.import_bundle(tmp_path / "b.zip")
+
+
+def test_bundle_with_a_link_member_is_refused(tmp_path):
+    zi = zipfile.ZipInfo("records/linked-record-1.json")
+    zi.external_attr = (0o120777 << 16)                     # a symlink entry
+    with zipfile.ZipFile(tmp_path / "b.zip", "w") as z:
+        z.writestr("bundle.json", json.dumps({"bundle_schema": "ava-evidence-bundle/1.0",
+                                              "records": {}}))
+        z.writestr(zi, "/etc/passwd")
+    with pytest.raises(StoreError):
+        EvidenceStore(tmp_path / "s").import_bundle(tmp_path / "b.zip")
+
+
+def test_bundle_size_limits_are_enforced(tmp_path, monkeypatch):
+    import ava_evidence.store as st
+    monkeypatch.setattr(st, "MAX_MEMBER_BYTES", 10)
+    _bundle(tmp_path / "b.zip", {"bundle.json": json.dumps({"bundle_schema": "ava-evidence-bundle/1.0",
+                                                           "records": {}}),
+                                 "artifacts/" + "a" * 64: b"x" * 11})
+    with pytest.raises(StoreError):
+        EvidenceStore(tmp_path / "s").import_bundle(tmp_path / "b.zip")
