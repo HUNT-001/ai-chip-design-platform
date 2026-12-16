@@ -1,0 +1,13 @@
+diff --git a/rtl/ibex_load_store_unit.sv b/rtl/ibex_load_store_unit.sv
+index 6ceff2a..4867165 100644
+--- a/rtl/ibex_load_store_unit.sv
++++ b/rtl/ibex_load_store_unit.sv
+@@ -352,7 +352,7 @@ module ibex_load_store_unit import ibex_pkg::*; import ibex_cheriot_pkg::*; #(
+         if (!data_sign_ext_q) begin
+           rdata_b_ext = {24'h00_0000, data_rdata_i[31:24]};
+         end else begin
+-          rdata_b_ext = {{24{data_rdata_i[31]}}, data_rdata_i[31:24]};
++          rdata_b_ext = {24'h00_0000, data_rdata_i[31:24]};
+         end
+       end
+ 

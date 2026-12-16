@@ -1,0 +1,13 @@
+diff --git a/rtl/ibex_alu.sv b/rtl/ibex_alu.sv
+index 635506c..1643d17 100644
+--- a/rtl/ibex_alu.sv
++++ b/rtl/ibex_alu.sv
+@@ -114,7 +114,7 @@ module ibex_alu #(
+     unique case (operator_i)
+       ALU_GE,
+       ALU_LT,
+-      ALU_SLT,
++      ALU_SLT,  ALU_SLTU,
+       // RV32B only
+       ALU_MIN,
+       ALU_MAX: cmp_signed = 1'b1;
