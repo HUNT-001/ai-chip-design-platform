@@ -62,7 +62,7 @@ def main(argv=None) -> int:
     r.add_argument("--config", default="{}", help="test config as a JSON object")
     r.add_argument("--workdir", required=True)
     r.add_argument("--repo")
-    for flag in ("input", "output", "source", "repo-source"):
+    for flag in ("input", "output", "source", "repo-source", "repo-input"):
         r.add_argument(f"--{flag}", action="append", default=[])
     r.add_argument("--tool", action="append", default=[],
                    help="tool name to version-query with --version, e.g. verilator")
@@ -131,7 +131,7 @@ def _dispatch(a) -> int:
                            campaign_id=a.campaign, seed=a.seed, test_config=json.loads(a.config))
         rec = m.run_and_record(rec, cmd, Path(a.workdir), inputs=a.input, outputs=a.output,
                                sources=a.source, repo=Path(a.repo) if a.repo else None,
-                               repo_sources=a.repo_source,
+                               repo_sources=a.repo_source, repo_inputs=a.repo_input,
                                tools=[m.tool_version(n) for n in a.tool],
                                timeout=a.timeout, exit_semantics=a.exit_semantics)
         Path(a.out).write_bytes(m.dumps(rec))

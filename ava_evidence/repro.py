@@ -256,6 +256,7 @@ def reproduce(package_dir: Path, workdir: Path, repo: Optional[Path] = None,
         src = m.resolve_inside(package_dir / "inputs", rel)
         if not src.is_file() or m.sha256_file(src) != want.get(rel):
             return {**result, "refused": f"package input {rel} is missing or changed"}
+    workdir.mkdir(parents=True, exist_ok=True)
     for rel in pkg.get("inputs") or []:
         src = m.resolve_inside(package_dir / "inputs", rel)
         dst = m.resolve_inside(workdir, rel)
@@ -263,9 +264,11 @@ def reproduce(package_dir: Path, workdir: Path, repo: Optional[Path] = None,
         shutil.copyfile(src, dst)
     roles = {a.get("path"): a.get("role") for a in original.get("artifacts") or []
              if a.get("base", "run") == "run"}
-    repo_sources = [a.get("path") for a in original.get("artifacts") or []
-                    if a.get("base") == "repo"]
-    if repo_sources and repo is None:
+    repo_roles = {a.get("path"): a.get("role") for a in original.get("artifacts") or []
+                  if a.get("base") == "repo"}
+    repo_sources = [p for p, r in repo_roles.items() if r != "input"]
+    repo_inputs = [p for p, r in repo_roles.items() if r == "input"]
+    if repo_roles and repo is None:
         return {**result, "refused": "the run cites repository files; give --repo"}
     test = original.get("test") or {}
     attempt = m.new_record(activity=original["activity"], test_id=test.get("id"),
@@ -279,7 +282,8 @@ def reproduce(package_dir: Path, workdir: Path, repo: Optional[Path] = None,
         inputs=[p for p, r in roles.items() if r == "input"],
         sources=[p for p, r in roles.items() if r == "source"],
         outputs=[p for p, r in roles.items() if r == "output"],
-        repo=repo, repo_sources=repo_sources, tools=tools, timeout=timeout,
+        repo=repo, repo_sources=repo_sources, repo_inputs=repo_inputs,
+        tools=tools, timeout=timeout,
         exit_semantics=pkg.get("exit_semantics", "posix"))
     attempt["reproduction"] = {"of": original["execution_id"],
                                "of_digest": original["record_digest"]}

@@ -334,7 +334,7 @@ def expand_command(command: Sequence[str]) -> List[str]:
 def run_and_record(record: Dict[str, Any], command: Sequence[str], workdir: Path,
                    *, inputs: Iterable[str] = (), outputs: Iterable[str] = (),
                    sources: Iterable[str] = (), repo: Optional[Path] = None,
-                   repo_sources: Iterable[str] = (),
+                   repo_sources: Iterable[str] = (), repo_inputs: Iterable[str] = (),
                    tools: Iterable[Dict[str, Any]] = (), timeout: Optional[float] = None,
                    exit_semantics: str = "posix") -> Dict[str, Any]:
     """Execute ``command`` in ``workdir`` and seal what was observed.
@@ -352,6 +352,10 @@ def run_and_record(record: Dict[str, Any], command: Sequence[str], workdir: Path
     if repo is not None:
         rec["artifacts"] += [artifact(Path(repo), p, "source", base_name="repo")
                              for p in repo_sources]
+        rec["artifacts"] += [artifact(Path(repo), p, "input", base_name="repo")
+                             for p in repo_inputs]
+    elif list(repo_inputs) or list(repo_sources):
+        raise RecordError("repo_inputs / repo_sources need repo")
     started = utc_now()
     t0 = time.monotonic()
     exit_status: Optional[int]

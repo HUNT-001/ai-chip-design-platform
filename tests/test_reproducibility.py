@@ -62,7 +62,7 @@ def test_status_ready_then_succeeded(env):
     store.put(rec)
     _, d = _package(tmp, rec, work)
     res = repro.reproduce(d, tmp / "att", repo=repo, store=store, confirm=True)
-    assert res["comparison"] == "match", res
+    assert res["comparison"] == "match", res["reasons"]
     assert repro.reproduction_status(rec, store) == "SUCCEEDED"
     att = store.get(res["attempt"])
     assert att["seed"] == rec["seed"]                                     # seed preserved
@@ -216,3 +216,32 @@ def test_cli_under_an_ascii_console(tmp_path):
             assert b"UnicodeEncodeError" not in p.stdout + p.stderr
             codes.append(p.returncode)
     assert codes[:2] == codes[2:] == [2, 1]
+
+
+def test_repo_inputs_keep_their_role_through_a_reproduction(env):
+    """Inputs that live in the repository (like the Ibex replay fixtures)."""
+    tmp, repo, store = env
+    (repo / "fx.txt").write_text("fixture\n", encoding="utf-8")
+    (repo / "tool.py").write_text(
+        "import sys, pathlib\n"
+        "data = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8')\n"
+        "pathlib.Path('out.txt').write_text(data.upper(), encoding='utf-8', newline='\\n')\n",
+        encoding="utf-8")
+    git(repo, "add", "fx.txt", "tool.py")
+    git(repo, "commit", "-q", "-m", "fixture")
+    work = tmp / "w1"
+    work.mkdir()
+    rec = m.new_record(activity="replay", test_id="t-fixture", test_config={})
+    rec = m.run_and_record(rec, ["{python}", str(repo / "tool.py"), str(repo / "fx.txt")], work,
+                           outputs=["out.txt"], repo=repo, repo_sources=["tool.py"],
+                           repo_inputs=["fx.txt"])
+    roles = {(a.get("base", "run"), a["path"]): a["role"] for a in rec["artifacts"]}
+    assert roles[("repo", "fx.txt")] == "input" and roles[("repo", "tool.py")] == "source"
+    assert t.assess(rec, base_dir={"run": work, "repo": repo}).overall == t.SUPPORTED
+    pkg, d = _package(tmp, rec, work)
+    assert pkg["status"] == "READY"
+    res = repro.reproduce(d, tmp / "w2", repo=repo, store=store, confirm=True)
+    assert res["comparison"] == "match", res["reasons"]
+    with pytest.raises(m.RecordError):
+        m.run_and_record(m.new_record(activity="replay", test_id="x", test_config={}),
+                         ["{python}", "-c", "pass"], tmp, repo_inputs=["fx.txt"])
