@@ -117,6 +117,10 @@ UNREACHED = {
 #: Never executed (static scan only).  Research track: see #149.
 EXCLUDED = {
     'ava_evidence/__main__.py': 'package CLI (python -m ava_evidence), not an AGENT_*/root script; it prints only ASCII-escaped json.dumps and ASCII-escaped errors; an ASCII console is driven in tests/test_reproducibility.py::test_cli_under_an_ascii_console',
+    'ava_graph/__main__.py': 'package CLI (python -m ava_graph), not an AGENT_*/root script; stdout gets only ASCII-escaped json.dumps, the ASCII schema table and a hex token hash; messages go to stderr; driven by tests/test_graph_cli.py, which checks the output is ASCII',
+    'ava_graph/bench/report.py': 'benchmark tooling, not a product CLI: writes the Markdown tables for docs/graph/GRAPH_VS_SQL_BENCHMARK.md; render() is driven by tests/test_graph_bench.py, which checks the output is ASCII',
+    'ava_graph/bench/run.py': 'benchmark tooling, not a product CLI: runs the graph vs SQL benchmark for minutes on any real invocation; prints ASCII dataset names and timings; a tiny run is driven by tests/test_graph_bench.py',
+    'ava_graph/sample/ibex_campaign.py': 'sample-data tooling, not a product CLI: runs the AGENT_D campaign across git worktrees for minutes; prints one ASCII summary line per revision; not driven',
     'phase3/engineer.py': 'research track, VOE on hold (#149); never executed',
     'phase3/evidence_channels.py': 'research track, VOE on hold (#149); never executed',
     'scripts/acceptance_e2e.py': 'repo tooling: runs four full pipeline runs on any invocation; not driven',

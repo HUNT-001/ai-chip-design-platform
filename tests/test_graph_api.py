@@ -124,11 +124,11 @@ def test_the_audit_log_records_who_did_what_but_no_secrets(syn, tmp_path):
     _call(syn, "stats")
     _call(syn, "save")
     _call(syn, "stats", "wrong-token")
-    lines = [json.loads(x) for x in (tmp_path / "audit.jsonl").read_text().splitlines()]
+    lines = [json.loads(x) for x in (tmp_path / "audit.jsonl").read_text(encoding="utf-8").splitlines()]
     assert [(x["op"], x["outcome"]) for x in lines] == \
         [("stats", "ok"), ("save", "forbidden"), ("-", "unauthorized")]
     assert lines[0]["token"] == api.hash_token("reader-token")[:12]
-    text = (tmp_path / "audit.jsonl").read_text()
+    text = (tmp_path / "audit.jsonl").read_text(encoding="utf-8")
     assert "reader-token" not in text and "wrong-token" not in text
 
 
@@ -174,7 +174,7 @@ def test_ingest_is_confined_to_the_ingest_root_and_reports_conflicts(tmp_path):
     assert _code(ing(record=m.seal({**rec, "seed": 3}), run_dir="run1")) == "conflict"
     bad = dict(rec, test={"id": "changed"})
     assert _code(ing(record=bad, run_dir="run1")) == "bad_request"   # quarantined
-    log = (tmp_path / "audit.jsonl").read_text()
+    log = (tmp_path / "audit.jsonl").read_text(encoding="utf-8")
     assert rec["record_digest"] in log and '"artifacts"' not in log   # digest, never the body
     reloaded = GraphStore.load(tmp_path / "g.json")
     assert reloaded.find("Execution", id=rec["execution_id"])

@@ -15,7 +15,7 @@ from ava_graph import schema as S  # noqa: E402
 from ava_graph.ingest import git as gitin, records, rtl  # noqa: E402
 
 pytestmark = pytest.mark.skipif(not HAVE_GIT, reason="git not installed")
-GOLDEN = json.loads((HERE / "fixtures" / "forge_contract" / "golden.json").read_text())
+GOLDEN = json.loads((HERE / "fixtures" / "forge_contract" / "golden.json").read_text(encoding="utf-8"))
 
 
 @pytest.fixture
@@ -77,7 +77,7 @@ def test_a_source_copy_that_differs_from_git_is_not_linked(tmp_path):
     repo = H.make_repo(tmp_path)
     rec, work = H.run(tmp_path, repo, name="w")
     # change the copy, then reseal, so the record is intact but the copy is not git's file
-    (work / "_src" / "rtl" / "alu.sv").write_text("module alu; endmodule // edited\n")
+    (work / "_src" / "rtl" / "alu.sv").write_text("module alu; endmodule // edited\n", encoding="utf-8")
     rec["artifacts"] = [m.artifact(work, a["path"], a["role"]) if a["path"] == "_src/rtl/alu.sv"
                         else a for a in rec["artifacts"]]
     rec = m.seal(rec)
@@ -111,7 +111,7 @@ def test_a_tampered_record_is_quarantined_and_adds_nothing(tmp_path):
 def test_an_artifact_changed_after_sealing_is_quarantined(tmp_path):
     repo = H.make_repo(tmp_path)
     rec, work = H.run(tmp_path, repo, name="w")
-    (work / "bug_report.json").write_text('{"status": "passed", "mismatches": []}')
+    (work / "bug_report.json").write_text('{"status": "passed", "mismatches": []}', encoding="utf-8")
     g = H.build(repo, [])
     res = records.ingest_record(g, rec, work)
     assert res.status == "quarantined"
@@ -171,7 +171,7 @@ def test_an_instance_with_several_candidates_is_only_inferred(tmp_path):
              "c/leaf.sv": "module leaf; endmodule\n"}
     for p, t in files.items():
         (tmp_path / p).parent.mkdir(parents=True, exist_ok=True)
-        (tmp_path / p).write_text(t)
+        (tmp_path / p).write_text(t, encoding="utf-8")
     from ava_graph.store import GraphStore
     g = GraphStore()
     rtl.ingest_rtl(g, "r", rtl.scan_tree(tmp_path))

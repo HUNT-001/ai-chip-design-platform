@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from ava_graph.store import GraphStore
 from ava_graph import queries as Q, rootcause as R
 g = GraphStore.load(Path(sys.argv[1])); out = Path(sys.argv[2])
-def dump(name, obj): (out / name).write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n")
+def dump(name, obj): (out / name).write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 def fail_at(test, sha):
     tid = g.find("Test", id=test)
     for x in sorted(g.inn(tid, "EXECUTION_RUNS_TEST")):

@@ -90,6 +90,10 @@ def test_a_tiny_benchmark_run_writes_raw_results(tmp_path):
     assert run.main(["--out", str(out), "--label", "test", "--sizes", "60", "--reps", "2"]) == 0
     files = list(out.glob("bench_test_*.json"))
     assert len(files) == 1
-    d = json.loads(files[0].read_text())
+    d = json.loads(files[0].read_text(encoding="utf-8"))
     assert d["datasets"][0]["answers_identical"] is True
     assert d["datasets"][0]["dataset"].startswith("synthetic")
+    from ava_graph.bench import report
+    md = report.render(d, files[0].name)
+    assert "| b1_lookup |" in md and "Answers identical" in md
+    assert md.isascii()  # tests/test_cli_encoding_invariant.py EXCLUDED relies on this

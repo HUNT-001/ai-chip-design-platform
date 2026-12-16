@@ -171,7 +171,7 @@ def test_an_ambiguous_module_name_lists_the_choices(tmp_path):
     from ava_graph.store import GraphStore
     for d in ("a", "b"):
         (tmp_path / d).mkdir()
-        (tmp_path / d / "alu.sv").write_text("module alu; endmodule\n")
+        (tmp_path / d / "alu.sv").write_text("module alu; endmodule\n", encoding="utf-8")
     g = GraphStore()
     rtl.ingest_rtl(g, "r", rtl.scan_tree(tmp_path))
     with pytest.raises(Q.QueryError, match="a/alu.sv"):

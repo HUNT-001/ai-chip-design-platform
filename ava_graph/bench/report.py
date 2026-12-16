@@ -106,7 +106,7 @@ def main(argv=None) -> int:
         print(__doc__, file=sys.stderr)
         return 2
     p = Path(argv[0])
-    sys.stdout.write(render(json.loads(p.read_text()), p.name))
+    sys.stdout.write(render(json.loads(p.read_text(encoding="utf-8")), p.name))
     return 0
 
 
