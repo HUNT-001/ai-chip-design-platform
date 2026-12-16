@@ -268,7 +268,7 @@ def reproduce(package_dir: Path, workdir: Path, repo: Optional[Path] = None,
                   if a.get("base") == "repo"}
     repo_sources = [p for p, r in repo_roles.items() if r != "input"]
     repo_inputs = [p for p, r in repo_roles.items() if r == "input"]
-    if repo_roles and repo is None:
+    if (repo_roles or any(str(c).startswith(m.REPO_PREFIX) for c in cmd)) and repo is None:
         return {**result, "refused": "the run cites repository files; give --repo"}
     test = original.get("test") or {}
     attempt = m.new_record(activity=original["activity"], test_id=test.get("id"),

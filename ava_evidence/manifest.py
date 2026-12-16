@@ -323,12 +323,31 @@ def outcome_for(exit_status: Optional[int], semantics: str) -> Optional[str]:
 
 
 PYTHON_PLACEHOLDER = "{python}"
+REPO_PREFIX = "{repo}/"
 
 
-def expand_command(command: Sequence[str]) -> List[str]:
-    """``{python}`` -> this interpreter, so a recorded command runs on Windows
-    (``python``) and Linux (``python3``) alike.  Recorded unexpanded."""
-    return [sys.executable if c == PYTHON_PLACEHOLDER else str(c) for c in command]
+def expand_command(command: Sequence[str], repo: Optional[Path] = None) -> List[str]:
+    """Placeholders keep a recorded command portable between machines.
+
+    ``{python}``          -> this interpreter (``python`` on Windows, ``python3``
+                             on Linux)
+    ``{repo}/<relpath>``  -> that file inside the repository given to the run;
+                             ``<relpath>`` must pass :func:`safe_relpath`
+
+    The record keeps the command unexpanded.
+    """
+    out: List[str] = []
+    for c in command:
+        c = str(c)
+        if c == PYTHON_PLACEHOLDER:
+            out.append(sys.executable)
+        elif c.startswith(REPO_PREFIX):
+            if repo is None:
+                raise RecordError(f"{c!r} needs a repository")
+            out.append(str(resolve_inside(Path(repo), safe_relpath(c[len(REPO_PREFIX):]))))
+        else:
+            out.append(c)
+    return out
 
 
 def run_and_record(record: Dict[str, Any], command: Sequence[str], workdir: Path,
@@ -356,11 +375,12 @@ def run_and_record(record: Dict[str, Any], command: Sequence[str], workdir: Path
                              for p in repo_inputs]
     elif list(repo_inputs) or list(repo_sources):
         raise RecordError("repo_inputs / repo_sources need repo")
+    argv = expand_command(command, repo)     # bad placeholders fail before anything runs
     started = utc_now()
     t0 = time.monotonic()
     exit_status: Optional[int]
     try:
-        proc = subprocess.run(expand_command(command), cwd=workdir, capture_output=True,
+        proc = subprocess.run(argv, cwd=workdir, capture_output=True,
                               timeout=timeout, check=False)
         exit_status, out, err, why = proc.returncode, proc.stdout, proc.stderr, None
     except subprocess.TimeoutExpired as exc:

@@ -246,7 +246,7 @@ def record_from_replay(evidence_json: Path, repo: Path,
     if exit_status == 0 and (summary.get("missed") or summary.get("errors")):
         observations.append({"source": "replay.summary", "result": "fail",
                              "detail": "summary lists missed or errored rows"})
-    rec["execution"] = {"command": ["{python}", "validation/ibex/replay_evidence.py", "-o", "<out>"],
+    rec["execution"] = {"command": ["{python}", "{repo}/validation/ibex/replay_evidence.py", "-o", "."],
                         "started_at": None, "ended_at": None,
                         "exit_status": exit_status, "exit_semantics": "ava",
                         "outcome": m.outcome_for(exit_status, "ava"),

@@ -245,3 +245,16 @@ def test_repo_inputs_keep_their_role_through_a_reproduction(env):
     with pytest.raises(m.RecordError):
         m.run_and_record(m.new_record(activity="replay", test_id="x", test_config={}),
                          ["{python}", "-c", "pass"], tmp, repo_inputs=["fx.txt"])
+
+
+def test_repo_placeholder_expands_safely(tmp_path):
+    repo = tmp_path / "r"
+    (repo / "a").mkdir(parents=True)
+    argv = m.expand_command(["{python}", "{repo}/a/x.py", "{repo}"], repo)
+    assert argv[0] == sys.executable
+    assert Path(argv[1]) == (repo / "a" / "x.py").resolve() and argv[2] == "{repo}"
+    for bad in ("{repo}/../x.py", "{repo}//etc/passwd", "{repo}/a\\..\\..\\x"):
+        with pytest.raises(m.RecordError):
+            m.expand_command([bad], repo)
+    with pytest.raises(m.RecordError):
+        m.expand_command(["{repo}/a/x.py"], None)
