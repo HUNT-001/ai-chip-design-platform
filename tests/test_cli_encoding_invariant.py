@@ -116,6 +116,7 @@ UNREACHED = {
 
 #: Never executed (static scan only).  Research track: see #149.
 EXCLUDED = {
+    'ava_evidence/__main__.py': 'package CLI (python -m ava_evidence), not an AGENT_*/root script; it prints only ASCII-escaped json.dumps and ASCII-escaped errors; an ASCII console is driven in tests/test_reproducibility.py::test_cli_under_an_ascii_console',
     'phase3/engineer.py': 'research track, VOE on hold (#149); never executed',
     'phase3/evidence_channels.py': 'research track, VOE on hold (#149); never executed',
     'scripts/acceptance_e2e.py': 'repo tooling: runs four full pipeline runs on any invocation; not driven',
