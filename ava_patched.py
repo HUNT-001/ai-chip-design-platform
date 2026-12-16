@@ -302,7 +302,11 @@ _STATUS_EXIT_CODES = {
 #: (AGENT_H/verification_twin.py:456) — a tapeout-readiness judgement computed
 #: *from* the other reports, and False on any immature run.  Folding it in would
 #: fail every run and double-count the reports it is derived from.
-NON_GATING_REPORT_KEYS = frozenset({"verification_twin"})
+#:
+#: dashboard and testbench_gen report "pass": True whenever they wrote files.
+#: That is an output, not a check, so it must not count as a verifier that
+#: observed something (#161).
+NON_GATING_REPORT_KEYS = frozenset({"verification_twin", "dashboard", "testbench_gen"})
 
 #: Where the extended pipeline records exit codes that no report file captures.
 VERDICT_KEY = "_verdict"
@@ -379,6 +383,83 @@ def gating_bugs(bugs: Optional[List[Dict[str, Any]]]) -> List[Dict[str, Any]]:
     ]
 
 
+#: Where the extended pipeline records, per verifier report, whether it
+#: observed anything (#161).  Each value is {"state": ..., "reason": ...}.
+VERIFIERS_KEY = "_verifiers"
+
+#: Ledger states.  RAN: the verifier read its input and checked it.
+#: NOT_RUN: its input was one this run declared, yet it saw nothing, so the run
+#: cannot claim it checked.  NOT_APPLICABLE: it was skipped for an input this
+#: run never declared (a dedicated trace no simulator here writes), or it read
+#: the commit log and found nothing of its kind.  Neither of the last two is a
+#: pass, and neither counts as evidence.
+VERIFIER_RAN            = "ran"
+VERIFIER_NOT_RUN        = "not_run"
+VERIFIER_NOT_APPLICABLE = "not_applicable"
+
+#: Recorded in the verdict's incomplete list when the extended pipeline ran
+#: gating verifiers and not one of them observed anything (#161).
+NO_VERIFIER_OBSERVED = "no_gating_verifier_observed"
+
+
+def observed_pass(report: Any) -> Optional[bool]:
+    """A verifier report's outcome: True, False, or None if it observed nothing.
+
+    Replaces the old pass-by-default reads of the report (#161).  Those turned a report
+    with `status: skipped, pass: true` -- the verifier saw no input -- and a
+    report with no "pass" at all into a clean pass.  Now:
+
+    - an explicit `pass: False` is a finding, whatever the status says;
+    - `status: skipped` is unobserved (None), even with `pass: True`;
+    - an explicit `pass: True` from a report that ran is a pass;
+    - anything else (no "pass", or not a bool) is unobserved.
+    """
+    if not isinstance(report, dict):
+        return None
+    verdict = report.get("pass")
+    if verdict is False:
+        return False
+    if str(report.get("status", "")).lower() == "skipped":
+        return None
+    if verdict is True:
+        return True
+    return None
+
+
+def unobserved_labels(reports: Dict[str, Any]) -> List[str]:
+    """Gating entries that observed nothing, and ledger entries marked not_run.
+
+    Either makes the run incomplete: it is never absent and never a pass.
+    """
+    labels = {"not_run:" + k for k, v in gating_report_items(reports).items()
+              if v.get("pass") is None}
+    ledger = reports.get(VERIFIERS_KEY) or {}
+    if isinstance(ledger, dict):
+        labels |= {"not_run:" + k for k, v in ledger.items()
+                   if isinstance(v, dict) and v.get("state") == VERIFIER_NOT_RUN}
+    return sorted(labels)
+
+
+def classify_verifier_report(
+    report:   Dict[str, Any],
+    declared: Optional[Dict[str, Any]] = None,
+) -> Tuple[str, str]:
+    """Ledger state and reason for one report file (#161).
+
+    `declared` is the run manifest's `outputs` map.  A skip whose reason names
+    an output this run declared ("no rtl_commit_log") is NOT_RUN: the input
+    should have been there.  Any other skip is NOT_APPLICABLE.
+    """
+    status = str(report.get("status", "")).lower()
+    if status != "skipped":
+        return VERIFIER_RAN, ""
+    reason = str(report.get("reason", "") or "skipped")
+    named  = re.match(r"no ([A-Za-z0-9_]+)$", reason.strip())
+    if named and (declared or {}).get(named.group(1)):
+        return VERIFIER_NOT_RUN, reason
+    return VERIFIER_NOT_APPLICABLE, reason
+
+
 def violation_labels(
     reports: Dict[str, Any],
     bugs:    Optional[List[Dict[str, Any]]] = None,
@@ -390,8 +471,10 @@ def violation_labels(
     """
     recorded = reports.get(VERDICT_KEY) or {}
     labels   = set(recorded.get("violations", []))
+    # An entry with pass None observed nothing: that is incomplete, not a
+    # violation (#161).  Anything other than True or None still fails.
     labels  |= {k for k, v in gating_report_items(reports).items()
-                if not v.get("pass", True)}
+                if v.get("pass") not in (True, None)}
     labels  |= {"comparator:" + str(b.get("kind", "mismatch"))
                 for b in gating_bugs(bugs)}
     return sorted(labels)
@@ -409,7 +492,7 @@ def verdict_from_reports(
     verifier separately could not verify (#44).
     """
     recorded   = reports.get(VERDICT_KEY) or {}
-    incomplete = list(recorded.get("incomplete", []))
+    incomplete = list(recorded.get("incomplete", [])) + unobserved_labels(reports)
     if violation_labels(reports, bugs):
         return STATUS_FAILED      # a finding outranks "could not check"
     if incomplete:
@@ -552,6 +635,12 @@ class VerificationResult:
     warnings:       List[str]             = field(default_factory=list)
     simulation_time:float                 = 0.0
     metadata:       Dict[str, Any]        = field(default_factory=dict)
+    #: The commit records each side produced, keyed "rtl" and "iss", without
+    #: the fields_reported header.  `_save_commit_logs` writes them as the
+    #: JSONL files the AGENT_H verifiers read (#161).  Left out of to_dict:
+    #: they are run artifacts, not part of the result summary.
+    commit_logs:    Dict[str, List[Dict[str, Any]]] = field(
+        default_factory=dict, repr=False, compare=False)
 
     def __post_init__(self) -> None:
         self.metadata.setdefault("timestamp", datetime.now(timezone.utc).isoformat())
@@ -586,7 +675,9 @@ class VerificationResult:
         )
 
     def to_dict(self) -> Dict[str, Any]:
-        return asdict(self)
+        d = asdict(self)
+        d.pop("commit_logs", None)
+        return d
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -1938,6 +2029,13 @@ class SpikeISS:
                         + list(comparison.get("unobserved", []))
                     ),
                 },
+                # Hand the records to the extended pipeline (#161).  Nothing
+                # assigned them before, so every trace verifier found no
+                # rtl_commit.jsonl and reported itself skipped.
+                commit_logs={
+                    "rtl": commit_log,
+                    "iss": strip_header(iss_results.get("commit_log", [])),
+                },
             )
 
             self.simulation_count += 1
@@ -3003,8 +3101,9 @@ endclass
         results:  VerificationResult,
     ) -> Tuple[Optional[Path], Optional[Path]]:
         """Write RTL and ISS commit logs as JSONL files for the new agents."""
-        rtl_log = results.metadata.get("rtl_commit_log") or []
-        iss_log = results.metadata.get("iss_commit_log") or []
+        logs    = results.commit_logs or {}
+        rtl_log = logs.get("rtl") or results.metadata.get("rtl_commit_log") or []
+        iss_log = logs.get("iss") or results.metadata.get("iss_commit_log") or []
 
         # Retrieve from spike_iss last run if available
         if not rtl_log and hasattr(self.spike_iss, "_last_rtl_log"):
@@ -3025,6 +3124,34 @@ endclass
                     f.write(json.dumps(rec) + "\n")
 
         return rtl_path, iss_path
+
+    @staticmethod
+    def _verifier_ledger(run_dir: Path, mpath: Path) -> Dict[str, Dict[str, str]]:
+        """ran / not_run / not_applicable for every report file in the run (#161).
+
+        Reads what the verifiers wrote, so it needs no list of verifier names
+        and covers the out-of-process ones (run_from_manifest) as well.
+        """
+        declared: Dict[str, Any] = {}
+        try:
+            with open(mpath, encoding="utf-8") as f:
+                declared = json.load(f).get("outputs") or {}
+        except (OSError, json.JSONDecodeError, AttributeError):
+            declared = {}
+        ledger: Dict[str, Dict[str, str]] = {}
+        for path in sorted(Path(run_dir).glob("*_report.json")):
+            try:
+                with open(path, encoding="utf-8") as f:
+                    data = json.load(f)
+            except (OSError, json.JSONDecodeError):
+                ledger[path.stem] = {"state": VERIFIER_NOT_RUN,
+                                     "reason": "report unreadable"}
+                continue
+            if not isinstance(data, dict) or "pass" not in data:
+                continue    # an analysis output, not a verdict
+            state, reason = classify_verifier_report(data, declared)
+            ledger[path.stem] = {"state": state, "reason": reason}
+        return ledger
 
     def _write_run_manifest(
         self,
@@ -3188,7 +3315,7 @@ endclass
                     json.dump(r, f, indent=2)
                 reports["intent"] = {
                     "violations": r.get("total_violations", 0),
-                    "pass": r.get("pass", True),
+                    "pass": observed_pass(r),
                 }
                 _os.unlink(rtl_tmp)
                 _os.unlink(iss_tmp)
@@ -3204,7 +3331,7 @@ endclass
                     json.dump(r, f, indent=2)
                 reports["contracts"] = {
                     "violations": r.get("total_violations", 0),
-                    "pass": r.get("pass", True),
+                    "pass": observed_pass(r),
                 }
                 logger.info("  Contracts: %d violations", r.get("total_violations", 0))
 
@@ -3218,7 +3345,7 @@ endclass
                     json.dump(r, f, indent=2)
                 reports["temporal"] = {
                     "violations": r.get("total_violations", 0),
-                    "pass": r.get("pass", True),
+                    "pass": observed_pass(r),
                 }
                 logger.info("  Temporal: %d violations", r.get("total_violations", 0))
 
@@ -3234,7 +3361,7 @@ endclass
                     "atomics_examined": r.get("atomics_examined", 0),
                     "violations": r.get("total_violations", 0),
                     "band": r.get("band", "CLEAN"),
-                    "pass": r.get("pass", True),
+                    "pass": observed_pass(r),
                 }
                 logger.info("  Atomics: %d examined, %d violations, band=%s",
                             r.get("atomics_examined", 0),
@@ -3252,7 +3379,7 @@ endclass
                     "csr_ops": r.get("csr_ops", 0),
                     "violations": r.get("total_violations", 0),
                     "band": r.get("band", "CLEAN"),
-                    "pass": r.get("pass", True),
+                    "pass": observed_pass(r),
                 }
                 logger.info("  CSR: %d ops, %d violations, band=%s",
                             r.get("csr_ops", 0),
@@ -3270,7 +3397,7 @@ endclass
                     "compressed_seen": r.get("compressed_seen", 0),
                     "violations": r.get("total_violations", 0),
                     "band": r.get("band", "CLEAN"),
-                    "pass": r.get("pass", True),
+                    "pass": observed_pass(r),
                 }
                 logger.info("  RVC: %d compressed, %d violations, band=%s",
                             r.get("compressed_seen", 0),
@@ -3289,7 +3416,7 @@ endclass
                     "fp_ops": r.get("fp_ops", 0),
                     "violations": r.get("total_violations", 0),
                     "band": r.get("band", "CLEAN"),
-                    "pass": r.get("pass", True),
+                    "pass": observed_pass(r),
                 }
                 logger.info("  FP: FLEN=%s, %d ops, %d violations, band=%s",
                             r.get("flen"), r.get("fp_ops", 0),
@@ -3307,7 +3434,7 @@ endclass
                     "bitmanip_ops": r.get("bitmanip_ops", 0),
                     "violations": r.get("total_violations", 0),
                     "band": r.get("band", "CLEAN"),
-                    "pass": r.get("pass", True),
+                    "pass": observed_pass(r),
                 }
                 logger.info("  Bitmanip: %d ops, %d violations, band=%s",
                             r.get("bitmanip_ops", 0),
@@ -3325,7 +3452,7 @@ endclass
                     "pmp_configured": r.get("pmp_configured", False),
                     "violations": r.get("total_violations", 0),
                     "band": r.get("band", "CLEAN"),
-                    "pass": r.get("pass", True),
+                    "pass": observed_pass(r),
                 }
                 logger.info("  Privilege/PMP: %d violations, band=%s",
                             r.get("total_violations", 0), r.get("band"))
@@ -3345,7 +3472,7 @@ endclass
                     "translations": r.get("translations", 0),
                     "violations": r.get("total_violations", 0),
                     "band": r.get("band", "CLEAN"),
-                    "pass": r.get("pass", True),
+                    "pass": observed_pass(r),
                 }
                 logger.info("  VM (Sv32): %d translations, %d violations, band=%s",
                             r.get("translations", 0),
@@ -3365,7 +3492,7 @@ endclass
                     "translations": r.get("translations", 0),
                     "violations": r.get("total_violations", 0),
                     "band": r.get("band", "CLEAN"),
-                    "pass": r.get("pass", True),
+                    "pass": observed_pass(r),
                 }
                 logger.info("  TLB: %d translations, %d violations, band=%s",
                             r.get("translations", 0),
@@ -3384,7 +3511,7 @@ endclass
                     "hazards": r.get("hazards", {}),
                     "violations": r.get("total_violations", 0),
                     "band": r.get("band", "CLEAN"),
-                    "pass": r.get("pass", True),
+                    "pass": observed_pass(r),
                 }
                 logger.info("  Pipeline: %d ALU checked, hazards=%s, %d violations, band=%s",
                             r.get("alu_checked", 0), r.get("hazards", {}),
@@ -3403,7 +3530,7 @@ endclass
                         "metrics": r.get("metrics", {}),
                         "violations": r.get("total_violations", 0),
                         "band": r.get("band", "CLEAN"),
-                        "pass": r.get("pass", True),
+                        "pass": observed_pass(r),
                     }
                     logger.info("  Branch predictor: %d branches, %d violations, band=%s",
                                 r.get("metrics", {}).get("branches", 0),
@@ -3426,7 +3553,7 @@ endclass
                         "metrics": r.get("metrics", {}),
                         "violations": r.get("total_violations", 0),
                         "band": r.get("band", "CLEAN"),
-                        "pass": r.get("pass", True),
+                        "pass": observed_pass(r),
                     }
                     logger.info("  Vector (RVV): %d vector instrs, %d violations, band=%s",
                                 r.get("metrics", {}).get("vector_instrs", 0),
@@ -3444,7 +3571,7 @@ endclass
                         "metrics": r.get("metrics", {}),
                         "violations": r.get("total_violations", 0),
                         "band": r.get("band", "CLEAN"),
-                        "pass": r.get("pass", True),
+                        "pass": observed_pass(r),
                     }
                     logger.info("  Perf counters: %d violations, IPC=%s, band=%s",
                                 r.get("total_violations", 0),
@@ -3462,7 +3589,7 @@ endclass
                         "metrics": r.get("metrics", {}),
                         "violations": r.get("total_violations", 0),
                         "band": r.get("band", "CLEAN"),
-                        "pass": r.get("pass", True),
+                        "pass": observed_pass(r),
                     }
                     logger.info("  OOO scoreboard: %d violations, reorder-depth=%s, band=%s",
                                 r.get("total_violations", 0),
@@ -3480,7 +3607,7 @@ endclass
                         "metrics": r.get("metrics", {}),
                         "violations": r.get("total_violations", 0),
                         "band": r.get("band", "CLEAN"),
-                        "pass": r.get("pass", True),
+                        "pass": observed_pass(r),
                     }
                     logger.info("  LSQ: %d violations, %d forwards checked, band=%s",
                                 r.get("total_violations", 0),
@@ -3498,7 +3625,7 @@ endclass
                         "metrics": r.get("metrics", {}),
                         "violations": r.get("total_violations", 0),
                         "band": r.get("band", "CLEAN"),
-                        "pass": r.get("pass", True),
+                        "pass": observed_pass(r),
                     }
                     logger.info("  Scalar crypto: %d violations, %d checked, band=%s",
                                 r.get("total_violations", 0),
@@ -3516,7 +3643,7 @@ endclass
                         "metrics": r.get("metrics", {}),
                         "violations": r.get("total_violations", 0),
                         "band": r.get("band", "CLEAN"),
-                        "pass": r.get("pass", True),
+                        "pass": observed_pass(r),
                     }
                     logger.info("  AES crypto: %d violations, %d checked, band=%s",
                                 r.get("total_violations", 0),
@@ -3534,7 +3661,7 @@ endclass
                         "metrics": r.get("metrics", {}),
                         "violations": r.get("total_violations", 0),
                         "band": r.get("band", "CLEAN"),
-                        "pass": r.get("pass", True),
+                        "pass": observed_pass(r),
                     }
                     logger.info("  SM4 crypto: %d violations, %d checked, band=%s",
                                 r.get("total_violations", 0),
@@ -3555,7 +3682,7 @@ endclass
                             "metrics": vr.get("metrics", {}),
                             "violations": vr.get("total_violations", 0),
                             "band": vr.get("band", "CLEAN"),
-                            "pass": vr.get("pass", True),
+                            "pass": observed_pass(vr),
                         }
                         logger.info("  Vector AES: %d violations, band=%s",
                                     vr.get("total_violations", 0), vr.get("band"))
@@ -3575,7 +3702,7 @@ endclass
                             "metrics": vr.get("metrics", {}),
                             "violations": vr.get("total_violations", 0),
                             "band": vr.get("band", "CLEAN"),
-                            "pass": vr.get("pass", True),
+                            "pass": observed_pass(vr),
                         }
                         logger.info("  Vector SHA-2: %d violations, band=%s",
                                     vr.get("total_violations", 0), vr.get("band"))
@@ -3595,7 +3722,7 @@ endclass
                             "metrics": vr.get("metrics", {}),
                             "violations": vr.get("total_violations", 0),
                             "band": vr.get("band", "CLEAN"),
-                            "pass": vr.get("pass", True),
+                            "pass": observed_pass(vr),
                         }
                         logger.info("  Vector SM3: %d violations, band=%s",
                                     vr.get("total_violations", 0), vr.get("band"))
@@ -3615,7 +3742,7 @@ endclass
                             "metrics": vr.get("metrics", {}),
                             "violations": vr.get("total_violations", 0),
                             "band": vr.get("band", "CLEAN"),
-                            "pass": vr.get("pass", True),
+                            "pass": observed_pass(vr),
                         }
                         logger.info("  Vector AES key-sched: %d violations, band=%s",
                                     vr.get("total_violations", 0), vr.get("band"))
@@ -3635,7 +3762,7 @@ endclass
                             "metrics": vr.get("metrics", {}),
                             "violations": vr.get("total_violations", 0),
                             "band": vr.get("band", "CLEAN"),
-                            "pass": vr.get("pass", True),
+                            "pass": observed_pass(vr),
                         }
                         logger.info("  Vector SM4: %d violations, band=%s",
                                     vr.get("total_violations", 0), vr.get("band"))
@@ -3655,7 +3782,7 @@ endclass
                             "metrics": vr.get("metrics", {}),
                             "violations": vr.get("total_violations", 0),
                             "band": vr.get("band", "CLEAN"),
-                            "pass": vr.get("pass", True),
+                            "pass": observed_pass(vr),
                         }
                         logger.info("  Vector GHASH: %d violations, band=%s",
                                     vr.get("total_violations", 0), vr.get("band"))
@@ -3692,7 +3819,7 @@ endclass
                             "metrics": _r.get("metrics", {}),
                             "violations": _r.get("total_violations", 0),
                             "band": _r.get("band", "CLEAN"),
-                            "pass": _r.get("pass", True),
+                            "pass": observed_pass(_r),
                         }
                         logger.info("  %s: %d violations, band=%s", _label,
                                     _r.get("total_violations", 0), _r.get("band"))
@@ -3712,7 +3839,7 @@ endclass
                             "metrics": cr.get("metrics", {}),
                             "violations": cr.get("total_violations", 0),
                             "band": cr.get("band", "CLEAN"),
-                            "pass": cr.get("pass", True),
+                            "pass": observed_pass(cr),
                         }
                         logger.info("  Zacas CAS: %d violations, band=%s",
                                     cr.get("total_violations", 0), cr.get("band"))
@@ -3732,7 +3859,7 @@ endclass
                             "metrics": chr_.get("metrics", {}),
                             "violations": chr_.get("total_violations", 0),
                             "band": chr_.get("band", "CLEAN"),
-                            "pass": chr_.get("pass", True),
+                            "pass": observed_pass(chr_),
                         }
                         logger.info("  Coherence: %d cores, %d violations, band=%s",
                                     chr_.get("metrics", {}).get("cores", 0),
@@ -3754,7 +3881,7 @@ endclass
                             "metrics": mmr.get("metrics", {}),
                             "violations": mmr.get("total_violations", 0),
                             "band": mmr.get("band", "CLEAN"),
-                            "pass": mmr.get("pass", True),
+                            "pass": observed_pass(mmr),
                         }
                         logger.info("  Memory model (%s): %d violations, band=%s",
                                     mmr.get("model"), mmr.get("total_violations", 0),
@@ -3775,7 +3902,7 @@ endclass
                             "metrics": ir.get("metrics", {}),
                             "violations": ir.get("total_violations", 0),
                             "band": ir.get("band", "CLEAN"),
-                            "pass": ir.get("pass", True),
+                            "pass": observed_pass(ir),
                         }
                         logger.info("  Interrupt controller: %d violations, band=%s",
                                     ir.get("total_violations", 0), ir.get("band"))
@@ -3795,7 +3922,7 @@ endclass
                             "metrics": dr.get("metrics", {}),
                             "violations": dr.get("total_violations", 0),
                             "band": dr.get("band", "CLEAN"),
-                            "pass": dr.get("pass", True),
+                            "pass": observed_pass(dr),
                         }
                         logger.info("  Debug/Trigger: %d violations, band=%s",
                                     dr.get("total_violations", 0), dr.get("band"))
@@ -3815,7 +3942,7 @@ endclass
                             "metrics": rr.get("metrics", {}),
                             "violations": rr.get("total_violations", 0),
                             "band": rr.get("band", "CLEAN"),
-                            "pass": rr.get("pass", True),
+                            "pass": observed_pass(rr),
                         }
                         logger.info("  Reset state: %d violations, band=%s",
                                     rr.get("total_violations", 0), rr.get("band"))
@@ -3835,7 +3962,7 @@ endclass
                             "metrics": hr.get("metrics", {}),
                             "violations": hr.get("total_violations", 0),
                             "band": hr.get("band", "CLEAN"),
-                            "pass": hr.get("pass", True),
+                            "pass": observed_pass(hr),
                         }
                         logger.info("  Hypervisor: %d violations, band=%s",
                                     hr.get("total_violations", 0), hr.get("band"))
@@ -3855,7 +3982,7 @@ endclass
                             "metrics": ar.get("metrics", {}),
                             "violations": ar.get("total_violations", 0),
                             "band": ar.get("band", "CLEAN"),
-                            "pass": ar.get("pass", True),
+                            "pass": observed_pass(ar),
                         }
                         logger.info("  AIA/IMSIC: %d violations, band=%s",
                                     ar.get("total_violations", 0), ar.get("band"))
@@ -3875,7 +4002,7 @@ endclass
                     "metrics": r.get("metrics", {}),
                     "violations": r.get("total_violations", 0),
                     "band": r.get("band", "CLEAN"),
-                    "pass": r.get("pass", True),
+                    "pass": observed_pass(r),
                 }
                 logger.info("  Cache: enabled=%s, %d violations, band=%s",
                             r.get("cache_enabled", False),
@@ -3895,7 +4022,7 @@ endclass
                         "transactions": r.get("transactions", 0),
                         "violations": r.get("total_violations", 0),
                         "band": r.get("band", "CLEAN"),
-                        "pass": r.get("pass", True),
+                        "pass": observed_pass(r),
                     }
                     logger.info("  Bus: %d transactions, %d violations, band=%s",
                                 r.get("transactions", 0),
@@ -3931,7 +4058,7 @@ endclass
                         "ops_checked": r.get("ops_checked", 0),
                         "violations": r.get("total_violations", 0),
                         "band": r.get("band", "CLEAN"),
-                        "pass": r.get("pass", True),
+                        "pass": observed_pass(r),
                     }
                     logger.info("  RV64: %d ops, %d violations, band=%s",
                                 r.get("ops_checked", 0),
@@ -3953,7 +4080,7 @@ endclass
                         "translations": r.get("translations", 0),
                         "violations": r.get("total_violations", 0),
                         "band": r.get("band", "CLEAN"),
-                        "pass": r.get("pass", True),
+                        "pass": observed_pass(r),
                     }
                     logger.info("  Sv-MMU: mode=%s, %d translations, %d violations, band=%s",
                                 r.get("mode"), r.get("translations", 0),
@@ -3972,7 +4099,7 @@ endclass
                         "atomics_d_examined": r.get("atomics_d_examined", 0),
                         "violations": r.get("total_violations", 0),
                         "band": r.get("band", "CLEAN"),
-                        "pass": r.get("pass", True),
+                        "pass": observed_pass(r),
                     }
                     logger.info("  RV64 atomics: %d .D atomics, %d violations, band=%s",
                                 r.get("atomics_d_examined", 0),
@@ -4195,7 +4322,7 @@ endclass
                     reports["rtl_graph"] = {
                         "metrics": gr.get("metrics", {}),
                         "fsm_defs": len(gr.get("fsm_defs", [])),
-                        "pass": gr.get("pass", True),
+                        "pass": observed_pass(gr),
                     }
                     logger.info("  RTL graph: %d modules, %d FSMs, %d clone pairs",
                                 gr["metrics"]["modules"], gr["metrics"]["fsms_found"],
@@ -4247,7 +4374,7 @@ endclass
                 reports["verification_twin"] = {
                     "readiness": tw["tapeout_readiness"]["band"],
                     "health": tw["live_status"]["overall_health"],
-                    "pass": tw.get("pass", True),
+                    "pass": observed_pass(tw),
                 }
                 logger.info("  Verification twin: readiness=%s health=%.2f",
                             tw["tapeout_readiness"]["band"],
@@ -4279,10 +4406,22 @@ endclass
                     reports["dashboard"] = {"files": files, "pass": True}
                     logger.info("  Dashboards: %d file(s) written", len(files))
 
+        # Record, per report file, whether its verifier observed anything
+        # (#161).  A skip used to be indistinguishable from a clean pass.
+        with run_stage("Verifier ledger", _incomplete):
+            reports[VERIFIERS_KEY] = self._verifier_ledger(run_dir, mpath)
+        if not any(observed_pass(v) is not None
+                   for v in gating_report_items(reports).values()):
+            if gating_report_items(reports) or reports.get(VERIFIERS_KEY):
+                _incomplete.append(NO_VERIFIER_OBSERVED)
+                logger.warning("  No gating verifier observed anything: "
+                               "the run is incomplete")
+
         # Update manifest status
         with run_stage(f"Manifest update ({mpath})", _incomplete):
             with open(mpath, encoding="utf-8") as f:
                 manifest_dict = json.load(f)
+            manifest_dict["verifiers"] = reports.get(VERIFIERS_KEY, {})
             manifest_dict["status"] = verdict_from_reports(
                 {
                     **reports,
@@ -4338,7 +4477,7 @@ endclass
 
         logger.info(
             "Extended pipeline complete: %d agent modules ran",
-            len(reports) - 1,
+            sum(1 for k in reports if not k.startswith("_")),
         )
         return reports
 

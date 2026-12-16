@@ -144,6 +144,9 @@ class DesignContract:
 
 _REGISTRY: List[DesignContract] = []
 
+#: Where @for_instruction leaves its pattern for @contract to read.
+_PATTERN_ATTR = "__contract_pattern__"
+
 
 def contract(description: str, severity: str = "HIGH"):
     """Decorator: register a contract function."""
@@ -152,6 +155,9 @@ def contract(description: str, severity: str = "HIGH"):
             name=fn.__name__,
             description=description,
             fn=fn,
+            # Set when @for_instruction sits below this decorator, which then
+            # runs first (#161).
+            pattern=getattr(fn, _PATTERN_ATTR, None),
             severity=severity,
         )
         _REGISTRY.append(c)
@@ -162,7 +168,13 @@ def contract(description: str, severity: str = "HIGH"):
 def for_instruction(pattern: str):
     """Decorator: restrict contract to instructions matching regex pattern."""
     def decorator(fn: Callable):
-        # Find the most recently registered contract for this function name
+        # Decorators apply bottom-up.  Below @contract, this runs first and
+        # nothing is registered yet, so leave the pattern on the function for
+        # @contract to read.  Above @contract, update the registered entry.
+        # Before #161 only the second case worked, and every built-in contract
+        # (all written the first way) kept pattern=None and applied to every
+        # record.
+        setattr(fn, _PATTERN_ATTR, pattern)
         for c in reversed(_REGISTRY):
             if c.fn is fn:
                 c.pattern   = pattern

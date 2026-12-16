@@ -6,6 +6,23 @@ All notable changes to AVA — Autonomic Verification Agent are documented here.
 
 ## [Unreleased]
 
+### Fixed
+- **A skipped verifier is no longer a pass (#161).** The simulators' commit logs
+  now reach `rtl_commit.jsonl` / `iss_commit.jsonl`, so the AGENT_H trace
+  verifiers run on real records. Each report's outcome goes through
+  `observed_pass`: `status: skipped` or a missing `pass` is unobserved, and an
+  unobserved gating entry makes the run `incomplete` (exit 3), never `completed`.
+  A run where no gating verifier observed anything is `incomplete` with
+  `no_gating_verifier_observed`. The manifest gets a `verifiers` map,
+  `ran` / `not_run` / `not_applicable` per report file.
+- **Contract patterns (#161).** `@contract` above `@for_instruction` left every
+  built-in contract with `pattern=None`, so `ecall_generates_trap` applied to
+  every record. Fixed before the logs were handed over.
+- **Confidence.** A skipped report is no longer an evidence source (a skipped
+  `cdc_report.json` used to score 1.0). MEDIUM or better now also needs active
+  sources to carry at least half the total weight; otherwise the band is
+  `INSUFFICIENT_EVIDENCE`.
+
 ### Changed
 - **Commit-log schema 2.2.0 (#177, PR 1 of 4).** A log may declare the fields its
   producer reports in a first-line header record, `{"_header": {"schema_version":
