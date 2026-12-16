@@ -189,6 +189,10 @@ def assess(record: Dict[str, Any], base_dir: Optional[Path] = None, store=None,
     indep, indep_notes = independent_status(rec, outcome, store)
 
     reasons: List[str] = []
+    if repro == "READY" and integrity in ("PARTIAL", "BROKEN"):
+        # the record could be re-run, but the files it needs are not all here
+        repro = "NOT_VERIFIED"
+        reasons.append("not reproduction-ready: recorded files are missing or changed")
     if val.state == v.INVALID or integrity == "BROKEN":
         overall, rule = INVALID, "R1 invalid record or broken integrity"
     elif val.state == v.CONTRADICTORY or indep == "DISPUTED" or repro == "FAILED":

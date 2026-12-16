@@ -250,3 +250,12 @@ def test_assessment_is_categorical(env):
                 yield from floats(y)
     assert not list(floats(d))
     assert "design correctness" in d["not_claimed"]
+
+
+def test_missing_files_mean_not_reproduction_ready(tmp_path):
+    repo = make_repo(tmp_path)
+    rec, work = make_run(tmp_path, repo=repo)
+    assert t.assess(rec, base_dir=work).reproducibility == "READY"
+    (work / "in.txt").unlink()
+    a = t.assess(rec, base_dir=work)
+    assert a.reproducibility == "NOT_VERIFIED" and a.overall == t.INCOMPLETE
