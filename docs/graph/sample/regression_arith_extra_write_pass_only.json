@@ -1,0 +1,25 @@
+{
+  "authority": "FAILED",
+  "baseline_outcomes": [
+    "pass"
+  ],
+  "failure": {
+    "description": "x31 written on one side only at 0x001000e0: rtl=0x00000001 iss=no write",
+    "disasm": "bne x29,x0,1000d8",
+    "field": "rd",
+    "id": "Failure:7c6fdc84da326f0516f9",
+    "iss_value": null,
+    "mnemonic": "bne",
+    "pc": "0x001000e0",
+    "rtl_value": "0x00000001",
+    "signature": "81152b6190a9",
+    "step": 24,
+    "type": "REGMISMATCH"
+  },
+  "missing": [
+    "no earlier execution of this test with outcome in ['pass'] at an ancestor commit"
+  ],
+  "not_comparable": [],
+  "query": "investigate_regression",
+  "status": "no_baseline"
+}

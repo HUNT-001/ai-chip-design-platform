@@ -1,0 +1,447 @@
+{
+ "forge_commit": "26ff117fd3964e5c32266d361236d0d970557de7",
+ "produced_by": "ava-triage-forge src/core/triage.js",
+ "reports": {
+  "bad_array.json": {
+   "error": "not an AVA bug_report.json"
+  },
+  "bad_no_status.json": {
+   "error": "not an AVA bug_report.json (needs status or passed, and mismatches[])"
+  },
+  "bad_not_json.json": {
+   "error": "body is not JSON"
+  },
+  "bad_passed_with_mismatches.json": {
+   "error": "report says passed but lists mismatches"
+  },
+  "bug_report_mem.json": {
+   "status": "failed",
+   "test_key": "5b742d5e879c648d",
+   "findings": [
+    {
+     "sig": "596433ed2071",
+     "type": "MEMMISMATCH",
+     "field": "mem_addr",
+     "mnemonic": "sw",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-memmismatch",
+      "ava-instr-sw",
+      "ava-sig-596433ed2071"
+     ]
+    }
+   ]
+  },
+  "bug_report_reg.json": {
+   "status": "failed",
+   "test_key": "3fe6f3fe5619370b",
+   "findings": [
+    {
+     "sig": "d31618c58a41",
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-regmismatch",
+      "ava-instr-mul",
+      "ava-sig-d31618c58a41"
+     ]
+    }
+   ]
+  },
+  "bug_report_reg_pass.json": {
+   "status": "passed",
+   "test_key": "3fe6f3fe5619370b",
+   "findings": []
+  },
+  "bug_report_trap.json": {
+   "status": "failed",
+   "test_key": "61bfd2113ff17d2c",
+   "findings": [
+    {
+     "sig": "d48cefbb49f0",
+     "type": "TRAPMISMATCH",
+     "field": "trap",
+     "mnemonic": "addi",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-trapmismatch",
+      "ava-instr-addi",
+      "ava-sig-d48cefbb49f0"
+     ]
+    }
+   ]
+  },
+  "campaign_arith_branch_base.json": {
+   "status": "incomplete",
+   "test_key": "56d1591801f45464",
+   "findings": []
+  },
+  "campaign_arith_branch_extra_write.json": {
+   "status": "failed",
+   "test_key": "47de28c413c47e65",
+   "findings": [
+    {
+     "sig": "81152b6190a9",
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "bne",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-regmismatch",
+      "ava-instr-bne",
+      "ava-sig-81152b6190a9"
+     ]
+    }
+   ]
+  },
+  "campaign_arith_branch_first_register_value.json": {
+   "status": "failed",
+   "test_key": "47de28c413c47e65",
+   "findings": [
+    {
+     "sig": "2d8d63e53e96",
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lui",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-regmismatch",
+      "ava-instr-lui",
+      "ava-sig-2d8d63e53e96"
+     ]
+    }
+   ]
+  },
+  "campaign_arith_branch_instr_word.json": {
+   "status": "failed",
+   "test_key": "47de28c413c47e65",
+   "findings": [
+    {
+     "sig": "c287fc075faa",
+     "type": "INSTRMISMATCH",
+     "field": "instr",
+     "mnemonic": "xor",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-instrmismatch",
+      "ava-instr-xor",
+      "ava-sig-c287fc075faa"
+     ]
+    }
+   ]
+  },
+  "campaign_arith_branch_later_register_write.json": {
+   "status": "failed",
+   "test_key": "47de28c413c47e65",
+   "findings": [
+    {
+     "sig": "2d8d63e53e96",
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "lui",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-regmismatch",
+      "ava-instr-lui",
+      "ava-sig-2d8d63e53e96"
+     ]
+    }
+   ]
+  },
+  "campaign_arith_branch_missing_write_iss.json": {
+   "status": "failed",
+   "test_key": "47de28c413c47e65",
+   "findings": [
+    {
+     "sig": "3cd46f270627",
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "lui",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-regmismatch",
+      "ava-instr-lui",
+      "ava-sig-3cd46f270627"
+     ]
+    }
+   ]
+  },
+  "campaign_arith_branch_missing_write_rtl.json": {
+   "status": "failed",
+   "test_key": "47de28c413c47e65",
+   "findings": [
+    {
+     "sig": "3cd46f270627",
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "lui",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-regmismatch",
+      "ava-instr-lui",
+      "ava-sig-3cd46f270627"
+     ]
+    }
+   ]
+  },
+  "campaign_arith_branch_register_name.json": {
+   "status": "failed",
+   "test_key": "47de28c413c47e65",
+   "findings": [
+    {
+     "sig": "3cd46f270627",
+     "type": "REGMISMATCH",
+     "field": "rd",
+     "mnemonic": "lui",
+     "occurrences": 2,
+     "labels": [
+      "ava",
+      "ava-regmismatch",
+      "ava-instr-lui",
+      "ava-sig-3cd46f270627"
+     ]
+    }
+   ]
+  },
+  "campaign_arith_branch_short_log_1.json": {
+   "status": "failed",
+   "test_key": "47de28c413c47e65",
+   "findings": [
+    {
+     "sig": "d38707886df8",
+     "type": "LENGTHMISMATCH",
+     "field": "eof",
+     "mnemonic": "sw",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-lengthmismatch",
+      "ava-instr-sw",
+      "ava-sig-d38707886df8"
+     ]
+    }
+   ]
+  },
+  "campaign_arith_branch_short_log_20pct.json": {
+   "status": "failed",
+   "test_key": "47de28c413c47e65",
+   "findings": [
+    {
+     "sig": "d0ec1c1a14fa",
+     "type": "LENGTHMISMATCH",
+     "field": "eof",
+     "mnemonic": "addi",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-lengthmismatch",
+      "ava-instr-addi",
+      "ava-sig-d0ec1c1a14fa"
+     ]
+    }
+   ]
+  },
+  "campaign_arith_branch_spurious_store_declared.json": {
+   "status": "failed",
+   "test_key": "47de28c413c47e65",
+   "findings": [
+    {
+     "sig": "c0f115626aeb",
+     "type": "MEMMISMATCH",
+     "field": "mem_op",
+     "mnemonic": "add",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-memmismatch",
+      "ava-instr-add",
+      "ava-sig-c0f115626aeb"
+     ]
+    }
+   ]
+  },
+  "campaign_arith_branch_store_address.json": {
+   "status": "failed",
+   "test_key": "47de28c413c47e65",
+   "findings": [
+    {
+     "sig": "596433ed2071",
+     "type": "MEMMISMATCH",
+     "field": "mem_addr",
+     "mnemonic": "sw",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-memmismatch",
+      "ava-instr-sw",
+      "ava-sig-596433ed2071"
+     ]
+    },
+    {
+     "sig": "0577c692336f",
+     "type": "LENGTHMISMATCH",
+     "field": "eof",
+     "mnemonic": "jal",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-lengthmismatch",
+      "ava-instr-jal",
+      "ava-sig-0577c692336f"
+     ]
+    }
+   ]
+  },
+  "campaign_arith_branch_store_data.json": {
+   "status": "failed",
+   "test_key": "47de28c413c47e65",
+   "findings": [
+    {
+     "sig": "5e906f223144",
+     "type": "MEMMISMATCH",
+     "field": "mem_val",
+     "mnemonic": "sw",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-memmismatch",
+      "ava-instr-sw",
+      "ava-sig-5e906f223144"
+     ]
+    }
+   ]
+  },
+  "campaign_arith_branch_store_dropped_declared.json": {
+   "status": "failed",
+   "test_key": "47de28c413c47e65",
+   "findings": [
+    {
+     "sig": "288be51048e2",
+     "type": "MEMMISMATCH",
+     "field": "mem_op",
+     "mnemonic": "sw",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-memmismatch",
+      "ava-instr-sw",
+      "ava-sig-288be51048e2"
+     ]
+    },
+    {
+     "sig": "0577c692336f",
+     "type": "LENGTHMISMATCH",
+     "field": "eof",
+     "mnemonic": "jal",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-lengthmismatch",
+      "ava-instr-jal",
+      "ava-sig-0577c692336f"
+     ]
+    }
+   ]
+  },
+  "campaign_arith_branch_store_missing_iss.json": {
+   "status": "failed",
+   "test_key": "47de28c413c47e65",
+   "findings": [
+    {
+     "sig": "288be51048e2",
+     "type": "MEMMISMATCH",
+     "field": "mem_op",
+     "mnemonic": "sw",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-memmismatch",
+      "ava-instr-sw",
+      "ava-sig-288be51048e2"
+     ]
+    }
+   ]
+  },
+  "campaign_arith_branch_store_missing_rtl.json": {
+   "status": "failed",
+   "test_key": "47de28c413c47e65",
+   "findings": [
+    {
+     "sig": "288be51048e2",
+     "type": "MEMMISMATCH",
+     "field": "mem_op",
+     "mnemonic": "sw",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-memmismatch",
+      "ava-instr-sw",
+      "ava-sig-288be51048e2"
+     ]
+    },
+    {
+     "sig": "0577c692336f",
+     "type": "LENGTHMISMATCH",
+     "field": "eof",
+     "mnemonic": "jal",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-lengthmismatch",
+      "ava-instr-jal",
+      "ava-sig-0577c692336f"
+     ]
+    }
+   ]
+  },
+  "campaign_arith_branch_x0_nonzero_first.json": {
+   "status": "failed",
+   "test_key": "47de28c413c47e65",
+   "findings": [
+    {
+     "sig": "aa4647de7f60",
+     "type": "X0WRITTEN",
+     "field": "rd_val",
+     "mnemonic": "lui",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-x0written",
+      "ava-instr-lui",
+      "ava-sig-aa4647de7f60"
+     ]
+    }
+   ]
+  },
+  "campaign_arith_branch_x0_nonzero_not_first.json": {
+   "status": "failed",
+   "test_key": "47de28c413c47e65",
+   "findings": [
+    {
+     "sig": "aa4647de7f60",
+     "type": "X0WRITTEN",
+     "field": "rd_val",
+     "mnemonic": "lui",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-x0written",
+      "ava-instr-lui",
+      "ava-sig-aa4647de7f60"
+     ]
+    }
+   ]
+  }
+ }
+}

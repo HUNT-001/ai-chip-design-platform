@@ -1,0 +1,40 @@
+{
+ "ok": true,
+ "errors": 0,
+ "warnings": 3,
+ "findings": [
+  {
+   "severity": "warning",
+   "check": "expensive_traversal",
+   "message": "Repository Repository:48afa88c989871f0094a has 10698 FILE_IN_REPOSITORY edges"
+  },
+  {
+   "severity": "warning",
+   "check": "expensive_traversal",
+   "message": "Commit Commit:8fba2e5de76a4178867f has 6721 COMMIT_MODIFIES_FILE edges"
+  },
+  {
+   "severity": "warning",
+   "check": "expensive_traversal",
+   "message": "Commit Commit:5173c5d6cb6084125e97 has 6656 COMMIT_MODIFIES_FILE edges"
+  },
+  {
+   "severity": "info",
+   "check": "stale",
+   "message": "480 record(s) on disk checked; 0 not in the graph",
+   "checked": 480,
+   "not_in_graph": 0
+  }
+ ],
+ "findings_total": 4,
+ "info": {
+  "nodes": 14289,
+  "edges": 43372,
+  "edge_strengths": {
+   "recorded": 39248,
+   "inferred": 480,
+   "derived": 3644
+  },
+  "revision": 57661
+ }
+}

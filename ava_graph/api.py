@@ -1,0 +1,374 @@
+"""The graph engine's API: named operations only, with roles, limits and an audit log.
+
+The project has no web framework (``requirements.txt`` lists FastAPI as
+"not yet implemented"), and its tools are ``python -m <package>`` commands
+that print JSON.  So the API is a transport-neutral service,
+``GraphService.handle(token, request) -> response``, with two thin adapters:
+the ``python -m ava_graph`` command line and a standard-library WSGI app
+(``wsgi_app``) for HTTP.  Neither adds a dependency.
+
+Rules every request goes through:
+
+* **named operations only**: there is no endpoint that runs a query string,
+  a traversal pattern or code.  Each operation has a fixed argument schema
+* **roles**: ``reader`` can ask questions, ``ingester`` can also add
+  records, ``admin`` can also save the graph.  Tokens are stored as sha256
+  hashes and compared in constant time; the audit log names a token by the
+  first 12 hex characters of its hash, never the token
+* **limits**: request size, string lengths, list lengths, a per-request
+  traversal budget (nodes visited, depth, results), page size, and a
+  per-token request rate
+* **pagination**: list results come back a page at a time with ``next_page``
+* **audit**: one JSON line per request (time, token id, role, operation,
+  the arguments' sha256 and their ids, outcome, duration, nodes visited,
+  graph revision); record bodies are never logged
+* **errors**: ``{"ok": false, "error": {"code", "message"}}`` with codes
+  ``bad_request``, ``unauthorized``, ``forbidden``, ``not_found``,
+  ``too_large``, ``limit``, ``rate_limited``, ``conflict``, ``internal``
+"""
+from __future__ import annotations
+
+import hashlib
+import hmac
+import json
+import threading
+import time
+from pathlib import Path
+from typing import Any, Callable, Dict, List, Optional, Tuple
+
+from . import forge
+from . import queries as Q
+from . import rootcause as R
+from .ingest import design, git as gitin, records
+from .store import GraphStore
+
+ROLES = {"reader": 1, "ingester": 2, "admin": 3}
+MAX_REQUEST_BYTES = 4_000_000
+MAX_STR = 256
+MAX_LIST = 50
+PAGE_SIZE_MAX = 100
+DEFAULT_BUDGET = {"max_nodes": 20000, "max_depth": 8, "max_results": 500}
+
+
+class ApiError(Exception):
+    def __init__(self, code: str, message: str, status: int = 400):
+        super().__init__(message)
+        self.code, self.message, self.status = code, message, status
+
+
+def hash_token(token: str) -> str:
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
+# ── argument checking ───────────────────────────────────────────────────
+def _s(args: Dict[str, Any], name: str, required: bool = True, pattern: Optional[str] = None
+       ) -> Optional[str]:
+    import re
+    v = args.get(name)
+    if v is None:
+        if required:
+            raise ApiError("bad_request", f"{name} is required")
+        return None
+    if not isinstance(v, str) or not v or len(v) > MAX_STR:
+        raise ApiError("bad_request", f"{name} must be a string of 1 to {MAX_STR} characters")
+    if pattern and not re.fullmatch(pattern, v):
+        raise ApiError("bad_request", f"{name} is not in the expected form")
+    return v
+
+
+def _i(args: Dict[str, Any], name: str, default: int, lo: int, hi: int) -> int:
+    v = args.get(name, default)
+    if isinstance(v, bool) or not isinstance(v, int) or not lo <= v <= hi:
+        raise ApiError("bad_request", f"{name} must be an integer from {lo} to {hi}")
+    return v
+
+
+NODE_ID = r"[A-Za-z]+:[0-9a-f]{20}"
+SHA = r"[0-9a-f]{7,40}"
+BASELINES = ("pass", "incomplete", "error")
+
+
+def _baselines(args) -> Tuple[str, ...]:
+    v = args.get("baseline_outcomes", ["pass"])
+    if not isinstance(v, list) or not v or not all(x in BASELINES for x in v):
+        raise ApiError("bad_request", f"baseline_outcomes must be a list drawn from {list(BASELINES)}")
+    return tuple(v)
+
+
+def _failure(g: GraphStore, args) -> str:
+    fid = _s(args, "failure", False, NODE_ID)
+    if fid:
+        if fid not in g.nodes or g.nodes[fid]["kind"] != "Failure":
+            raise ApiError("not_found", "no such failure", 404)
+        return fid
+    ex = _s(args, "execution_id", True)
+    idx = _i(args, "index", 0, 0, 100000)
+    fid = g.find("Failure", execution=ex, index=idx)
+    if not fid:
+        raise ApiError("not_found", "no such failure", 404)
+    return fid
+
+
+# ── the operations ──────────────────────────────────────────────────────
+Op = Callable[["GraphService", Dict[str, Any], Q.Budget], Dict[str, Any]]
+
+
+def op_stats(svc, a, b):
+    return {"stats": svc.g.stats(), "revision": svc.g.revision}
+
+
+def op_execution(svc, a, b):
+    ex = _s(a, "execution_id")
+    x = svc.g.find("Execution", id=ex)
+    if not x:
+        raise ApiError("not_found", "no such execution", 404)
+    out = Q.evidence_trace(svc.g, ex, b)
+    out["failures"] = [Q.failure_brief(svc.g, f) for f in Q.failures_of_execution(svc.g, x)]
+    c, _, _ = Q.revision_of(svc.g, x)
+    out["commit"] = Q.commit_brief(svc.g, c) if c else None
+    return out
+
+
+def op_failures(svc, a, b):
+    return Q.failures_for(svc.g, signature=_s(a, "signature", False, r"[0-9a-f]{12}"),
+                          test=_s(a, "test", False), budget=b)
+
+
+def op_trace(svc, a, b):
+    return Q.trace_failure_to_rtl(svc.g, _failure(svc.g, a), b)
+
+
+def op_correlate(svc, a, b):
+    fs = a.get("failures")
+    if not isinstance(fs, list) or not 2 <= len(fs) <= MAX_LIST:
+        raise ApiError("bad_request", f"failures must be a list of 2 to {MAX_LIST} failure ids")
+    for f in fs:
+        _s({"f": f}, "f", True, NODE_ID)
+    return Q.correlate_failures(svc.g, fs, b, depth=_i(a, "depth", 3, 1, 6))
+
+
+def op_regression(svc, a, b):
+    bl = _baselines(a)                       # check every argument before looking anything up
+    return Q.investigate_regression(svc.g, _failure(svc.g, a), bl, b,
+                                    max_commits=_i(a, "max_commits", 200, 1, 2000))
+
+
+def op_module_impact(svc, a, b):
+    return Q.module_impact(svc.g, _s(a, "module"), b, depth=_i(a, "depth", 4, 1, 8),
+                           repo=_s(a, "repo", False), path=_s(a, "path", False))
+
+
+def op_commit_impact(svc, a, b):
+    sha = _s(a, "commit", True, SHA)
+    full = sha
+    if len(sha) < 40:
+        hits = [c for c in svc.g.of_kind("Commit") if svc.g.nodes[c]["props"]["sha"].startswith(sha)]
+        if len(hits) != 1:
+            raise ApiError("not_found" if not hits else "bad_request",
+                           "no such commit" if not hits else "commit prefix is ambiguous",
+                           404 if not hits else 400)
+        full = svc.g.nodes[hits[0]]["props"]["sha"]
+    return Q.commit_impact(svc.g, full, b, depth=_i(a, "depth", 3, 1, 6))
+
+
+def op_root_cause(svc, a, b):
+    bl = _baselines(a)
+    return R.report(svc.g, _failure(svc.g, a), bl, b)
+
+
+def op_forge_context(svc, a, b):
+    return forge.context_for_signature(svc.g, _s(a, "signature", True, r"[0-9a-f]{12}"), b,
+                                       _baselines(a))
+
+
+def op_ingest(svc, a, b):
+    """Add one sealed AVA record.  ``run_dir`` names a directory under the
+    service's ingest root; artifacts are re-hashed from there."""
+    rec = a.get("record")
+    if not isinstance(rec, dict):
+        raise ApiError("bad_request", "record must be an AVA execution record object")
+    if svc.ingest_root is None:
+        raise ApiError("forbidden", "this service has no ingest root, so it does not ingest", 403)
+    rel = _s(a, "run_dir", True, r"[A-Za-z0-9_.\-/]{1,200}")
+    run_dir = (svc.ingest_root / rel).resolve()
+    if svc.ingest_root not in run_dir.parents and run_dir != svc.ingest_root:
+        raise ApiError("bad_request", "run_dir must be inside the ingest root")
+    if not run_dir.is_dir():
+        raise ApiError("not_found", "run_dir does not exist", 404)
+    res = records.ingest_record(svc.g, rec, bases=run_dir)
+    if res.status == "quarantined":
+        raise ApiError("bad_request", "record quarantined: " + res.reason)
+    if res.status == "conflict":
+        raise ApiError("conflict", res.reason, 409)
+    out = res.to_dict()
+    if res.status == "ingested":
+        x = svc.g.find("Execution", id=res.execution_id)
+        if svc.repo is not None:
+            out["link"] = gitin.link_sources(svc.g, svc.repo, svc.repo_url, [x])
+        out["annotate"] = design.annotate_failures(svc.g, svc.g.inn(x, "FAILURE_OCCURS_IN_EXECUTION"))
+        svc.persist()
+    return out
+
+
+def op_save(svc, a, b):
+    if svc.snapshot is None:
+        raise ApiError("forbidden", "this service has no snapshot path", 403)
+    svc.g.save(svc.snapshot)
+    return {"saved": True, "revision": svc.g.revision}
+
+
+OPS: Dict[str, Tuple[str, Op, Optional[str]]] = {
+    # name: (role, function, list key that is paginated)
+    "stats": ("reader", op_stats, None),
+    "execution_relationships": ("reader", op_execution, "failures"),
+    "failures": ("reader", op_failures, "failures"),
+    "trace_failure": ("reader", op_trace, None),
+    "correlate_failures": ("reader", op_correlate, None),
+    "investigate_regression": ("reader", op_regression, "candidate_causes"),
+    "module_impact": ("reader", op_module_impact, "dependents"),
+    "commit_impact": ("reader", op_commit_impact, "modules"),
+    "root_cause_report": ("reader", op_root_cause, None),
+    "forge_context": ("reader", op_forge_context, None),
+    "ingest_execution": ("ingester", op_ingest, None),
+    "save": ("admin", op_save, None),
+}
+
+
+class GraphService:
+    def __init__(self, g: GraphStore, tokens: Dict[str, str], *, audit_log: Optional[Path] = None,
+                 snapshot: Optional[Path] = None, ingest_root: Optional[Path] = None,
+                 repo: Optional[Path] = None, repo_url: str = "",
+                 rate_per_minute: int = 120, budget: Optional[Dict[str, int]] = None):
+        """``tokens`` maps the sha256 of a token to a role."""
+        bad = [r for r in tokens.values() if r not in ROLES]
+        if bad:
+            raise ValueError(f"unknown roles {bad}")
+        self.g = g
+        self.tokens = dict(tokens)
+        self.audit_log = Path(audit_log) if audit_log else None
+        self.snapshot = Path(snapshot) if snapshot else None
+        self.ingest_root = Path(ingest_root).resolve() if ingest_root else None
+        self.repo = Path(repo) if repo else None
+        self.repo_url = repo_url
+        self.rate = rate_per_minute
+        self.budget = dict(budget or DEFAULT_BUDGET)
+        self._lock = threading.RLock()
+        self._hits: Dict[str, List[float]] = {}
+
+    def persist(self) -> None:
+        if self.snapshot is not None:
+            self.g.flush_journal(self.snapshot)
+
+    def _role(self, token: Optional[str]) -> Tuple[str, str]:
+        if not token or not isinstance(token, str) or len(token) > 512:
+            raise ApiError("unauthorized", "a token is required", 401)
+        h = hash_token(token)
+        for known, role in self.tokens.items():
+            if hmac.compare_digest(known, h):
+                return h[:12], role
+        raise ApiError("unauthorized", "unknown token", 401)
+
+    def _rate(self, tid: str) -> None:
+        now = time.monotonic()
+        hits = [t for t in self._hits.get(tid, []) if now - t < 60]
+        if len(hits) >= self.rate:
+            self._hits[tid] = hits
+            raise ApiError("rate_limited", "too many requests; try again in a minute", 429)
+        hits.append(now)
+        self._hits[tid] = hits
+
+    def handle(self, token: Optional[str], request: Any, size: Optional[int] = None) -> Dict[str, Any]:
+        t0 = time.perf_counter()
+        tid, role, op, args = "-", "-", "-", {}
+        status, b = "ok", None
+        try:
+            if size is not None and size > MAX_REQUEST_BYTES:
+                raise ApiError("too_large", f"requests are limited to {MAX_REQUEST_BYTES} bytes", 413)
+            tid, role = self._role(token)
+            self._rate(tid)
+            if not isinstance(request, dict):
+                raise ApiError("bad_request", "the request must be a JSON object")
+            op = request.get("op")
+            if op not in OPS:
+                op = str(op)[:40]
+                raise ApiError("bad_request", f"unknown operation; known: {sorted(OPS)}")
+            need, fn, list_key = OPS[op]
+            if ROLES[role] < ROLES[need]:
+                raise ApiError("forbidden", f"{op} needs the {need} role", 403)
+            args = request.get("args") or {}
+            if not isinstance(args, dict):
+                raise ApiError("bad_request", "args must be an object")
+            page = _i(args, "page", 1, 1, 100000)
+            page_size = _i(args, "page_size", 50, 1, PAGE_SIZE_MAX)
+            b = Q.Budget(**self.budget)
+            with self._lock:
+                try:
+                    result = fn(self, args, b)
+                except Q.QueryLimit as e:
+                    raise ApiError("limit", f"the question would visit too much of the graph: {e}", 422)
+                except (Q.QueryError, forge.ForgeContractError) as e:
+                    missing = str(e).startswith("no ")
+                    raise ApiError("not_found" if missing else "bad_request", str(e),
+                                   404 if missing else 400)
+            meta = {"revision": self.g.revision, "visited": b.visited}
+            if list_key and isinstance(result.get(list_key), list):
+                items = result[list_key]
+                start = (page - 1) * page_size
+                result[list_key] = items[start:start + page_size]
+                meta.update(page=page, page_size=page_size, total=len(items),
+                            next_page=page + 1 if start + page_size < len(items) else None)
+            return {"ok": True, "op": op, "result": result, "meta": meta}
+        except ApiError as e:
+            status = e.code
+            return {"ok": False, "op": op, "error": {"code": e.code, "message": e.message},
+                    "status": e.status}
+        except Exception as e:                          # never leak a traceback to a caller
+            status = "internal"
+            return {"ok": False, "op": op, "status": 500,
+                    "error": {"code": "internal", "message": f"internal error ({type(e).__name__})"}}
+        finally:
+            self._audit(tid, role, op, args, status, time.perf_counter() - t0, b)
+
+    def _audit(self, tid, role, op, args, status, secs, b) -> None:
+        if self.audit_log is None:
+            return
+        safe = {k: v for k, v in args.items() if k != "record"} if isinstance(args, dict) else {}
+        ids = {k: v for k, v in safe.items()
+               if isinstance(v, (str, int)) and not isinstance(v, bool) and len(str(v)) <= 80}
+        line = {"time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "token": tid, "role": role,
+                "op": op, "args_sha256": hashlib.sha256(json.dumps(safe, sort_keys=True, default=str)
+                                                        .encode()).hexdigest(),
+                "ids": ids, "record_digest": (args.get("record") or {}).get("record_digest")
+                if isinstance(args, dict) and isinstance(args.get("record"), dict) else None,
+                "outcome": status, "ms": round(secs * 1000, 2),
+                "visited": b.visited if b else 0, "revision": self.g.revision}
+        with self._lock, open(self.audit_log, "a", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(line, sort_keys=True) + "\n")
+
+
+def wsgi_app(svc: GraphService):
+    """POST / with ``Authorization: Bearer <token>`` and ``{"op":..., "args":{...}}``."""
+    def app(environ, start_response):
+        def reply(code: int, body: Dict[str, Any]):
+            data = json.dumps(body, sort_keys=True).encode()
+            start_response(f"{code} {'OK' if code == 200 else 'Error'}",
+                           [("Content-Type", "application/json"), ("Content-Length", str(len(data))),
+                            ("Cache-Control", "no-store")])
+            return [data]
+        if environ.get("REQUEST_METHOD") != "POST":
+            return reply(405, {"ok": False, "error": {"code": "bad_request", "message": "POST only"}})
+        try:
+            n = int(environ.get("CONTENT_LENGTH") or 0)
+        except ValueError:
+            n = -1
+        if n < 0 or n > MAX_REQUEST_BYTES:
+            return reply(413, {"ok": False, "error": {"code": "too_large", "message": "bad length"}})
+        auth = environ.get("HTTP_AUTHORIZATION", "")
+        token = auth[7:] if auth.startswith("Bearer ") else None
+        try:
+            req = json.loads(environ["wsgi.input"].read(n) or b"null")
+        except ValueError:
+            req = None
+        out = svc.handle(token, req, size=n)
+        return reply(200 if out["ok"] else out.get("status", 400), out)
+    return app

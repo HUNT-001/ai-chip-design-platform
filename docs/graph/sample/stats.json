@@ -1,0 +1,21 @@
+{
+  "by_kind": {
+    "Assessment": 480,
+    "Bug": 27,
+    "Campaign": 1,
+    "Commit": 862,
+    "Configuration": 80,
+    "Evidence": 579,
+    "Execution": 480,
+    "Failure": 646,
+    "KnownDefect": 7,
+    "Module": 302,
+    "Repository": 2,
+    "Revision": 6,
+    "SourceFile": 10731,
+    "Test": 85,
+    "ToolVersion": 1
+  },
+  "edges": 43372,
+  "nodes": 14289
+}

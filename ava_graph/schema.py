@@ -1,0 +1,237 @@
+"""The verification graph's schema: what each node and edge means.
+
+Every node kind has a natural key, and its id is derived from that key, so
+the same fact ingested twice lands on the same node.  Every edge kind has a
+fixed direction (``src`` kind -> ``dst`` kind), a meaning, and a strength:
+
+    recorded   read directly from a source record (a git commit, an
+               execution record, a bug report, a parsed RTL file)
+    derived    computed deterministically from recorded facts (a bug
+               signature from a mismatch, a commit's ancestry)
+    inferred   a heuristic or an annotation; never treated as established
+
+A query may combine strengths, but it reports which strength each step of a
+path rests on, and a path is only as strong as its weakest edge.
+
+Every edge carries provenance: where the fact came from, as
+``<source kind>:<identifier>``, for example ``record:<execution_id>@<digest>``,
+``git:<commit>``, ``file:<repo path>@<sha256>`` or ``annotation:<name>@<version>``.
+An edge without provenance is refused.
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+from typing import Any, Dict, Iterable, List, NamedTuple, Optional, Tuple
+
+SCHEMA_VERSION = "ava-graph/1.0"
+
+RECORDED = "recorded"
+DERIVED = "derived"
+INFERRED = "inferred"
+STRENGTHS = (RECORDED, DERIVED, INFERRED)
+_RANK = {RECORDED: 0, DERIVED: 1, INFERRED: 2}
+
+
+def weakest(strengths: Iterable[str]) -> str:
+    """The weakest strength in ``strengths`` (recorded if there are none)."""
+    out = RECORDED
+    for s in strengths:
+        if _RANK[s] > _RANK[out]:
+            out = s
+    return out
+
+
+class NodeKind(NamedTuple):
+    name: str
+    key: Tuple[str, ...]          # the properties that identify the node
+    meaning: str
+
+
+class EdgeKind(NamedTuple):
+    name: str
+    src: str
+    dst: str
+    strength: str                 # the strongest strength this kind may carry
+    meaning: str
+
+
+NODE_KINDS: Dict[str, NodeKind] = {k.name: k for k in (
+    NodeKind("Repository", ("url",), "A source repository, by its URL with credentials stripped."),
+    NodeKind("Commit", ("sha",), "A git commit, by full SHA-1."),
+    NodeKind("SourceFile", ("repo", "path"), "A file path inside a repository."),
+    NodeKind("Module", ("repo", "path", "name"),
+             "An HDL module as defined in one file.  Two files that define the same "
+             "name (a design and its mutant) are two modules."),
+    NodeKind("Revision", ("repo", "commit", "dirty"),
+             "The source state an execution ran against: a commit, and whether the "
+             "tree was dirty (true, false or unknown)."),
+    NodeKind("Campaign", ("id",), "A verification campaign, from a record's campaign_id."),
+    NodeKind("Test", ("id",), "A test, from a record's test.id."),
+    NodeKind("Configuration", ("sha256",), "A test configuration, by the canonical hash of its config."),
+    NodeKind("Seed", ("value",), "A random seed."),
+    NodeKind("ToolVersion", ("name", "version"), "A tool at one version, as the record captured it."),
+    NodeKind("Execution", ("id",), "One execution, from an ava-evidence/1.x record."),
+    NodeKind("Evidence", ("sha256",),
+             "A file the record hashed.  Content-addressed: the same bytes in two "
+             "runs are one evidence node."),
+    NodeKind("Assessment", ("execution", "record_digest"),
+             "The Day 3 trust assessment of one sealed record."),
+    NodeKind("Failure", ("execution", "index"),
+             "One mismatch an execution reported, by its position in the bug report."),
+    NodeKind("Exception", ("execution", "kind"),
+             "An execution that could not run to a verdict (engine error, timeout, "
+             "an exit status outside the tool's contract)."),
+    NodeKind("Bug", ("signature",),
+             "A bug identity: sha256(\"type|field|mnemonic\")[:12], the formula Forge "
+             "and ava-relate-graph use, so the id matches the Jira issue's ava-sig label."),
+    NodeKind("KnownDefect", ("id",),
+             "A defect whose location is recorded, such as an injected RTL bug patch."),
+    NodeKind("Coverage", ("execution", "metric"), "A coverage figure one execution reported."),
+)}
+
+EDGE_KINDS: Dict[str, EdgeKind] = {k.name: k for k in (
+    EdgeKind("COMMIT_CHILD_OF", "Commit", "Commit", RECORDED,
+             "The source commit lists the destination as a parent."),
+    EdgeKind("COMMIT_IN_REPOSITORY", "Commit", "Repository", RECORDED,
+             "The commit was read from this repository."),
+    EdgeKind("COMMIT_MODIFIES_FILE", "Commit", "SourceFile", RECORDED,
+             "git reports the file added, modified, deleted or renamed by the commit "
+             "relative to its first parent."),
+    EdgeKind("FILE_IN_REPOSITORY", "SourceFile", "Repository", RECORDED,
+             "The file path belongs to this repository."),
+    EdgeKind("FILE_CONTAINS_MODULE", "SourceFile", "Module", RECORDED,
+             "The file's text declares the module (parsed at the revision in the provenance)."),
+    EdgeKind("MODULE_DEPENDS_ON_MODULE", "Module", "Module", INFERRED,
+             "The source module instantiates a module with the destination's name.  "
+             "Recorded when exactly one definition of that name is in scope; inferred "
+             "when the name had several definitions and this is one of them."),
+    EdgeKind("REVISION_OF_COMMIT", "Revision", "Commit", RECORDED,
+             "The revision is this commit (plus the recorded dirty state)."),
+    EdgeKind("CAMPAIGN_CONTAINS_TEST", "Campaign", "Test", RECORDED,
+             "An execution record with this campaign_id ran this test."),
+    EdgeKind("EXECUTION_RUNS_TEST", "Execution", "Test", RECORDED, "The record names this test."),
+    EdgeKind("EXECUTION_IN_CAMPAIGN", "Execution", "Campaign", RECORDED, "The record names this campaign."),
+    EdgeKind("EXECUTION_USES_CONFIGURATION", "Execution", "Configuration", RECORDED,
+             "The record's test.config_sha256."),
+    EdgeKind("EXECUTION_USES_SEED", "Execution", "Seed", RECORDED, "The record's seed."),
+    EdgeKind("EXECUTION_USES_TOOL", "Execution", "ToolVersion", RECORDED, "The record's tools[]."),
+    EdgeKind("EXECUTION_AT_REVISION", "Execution", "Revision", RECORDED, "The record's source block."),
+    EdgeKind("EXECUTION_READS_EVIDENCE", "Execution", "Evidence", RECORDED,
+             "An input or source artifact of the record."),
+    EdgeKind("EXECUTION_PRODUCES_EVIDENCE", "Execution", "Evidence", RECORDED,
+             "An output or log artifact of the record."),
+    EdgeKind("EVIDENCE_COPY_OF_FILE", "Evidence", "SourceFile", DERIVED,
+             "The artifact's bytes hash to the same sha256 as this file's git blob at the "
+             "executing revision's commit: the run read that file as it was in git."),
+    EdgeKind("EXECUTION_CITES_EXECUTION", "Execution", "Execution", RECORDED,
+             "A report record's evidence_refs[] cites the destination record."),
+    EdgeKind("EXECUTION_REPRODUCES_EXECUTION", "Execution", "Execution", RECORDED,
+             "The record is a reproduction attempt of the destination (reproduction.of)."),
+    EdgeKind("ASSESSMENT_OF_EXECUTION", "Assessment", "Execution", DERIVED,
+             "ava_evidence.trust.assess() of the sealed record."),
+    EdgeKind("EVIDENCE_SUPPORTS_ASSESSMENT", "Evidence", "Assessment", DERIVED,
+             "The assessment rests on this artifact (it is one the assessment listed)."),
+    EdgeKind("FAILURE_OCCURS_IN_EXECUTION", "Failure", "Execution", RECORDED,
+             "The mismatch is listed in a bug report the execution produced, and that "
+             "report's sha256 matches the record."),
+    EdgeKind("FAILURE_REPORTED_IN_EVIDENCE", "Failure", "Evidence", RECORDED,
+             "The bug report file the mismatch was read from."),
+    EdgeKind("EXCEPTION_OCCURS_IN_EXECUTION", "Exception", "Execution", RECORDED,
+             "The record's execution block shows no verdict (error, timeout, unknown exit)."),
+    EdgeKind("COMMIT_PRECEDES_FAILURE", "Commit", "Failure", RECORDED,
+             "The failing execution ran at this commit: the head of the source state "
+             "the failure was observed on.  It says when, not why."),
+    EdgeKind("BUG_ASSOCIATED_WITH_FAILURE", "Bug", "Failure", DERIVED,
+             "The failure's signature, computed from its mismatch type, field and "
+             "instruction mnemonic, is this bug's signature."),
+    EdgeKind("FAILURE_AFFECTS_MODULE", "Failure", "Module", INFERRED,
+             "An annotation maps the failing instruction to the module that implements "
+             "it.  An annotation is a reading of the design, not a trace."),
+    EdgeKind("KNOWN_DEFECT_IN_FILE", "KnownDefect", "SourceFile", RECORDED,
+             "The defect's patch edits this file."),
+    EdgeKind("KNOWN_DEFECT_TARGETS_TEST", "KnownDefect", "Test", RECORDED,
+             "The defect table names this test as one meant to expose it."),
+    EdgeKind("EXECUTION_REPORTS_COVERAGE", "Execution", "Coverage", RECORDED,
+             "The execution's own output reported the coverage figure."),
+)}
+
+# Edge kinds whose strength depends on the instance (see MODULE_DEPENDS_ON_MODULE).
+VARIABLE_STRENGTH = {"MODULE_DEPENDS_ON_MODULE"}
+
+PROVENANCE_RE = re.compile(r"^(record|git|file|annotation|report|derived|import):\S{1,400}$")
+ID_RE = re.compile(r"^[A-Za-z]+:[0-9a-f]{20}$")
+
+
+class SchemaError(ValueError):
+    """A node or edge that does not fit the schema."""
+
+
+def _canon(v: Any) -> str:
+    if v is None:
+        return "\x00null"
+    if isinstance(v, bool):
+        return "\x00true" if v else "\x00false"
+    return str(v)
+
+
+def node_id(kind: str, key: Dict[str, Any]) -> str:
+    """The stable id of a node: its kind plus a hash of its natural key."""
+    nk = NODE_KINDS.get(kind)
+    if nk is None:
+        raise SchemaError(f"unknown node kind {kind!r}")
+    missing = [k for k in nk.key if k not in key]
+    if missing:
+        raise SchemaError(f"{kind} key needs {missing}")
+    text = "\x1f".join(f"{k}={_canon(key[k])}" for k in nk.key)
+    return f"{kind}:" + hashlib.sha256(f"{kind}\x1e{text}".encode("utf-8")).hexdigest()[:20]
+
+
+def edge_id(kind: str, src: str, dst: str) -> str:
+    return "E" + hashlib.sha256(f"{kind}\x1e{src}\x1e{dst}".encode("utf-8")).hexdigest()[:24]
+
+
+def kind_of(nid: str) -> str:
+    return nid.split(":", 1)[0]
+
+
+def check_node(kind: str, props: Dict[str, Any]) -> None:
+    nk = NODE_KINDS.get(kind)
+    if nk is None:
+        raise SchemaError(f"unknown node kind {kind!r}")
+    for k in nk.key:
+        if k not in props:
+            raise SchemaError(f"{kind} needs key property {k!r}")
+
+
+def check_edge(kind: str, src: str, dst: str, strength: str, provenance: List[str]) -> None:
+    ek = EDGE_KINDS.get(kind)
+    if ek is None:
+        raise SchemaError(f"unknown edge kind {kind!r}")
+    if kind_of(src) != ek.src or kind_of(dst) != ek.dst:
+        raise SchemaError(f"{kind} goes {ek.src} -> {ek.dst}, not "
+                          f"{kind_of(src)} -> {kind_of(dst)}")
+    if strength not in STRENGTHS:
+        raise SchemaError(f"unknown strength {strength!r}")
+    if kind in VARIABLE_STRENGTH:
+        pass
+    elif _RANK[strength] < _RANK[ek.strength]:
+        raise SchemaError(f"{kind} cannot be {strength}; at best {ek.strength}")
+    if not provenance:
+        raise SchemaError(f"{kind} {src} -> {dst} has no provenance")
+    for p in provenance:
+        if not isinstance(p, str) or not PROVENANCE_RE.match(p):
+            raise SchemaError(f"bad provenance {p!r}")
+
+
+def describe() -> Dict[str, Any]:
+    """The schema as data (VERIFICATION_GRAPH_SCHEMA.md is generated from the same tables)."""
+    return {
+        "schema": SCHEMA_VERSION,
+        "strengths": list(STRENGTHS),
+        "nodes": [{"kind": k.name, "key": list(k.key), "meaning": k.meaning}
+                  for k in NODE_KINDS.values()],
+        "edges": [{"kind": e.name, "src": e.src, "dst": e.dst, "strength": e.strength,
+                   "meaning": e.meaning} for e in EDGE_KINDS.values()],
+    }
+

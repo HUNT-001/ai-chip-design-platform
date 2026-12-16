@@ -1,0 +1,178 @@
+{
+  "authority": "INCOMPLETE",
+  "baseline": {
+    "activity": "comparison",
+    "campaign": "ibex-trace-mutations",
+    "config": {
+      "channel": "text",
+      "comparator": "agent_d",
+      "design": "lowRISC/ibex@041098fe",
+      "mutation": "extra_write",
+      "program": "arith_branch"
+    },
+    "execution_id": "20261216T162517Z-322309a1e89946c6",
+    "id": "Execution:cd6f574d5a639cd9b0f8",
+    "not_observed": [
+      "field_not_reported:csrs:rtl",
+      "field_not_reported:privilege:rtl",
+      "field_not_reported:trap:rtl"
+    ],
+    "outcome": "incomplete",
+    "started_at": "2026-12-16T16:25:17.190358Z",
+    "test": "ibex-mut:arith_branch:extra_write",
+    "trust": "INCOMPLETE"
+  },
+  "baseline_commit": {
+    "committed_at": "2026-11-24T13:36:23+11:00",
+    "id": "Commit:fc1b34078f5b93a12381",
+    "in_history": true,
+    "sha": "92a377510ef31fe5b9b83b4a209af7dc1d41810d",
+    "subject": "AGENT_D reads fields_reported: a declared log is held to its header, and trap becomes reportable (#177)"
+  },
+  "baseline_outcomes": [
+    "pass",
+    "incomplete"
+  ],
+  "candidate_causes": [
+    {
+      "commit": {
+        "committed_at": "2026-11-27T05:48:28+11:00",
+        "id": "Commit:f1745df227a68360fc6a",
+        "in_history": true,
+        "sha": "a67861e0fc41938721c002c5967ff56c4b5c301f",
+        "subject": "Compare a record's register writes as a whole, in both comparators (#159)"
+      },
+      "criteria": [
+        {
+          "criterion": "C1 changes a source file the test read, whose content differs between the baseline and the failing run",
+          "files": [
+            "AGENT_D/compare_commitlogs.py"
+          ],
+          "strength": "derived"
+        }
+      ],
+      "distance_from_failure": 0,
+      "files_changed": 5
+    },
+    {
+      "commit": {
+        "committed_at": "2026-11-26T23:05:40+05:30",
+        "id": "Commit:d319810ecc9b8dd27c04",
+        "in_history": true,
+        "sha": "295f86d61365932e033faea16778abd693ccdd34",
+        "subject": "Merge pull request #194 from HUNT-001/fix/null-under-header-is-reported-none"
+      },
+      "criteria": [
+        {
+          "criterion": "C1 changes a source file the test read, whose content differs between the baseline and the failing run",
+          "files": [
+            "AGENT_D/compare_commitlogs.py"
+          ],
+          "strength": "derived"
+        }
+      ],
+      "distance_from_failure": 2,
+      "files_changed": 11
+    },
+    {
+      "commit": {
+        "committed_at": "2026-11-27T01:33:43+11:00",
+        "id": "Commit:3650c2f96645a5e3ae71",
+        "in_history": true,
+        "sha": "91c4b18a7ca1cc2a9ad962d9db5a00e30f6d7aa3",
+        "subject": "Under a fields_reported header, null on a listed field is reported, none (#192)"
+      },
+      "criteria": [
+        {
+          "criterion": "C1 changes a source file the test read, whose content differs between the baseline and the failing run",
+          "files": [
+            "AGENT_D/compare_commitlogs.py"
+          ],
+          "strength": "derived"
+        }
+      ],
+      "distance_from_failure": 3,
+      "files_changed": 8
+    },
+    {
+      "commit": {
+        "committed_at": "2026-11-24T18:16:59+05:30",
+        "id": "Commit:7e419415b8ee5b19add0",
+        "in_history": true,
+        "sha": "1a27fe5cb0f8316c0140804614a9540c7646717b",
+        "subject": "Merge pull request #187 from HUNT-001/fix/agent-d-fields-reported"
+      },
+      "criteria": [
+        {
+          "criterion": "C1 changes a source file the test read, whose content differs between the baseline and the failing run",
+          "files": [
+            "AGENT_D/compare_commitlogs.py"
+          ],
+          "strength": "derived"
+        }
+      ],
+      "distance_from_failure": 6,
+      "files_changed": 4
+    }
+  ],
+  "commits_between": 15,
+  "differences": {
+    "config_same": true,
+    "inputs_same": true,
+    "sources_changed": [
+      "AGENT_D/compare_commitlogs.py"
+    ],
+    "tool_changes": {},
+    "tools_same": true
+  },
+  "environment_changes": [],
+  "failing": {
+    "activity": "comparison",
+    "campaign": "ibex-trace-mutations",
+    "config": {
+      "channel": "text",
+      "comparator": "agent_d",
+      "design": "lowRISC/ibex@041098fe",
+      "mutation": "extra_write",
+      "program": "arith_branch"
+    },
+    "execution_id": "20261216T162534Z-de1eb87987674a66",
+    "id": "Execution:bf5933439c95e7735139",
+    "not_observed": [
+      "field_not_reported:csrs:rtl",
+      "field_not_reported:privilege:rtl",
+      "field_not_reported:trap:rtl"
+    ],
+    "outcome": "fail",
+    "started_at": "2026-12-16T16:25:34.263069Z",
+    "test": "ibex-mut:arith_branch:extra_write",
+    "trust": "FAILED"
+  },
+  "failing_commit": {
+    "committed_at": "2026-11-27T05:48:28+11:00",
+    "id": "Commit:f1745df227a68360fc6a",
+    "in_history": true,
+    "sha": "a67861e0fc41938721c002c5967ff56c4b5c301f",
+    "subject": "Compare a record's register writes as a whole, in both comparators (#159)"
+  },
+  "failure": {
+    "description": "x31 written on one side only at 0x001000e0: rtl=0x00000001 iss=no write",
+    "disasm": "bne x29,x0,1000d8",
+    "field": "rd",
+    "id": "Failure:7c6fdc84da326f0516f9",
+    "iss_value": null,
+    "mnemonic": "bne",
+    "pc": "0x001000e0",
+    "rtl_value": "0x00000001",
+    "signature": "81152b6190a9",
+    "step": 24,
+    "type": "REGMISMATCH"
+  },
+  "missing": [],
+  "narrowing": "configuration, inputs and recorded tool versions are identical, so the recorded difference between the runs is the source revision",
+  "note": "candidates are commits that changed something the failing run depended on; ranked by which criterion they meet, then by closeness to the failure. A candidate is a place to look, not a proven cause.",
+  "query": "investigate_regression",
+  "status": "compared",
+  "truncated": [],
+  "visited": 1580
+}
