@@ -32,6 +32,12 @@ All notable changes to AVA — Autonomic Verification Agent are documented here.
   fixtures; the 26 earlier reports give the same answers as at 26ff117.
 
 ### Fixed
+- **Regression intelligence no longer leans on a weak baseline.** A
+  `stable_pass` or `fixed` row now carries a caveat when a passing record is
+  weak or dirty, and `investigate_failure` caps commit and environment
+  hypotheses at `weak` (and names no commit) when the passing baseline is not
+  strong and clean, reported as `baseline_gate`. The `new_failure`
+  classification is unchanged.
 - **A skipped verifier is no longer a pass (#161).** The simulators' commit logs
   now reach `rtl_commit.jsonl` / `iss_commit.jsonl`, so the AGENT_H trace
   verifiers run on real records. Each report's outcome goes through

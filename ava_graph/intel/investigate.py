@@ -25,7 +25,9 @@ Tiers, strongest first.  They grade the evidence, not a probability:
 ``weak``
     Needs an inferred link (the design annotation), is contradicted, or ties
     with another hypothesis; also any hypothesis that only says the outcome
-    varies (intermittency), because it names no cause.
+    varies (intermittency), because it names no cause.  A commit or
+    environment hypothesis is also capped here when the passing baseline it
+    is compared against is not strong and clean (``baseline_gate``).
 ``insufficient_evidence``
     The failing record is not strong (contradictory, dirty tree, unknown
     commit, weak trust).  Hypotheses are still listed, all at this tier, so the
@@ -223,6 +225,11 @@ def investigate(g: GraphStore, fid: str, budget: Optional[Q.Budget] = None) -> D
         gate = f"the failing run's tree was dirty={cur['dirty']}: its sources are not the commit's"
     elif not cur["commit"]:
         gate = "the failing run records no commit"
+    # the comparison a commit or environment hypothesis rests on is only as good as its baseline
+    baseline_gate = None
+    if base and (base["trust"] not in STRONG or base["dirty"] is not False or not base["commit"]):
+        baseline_gate = (f"the baseline {base['execution']} is not strong and clean (trust {base['trust']}, "
+                         f"dirty={base['dirty']}), so the comparison cannot isolate a cause")
 
     hyps: List[Dict[str, Any]] = []
     env_merged = None
@@ -254,6 +261,9 @@ def investigate(g: GraphStore, fid: str, budget: Optional[Q.Budget] = None) -> D
                   and not o["contradictions"] and o["rests_on"] != S.INFERRED and o["kind"] != "intermittency"]
         clean_unique = not rivals
         tier, why = _tier(h, gate, cls, n_commit, clean_unique)
+        if baseline_gate and h["kind"] in ("commit", "environment") and \
+                TIERS.index(tier) < TIERS.index("weak"):
+            tier, why = "weak", baseline_gate
         path = _revision_path(g, fid, xf)
         commits, modules = [], []
         if h["kind"] == "commit":
@@ -275,6 +285,8 @@ def investigate(g: GraphStore, fid: str, budget: Optional[Q.Budget] = None) -> D
             missing.append("no traced dependency from the failing instruction to this module's logic")
         if gate:
             missing.append(gate)
+        if baseline_gate and h["kind"] in ("commit", "environment"):
+            missing.append(baseline_gate)
         out_h.append({"id": f"H{i}", "kind": h["kind"], "question": h["explains"],
                       "suspected_cause": h["statement"], "tier": tier, "tier_rationale": why,
                       "rests_on": h["rests_on"],
@@ -301,7 +313,7 @@ def investigate(g: GraphStore, fid: str, budget: Optional[Q.Budget] = None) -> D
         "query": "investigate_failure", "schema": "ava-intel-investigation/1.0",
         "failure": rc["1_failure_summary"], "execution": cur["execution"], "test": cur["test"],
         "campaign": cur["campaign"], "commit": (cur["commit"] or "")[:12] or None,
-        "trust": cur["trust"], "gate": gate,
+        "trust": cur["trust"], "gate": gate, "baseline_gate": baseline_gate,
         "comparison": ({"baseline": base["execution"], "baseline_commit": (base["commit"] or "")[:12],
                         "class": cls["cause"], "reasons": cls["reasons"],
                         "differences": sorted(cls["differences"])} if cls else

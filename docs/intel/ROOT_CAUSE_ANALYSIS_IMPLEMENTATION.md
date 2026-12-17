@@ -67,7 +67,9 @@ rules are in the module docstring; in short:
 * `strongly_supported` when recorded or derived, uncontradicted and without a
   rival, but not isolated (for example the comparison is `confounded`).
 * `weak` for inferred links, contradicted or tied hypotheses, and for
-  intermittency, which names no cause.
+  intermittency, which names no cause. A commit or environment hypothesis is
+  also capped at `weak` when the passing baseline is not strong and clean
+  (weak trust, dirty tree or no commit); the report's `baseline_gate` says why.
 
 The conclusion names a hypothesis only when one is alone at `confirmed` or
 `strongly_supported`. It always carries `is_verified_fact: false`: a tier

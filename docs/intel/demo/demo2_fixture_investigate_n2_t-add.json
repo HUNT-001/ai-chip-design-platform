@@ -6,6 +6,7 @@
     "sha": "209f6c217d08fa61d41ac0051a4d65e649ac4a6e",
     "subject": "initial minicore"
   },
+  "baseline_gate": null,
   "campaign": "n2",
   "commit": "080922eaf05f",
   "comparison": {
