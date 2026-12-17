@@ -1,0 +1,361 @@
+{
+ "annotate": {
+  "instruction_not_annotated": 0,
+  "linked": 292,
+  "not_a_result_mismatch": 354
+ },
+ "defects": 7,
+ "git": {
+  "commits": 862,
+  "file_changes": 19321,
+  "new_commits": 862
+ },
+ "ibex": {
+  "commit": "041098fe2380124dea536a0985cb85469fb206c4",
+  "edges_inferred": 0,
+  "edges_recorded": 46,
+  "files": 33,
+  "modules": 30,
+  "unresolved": [
+   {
+    "file": "rtl/ibex_core.sv",
+    "instance": "u_fetch_enable_buf",
+    "module": "ibex_core",
+    "type": "prim_buf"
+   },
+   {
+    "file": "rtl/ibex_core.sv",
+    "instance": "regfile_ecc_enc",
+    "module": "ibex_core",
+    "type": "prim_secded_inv_39_32_enc"
+   },
+   {
+    "file": "rtl/ibex_core.sv",
+    "instance": "regfile_ecc_dec_a",
+    "module": "ibex_core",
+    "type": "prim_secded_inv_39_32_dec"
+   },
+   {
+    "file": "rtl/ibex_core.sv",
+    "instance": "regfile_ecc_dec_b",
+    "module": "ibex_core",
+    "type": "prim_secded_inv_39_32_dec"
+   },
+   {
+    "file": "rtl/ibex_core.sv",
+    "instance": "regfile_cap_ecc_enc",
+    "module": "ibex_core",
+    "type": "prim_secded_inv_64_57_enc"
+   },
+   {
+    "file": "rtl/ibex_core.sv",
+    "instance": "regfile_cap_ecc_dec_a",
+    "module": "ibex_core",
+    "type": "prim_secded_inv_64_57_dec"
+   },
+   {
+    "file": "rtl/ibex_core.sv",
+    "instance": "regfile_cap_ecc_dec_b",
+    "module": "ibex_core",
+    "type": "prim_secded_inv_64_57_dec"
+   },
+   {
+    "file": "rtl/ibex_dummy_instr.sv",
+    "instance": "lfsr_i",
+    "module": "ibex_dummy_instr",
+    "type": "prim_lfsr"
+   },
+   {
+    "file": "rtl/ibex_icache.sv",
+    "instance": "tag_ecc_enc",
+    "module": "ibex_icache",
+    "type": "prim_secded_inv_28_22_enc"
+   },
+   {
+    "file": "rtl/ibex_icache.sv",
+    "instance": "data_ecc_dec",
+    "module": "ibex_icache",
+    "type": "prim_secded_inv_28_22_dec"
+   },
+   {
+    "file": "rtl/ibex_if_stage.sv",
+    "instance": "u_prim_buf_instr_rdata",
+    "module": "ibex_if_stage",
+    "type": "prim_buf"
+   },
+   {
+    "file": "rtl/ibex_if_stage.sv",
+    "instance": "u_instr_intg_dec",
+    "module": "ibex_if_stage",
+    "type": "prim_secded_inv_39_32_dec"
+   },
+   {
+    "file": "rtl/ibex_if_stage.sv",
+    "instance": "u_prev_instr_addr_incr_buf",
+    "module": "ibex_if_stage",
+    "type": "prim_buf"
+   },
+   {
+    "file": "rtl/ibex_load_store_unit.sv",
+    "instance": "u_prim_buf_instr_rdata",
+    "module": "ibex_load_store_unit",
+    "type": "prim_buf"
+   },
+   {
+    "file": "rtl/ibex_load_store_unit.sv",
+    "instance": "u_data_intg_dec",
+    "module": "ibex_load_store_unit",
+    "type": "prim_secded_inv_39_32_dec"
+   },
+   {
+    "file": "rtl/ibex_lockstep.sv",
+    "instance": "u_rst_shadow_cnt",
+    "module": "ibex_lockstep",
+    "type": "prim_count"
+   },
+   {
+    "file": "rtl/ibex_lockstep.sv",
+    "instance": "u_prim_rst_shadow_set_flop",
+    "module": "ibex_lockstep",
+    "type": "prim_flop"
+   },
+   {
+    "file": "rtl/ibex_lockstep.sv",
+    "instance": "u_prim_enable_cmp_flop",
+    "module": "ibex_lockstep",
+    "type": "prim_flop"
+   },
+   {
+    "file": "rtl/ibex_lockstep.sv",
+    "instance": "u_prim_rst_shadow_n_mux2",
+    "module": "ibex_lockstep",
+    "type": "prim_clock_mux2"
+   },
+   {
+    "file": "rtl/ibex_register_file_latch.sv",
+    "instance": "cg_we_global",
+    "module": "ibex_register_file_latch",
+    "type": "prim_clock_gating"
+   },
+   {
+    "file": "rtl/ibex_register_file_latch.sv",
+    "instance": "cg_r0_data",
+    "module": "ibex_register_file_latch",
+    "type": "prim_clock_gating"
+   },
+   {
+    "file": "rtl/ibex_register_file_latch.sv",
+    "instance": "cg_r0_shared",
+    "module": "ibex_register_file_latch",
+    "type": "prim_clock_gating"
+   },
+   {
+    "file": "rtl/ibex_register_file_latch.sv",
+    "instance": "cg_r0_shared",
+    "module": "ibex_register_file_latch",
+    "type": "prim_clock_gating"
+   },
+   {
+    "file": "rtl/ibex_register_file_latch.sv",
+    "instance": "cg_we_global",
+    "module": "ibex_register_file_latch",
+    "type": "prim_clock_gating"
+   },
+   {
+    "file": "rtl/ibex_register_file_latch.sv",
+    "instance": "cg_i",
+    "module": "ibex_register_file_latch",
+    "type": "prim_clock_gating"
+   },
+   {
+    "file": "rtl/ibex_top.sv",
+    "instance": "u_prim_core_busy_chk_flop",
+    "module": "ibex_top",
+    "type": "prim_flop"
+   },
+   {
+    "file": "rtl/ibex_top.sv",
+    "instance": "core_clock_gate_i",
+    "module": "ibex_top",
+    "type": "prim_clock_gating"
+   },
+   {
+    "file": "rtl/ibex_top.sv",
+    "instance": "u_fetch_enable_buf",
+    "module": "ibex_top",
+    "type": "prim_buf"
+   },
+   {
+    "file": "rtl/ibex_top.sv",
+    "instance": "u_mcounteren_writable_buf",
+    "module": "ibex_top",
+    "type": "prim_buf"
+   },
+   {
+    "file": "rtl/ibex_top.sv",
+    "instance": "data_bank",
+    "module": "ibex_top",
+    "type": "prim_ram_1p_scr"
+   },
+   {
+    "file": "rtl/ibex_top.sv",
+    "instance": "data_bank",
+    "module": "ibex_top",
+    "type": "prim_ram_1p"
+   },
+   {
+    "file": "rtl/ibex_top.sv",
+    "instance": "u_signals_prim_buf",
+    "module": "ibex_top",
+    "type": "prim_buf"
+   },
+   {
+    "file": "rtl/ibex_top.sv",
+    "instance": "u_data_prim_buf",
+    "module": "ibex_top",
+    "type": "prim_buf"
+   },
+   {
+    "file": "rtl/ibex_top.sv",
+    "instance": "u_prim_buf_alert_minor",
+    "module": "ibex_top",
+    "type": "prim_buf"
+   },
+   {
+    "file": "rtl/ibex_top.sv",
+    "instance": "u_prim_buf_alert_major_internal",
+    "module": "ibex_top",
+    "type": "prim_buf"
+   },
+   {
+    "file": "rtl/ibex_top.sv",
+    "instance": "u_prim_buf_alert_major_bus",
+    "module": "ibex_top",
+    "type": "prim_buf"
+   },
+   {
+    "file": "rtl/ibex_top.sv",
+    "instance": "u_data_intg_dec",
+    "module": "ibex_top",
+    "type": "prim_secded_inv_39_32_dec"
+   },
+   {
+    "file": "rtl/ibex_trvk.sv",
+    "instance": "u_stream_fork_us2ds",
+    "module": "ibex_trvk",
+    "type": "stream_fork"
+   },
+   {
+    "file": "rtl/ibex_trvk.sv",
+    "instance": "u_stream_join_dynamic_ds2us",
+    "module": "ibex_trvk",
+    "type": "stream_join_dynamic"
+   },
+   {
+    "file": "rtl/ibex_trvk.sv",
+    "instance": "u_prim_fifo_sync_align",
+    "module": "ibex_trvk",
+    "type": "prim_fifo_sync"
+   },
+   {
+    "file": "rtl/ibex_trvk.sv",
+    "instance": "u_prim_fifo_ds_rsp_store",
+    "module": "ibex_trvk",
+    "type": "prim_fifo_sync"
+   }
+  ],
+  "unresolved_count": 41
+ },
+ "link": {
+  "linked": 480,
+  "not_matching_git": 0
+ },
+ "records": {
+  "conflict": [],
+  "failures": 646,
+  "ingested": 480,
+  "quarantined": [],
+  "trust": {
+   "FAILED": 402,
+   "INCOMPLETE": 78
+  },
+  "unchanged": 0
+ },
+ "repo": "<checkout>",
+ "rtl": {
+  "edges_inferred": 188,
+  "edges_recorded": 83,
+  "files": 199,
+  "modules": 272,
+  "unresolved": [
+   {
+    "file": "AGENT_B/examples/cv32e40p_alu_tb/cv32e40p_alu_smoke_tb.sv",
+    "instance": "dut",
+    "module": "cv32e40p_alu_smoke_tb",
+    "type": "cv32e40p_alu"
+   },
+   {
+    "file": "AGENT_B/examples/cv32e40p_alu_tb/cv32e40p_alu_tb_top.sv",
+    "instance": "dut_if",
+    "module": "cv32e40p_alu_tb_top",
+    "type": "cv32e40p_alu_if"
+   },
+   {
+    "file": "AGENT_B/examples/cv32e40p_alu_tb/cv32e40p_alu_tb_top.sv",
+    "instance": "dut",
+    "module": "cv32e40p_alu_tb_top",
+    "type": "cv32e40p_alu"
+   }
+  ],
+  "unresolved_count": 3
+ },
+ "seconds": 3.415,
+ "stats": {
+  "edge_kinds": {
+   "ASSESSMENT_OF_EXECUTION": 480,
+   "BUG_ASSOCIATED_WITH_FAILURE": 646,
+   "CAMPAIGN_CONTAINS_TEST": 80,
+   "COMMIT_CHILD_OF": 978,
+   "COMMIT_IN_REPOSITORY": 862,
+   "COMMIT_MODIFIES_FILE": 19321,
+   "COMMIT_PRECEDES_FAILURE": 646,
+   "EVIDENCE_COPY_OF_FILE": 6,
+   "EVIDENCE_SUPPORTS_ASSESSMENT": 2512,
+   "EXECUTION_AT_REVISION": 480,
+   "EXECUTION_IN_CAMPAIGN": 480,
+   "EXECUTION_PRODUCES_EVIDENCE": 1072,
+   "EXECUTION_READS_EVIDENCE": 1440,
+   "EXECUTION_RUNS_TEST": 480,
+   "EXECUTION_USES_CONFIGURATION": 480,
+   "EXECUTION_USES_TOOL": 480,
+   "FAILURE_AFFECTS_MODULE": 292,
+   "FAILURE_OCCURS_IN_EXECUTION": 646,
+   "FAILURE_REPORTED_IN_EVIDENCE": 646,
+   "FILE_CONTAINS_MODULE": 302,
+   "FILE_IN_REPOSITORY": 10731,
+   "KNOWN_DEFECT_IN_FILE": 7,
+   "KNOWN_DEFECT_TARGETS_TEST": 7,
+   "MODULE_DEPENDS_ON_MODULE": 292,
+   "REVISION_OF_COMMIT": 6
+  },
+  "edges": 43372,
+  "node_kinds": {
+   "Assessment": 480,
+   "Bug": 27,
+   "Campaign": 1,
+   "Commit": 862,
+   "Configuration": 80,
+   "Evidence": 579,
+   "Execution": 480,
+   "Failure": 646,
+   "KnownDefect": 7,
+   "Module": 302,
+   "Repository": 2,
+   "Revision": 6,
+   "SourceFile": 10731,
+   "Test": 85,
+   "ToolVersion": 1
+  },
+  "nodes": 14289
+ }
+}

@@ -1,0 +1,138 @@
+{
+  "authority": "INCOMPLETE",
+  "baseline": {
+    "activity": "comparison",
+    "campaign": "ibex-trace-mutations",
+    "config": {
+      "channel": "text",
+      "comparator": "agent_d",
+      "design": "lowRISC/ibex@041098fe",
+      "mutation": "x0_nonzero_not_first",
+      "program": "muldiv"
+    },
+    "execution_id": "20261216T162538Z-97e652f9ef33496c",
+    "id": "Execution:a20137a54065aa7e2939",
+    "not_observed": [
+      "field_not_reported:csrs:rtl",
+      "field_not_reported:privilege:rtl",
+      "field_not_reported:trap:rtl"
+    ],
+    "outcome": "incomplete",
+    "started_at": "2026-12-16T16:25:38.822246Z",
+    "test": "ibex-mut:muldiv:x0_nonzero_not_first",
+    "trust": "INCOMPLETE"
+  },
+  "baseline_commit": {
+    "committed_at": "2026-11-27T05:48:28+11:00",
+    "id": "Commit:f1745df227a68360fc6a",
+    "in_history": true,
+    "sha": "a67861e0fc41938721c002c5967ff56c4b5c301f",
+    "subject": "Compare a record's register writes as a whole, in both comparators (#159)"
+  },
+  "baseline_outcomes": [
+    "pass",
+    "incomplete"
+  ],
+  "candidate_causes": [
+    {
+      "commit": {
+        "committed_at": "2026-12-01T22:56:59+11:00",
+        "id": "Commit:96cbf80270db39df87fb",
+        "in_history": true,
+        "sha": "da660a4fa71fdb9f278b91d32dfa303be36ccafb",
+        "subject": "x0 written non-zero is a finding in both comparators, in any position (#196)"
+      },
+      "criteria": [
+        {
+          "criterion": "C1 changes a source file the test read, whose content differs between the baseline and the failing run",
+          "files": [
+            "AGENT_D/compare_commitlogs.py"
+          ],
+          "strength": "derived"
+        }
+      ],
+      "distance_from_failure": 0,
+      "files_changed": 7
+    },
+    {
+      "commit": {
+        "committed_at": "2026-11-27T18:15:34+05:30",
+        "id": "Commit:4fe1570f51a07f7e4937",
+        "in_history": true,
+        "sha": "5edb89d4b97cefb37ee3af6442e9a61cfb7891c0",
+        "subject": "Merge pull request #195 from HUNT-001/fix/register-writes-compared-whole"
+      },
+      "criteria": [
+        {
+          "criterion": "C1 changes a source file the test read, whose content differs between the baseline and the failing run",
+          "files": [
+            "AGENT_D/compare_commitlogs.py"
+          ],
+          "strength": "derived"
+        }
+      ],
+      "distance_from_failure": 3,
+      "files_changed": 6
+    }
+  ],
+  "commits_between": 7,
+  "differences": {
+    "config_same": true,
+    "inputs_same": true,
+    "sources_changed": [
+      "AGENT_D/compare_commitlogs.py"
+    ],
+    "tool_changes": {},
+    "tools_same": true
+  },
+  "environment_changes": [],
+  "failing": {
+    "activity": "comparison",
+    "campaign": "ibex-trace-mutations",
+    "config": {
+      "channel": "text",
+      "comparator": "agent_d",
+      "design": "lowRISC/ibex@041098fe",
+      "mutation": "x0_nonzero_not_first",
+      "program": "muldiv"
+    },
+    "execution_id": "20261216T162556Z-9c2135fbd2e24202",
+    "id": "Execution:589a6dd26f9c0a969ad7",
+    "not_observed": [
+      "field_not_reported:csrs:rtl",
+      "field_not_reported:privilege:rtl",
+      "field_not_reported:trap:rtl"
+    ],
+    "outcome": "fail",
+    "started_at": "2026-12-16T16:25:56.135970Z",
+    "test": "ibex-mut:muldiv:x0_nonzero_not_first",
+    "trust": "FAILED"
+  },
+  "failing_commit": {
+    "committed_at": "2026-12-01T22:56:59+11:00",
+    "id": "Commit:96cbf80270db39df87fb",
+    "in_history": true,
+    "sha": "da660a4fa71fdb9f278b91d32dfa303be36ccafb",
+    "subject": "x0 written non-zero is a finding in both comparators, in any position (#196)"
+  },
+  "failure": {
+    "description": "[RTL] x0 written with 0x00000005 at 0x00100080",
+    "disasm": "lui x10,0x80000",
+    "field": "rd_val",
+    "id": "Failure:2d7b675e7fb681f0e82f",
+    "iss_value": "0x00000000",
+    "mnemonic": "lui",
+    "pc": "0x00100080",
+    "rtl_value": "0x00000005",
+    "signature": "aa4647de7f60",
+    "step": 0,
+    "type": "X0WRITTEN"
+  },
+  "missing": [],
+  "narrowing": "configuration, inputs and recorded tool versions are identical, so the recorded difference between the runs is the source revision",
+  "note": "candidates are commits that changed something the failing run depended on; ranked by which criterion they meet, then by closeness to the failure. A candidate is a place to look, not a proven cause.",
+  "query": "investigate_regression",
+  "status": "compared",
+  "truncated": [],
+  "visited": 1594
+}

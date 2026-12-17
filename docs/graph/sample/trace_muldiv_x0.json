@@ -1,0 +1,214 @@
+{
+  "authority": "FAILED",
+  "confirmed": {
+    "bug": {
+      "seen_in_failures": 27,
+      "signature": "aa4647de7f60"
+    },
+    "evidence": {
+      "assessment": {
+        "id": "Assessment:e6bb3cdb02e2bc8fa992",
+        "overall": "FAILED",
+        "rule": "R3 the run failed",
+        "step": {
+          "edge": "ASSESSMENT_OF_EXECUTION",
+          "from": "Assessment:e6bb3cdb02e2bc8fa992",
+          "provenance": [
+            "derived:ava_evidence.trust.assess@0fd4cbf6ee231787893916111059518ddde8a38345bfc0ee873c0e1e7e8aa38c"
+          ],
+          "strength": "derived",
+          "to": "Execution:589a6dd26f9c0a969ad7"
+        },
+        "supported_by": 6
+      },
+      "bug_report": [
+        {
+          "path": "bug_report.json",
+          "sha256": "cf89b74e8322dfeb788ae0ea309502079db0146e101559e1fa565dd9b5499876",
+          "step": {
+            "edge": "FAILURE_REPORTED_IN_EVIDENCE",
+            "from": "Failure:2d7b675e7fb681f0e82f",
+            "provenance": [
+              "file:bug_report.json@cf89b74e8322dfeb788ae0ea309502079db0146e101559e1fa565dd9b5499876",
+              "record:20261216T162556Z-9c2135fbd2e24202@0fd4cbf6ee231787893916111059518ddde8a38345bfc0ee873c0e1e7e8aa38c"
+            ],
+            "strength": "recorded",
+            "to": "Evidence:e060b65200d1a0941c93"
+          }
+        }
+      ],
+      "execution_artifacts": 6
+    },
+    "execution": {
+      "activity": "comparison",
+      "campaign": "ibex-trace-mutations",
+      "config": {
+        "channel": "text",
+        "comparator": "agent_d",
+        "design": "lowRISC/ibex@041098fe",
+        "mutation": "x0_nonzero_not_first",
+        "program": "muldiv"
+      },
+      "execution_id": "20261216T162556Z-9c2135fbd2e24202",
+      "id": "Execution:589a6dd26f9c0a969ad7",
+      "not_observed": [
+        "field_not_reported:csrs:rtl",
+        "field_not_reported:privilege:rtl",
+        "field_not_reported:trap:rtl"
+      ],
+      "outcome": "fail",
+      "path": [
+        {
+          "edge": "FAILURE_OCCURS_IN_EXECUTION",
+          "from": "Failure:2d7b675e7fb681f0e82f",
+          "provenance": [
+            "file:bug_report.json@cf89b74e8322dfeb788ae0ea309502079db0146e101559e1fa565dd9b5499876",
+            "record:20261216T162556Z-9c2135fbd2e24202@0fd4cbf6ee231787893916111059518ddde8a38345bfc0ee873c0e1e7e8aa38c"
+          ],
+          "strength": "recorded",
+          "to": "Execution:589a6dd26f9c0a969ad7"
+        }
+      ],
+      "started_at": "2026-12-16T16:25:56.135970Z",
+      "test": "ibex-mut:muldiv:x0_nonzero_not_first",
+      "trust": "FAILED"
+    },
+    "files_changed_by_head_commit": [
+      {
+        "path": "ava_patched.py",
+        "status": "M"
+      },
+      {
+        "path": "validation/ibex/trace_to_commitlog.py",
+        "status": "M"
+      },
+      {
+        "path": "docs/dut_commit_log.md",
+        "status": "M"
+      },
+      {
+        "path": "README.md",
+        "status": "M"
+      },
+      {
+        "path": "tests/test_ibex_trace_to_commitlog.py",
+        "status": "M"
+      },
+      {
+        "path": "AGENT_D/compare_commitlogs.py",
+        "status": "M"
+      },
+      {
+        "path": "AGENT_D/README.md",
+        "status": "M"
+      }
+    ],
+    "modules_in_changed_files": [],
+    "origin": "the configuration records an injected trace fault (x0_nonzero_not_first); the failure is the comparator detecting it, not a defect observed in RTL",
+    "revision": {
+      "committed_at": "2026-12-01T22:56:59+11:00",
+      "dirty": false,
+      "id": "Commit:96cbf80270db39df87fb",
+      "in_history": true,
+      "path": [
+        {
+          "edge": "FAILURE_OCCURS_IN_EXECUTION",
+          "from": "Failure:2d7b675e7fb681f0e82f",
+          "provenance": [
+            "file:bug_report.json@cf89b74e8322dfeb788ae0ea309502079db0146e101559e1fa565dd9b5499876",
+            "record:20261216T162556Z-9c2135fbd2e24202@0fd4cbf6ee231787893916111059518ddde8a38345bfc0ee873c0e1e7e8aa38c"
+          ],
+          "strength": "recorded",
+          "to": "Execution:589a6dd26f9c0a969ad7"
+        },
+        {
+          "edge": "EXECUTION_AT_REVISION",
+          "from": "Execution:589a6dd26f9c0a969ad7",
+          "provenance": [
+            "record:20261216T162556Z-9c2135fbd2e24202@0fd4cbf6ee231787893916111059518ddde8a38345bfc0ee873c0e1e7e8aa38c"
+          ],
+          "strength": "recorded",
+          "to": "Revision:3e6a29030b4f281ada68"
+        },
+        {
+          "edge": "REVISION_OF_COMMIT",
+          "from": "Revision:3e6a29030b4f281ada68",
+          "provenance": [
+            "record:20261216T162549Z-a4bd9e958a254f65@d39b28dbb69b0d05cdf183f2f507a8792f9f2c76461a27d01200e56df46403d9",
+            "record:20261216T162550Z-22805813c7e547fb@624a95729f28fc643b5e89a9607931d9ab176070b926674fbf3094a5a27ba4ba",
+            "record:20261216T162550Z-280bd4bec2524ea1@2fd580fb2bdcfd32c4d41ae1952fe9f007a6f46295131a9d5dde923a9254ee7a"
+          ],
+          "strength": "recorded",
+          "to": "Commit:96cbf80270db39df87fb"
+        }
+      ],
+      "sha": "da660a4fa71fdb9f278b91d32dfa303be36ccafb",
+      "subject": "x0 written non-zero is a finding in both comparators, in any position (#196)"
+    },
+    "source_files_read": [
+      {
+        "path": "AGENT_D/compare_commitlogs.py",
+        "path_steps": [
+          {
+            "edge": "EXECUTION_READS_EVIDENCE",
+            "from": "Execution:589a6dd26f9c0a969ad7",
+            "provenance": [
+              "record:20261216T162556Z-9c2135fbd2e24202@0fd4cbf6ee231787893916111059518ddde8a38345bfc0ee873c0e1e7e8aa38c"
+            ],
+            "strength": "recorded",
+            "to": "Evidence:b0569badcc2fc73c0041"
+          },
+          {
+            "edge": "EVIDENCE_COPY_OF_FILE",
+            "from": "Evidence:b0569badcc2fc73c0041",
+            "provenance": [
+              "git:da660a4fa71fdb9f278b91d32dfa303be36ccafb"
+            ],
+            "strength": "derived",
+            "to": "SourceFile:bd34ff7da5e4fb3efc3e"
+          }
+        ],
+        "sha256": "15ac6d3449e69a0d214d7bb450dbb0657513419003bb676f3eeed3588dc25ac3"
+      }
+    ]
+  },
+  "failure": {
+    "description": "[RTL] x0 written with 0x00000005 at 0x00100080",
+    "disasm": "lui x10,0x80000",
+    "field": "rd_val",
+    "id": "Failure:2d7b675e7fb681f0e82f",
+    "iss_value": "0x00000000",
+    "mnemonic": "lui",
+    "pc": "0x00100080",
+    "rtl_value": "0x00000005",
+    "signature": "aa4647de7f60",
+    "step": 0,
+    "type": "X0WRITTEN"
+  },
+  "inferred": {
+    "affected_modules": [
+      {
+        "file": "rtl/ibex_alu.sv",
+        "id": "Module:1e619a7caf9f4a8baa57",
+        "module": "ibex_alu",
+        "path": [
+          {
+            "edge": "FAILURE_AFFECTS_MODULE",
+            "from": "Failure:2d7b675e7fb681f0e82f",
+            "provenance": [
+              "annotation:ibex-implemented-in@1"
+            ],
+            "strength": "inferred",
+            "to": "Module:1e619a7caf9f4a8baa57"
+          }
+        ],
+        "repo": "https://github.com/lowRISC/ibex"
+      }
+    ]
+  },
+  "missing": [],
+  "note": "files and modules changed by the head commit co-occur with the failure; that is not evidence that they caused it",
+  "query": "trace_failure_to_rtl",
+  "truncated": [],
+  "visited": 7
+}

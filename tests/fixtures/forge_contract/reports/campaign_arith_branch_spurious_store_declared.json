@@ -1,0 +1,208 @@
+{
+  "schema_version": "3.0",
+  "tool": "compare_commitlogs.py v3.0.0",
+  "passed": false,
+  "status": "failed",
+  "incomplete_reasons": [
+    "field_not_reported:csrs:rtl",
+    "field_not_reported:privilege:rtl",
+    "field_not_reported:trap:rtl"
+  ],
+  "not_compared": {},
+  "fields_reported": {
+    "rtl": [
+      "cycle",
+      "disasm",
+      "mem_writes",
+      "regs"
+    ],
+    "iss": [
+      "csrs",
+      "mem_writes",
+      "priv",
+      "regs",
+      "trap"
+    ]
+  },
+  "fields_not_compared": [],
+  "program_end": {
+    "pc": "0x00100138",
+    "index": 58,
+    "iss_repeats_dropped": 4942,
+    "rtl_repeats_dropped": 0,
+    "end": "rtl_stopped_before_terminal_loop",
+    "rtl_ended": {
+      "reason": "halt_write",
+      "addr": "0x00020008"
+    }
+  },
+  "stats": {
+    "total_steps": 59,
+    "total_mismatches": 1,
+    "rtl_parse_warnings": 0,
+    "iss_parse_warnings": 0,
+    "rtl_x0_violations": 0,
+    "iss_x0_violations": 0,
+    "rtl_step_anomalies": 0,
+    "iss_step_anomalies": 0,
+    "first_divergence_step": 3,
+    "elapsed_s": 0.087066477999997,
+    "mismatch_by_type": {
+      "MEMMISMATCH": 1
+    }
+  },
+  "rtl_log": "rtl.jsonl",
+  "iss_log": "iss.jsonl",
+  "rtl_sha256": "eb8595a7276a05826543f1ec02c6426a4bd2934511f95fdc2add16a9934951a4",
+  "iss_sha256": "8b07a75cdba6a21536520a89c91d60a80f64a57ad6b34a8ed0f85218ffd1d37c",
+  "seed": null,
+  "rtl_bin": null,
+  "iss_bin": null,
+  "reprocmd": "/usr/bin/python3 /tmp/ava-graph-revs-zykaz6b5/da660a4fa71f/AGENT_D/compare_commitlogs.py rtl.jsonl iss.jsonl --xlen 32 --window 32 --rtl-ended '{\"reason\": \"halt_write\", \"addr\": \"0x00020008\"}'",
+  "comparator_repro_cmd": "/usr/bin/python3 /tmp/ava-graph-revs-zykaz6b5/da660a4fa71f/AGENT_D/compare_commitlogs.py rtl.jsonl iss.jsonl --xlen 32 --window 32 --rtl-ended '{\"reason\": \"halt_write\", \"addr\": \"0x00020008\"}'",
+  "config": {
+    "xlen": 32,
+    "extensions": [
+      "I",
+      "M"
+    ],
+    "skip_fields": [],
+    "csr_masks": {},
+    "ignored_csrs": [],
+    "enforce_x0_invariant": true,
+    "csr_write_order_sensitive": false,
+    "max_parse_errors": 10,
+    "max_mismatches": 0,
+    "stop_on_first": false,
+    "strict_steps": false,
+    "check_alignment": true,
+    "expected_rtl_sha256": null,
+    "expected_iss_sha256": null,
+    "rtl_ended": {
+      "reason": "halt_write",
+      "addr": "0x00020008"
+    },
+    "window": 32,
+    "progress_every": 100000
+  },
+  "mismatches": [
+    {
+      "mismatch_type": "MEMMISMATCH",
+      "severity": "WARNING",
+      "description": "Memory op-type mismatch at 0x0010008c: rtl='store' iss=None",
+      "step": 3,
+      "rtl_entry": {
+        "step": 3,
+        "pc": "0x0010008c",
+        "instr": "0x00b50633",
+        "disasm": "add x12,x10,x11",
+        "trap": false,
+        "rd": 12,
+        "rd_val": "0x12345671",
+        "rs1": null,
+        "rs1_val": null,
+        "rs2": null,
+        "rs2_val": null,
+        "mem_addr": "0x00001000",
+        "mem_val": "0xdeadbeef",
+        "mem_op": "store",
+        "mem_size": 4,
+        "csr_writes": [],
+        "trap_cause": null,
+        "trap_tval": null,
+        "trap_pc": null,
+        "privilege": null,
+        "lineno": 5,
+        "schema_violation": null,
+        "schema_errors": null
+      },
+      "iss_entry": {
+        "step": 3,
+        "pc": "0x0010008c",
+        "instr": "0x00b50633",
+        "disasm": null,
+        "trap": false,
+        "rd": 12,
+        "rd_val": "0x12345671",
+        "rs1": null,
+        "rs1_val": null,
+        "rs2": null,
+        "rs2_val": null,
+        "mem_addr": null,
+        "mem_val": null,
+        "mem_op": null,
+        "mem_size": null,
+        "csr_writes": [],
+        "trap_cause": null,
+        "trap_tval": null,
+        "trap_pc": null,
+        "privilege": "M",
+        "lineno": 5,
+        "schema_violation": null,
+        "schema_errors": null
+      },
+      "differing_field": "mem_op",
+      "rtl_value": "store",
+      "iss_value": "None",
+      "repro_cmd": "/usr/bin/python3 /tmp/ava-graph-revs-zykaz6b5/da660a4fa71f/AGENT_D/compare_commitlogs.py rtl.jsonl iss.jsonl --xlen 32 --window 32 --rtl-ended '{\"reason\": \"halt_write\", \"addr\": \"0x00020008\"}'",
+      "context_window": [
+        {
+          "step": 0,
+          "pc": "0x00100080",
+          "instr": "0x12345537",
+          "rd": 10,
+          "rd_val": "0x12345000",
+          "mem_op": null,
+          "mem_addr": null,
+          "mem_val": null,
+          "trap": false,
+          "disasm": "lui x10,0x12345",
+          "csr_writes": []
+        },
+        {
+          "step": 1,
+          "pc": "0x00100084",
+          "instr": "0x67850513",
+          "rd": 10,
+          "rd_val": "0x12345678",
+          "mem_op": null,
+          "mem_addr": null,
+          "mem_val": null,
+          "trap": false,
+          "disasm": "addi x10,x10,1656",
+          "csr_writes": []
+        },
+        {
+          "step": 2,
+          "pc": "0x00100088",
+          "instr": "0xff900593",
+          "rd": 11,
+          "rd_val": "0xfffffff9",
+          "mem_op": null,
+          "mem_addr": null,
+          "mem_val": null,
+          "trap": false,
+          "disasm": "addi x11,x0,-7",
+          "csr_writes": []
+        },
+        {
+          "step": 3,
+          "pc": "0x0010008c",
+          "instr": "0x00b50633",
+          "rd": 12,
+          "rd_val": "0x12345671",
+          "mem_op": "store",
+          "mem_addr": "0x00001000",
+          "mem_val": "0xdeadbeef",
+          "trap": false,
+          "disasm": "add x12,x10,x11",
+          "csr_writes": []
+        }
+      ],
+      "elapsed_s": 0.01445867300003556
+    }
+  ],
+  "ava_bugs": [
+    "[WARNING] step=3 MEMMISMATCH: Memory op-type mismatch at 0x0010008c: rtl='store' iss=None (rtl='store' iss='None')"
+  ]
+}

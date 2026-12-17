@@ -1,0 +1,189 @@
+"""python -m ava_graph <command> ...   (run from the repository root)
+
+  build        build a graph from AVA records, this repository's RTL and git history
+  update       add new records (and optionally new commits) to a saved graph
+  query        ask one question (the same operations and checks as the service)
+  audit        consistency and safety audit of a saved graph
+  schema       print the schema (JSON, or Markdown with --markdown)
+  serve        run the query service on 127.0.0.1 (tokens from a file)
+  token-hash   print the sha256 of a token read from stdin, for the tokens file
+  bench        graph-vs-SQL benchmark (see docs/graph/GRAPH_VS_SQL_BENCHMARK.md)
+
+Examples:
+  python -m ava_graph build --records runs/ --ibex ../ibex --out graph.json
+  python -m ava_graph query --graph graph.json investigate_regression \\
+         --args '{"execution_id": "...", "index": 0}'
+  python -m ava_graph audit --graph graph.json --records runs/
+
+Exit: 0 success; 2 the audit found errors or the question was refused;
+1 bad usage or unreadable input.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import secrets
+import sys
+from pathlib import Path
+from typing import Any
+
+from . import api, audit, pipeline, schema as S
+from .store import GraphStore
+
+
+def _emit(obj: Any) -> None:
+    sys.stdout.write(json.dumps(obj, indent=2, sort_keys=True, default=str) + "\n")
+
+
+def _markdown_schema() -> str:
+    d = S.describe()
+    out = [f"Schema `{d['schema']}`. Strengths: " + ", ".join(f"`{s}`" for s in d["strengths"]) + ".",
+           "", "## Node kinds", "", "| Kind | Natural key | Meaning |", "|---|---|---|"]
+    out += [f"| `{n['kind']}` | {', '.join(n['key'])} | {n['meaning']} |" for n in d["nodes"]]
+    out += ["", "## Edge kinds", "", "| Kind | From | To | Strength | Meaning |", "|---|---|---|---|---|"]
+    out += [f"| `{e['kind']}` | {e['src']} | {e['dst']} | {e['strength']} | {e['meaning']} |"
+            for e in d["edges"]]
+    return "\n".join(out) + "\n"
+
+
+def cmd_build(a) -> int:
+    out = pipeline.build([Path(p) for p in a.records], repo=a.repo, ibex=a.ibex,
+                         git_range=a.git_range)
+    out["graph"].save(Path(a.out))
+    _emit(out["report"])
+    return 0
+
+
+def cmd_update(a) -> int:
+    g = GraphStore.load(Path(a.graph))
+    rep = pipeline.update(g, [Path(p) for p in a.records], repo=a.repo, git_range=a.git_range)
+    g.flush_journal(Path(a.graph)) if not a.compact else g.save(Path(a.graph))
+    _emit(rep)
+    return 0
+
+
+def cmd_query(a) -> int:
+    try:
+        raw = a.args
+        if raw and raw.startswith("@"):                 # @file: easier than quoting JSON on Windows
+            raw = Path(raw[1:]).read_text(encoding="utf-8")
+        args = json.loads(raw) if raw else {}
+    except ValueError:
+        print("--args must be a JSON object", file=sys.stderr)
+        return 1
+    tok = secrets.token_hex(16)                 # a one-off local token; nothing is exposed
+    svc = api.GraphService(GraphStore.load(Path(a.graph)), {api.hash_token(tok): "reader"},
+                           rate_per_minute=10**6)
+    res = svc.handle(tok, {"op": a.op, "args": args})
+    _emit(res)
+    return 0 if res["ok"] else 2
+
+
+def cmd_audit(a) -> int:
+    r = audit.audit(GraphStore.load(Path(a.graph)), [Path(p) for p in a.records] or None)
+    _emit(r)
+    return 0 if r["ok"] else 2
+
+
+def cmd_schema(a) -> int:
+    if a.markdown:
+        sys.stdout.write(_markdown_schema())
+    else:
+        _emit(S.describe())
+    return 0
+
+
+def cmd_token_hash(a) -> int:
+    tok = sys.stdin.readline().strip()
+    if len(tok) < 16:
+        print("use a token of at least 16 characters", file=sys.stderr)
+        return 1
+    print(api.hash_token(tok))
+    return 0
+
+
+def cmd_serve(a) -> int:
+    from wsgiref.simple_server import make_server
+    tokens = json.loads(Path(a.tokens).read_text(encoding="utf-8"))
+    if a.host not in ("127.0.0.1", "localhost", "::1") and not a.allow_remote:
+        print("refusing to listen beyond this machine without --allow-remote "
+              "(wsgiref has no TLS; put a TLS proxy in front)", file=sys.stderr)
+        return 1
+    snap = Path(a.graph)
+    svc = api.GraphService(GraphStore.load(snap), tokens, audit_log=Path(a.audit_log),
+                           snapshot=snap, ingest_root=a.ingest_root, repo=a.repo,
+                           repo_url=pipeline.REPO_URL, rate_per_minute=a.rate)
+    print(f"serving {snap} on http://{a.host}:{a.port}/ (audit log {a.audit_log})", file=sys.stderr)
+    make_server(a.host, a.port, api.wsgi_app(svc)).serve_forever()
+    return 0
+
+
+def cmd_bench(a) -> int:
+    from .bench import run
+    return run.main(a.rest)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m ava_graph", description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("build")
+    p.add_argument("--records", nargs="*", default=[], help="directories holding execution_record.json files")
+    p.add_argument("--repo", type=Path, default=None, help="this repository (default: the checkout)")
+    p.add_argument("--ibex", type=Path, default=None, help="an Ibex clone, for its RTL and the annotation")
+    p.add_argument("--git-range", default=None)
+    p.add_argument("--out", required=True)
+    p.set_defaults(fn=cmd_build)
+
+    p = sub.add_parser("update")
+    p.add_argument("--graph", required=True)
+    p.add_argument("--records", nargs="*", default=[])
+    p.add_argument("--repo", type=Path, default=None)
+    p.add_argument("--git-range", default=None)
+    p.add_argument("--compact", action="store_true", help="rewrite the snapshot instead of appending")
+    p.set_defaults(fn=cmd_update)
+
+    p = sub.add_parser("query")
+    p.add_argument("--graph", required=True)
+    p.add_argument("op", choices=sorted(k for k, v in api.OPS.items() if v[0] == "reader"))
+    p.add_argument("--args", default=None, help="JSON object of arguments, or @file holding one")
+    p.set_defaults(fn=cmd_query)
+
+    p = sub.add_parser("audit")
+    p.add_argument("--graph", required=True)
+    p.add_argument("--records", nargs="*", default=[])
+    p.set_defaults(fn=cmd_audit)
+
+    p = sub.add_parser("schema")
+    p.add_argument("--markdown", action="store_true")
+    p.set_defaults(fn=cmd_schema)
+
+    p = sub.add_parser("token-hash")
+    p.set_defaults(fn=cmd_token_hash)
+
+    p = sub.add_parser("serve")
+    p.add_argument("--graph", required=True)
+    p.add_argument("--tokens", required=True, help='JSON file {"<sha256 of token>": "reader|ingester|admin"}')
+    p.add_argument("--audit-log", required=True)
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--allow-remote", action="store_true")
+    p.add_argument("--ingest-root", type=Path, default=None)
+    p.add_argument("--repo", type=Path, default=None)
+    p.add_argument("--rate", type=int, default=120, help="requests per token per minute")
+    p.set_defaults(fn=cmd_serve)
+
+    p = sub.add_parser("bench", help="arguments after `bench` go to ava_graph.bench.run")
+    p.add_argument("rest", nargs=argparse.REMAINDER)
+    p.set_defaults(fn=cmd_bench)
+
+    a = ap.parse_args(argv)
+    try:
+        return a.fn(a)
+    except (OSError, ValueError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
