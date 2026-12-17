@@ -1,0 +1,325 @@
+{
+  "authorization": "nothing is executed: running a campaign is the user's decision",
+  "change": {
+    "commit": {
+      "committed_at": "2026-12-03T00:00:00+00:00",
+      "id": "Commit:a1c40b3f14e196fe4e64",
+      "in_history": true,
+      "sha": "080922eaf05f1397f41b33bf46bb5744aab21b1d",
+      "subject": "alu: rework the add path"
+    },
+    "files": [
+      "rtl/alu.sv"
+    ],
+    "unknown_files": []
+  },
+  "excluded": [
+    {
+      "latest": {
+        "execution": "fx-n4-t-csr-1",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "t-csr",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "fx-n4-t-lsu-1",
+        "outcome": "pass",
+        "trust": "SUPPORTED"
+      },
+      "test": "t-lsu",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+    },
+    {
+      "latest": {
+        "execution": "fx-n4-t-mul-1",
+        "outcome": "pass",
+        "trust": "SUPPORTED"
+      },
+      "test": "t-mul",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+    },
+    {
+      "latest": {
+        "execution": "fx-n4-t-shift-1",
+        "outcome": "pass",
+        "trust": "SUPPORTED"
+      },
+      "test": "t-shift",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+    }
+  ],
+  "missing": [],
+  "modules": {
+    "direct": [
+      {
+        "file": "rtl/alu.sv",
+        "module": "alu",
+        "strength": "recorded"
+      }
+    ],
+    "transitive": [
+      {
+        "instantiation_path": [
+          "top",
+          "alu"
+        ],
+        "levels_up": 1,
+        "module": "top",
+        "strength": "recorded"
+      }
+    ]
+  },
+  "query": "recommend_tests",
+  "recommendations": [
+    {
+      "addresses": [
+        "alu"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "the test regressed before when these files changed",
+      "evidence": [
+        {
+          "executions": [
+            "fx-n1-t-add-1",
+            "fx-n2-t-add-1",
+            "fx-n3-t-add-1",
+            "fx-n4-t-add-1"
+          ],
+          "files": [
+            "rtl/alu.sv"
+          ],
+          "name": "read_changed_file",
+          "path": "Execution -EXECUTION_READS_EVIDENCE-> Evidence -EVIDENCE_COPY_OF_FILE-> SourceFile",
+          "rule": "R1",
+          "strength": "derived"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "1849fa1385e7"
+        ],
+        "failures": 2,
+        "intermittent": false,
+        "recorded_runs": 4,
+        "regressions_on_these_files": [
+          {
+            "baseline": "fx-n1-t-add-1",
+            "cause": "source_change",
+            "failing": "fx-n2-t-add-1"
+          }
+        ]
+      },
+      "priority": "mandatory",
+      "repeats": 1,
+      "rules": [
+        "R1"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "a54f3305432e754de117b6ee1338b46e19b62b880db5002de3df97ebd0585b2d",
+        "from_execution": "fx-n4-t-add-1",
+        "inputs": [
+          "fail.json",
+          "pass.json",
+          "rules.json",
+          "sim.py",
+          "tool.json"
+        ],
+        "seed": "1",
+        "tools": {
+          "minisim": "2.0",
+          "python": "3.13.18"
+        }
+      },
+      "test": "t-add",
+      "why_selected": "R1 read_changed_file (rtl/alu.sv)"
+    },
+    {
+      "addresses": [
+        "alu"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "the test regressed before when these files changed",
+      "evidence": [
+        {
+          "executions": [
+            "fx-n1-t-addi-1",
+            "fx-n2-t-addi-1",
+            "fx-n3-t-addi-1",
+            "fx-n4-t-addi-1"
+          ],
+          "files": [
+            "rtl/alu.sv"
+          ],
+          "name": "read_changed_file",
+          "path": "Execution -EXECUTION_READS_EVIDENCE-> Evidence -EVIDENCE_COPY_OF_FILE-> SourceFile",
+          "rule": "R1",
+          "strength": "derived"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "23fe01bec0d6"
+        ],
+        "failures": 2,
+        "intermittent": false,
+        "recorded_runs": 4,
+        "regressions_on_these_files": [
+          {
+            "baseline": "fx-n1-t-addi-1",
+            "cause": "source_change",
+            "failing": "fx-n2-t-addi-1"
+          }
+        ]
+      },
+      "priority": "mandatory",
+      "repeats": 1,
+      "rules": [
+        "R1"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "017042b76afc15c608e46b23794a310ccc7f7eff19c608e06d84c5de7fa76038",
+        "from_execution": "fx-n4-t-addi-1",
+        "inputs": [
+          "fail.json",
+          "pass.json",
+          "rules.json",
+          "sim.py",
+          "tool.json"
+        ],
+        "seed": "1",
+        "tools": {
+          "minisim": "2.0",
+          "python": "3.13.18"
+        }
+      },
+      "test": "t-addi",
+      "why_selected": "R1 read_changed_file (rtl/alu.sv)"
+    },
+    {
+      "addresses": [
+        "alu"
+      ],
+      "diagnostic_value": "medium",
+      "diagnostic_value_why": "the test depends on the changed code by a recorded rule and has no recorded failure",
+      "evidence": [
+        {
+          "executions": [
+            "fx-n1-t-sub-1",
+            "fx-n2-t-sub-1",
+            "fx-n3-t-sub-1",
+            "fx-n4-t-sub-1"
+          ],
+          "files": [
+            "rtl/alu.sv"
+          ],
+          "name": "read_changed_file",
+          "path": "Execution -EXECUTION_READS_EVIDENCE-> Evidence -EVIDENCE_COPY_OF_FILE-> SourceFile",
+          "rule": "R1",
+          "strength": "derived"
+        }
+      ],
+      "history": {
+        "failed_signatures": [],
+        "failures": 0,
+        "intermittent": false,
+        "recorded_runs": 4,
+        "regressions_on_these_files": []
+      },
+      "priority": "mandatory",
+      "repeats": 1,
+      "rules": [
+        "R1"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "e1f4c9da52b5595f17ba182866410bb755499b719be598e069aded022cd2a387",
+        "from_execution": "fx-n4-t-sub-1",
+        "inputs": [
+          "pass.json",
+          "rules.json",
+          "sim.py",
+          "tool.json"
+        ],
+        "seed": "1",
+        "tools": {
+          "minisim": "2.0",
+          "python": "3.13.18"
+        }
+      },
+      "test": "t-sub",
+      "why_selected": "R1 read_changed_file (rtl/alu.sv)"
+    },
+    {
+      "addresses": [
+        "alu"
+      ],
+      "diagnostic_value": "medium",
+      "diagnostic_value_why": "the test depends on the changed code by a recorded rule and has no recorded failure",
+      "evidence": [
+        {
+          "executions": [
+            "fx-n1-t-top-1",
+            "fx-n2-t-top-1",
+            "fx-n3-t-top-1",
+            "fx-n4-t-top-1"
+          ],
+          "files": [
+            "rtl/alu.sv"
+          ],
+          "name": "read_changed_file",
+          "path": "Execution -EXECUTION_READS_EVIDENCE-> Evidence -EVIDENCE_COPY_OF_FILE-> SourceFile",
+          "rule": "R1",
+          "strength": "derived"
+        }
+      ],
+      "history": {
+        "failed_signatures": [],
+        "failures": 0,
+        "intermittent": false,
+        "recorded_runs": 4,
+        "regressions_on_these_files": []
+      },
+      "priority": "mandatory",
+      "repeats": 1,
+      "rules": [
+        "R1"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "2ca5a906974b2dfc849b55dd6c8bf0a40be9f9ec53cb7c457c83b73edc901163",
+        "from_execution": "fx-n4-t-top-1",
+        "inputs": [
+          "pass.json",
+          "rules.json",
+          "sim.py",
+          "tool.json"
+        ],
+        "seed": "1",
+        "tools": {
+          "minisim": "2.0",
+          "python": "3.13.18"
+        }
+      },
+      "test": "t-top",
+      "why_selected": "R1 read_changed_file (rtl/alu.sv)"
+    }
+  ],
+  "schema": "ava-intel-recommend/1.0",
+  "suggested_campaigns": [
+    {
+      "name": "mandatory",
+      "runs": 4,
+      "tests": [
+        "t-add",
+        "t-addi",
+        "t-sub",
+        "t-top"
+      ]
+    }
+  ]
+}

@@ -94,28 +94,36 @@ def _design_of(g: GraphStore, xid: str) -> Optional[str]:
     return None
 
 
-def annotate_failures(g: GraphStore, only: Optional[List[str]] = None) -> Dict[str, int]:
+def annotate_failures(g: GraphStore, only: Optional[List[str]] = None, *,
+                      repo: str = IBEX_REPO, design: str = IBEX_DESIGN,
+                      module_of: Optional[Dict[str, str]] = None,
+                      provenance: str = ANNOTATION) -> Dict[str, int]:
     """Link Ibex failures to the module the annotation says executes their
     instruction.  Only result mismatches (``RESULT_TYPES``) are linked; a
     failure of another type, or whose instruction the table does not list,
-    gets no link and is counted."""
+    gets no link and is counted.
+
+    ``repo``, ``design``, ``module_of`` and ``provenance`` default to Ibex.
+    Another design passes its own table and its own provenance tag, so its
+    links never read as Ibex's."""
+    table = MODULE_OF if module_of is None else module_of
     modules = {g.nodes[mid]["props"]["name"]: mid for mid in g.of_kind("Module")
-               if g.nodes[mid]["props"]["repo"] == IBEX_REPO}
+               if g.nodes[mid]["props"]["repo"] == repo}
     out = {"linked": 0, "not_a_result_mismatch": 0, "instruction_not_annotated": 0}
     for fid in sorted(g.of_kind("Failure") if only is None else only):
         xs = g.out(fid, "FAILURE_OCCURS_IN_EXECUTION")
-        if not xs or _design_of(g, xs[0]) != IBEX_DESIGN:
+        if not xs or _design_of(g, xs[0]) != design:
             continue
         p = g.nodes[fid]["props"]
         if p.get("type") not in RESULT_TYPES:
             out["not_a_result_mismatch"] += 1
             continue
-        mod = MODULE_OF.get(p.get("mnemonic") or "")
+        mod = table.get(p.get("mnemonic") or "")
         if not mod or mod not in modules:
             out["instruction_not_annotated"] += 1
             continue
         g.upsert_edge("FAILURE_AFFECTS_MODULE", fid, modules[mod], strength=S.INFERRED,
-                      provenance=[ANNOTATION],
+                      provenance=[provenance],
                       props={"basis": f"{p.get('mnemonic')} executes in {mod}"})
         out["linked"] += 1
     return out

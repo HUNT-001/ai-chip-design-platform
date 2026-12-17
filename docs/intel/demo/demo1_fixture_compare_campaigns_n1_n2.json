@@ -1,0 +1,457 @@
+{
+  "base": "n1",
+  "counts": {
+    "intermittent": 1,
+    "new_failure": 4,
+    "stable_pass": 3
+  },
+  "intermittent_tests": [
+    "t-mul"
+  ],
+  "new": "n2",
+  "note": "a regression here is a candidate: a test went from pass to fail and the only recorded difference is the source it read; the commits listed changed that source, which makes them places to look, not proven causes",
+  "query": "compare_campaigns",
+  "regressions": [
+    "t-add",
+    "t-addi"
+  ],
+  "tests": [
+    {
+      "base": [
+        {
+          "commit": "209f6c217d08",
+          "config": "a54f3305432e754de117b6ee1338b46e19b62b880db5002de3df97ebd0585b2d",
+          "dirty": false,
+          "execution": "fx-n1-t-add-1",
+          "outcome": "pass",
+          "seed": "1",
+          "signatures": [],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "SUPPORTED"
+        }
+      ],
+      "cause": {
+        "baseline": "fx-n1-t-add-1",
+        "cause": "source_change",
+        "commits_that_changed_what_it_read": [
+          {
+            "criteria": [
+              "C1",
+              "C3"
+            ],
+            "sha": "080922eaf05f",
+            "subject": "alu: rework the add path"
+          }
+        ],
+        "differences": {
+          "commit": [
+            "209f6c217d08fa61d41ac0051a4d65e649ac4a6e",
+            "080922eaf05f1397f41b33bf46bb5744aab21b1d"
+          ],
+          "sources": {
+            "_src/rtl/alu.sv": [
+              "3d1c668246237a4642df5984a9570a87098c54f88223762258d4ac0a89734e38",
+              "277f54cd77537ee9f205d2fb7e97cacb995407aa8ebc7ab46ff259aabd460200"
+            ]
+          }
+        },
+        "failing": "fx-n2-t-add-1",
+        "reasons": [
+          "the source bytes the runs read differ: _src/rtl/alu.sv; nothing else recorded differs"
+        ],
+        "regression": true
+      },
+      "new": [
+        {
+          "commit": "080922eaf05f",
+          "config": "a54f3305432e754de117b6ee1338b46e19b62b880db5002de3df97ebd0585b2d",
+          "dirty": false,
+          "execution": "fx-n2-t-add-1",
+          "outcome": "fail",
+          "seed": "1",
+          "signatures": [
+            "1849fa1385e7"
+          ],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "new_failure",
+      "test": "t-add"
+    },
+    {
+      "base": [
+        {
+          "commit": "209f6c217d08",
+          "config": "017042b76afc15c608e46b23794a310ccc7f7eff19c608e06d84c5de7fa76038",
+          "dirty": false,
+          "execution": "fx-n1-t-addi-1",
+          "outcome": "pass",
+          "seed": "1",
+          "signatures": [],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "SUPPORTED"
+        }
+      ],
+      "cause": {
+        "baseline": "fx-n1-t-addi-1",
+        "cause": "source_change",
+        "commits_that_changed_what_it_read": [
+          {
+            "criteria": [
+              "C1",
+              "C3"
+            ],
+            "sha": "080922eaf05f",
+            "subject": "alu: rework the add path"
+          }
+        ],
+        "differences": {
+          "commit": [
+            "209f6c217d08fa61d41ac0051a4d65e649ac4a6e",
+            "080922eaf05f1397f41b33bf46bb5744aab21b1d"
+          ],
+          "sources": {
+            "_src/rtl/alu.sv": [
+              "3d1c668246237a4642df5984a9570a87098c54f88223762258d4ac0a89734e38",
+              "277f54cd77537ee9f205d2fb7e97cacb995407aa8ebc7ab46ff259aabd460200"
+            ]
+          }
+        },
+        "failing": "fx-n2-t-addi-1",
+        "reasons": [
+          "the source bytes the runs read differ: _src/rtl/alu.sv; nothing else recorded differs"
+        ],
+        "regression": true
+      },
+      "new": [
+        {
+          "commit": "080922eaf05f",
+          "config": "017042b76afc15c608e46b23794a310ccc7f7eff19c608e06d84c5de7fa76038",
+          "dirty": false,
+          "execution": "fx-n2-t-addi-1",
+          "outcome": "fail",
+          "seed": "1",
+          "signatures": [
+            "23fe01bec0d6"
+          ],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "new_failure",
+      "test": "t-addi"
+    },
+    {
+      "base": [
+        {
+          "commit": "209f6c217d08",
+          "config": "5cb11d11fb935481bbb852eb35ce3510e36287cf11591eab57bf73d41345eff1",
+          "dirty": false,
+          "execution": "fx-n1-t-csr-1",
+          "outcome": "pass",
+          "seed": "1",
+          "signatures": [],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "SUPPORTED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "080922eaf05f",
+          "config": "5cb11d11fb935481bbb852eb35ce3510e36287cf11591eab57bf73d41345eff1",
+          "dirty": false,
+          "execution": "fx-n2-t-csr-1",
+          "outcome": "pass",
+          "seed": "1",
+          "signatures": [],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "SUPPORTED"
+        }
+      ],
+      "status": "stable_pass",
+      "test": "t-csr"
+    },
+    {
+      "base": [
+        {
+          "commit": "209f6c217d08",
+          "config": "e627ee45ef3f8814d45f48689d30d721774843a5550ef21560f9748675896385",
+          "dirty": false,
+          "execution": "fx-n1-t-lsu-1",
+          "outcome": "pass",
+          "seed": "1",
+          "signatures": [],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "SUPPORTED"
+        }
+      ],
+      "cause": {
+        "baseline": "fx-n1-t-lsu-1",
+        "cause": "insufficient_provenance",
+        "differences": {
+          "commit": [
+            "209f6c217d08fa61d41ac0051a4d65e649ac4a6e",
+            "080922eaf05f1397f41b33bf46bb5744aab21b1d"
+          ],
+          "dirty": [
+            false,
+            true
+          ],
+          "sources": {
+            "_src/rtl/lsu.sv": [
+              "42ec7e6b3da5a81201db93c0db31a163deb22b83b00c2d497f86335cfcece2ab",
+              "6c97573ba2afb8b6caf38d557c2266fb7304a72b85be37c5bbfee348a2a4180d"
+            ]
+          }
+        },
+        "failing": "fx-n2-t-lsu-1",
+        "reasons": [
+          "the failing run's tree was dirty=True: its sources are not the commit's"
+        ],
+        "regression": false
+      },
+      "new": [
+        {
+          "commit": "080922eaf05f",
+          "config": "e627ee45ef3f8814d45f48689d30d721774843a5550ef21560f9748675896385",
+          "dirty": true,
+          "execution": "fx-n2-t-lsu-1",
+          "outcome": "fail",
+          "seed": "1",
+          "signatures": [
+            "da9b91131fb6"
+          ],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "new_failure",
+      "test": "t-lsu"
+    },
+    {
+      "base": [
+        {
+          "commit": "209f6c217d08",
+          "config": "ae01f22f4ce484fb4bbd6709fdd4590534116c2ceba9470c41a9b2ef29988bb1",
+          "dirty": false,
+          "execution": "fx-n1-t-mul-1",
+          "outcome": "pass",
+          "seed": "1",
+          "signatures": [],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "SUPPORTED"
+        }
+      ],
+      "evidence": [
+        {
+          "failed": [
+            "fx-n2-t-mul-1"
+          ],
+          "passed": [
+            "fx-n2-t-mul-2"
+          ],
+          "setup": "fa7678138c95023d",
+          "strength": "recorded"
+        },
+        {
+          "failed": [
+            "fx-n2-t-mul-1"
+          ],
+          "passed": [
+            "fx-n2-t-mul-2"
+          ],
+          "setup": "fa7678138c95023d",
+          "strength": "recorded"
+        }
+      ],
+      "new": [
+        {
+          "commit": "080922eaf05f",
+          "config": "ae01f22f4ce484fb4bbd6709fdd4590534116c2ceba9470c41a9b2ef29988bb1",
+          "dirty": false,
+          "execution": "fx-n2-t-mul-1",
+          "outcome": "fail",
+          "seed": "1",
+          "signatures": [
+            "d31618c58a41"
+          ],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        },
+        {
+          "commit": "080922eaf05f",
+          "config": "ae01f22f4ce484fb4bbd6709fdd4590534116c2ceba9470c41a9b2ef29988bb1",
+          "dirty": false,
+          "execution": "fx-n2-t-mul-2",
+          "outcome": "pass",
+          "seed": "1",
+          "signatures": [],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "SUPPORTED"
+        }
+      ],
+      "status": "intermittent",
+      "test": "t-mul",
+      "why": "the test both passed and failed at one recorded setup"
+    },
+    {
+      "base": [
+        {
+          "commit": "209f6c217d08",
+          "config": "9d4ab5f4f1b5af2fe110dacff7be2455234f43ee27003ec1ecfa882e135e0bad",
+          "dirty": false,
+          "execution": "fx-n1-t-shift-1",
+          "outcome": "pass",
+          "seed": "1",
+          "signatures": [],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "SUPPORTED"
+        }
+      ],
+      "cause": {
+        "baseline": "fx-n1-t-shift-1",
+        "cause": "contradictory_evidence",
+        "differences": {
+          "commit": [
+            "209f6c217d08fa61d41ac0051a4d65e649ac4a6e",
+            "080922eaf05f1397f41b33bf46bb5744aab21b1d"
+          ]
+        },
+        "failing": "fx-n2-t-shift-1",
+        "reasons": [
+          "the failing record's trust is CONTRADICTORY (R2 evidence disagrees with itself or with a re-run)"
+        ],
+        "regression": false
+      },
+      "new": [
+        {
+          "commit": "080922eaf05f",
+          "config": "9d4ab5f4f1b5af2fe110dacff7be2455234f43ee27003ec1ecfa882e135e0bad",
+          "dirty": false,
+          "execution": "fx-n2-t-shift-1",
+          "outcome": "fail",
+          "seed": "1",
+          "signatures": [
+            "8d5fdb740ce5"
+          ],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "CONTRADICTORY"
+        }
+      ],
+      "status": "new_failure",
+      "test": "t-shift"
+    },
+    {
+      "base": [
+        {
+          "commit": "209f6c217d08",
+          "config": "e1f4c9da52b5595f17ba182866410bb755499b719be598e069aded022cd2a387",
+          "dirty": false,
+          "execution": "fx-n1-t-sub-1",
+          "outcome": "pass",
+          "seed": "1",
+          "signatures": [],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "SUPPORTED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "080922eaf05f",
+          "config": "e1f4c9da52b5595f17ba182866410bb755499b719be598e069aded022cd2a387",
+          "dirty": false,
+          "execution": "fx-n2-t-sub-1",
+          "outcome": "pass",
+          "seed": "1",
+          "signatures": [],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "SUPPORTED"
+        }
+      ],
+      "status": "stable_pass",
+      "test": "t-sub"
+    },
+    {
+      "base": [
+        {
+          "commit": "209f6c217d08",
+          "config": "2ca5a906974b2dfc849b55dd6c8bf0a40be9f9ec53cb7c457c83b73edc901163",
+          "dirty": false,
+          "execution": "fx-n1-t-top-1",
+          "outcome": "pass",
+          "seed": "1",
+          "signatures": [],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "SUPPORTED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "080922eaf05f",
+          "config": "2ca5a906974b2dfc849b55dd6c8bf0a40be9f9ec53cb7c457c83b73edc901163",
+          "dirty": false,
+          "execution": "fx-n2-t-top-1",
+          "outcome": "pass",
+          "seed": "1",
+          "signatures": [],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "SUPPORTED"
+        }
+      ],
+      "status": "stable_pass",
+      "test": "t-top"
+    }
+  ]
+}

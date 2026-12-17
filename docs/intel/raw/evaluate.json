@@ -1,0 +1,254 @@
+{
+  "labels": {
+    "clustering": {
+      "conditions": {
+        "f1": 0.2,
+        "level": "conditions",
+        "pairs_false_negative": 5,
+        "pairs_false_positive": 11,
+        "pairs_true_positive": 2,
+        "precision": 0.154,
+        "recall": 0.286
+      },
+      "exact": {
+        "f1": 0.6,
+        "level": "exact",
+        "pairs_false_negative": 4,
+        "pairs_false_positive": 0,
+        "pairs_true_positive": 3,
+        "precision": 1.0,
+        "recall": 0.429
+      },
+      "module": {
+        "f1": 1.0,
+        "level": "module",
+        "pairs_false_negative": 0,
+        "pairs_false_positive": 0,
+        "pairs_true_positive": 7,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "module_family": {
+        "f1": 0.609,
+        "level": "module_family",
+        "pairs_false_negative": 0,
+        "pairs_false_positive": 9,
+        "pairs_true_positive": 7,
+        "precision": 0.438,
+        "recall": 1.0
+      },
+      "normalized": {
+        "f1": 1.0,
+        "level": "normalized",
+        "pairs_false_negative": 0,
+        "pairs_false_positive": 0,
+        "pairs_true_positive": 7,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "impact": {
+      "correct": 4,
+      "of": 4
+    },
+    "note": "agreement with labels written for a synthetic fixture; a consistency check of the engines, not real-world accuracy",
+    "recommendation": {
+      "correct": 2,
+      "of": 2
+    },
+    "regression_detection": {
+      "correct": 24,
+      "of": 24
+    },
+    "root_cause_tier": {
+      "correct": 7,
+      "misses": [],
+      "of": 7
+    }
+  },
+  "latency": {
+    "fixture (synthetic)": {
+      "change_impact": {
+        "max_ms": 1.74,
+        "median_ms": 1.66,
+        "runs": 5
+      },
+      "cluster_module_family": {
+        "max_ms": 0.1,
+        "median_ms": 0.09,
+        "runs": 5
+      },
+      "cluster_normalized": {
+        "max_ms": 0.11,
+        "median_ms": 0.09,
+        "runs": 5
+      },
+      "compare_campaigns": {
+        "max_ms": 1.23,
+        "median_ms": 1.19,
+        "runs": 5
+      },
+      "edges": 956,
+      "investigate_failure": {
+        "max_ms": 2.31,
+        "median_ms": 2.25,
+        "runs": 5
+      },
+      "nodes": 160,
+      "recommend_tests": {
+        "max_ms": 3.28,
+        "median_ms": 3.26,
+        "runs": 5
+      },
+      "regression_events": {
+        "max_ms": 1.33,
+        "median_ms": 1.27,
+        "runs": 5
+      }
+    },
+    "generator 1000 executions (synthetic)": {
+      "build_seconds": 0.2,
+      "change_impact": {
+        "max_ms": 63.02,
+        "median_ms": 62.13,
+        "runs": 5
+      },
+      "cluster_module_family": {
+        "max_ms": 7.75,
+        "median_ms": 7.27,
+        "runs": 5
+      },
+      "cluster_normalized": {
+        "max_ms": 7.63,
+        "median_ms": 6.79,
+        "runs": 5
+      },
+      "edges": 15658,
+      "investigate_failure": {
+        "max_ms": 112.04,
+        "median_ms": 91.23,
+        "runs": 5
+      },
+      "nodes": 4775,
+      "recommend_tests": {
+        "max_ms": 134.01,
+        "median_ms": 129.51,
+        "runs": 5
+      },
+      "regression_events": {
+        "max_ms": 58.84,
+        "median_ms": 57.02,
+        "runs": 5
+      }
+    },
+    "generator 20000 executions (synthetic)": {
+      "build_seconds": 7.32,
+      "change_impact": {
+        "max_ms": 2520.99,
+        "median_ms": 2257.67,
+        "runs": 2
+      },
+      "cluster_module_family": {
+        "max_ms": 854.07,
+        "median_ms": 614.07,
+        "runs": 2
+      },
+      "cluster_normalized": {
+        "max_ms": 352.05,
+        "median_ms": 350.8,
+        "runs": 2
+      },
+      "edges": 314704,
+      "investigate_failure": {
+        "max_ms": 4176.86,
+        "median_ms": 4086.23,
+        "runs": 2
+      },
+      "nodes": 95470,
+      "recommend_tests": {
+        "max_ms": 4275.11,
+        "median_ms": 4162.05,
+        "runs": 2
+      },
+      "regression_events": {
+        "max_ms": 2274.78,
+        "median_ms": 2007.93,
+        "runs": 2
+      }
+    },
+    "generator 5000 executions (synthetic)": {
+      "build_seconds": 1.32,
+      "change_impact": {
+        "max_ms": 554.86,
+        "median_ms": 420.65,
+        "runs": 5
+      },
+      "cluster_module_family": {
+        "max_ms": 195.93,
+        "median_ms": 71.78,
+        "runs": 5
+      },
+      "cluster_normalized": {
+        "max_ms": 70.46,
+        "median_ms": 67.8,
+        "runs": 5
+      },
+      "edges": 78983,
+      "investigate_failure": {
+        "max_ms": 783.47,
+        "median_ms": 709.71,
+        "runs": 5
+      },
+      "nodes": 23965,
+      "recommend_tests": {
+        "max_ms": 1011.7,
+        "median_ms": 844.94,
+        "runs": 5
+      },
+      "regression_events": {
+        "max_ms": 482.32,
+        "median_ms": 368.64,
+        "runs": 5
+      }
+    },
+    "real sample (sample_graph.json)": {
+      "change_impact": {
+        "max_ms": 44.46,
+        "median_ms": 43.93,
+        "runs": 5
+      },
+      "cluster_module_family": {
+        "max_ms": 12.01,
+        "median_ms": 11.41,
+        "runs": 5
+      },
+      "cluster_normalized": {
+        "max_ms": 12.19,
+        "median_ms": 11.15,
+        "runs": 5
+      },
+      "edges": 43372,
+      "investigate_failure": {
+        "max_ms": 91.14,
+        "median_ms": 87.67,
+        "runs": 5
+      },
+      "nodes": 14289,
+      "recommend_tests": {
+        "max_ms": 142.86,
+        "median_ms": 85.54,
+        "runs": 5
+      },
+      "regression_events": {
+        "max_ms": 35.65,
+        "median_ms": 33.62,
+        "runs": 5
+      }
+    }
+  },
+  "machine": {
+    "platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "python": "3.13.18"
+  }
+}

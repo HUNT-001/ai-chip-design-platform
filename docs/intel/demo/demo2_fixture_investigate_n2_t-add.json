@@ -1,0 +1,405 @@
+{
+  "baseline_from_day4": {
+    "committed_at": "2026-12-02T00:00:00+00:00",
+    "id": "Commit:64bb3106240359ec3c59",
+    "in_history": true,
+    "sha": "209f6c217d08fa61d41ac0051a4d65e649ac4a6e",
+    "subject": "initial minicore"
+  },
+  "campaign": "n2",
+  "commit": "080922eaf05f",
+  "comparison": {
+    "baseline": "fx-n1-t-add-1",
+    "baseline_commit": "209f6c217d08",
+    "class": "source_change",
+    "differences": [
+      "commit",
+      "sources"
+    ],
+    "reasons": [
+      "the source bytes the runs read differ: _src/rtl/alu.sv; nothing else recorded differs"
+    ]
+  },
+  "conclusion": {
+    "commit": "080922eaf05f",
+    "hypothesis": "H2",
+    "is_verified_fact": false,
+    "kind": "commit",
+    "note": "a tier grades the evidence in the graph; it is not a probability and not a proof",
+    "statement": "commit 080922eaf05f changed what the run depended on between the baseline and the failure",
+    "tier": "confirmed"
+  },
+  "day4_report": {
+    "next_steps": [
+      "check the module link with a directed RTL test of that instruction; the link is an annotation, not a trace through the RTL",
+      "reproduce the execution from its record (ava_evidence repro) and compare outcomes"
+    ],
+    "verdict": {
+      "why_it_changed": {
+        "established": true,
+        "leading": [
+          "commit 080922eaf05f changed what the run depended on between the baseline and the failure"
+        ],
+        "why": "one hypothesis leads on recorded or derived facts, with no contradiction in the graph; it is the best-supported explanation, not a proof"
+      },
+      "why_it_fails": {
+        "established": false,
+        "why": "no hypothesis is supported by recorded or derived facts without a contradiction"
+      }
+    }
+  },
+  "execution": "fx-n2-t-add-1",
+  "failure": {
+    "description": "t-add: REGMISMATCH at add (fixture)",
+    "disasm": "add x10,x1,x2",
+    "field": "rd_val",
+    "id": "Failure:4ded100ad7dcd51615ac",
+    "iss_value": "0x00000002",
+    "mnemonic": "add",
+    "pc": "0x0000100c",
+    "rtl_value": "0x00000000",
+    "signature": "1849fa1385e7",
+    "step": 4,
+    "type": "REGMISMATCH"
+  },
+  "gate": null,
+  "history": {
+    "fixes_of_this_signature": [
+      {
+        "after_this_failure": true,
+        "commit": "798c4e328603",
+        "failed": "fx-n3-t-add-1",
+        "other_differences": [],
+        "sources_changed": [
+          "rtl/alu.sv"
+        ],
+        "test": "t-add",
+        "then_passed": "fx-n4-t-add-1"
+      }
+    ],
+    "same_signature_in_this_test": [
+      {
+        "campaign": "n3",
+        "commit": "5257a3c7c261",
+        "execution": "fx-n3-t-add-1"
+      }
+    ],
+    "test_timeline": [
+      {
+        "campaign": "n1",
+        "commit": "209f6c217d08",
+        "dirty": false,
+        "execution": "fx-n1-t-add-1",
+        "outcome": "pass",
+        "setup": "8ec7f844847d187a",
+        "signatures": [],
+        "tools": {
+          "minisim": "1.0",
+          "python": "3.13.18"
+        },
+        "trust": "SUPPORTED"
+      },
+      {
+        "campaign": "n2",
+        "commit": "080922eaf05f",
+        "dirty": false,
+        "execution": "fx-n2-t-add-1",
+        "outcome": "fail",
+        "setup": "22bb9d697841eb58",
+        "signatures": [
+          "1849fa1385e7"
+        ],
+        "tools": {
+          "minisim": "1.0",
+          "python": "3.13.18"
+        },
+        "trust": "FAILED"
+      },
+      {
+        "campaign": "n3",
+        "commit": "5257a3c7c261",
+        "dirty": false,
+        "execution": "fx-n3-t-add-1",
+        "outcome": "fail",
+        "setup": "c6fef9b5ba385236",
+        "signatures": [
+          "1849fa1385e7"
+        ],
+        "tools": {
+          "minisim": "2.0",
+          "python": "3.13.18"
+        },
+        "trust": "FAILED"
+      },
+      {
+        "campaign": "n4",
+        "commit": "798c4e328603",
+        "dirty": false,
+        "execution": "fx-n4-t-add-1",
+        "outcome": "pass",
+        "setup": "4cff9e4474b3aa41",
+        "signatures": [],
+        "tools": {
+          "minisim": "2.0",
+          "python": "3.13.18"
+        },
+        "trust": "SUPPORTED"
+      }
+    ]
+  },
+  "hypotheses": [
+    {
+      "commits": [],
+      "contradicting_evidence": [],
+      "id": "H1",
+      "kind": "module",
+      "missing_evidence": [
+        "the failing execution has not been reproduced",
+        "no traced dependency from the failing instruction to this module's logic"
+      ],
+      "modules": [
+        "alu"
+      ],
+      "question": "why_it_fails",
+      "recommended_investigation": "run the module's own directed tests and compare against the reference model at the failing instruction; the annotation is a design table, not a traced dependency",
+      "relationships_traversed": [
+        {
+          "edge": "FAILURE_OCCURS_IN_EXECUTION",
+          "from": "Failure:1849fa1385e7",
+          "to": "Execution:fx-n2-t-add-1"
+        },
+        {
+          "edge": "EXECUTION_RUNS_TEST",
+          "from": "Execution:fx-n2-t-add-1",
+          "to": "Test:t-add"
+        },
+        {
+          "edge": "EXECUTION_AT_REVISION",
+          "from": "Execution:fx-n2-t-add-1",
+          "to": "Revision:Revision:e98c3cfb037505e4af1f"
+        },
+        {
+          "edge": "REVISION_OF_COMMIT",
+          "from": "Revision:Revision:e98c3cfb037505e4af1f",
+          "to": "Commit:080922eaf05f"
+        },
+        {
+          "edge": "FAILURE_AFFECTS_MODULE",
+          "from": "Failure:1849fa1385e7",
+          "to": "Module:rtl/alu.sv"
+        },
+        {
+          "edge": "FILE_CONTAINS_MODULE",
+          "from": "SourceFile:rtl/alu.sv",
+          "to": "Module:rtl/alu.sv"
+        }
+      ],
+      "rests_on": "inferred",
+      "supporting_evidence": [
+        {
+          "fact": "annotation link",
+          "path": [
+            {
+              "edge": "FAILURE_AFFECTS_MODULE",
+              "from": "Failure:4ded100ad7dcd51615ac",
+              "provenance": [
+                "annotation:fixture-minicore@1"
+              ],
+              "strength": "inferred",
+              "to": "Module:9b9b47ec9232ba5e5fd8"
+            }
+          ]
+        },
+        {
+          "fact": "3 other failure(s) are annotated to this module"
+        }
+      ],
+      "suspected_cause": "the failing instruction executes in alu (rtl/alu.sv) by the design annotation",
+      "tier": "weak",
+      "tier_rationale": "rests on the design annotation (an inferred link), not on a recorded dependency"
+    },
+    {
+      "commits": [
+        {
+          "sha": "080922eaf05f",
+          "subject": "alu: rework the add path"
+        }
+      ],
+      "contradicting_evidence": [],
+      "id": "H2",
+      "kind": "commit",
+      "missing_evidence": [
+        "the failing execution has not been reproduced",
+        "no run isolates this commit alone (parent vs commit, same setup)"
+      ],
+      "modules": [
+        "alu"
+      ],
+      "question": "why_it_changed",
+      "recommended_investigation": "re-run the failing setup at the commit's parent and at the commit, with nothing else changed (a two-point bisect); if the parent passes and the commit fails, revert only this commit's change to the file(s) named and re-run",
+      "relationships_traversed": [
+        {
+          "edge": "FAILURE_OCCURS_IN_EXECUTION",
+          "from": "Failure:1849fa1385e7",
+          "to": "Execution:fx-n2-t-add-1"
+        },
+        {
+          "edge": "EXECUTION_RUNS_TEST",
+          "from": "Execution:fx-n2-t-add-1",
+          "to": "Test:t-add"
+        },
+        {
+          "edge": "EXECUTION_AT_REVISION",
+          "from": "Execution:fx-n2-t-add-1",
+          "to": "Revision:Revision:e98c3cfb037505e4af1f"
+        },
+        {
+          "edge": "REVISION_OF_COMMIT",
+          "from": "Revision:Revision:e98c3cfb037505e4af1f",
+          "to": "Commit:080922eaf05f"
+        },
+        {
+          "edge": "EXECUTION_READS_EVIDENCE",
+          "from": "Execution:fx-n2-t-add-1",
+          "to": "Evidence:_src/rtl/alu.sv"
+        },
+        {
+          "edge": "EVIDENCE_COPY_OF_FILE",
+          "from": "Evidence:_src/rtl/alu.sv",
+          "to": "SourceFile:rtl/alu.sv"
+        },
+        {
+          "edge": "COMMIT_MODIFIES_FILE",
+          "from": "Commit:080922eaf05f",
+          "to": "SourceFile:rtl/alu.sv"
+        }
+      ],
+      "rests_on": "derived",
+      "supporting_evidence": [
+        {
+          "detail": [
+            "rtl/alu.sv"
+          ],
+          "fact": "C1 changes a source file the test read, whose content differs between the baseline and the failing run",
+          "strength": "derived"
+        },
+        {
+          "detail": [
+            "alu"
+          ],
+          "fact": "C3 changes RTL of a module the failure is annotated to",
+          "strength": "inferred"
+        }
+      ],
+      "suspected_cause": "commit 080922eaf05f changed what the run depended on between the baseline and the failure",
+      "tier": "confirmed",
+      "tier_rationale": "only the source bytes differ between the baseline and the failing run, and this is the only intervening commit that changed what the test read"
+    }
+  ],
+  "missing_information": [
+    "the failing execution has not been reproduced"
+  ],
+  "query": "investigate_failure",
+  "related_failures": {
+    "conditions": {
+      "campaigns": [
+        "n2"
+      ],
+      "failures": [
+        "Failure:05589ce80500997ea532",
+        "Failure:a4363e93b342b8c41010",
+        "Failure:cdbb9160b65e29c63af5",
+        "Failure:f9894354a7274f5be037"
+      ],
+      "shared": "n2 @ 080922eaf05f",
+      "strength": "recorded",
+      "tests": [
+        "t-add",
+        "t-addi",
+        "t-lsu",
+        "t-mul",
+        "t-shift"
+      ]
+    },
+    "exact": {
+      "campaigns": [
+        "n2",
+        "n3"
+      ],
+      "failures": [
+        "Failure:f20a728ef7ff43b4dcc1"
+      ],
+      "shared": "1849fa1385e7",
+      "strength": "derived",
+      "tests": [
+        "t-add"
+      ]
+    },
+    "module": {
+      "campaigns": [
+        "n2",
+        "n3"
+      ],
+      "failures": [
+        "Failure:7b72a59537664c6a79fe",
+        "Failure:cdbb9160b65e29c63af5",
+        "Failure:f20a728ef7ff43b4dcc1"
+      ],
+      "shared": [
+        "alu"
+      ],
+      "strength": "inferred",
+      "tests": [
+        "t-add",
+        "t-addi"
+      ]
+    },
+    "module_family": {
+      "campaigns": [
+        "n2",
+        "n3"
+      ],
+      "failures": [
+        "Failure:05589ce80500997ea532",
+        "Failure:7b72a59537664c6a79fe",
+        "Failure:a4363e93b342b8c41010",
+        "Failure:cdbb9160b65e29c63af5",
+        "Failure:f20a728ef7ff43b4dcc1"
+      ],
+      "shared": [
+        "alu",
+        "mul",
+        "shifter"
+      ],
+      "strength": "inferred",
+      "tests": [
+        "t-add",
+        "t-addi",
+        "t-mul",
+        "t-shift"
+      ]
+    },
+    "normalized": {
+      "campaigns": [
+        "n2",
+        "n3"
+      ],
+      "failures": [
+        "Failure:7b72a59537664c6a79fe",
+        "Failure:cdbb9160b65e29c63af5",
+        "Failure:f20a728ef7ff43b4dcc1"
+      ],
+      "shared": "REGMISMATCH|rd_val|alu",
+      "strength": "derived or inferred",
+      "tests": [
+        "t-add",
+        "t-addi"
+      ]
+    }
+  },
+  "schema": "ava-intel-investigation/1.0",
+  "test": "t-add",
+  "truncated": [],
+  "trust": "FAILED",
+  "visited": 19
+}

@@ -1,0 +1,2751 @@
+{
+  "authorization": "nothing is executed: running a campaign is the user's decision",
+  "change": {
+    "commit": null,
+    "files": [
+      "rtl/ibex_load_store_unit.sv"
+    ],
+    "unknown_files": []
+  },
+  "excluded": [
+    {
+      "latest": {
+        "execution": "20261216T162627Z-f3d6e9fc5c9048f6",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:arith_branch:extra_write",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162626Z-416642d333ae435f",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:arith_branch:first_register_value",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162625Z-90355b26be324ac0",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:arith_branch:instr_word",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162626Z-177694c612454eff",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:arith_branch:later_register_write",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162629Z-83bb353de027418a",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:arith_branch:long_log_1",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162629Z-1a5d18b2b7e74249",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:arith_branch:long_log_20pct",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162626Z-cd8ee0da592d42d6",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:arith_branch:missing_write_iss",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162626Z-a9ad132dbf6d4400",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:arith_branch:missing_write_rtl",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162625Z-0f0f9b07f3e642ea",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:arith_branch:register_name",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162629Z-dccc687012ce47ef",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:arith_branch:short_log_1",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162629Z-e9479fb4f9e04b6b",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:arith_branch:short_log_20pct",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162628Z-efe8512d80c346c4",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:arith_branch:spurious_store_declared",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162627Z-40060a1276524da3",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:arith_branch:x0_nonzero_first",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162627Z-44a3ed4eab5348a3",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:arith_branch:x0_nonzero_not_first",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162640Z-04f298a28b3144e8",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:csr:extra_write",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162639Z-524e5b4f97f04efe",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:csr:first_register_value",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162638Z-a002661379824ee2",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:csr:instr_word",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162639Z-b4216751d7394d0c",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:csr:later_register_write",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162642Z-595008ad5dc9482f",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:csr:long_log_1",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162642Z-eb13356c3d254967",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:csr:long_log_20pct",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162640Z-c2011155036e4d91",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:csr:missing_write_iss",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162639Z-67edf60c1b6f4d0f",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:csr:missing_write_rtl",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162639Z-a3433e49e16c4250",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:csr:register_name",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162642Z-9f4a18ff3d404a62",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:csr:short_log_1",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162642Z-1510f4bcf2e544bf",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:csr:short_log_20pct",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162641Z-649a30bb649343e2",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:csr:spurious_store_declared",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162640Z-484103f7446b4797",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:csr:x0_nonzero_first",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162640Z-aaae781c959f49bb",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:csr:x0_nonzero_not_first",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162634Z-a4ef2d1ff5c0429f",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:loadstore:first_register_value",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162634Z-c93a3491212644fd",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:loadstore:instr_word",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162635Z-6cb19c99149b4d2b",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:loadstore:later_register_write",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162638Z-02fde39e78304c7d",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:loadstore:long_log_1",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162638Z-713cb61b972942f8",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:loadstore:long_log_20pct",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162635Z-8e5017a4ba7b4bce",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:loadstore:missing_write_iss",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162635Z-7c3c82e54c3d40d2",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:loadstore:missing_write_rtl",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162634Z-cf203519db584180",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:loadstore:register_name",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162637Z-bc4a5ed832a245b3",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:loadstore:short_log_1",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162638Z-4f5ed45e057b4417",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:loadstore:short_log_20pct",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162637Z-745c891019094928",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:loadstore:spurious_store_declared",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162636Z-30e8d4026ff44a77",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:loadstore:x0_nonzero_first",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162636Z-8bd97e5ee7344371",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:loadstore:x0_nonzero_not_first",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162630Z-9b7824bed46a4770",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:muldiv:first_register_value",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162630Z-268d4ea6af9b40b6",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:muldiv:instr_word",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162630Z-0d25a077a2904198",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:muldiv:later_register_write",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162633Z-0e6f2602c3e842af",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:muldiv:long_log_1",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162634Z-cedd2888a4d6406b",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:muldiv:long_log_20pct",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162631Z-4b21d1bd938642f2",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:muldiv:missing_write_iss",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162631Z-0aec2238b5684cd5",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:muldiv:missing_write_rtl",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162630Z-b3772adf68b849df",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:muldiv:register_name",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162633Z-3c686312b6414953",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:muldiv:short_log_1",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162633Z-169c2e40565140cc",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:muldiv:short_log_20pct",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162632Z-9fdf0de41e024f5b",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:muldiv:spurious_store_declared",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162631Z-92296eb51acf4415",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:muldiv:x0_nonzero_first",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    },
+    {
+      "latest": {
+        "execution": "20261216T162631Z-105d67407fc5450b",
+        "outcome": "fail",
+        "trust": "FAILED"
+      },
+      "test": "ibex-mut:muldiv:x0_nonzero_not_first",
+      "why": "no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module; it is failing already, for a reason this change does not touch"
+    }
+  ],
+  "missing": [],
+  "modules": {
+    "direct": [
+      {
+        "file": "rtl/ibex_load_store_unit.sv",
+        "module": "ibex_load_store_unit",
+        "strength": "recorded"
+      }
+    ],
+    "transitive": [
+      {
+        "instantiation_path": [
+          "ibex_core",
+          "ibex_load_store_unit"
+        ],
+        "levels_up": 1,
+        "module": "ibex_core",
+        "strength": "recorded"
+      },
+      {
+        "instantiation_path": [
+          "ibex_lockstep",
+          "ibex_core",
+          "ibex_load_store_unit"
+        ],
+        "levels_up": 2,
+        "module": "ibex_lockstep",
+        "strength": "recorded"
+      },
+      {
+        "instantiation_path": [
+          "ibex_top",
+          "ibex_core",
+          "ibex_load_store_unit"
+        ],
+        "levels_up": 2,
+        "module": "ibex_top",
+        "strength": "recorded"
+      },
+      {
+        "instantiation_path": [
+          "ibex_top_tracing",
+          "ibex_top",
+          "ibex_core",
+          "ibex_load_store_unit"
+        ],
+        "levels_up": 3,
+        "module": "ibex_top_tracing",
+        "strength": "recorded"
+      }
+    ]
+  },
+  "query": "recommend_tests",
+  "recommendations": [
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "medium",
+      "diagnostic_value_why": "the test depends on the changed code by a recorded rule and has no recorded run yet",
+      "evidence": [
+        {
+          "defect": "lsu_lb_byte3_zero_extends",
+          "file": "rtl/ibex_load_store_unit.sv",
+          "name": "known_defect_target",
+          "path": "KnownDefect -KNOWN_DEFECT_IN_FILE-> SourceFile; KnownDefect -KNOWN_DEFECT_TARGETS_TEST-> Test",
+          "rule": "R2",
+          "strength": "recorded"
+        },
+        {
+          "defect": "lsu_sb_offset1_wrong_lane",
+          "file": "rtl/ibex_load_store_unit.sv",
+          "name": "known_defect_target",
+          "path": "KnownDefect -KNOWN_DEFECT_IN_FILE-> SourceFile; KnownDefect -KNOWN_DEFECT_TARGETS_TEST-> Test",
+          "rule": "R2",
+          "strength": "recorded"
+        }
+      ],
+      "history": {
+        "failed_signatures": [],
+        "failures": 0,
+        "intermittent": false,
+        "recorded_runs": 0,
+        "regressions_on_these_files": []
+      },
+      "priority": "mandatory",
+      "repeats": 1,
+      "rules": [
+        "R2"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": null,
+      "test": "ibex-rtl:loadstore",
+      "why_selected": "R2 known_defect_target lsu_lb_byte3_zero_extends (rtl/ibex_load_store_unit.sv); R2 known_defect_target lsu_sb_offset1_wrong_lane (rtl/ibex_load_store_unit.sv)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "6 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162501Z-72d9c79368f44e96",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162627Z-932707dd195b42d3",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162517Z-282c09d9f528471e",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162609Z-486599b2229d47c1",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162552Z-7f50c71eb86c42bb",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162534Z-0a885c5f76584501",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "0577c692336f",
+          "596433ed2071"
+        ],
+        "failures": 12,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "9ec9455731af599c9c4f7d4b9867a1fc472507ef9639cac71485b1060391bf19",
+        "from_execution": "20261216T162627Z-932707dd195b42d3",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:arith_branch:store_address",
+      "why_selected": "R4 failure_annotated_to_changed_module (6 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "6 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162535Z-30a207f4d0984984",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162610Z-b00ae5bf16c34cbf",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162501Z-56efecbaf36849b6",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162517Z-d5563da1e838404e",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162552Z-7555ad3f4b3d45e3",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162628Z-a96cbb621aaf4436",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "5e906f223144"
+        ],
+        "failures": 6,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "778c3f4ce908b59ce91761314816effbc37162ea3e3282156647e5ed82eec335",
+        "from_execution": "20261216T162628Z-a96cbb621aaf4436",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:arith_branch:store_data",
+      "why_selected": "R4 failure_annotated_to_changed_module (6 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "4 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162628Z-a689933a09d14c53",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162535Z-398d2944282743ab",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162610Z-03e1671c52994b90",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162553Z-06696852d7274eb1",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "0577c692336f",
+          "288be51048e2"
+        ],
+        "failures": 10,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "25bb1076bb1712dde00ddb2416f535f627633e5f443813b6aef2f41d151cd199",
+        "from_execution": "20261216T162628Z-a689933a09d14c53",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:arith_branch:store_dropped_declared",
+      "why_selected": "R4 failure_annotated_to_changed_module (4 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "6 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162552Z-1a99dd05d78745e6",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162628Z-795b20b2b3714921",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162518Z-7ac0eec6f1aa4599",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162502Z-463e04e868764a39",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162610Z-0fe1e549b97945c2",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162535Z-14fc9f492fb34a45",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "288be51048e2"
+        ],
+        "failures": 6,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "be75df7a78ab76989a52ee3e2256d820cf7c39410c89a9b07d95c2b22c1cc04b",
+        "from_execution": "20261216T162628Z-795b20b2b3714921",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:arith_branch:store_missing_iss",
+      "why_selected": "R4 failure_annotated_to_changed_module (6 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "6 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162628Z-ff461c9d72c84b18",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162610Z-ae7d7b1df7654720",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162535Z-a31b869a2a264f50",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162518Z-da65c46ec7354105",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162552Z-483031676ad04ae3",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162502Z-17dda0c6e6304447",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "0577c692336f",
+          "288be51048e2"
+        ],
+        "failures": 12,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "7dd29b6a600432ea81f0bacc25ccee3dbf84d9e73de03b262fb79bf2d3e9d47a",
+        "from_execution": "20261216T162628Z-ff461c9d72c84b18",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:arith_branch:store_missing_rtl",
+      "why_selected": "R4 failure_annotated_to_changed_module (6 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "6 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162640Z-d30fdaf18f2d435b",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162513Z-ede28afda13540b6",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162622Z-a04e06b5951b4f1a",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162604Z-af7ac96fc1834100",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162547Z-40f3eb552f9b494b",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162529Z-7fad84bb85bc4a78",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "0577c692336f",
+          "596433ed2071"
+        ],
+        "failures": 12,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "bde716b129058d5ce0cedd51eff0968f0f7f64d1ac5f845ec3d73e2960f2e2a9",
+        "from_execution": "20261216T162640Z-d30fdaf18f2d435b",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:csr:store_address",
+      "why_selected": "R4 failure_annotated_to_changed_module (6 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "6 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162513Z-8e4fc04db88e4948",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162641Z-4d7d25668c8c4240",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162604Z-6b950880fbf14084",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162530Z-7e19dc4d406f42bb",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162547Z-9b7d7c86a2714307",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162622Z-9923ddeb6db8436d",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "5e906f223144"
+        ],
+        "failures": 6,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "86b6a06d1fbc0cebcd092573e0f5b60e33e122f9ac191a123413763db7793de9",
+        "from_execution": "20261216T162641Z-4d7d25668c8c4240",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:csr:store_data",
+      "why_selected": "R4 failure_annotated_to_changed_module (6 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "4 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162605Z-31f8e8e1a5944935",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162548Z-e1e85dec52504c57",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162641Z-6bd4ea5caa9b411e",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162623Z-fc6afe520cf04dc9",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "0577c692336f",
+          "288be51048e2"
+        ],
+        "failures": 10,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "ef30095224798e59a32fdbc1142a80a47f5feec5d65eca5dc3fb2fc68d59ebd9",
+        "from_execution": "20261216T162641Z-6bd4ea5caa9b411e",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:csr:store_dropped_declared",
+      "why_selected": "R4 failure_annotated_to_changed_module (4 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "6 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162605Z-ce3aabe4d87b4916",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162641Z-5e720765ed274ce5",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162530Z-527dc8b2d3bc4817",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162513Z-e3dbe23b80424611",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162547Z-c6ecee3ae0474265",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162623Z-c7be592ec56341c0",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "288be51048e2"
+        ],
+        "failures": 6,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "2b196ac6110f0df750232ba689015cd0b9e5fdd9d9f3e44718e0ec87b5d7b845",
+        "from_execution": "20261216T162641Z-5e720765ed274ce5",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:csr:store_missing_iss",
+      "why_selected": "R4 failure_annotated_to_changed_module (6 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "6 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162605Z-accfe6c089e84abe",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162530Z-54ac87eb62c64b2d",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162641Z-b3096162d0c64079",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162623Z-583c25600c844ab4",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162547Z-81e1b419094b4acd",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162513Z-86eb51ae232047b4",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "0577c692336f",
+          "288be51048e2"
+        ],
+        "failures": 12,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "2761ec3b68e19daa714eff9d4c2713da4f27f0b0afc21b955564d3621d351be9",
+        "from_execution": "20261216T162641Z-b3096162d0c64079",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:csr:store_missing_rtl",
+      "why_selected": "R4 failure_annotated_to_changed_module (6 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "4 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162542Z-4dcb382f8040491c",
+          "failure_signature": "b05c7aa0a9d6",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162635Z-609a27b759a84043",
+          "failure_signature": "b05c7aa0a9d6",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162617Z-b24df20da0604f8c",
+          "failure_signature": "b05c7aa0a9d6",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162559Z-be16f79f48204322",
+          "failure_signature": "b05c7aa0a9d6",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "b05c7aa0a9d6"
+        ],
+        "failures": 4,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "d2fb8841ef6dcc9c9ba33168ab82e8420570e926942b89a585a5556e1d6194d0",
+        "from_execution": "20261216T162635Z-609a27b759a84043",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:loadstore:extra_write",
+      "why_selected": "R4 failure_annotated_to_changed_module (4 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "6 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162543Z-e26856792b844b43",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162600Z-6a4659c1081a47b2",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162636Z-066754807fb44e07",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162509Z-73fb31f8a09e455d",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162525Z-840133525b2b4b72",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162618Z-f9039d91c76146f8",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "596433ed2071"
+        ],
+        "failures": 6,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "59079f7decdb899a0085af7b2cc86ed4f34cce128eb209621c24362fb88c6010",
+        "from_execution": "20261216T162636Z-066754807fb44e07",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:loadstore:store_address",
+      "why_selected": "R4 failure_annotated_to_changed_module (6 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "6 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162600Z-f032609f0264434f",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162509Z-2d38056cf7164fb7",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162636Z-14773e6629724273",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162526Z-2fb25bfe77654045",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162618Z-f165bfc1fad7450d",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162543Z-58e7264f1de24f50",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "5e906f223144"
+        ],
+        "failures": 6,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "ff29af43f5232589ff202f406d72e0b9efc19ea55222842d8546e2cc68dda958",
+        "from_execution": "20261216T162636Z-14773e6629724273",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:loadstore:store_data",
+      "why_selected": "R4 failure_annotated_to_changed_module (6 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "4 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162601Z-bdd3fd36c0d6421b",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162619Z-d45ca270469e42b7",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162637Z-f9f9a100fc0946d0",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162544Z-dd98c574ecac48cf",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "288be51048e2"
+        ],
+        "failures": 4,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "100646064a70be18eb3c8e825b872537969c60df5a8bd8726d3923cd86f6b60c",
+        "from_execution": "20261216T162637Z-f9f9a100fc0946d0",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:loadstore:store_dropped_declared",
+      "why_selected": "R4 failure_annotated_to_changed_module (4 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "6 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162526Z-ea306c25b4e44cc4",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162637Z-bf76af2bebbd4dde",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162543Z-75007b91e4bd467c",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162601Z-15d6fd4426034b01",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162510Z-171f4b1093c346c2",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162619Z-adefd59a04844850",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "288be51048e2"
+        ],
+        "failures": 6,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "22b3387ba64bf89f3fde50123dc9f5fbe768259280a94f891a92f2aa9313f189",
+        "from_execution": "20261216T162637Z-bf76af2bebbd4dde",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:loadstore:store_missing_iss",
+      "why_selected": "R4 failure_annotated_to_changed_module (6 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "6 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162543Z-fd722821822c4f0f",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162526Z-e634b9f8cf7b483d",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162601Z-fce097cbca7c47ce",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162509Z-85250f6fe84440b2",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162636Z-ecec0d09728a4c49",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162618Z-27f8ce2f4c6e418d",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "288be51048e2"
+        ],
+        "failures": 6,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "9a5badcc472110e2411c0b139aeb1c9b6ff1612aee105e52da585179d7cd7623",
+        "from_execution": "20261216T162636Z-ecec0d09728a4c49",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:loadstore:store_missing_rtl",
+      "why_selected": "R4 failure_annotated_to_changed_module (6 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "4 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162538Z-fbd08547ff954e8c",
+          "failure_signature": "b05c7aa0a9d6",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162631Z-8a9ca180ecc048db",
+          "failure_signature": "b05c7aa0a9d6",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162613Z-11d9641fade04001",
+          "failure_signature": "b05c7aa0a9d6",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162555Z-ad7d94963cdd48fb",
+          "failure_signature": "b05c7aa0a9d6",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "b05c7aa0a9d6"
+        ],
+        "failures": 4,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "3f2a7691c3988dca84969e874772467c9968db2eb5ce794a004c23ab298d68ea",
+        "from_execution": "20261216T162631Z-8a9ca180ecc048db",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:muldiv:extra_write",
+      "why_selected": "R4 failure_annotated_to_changed_module (4 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "6 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162538Z-fb7c5013bca54375",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162632Z-ef1b4642504a4534",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162614Z-efeee29b73c84245",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162521Z-b26c6ff15f924ca9",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162556Z-0b69987bec9e4236",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162505Z-3a5b0b36179640cc",
+          "failure_signature": "596433ed2071",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "0577c692336f",
+          "596433ed2071"
+        ],
+        "failures": 12,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "b9a7ff974fd2e54fd780c1a5e1f27e45efbb488121f39af6a8097d91ed67ceef",
+        "from_execution": "20261216T162632Z-ef1b4642504a4534",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:muldiv:store_address",
+      "why_selected": "R4 failure_annotated_to_changed_module (6 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "6 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162556Z-67e6ae5ed6f34ce7",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162521Z-8425dc41f7bc4349",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162539Z-305b751dbe554a58",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162614Z-6bb91328ae85404b",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162505Z-6322a2f302a641d0",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162632Z-4f4073ed02c24b01",
+          "failure_signature": "5e906f223144",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "5e906f223144"
+        ],
+        "failures": 6,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "9b7bc499db6a7ad8f88a11d1d75b91d67b485b5251094d06d7d29e29706d1ed9",
+        "from_execution": "20261216T162632Z-4f4073ed02c24b01",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:muldiv:store_data",
+      "why_selected": "R4 failure_annotated_to_changed_module (6 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "4 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162615Z-7c88d1d4a7904959",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162557Z-b6020740d1684cd2",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162633Z-981c1df55bc243e7",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162540Z-8e735153f34b4daf",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "0577c692336f",
+          "288be51048e2"
+        ],
+        "failures": 10,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "59542b694c9d6407e8931bcea5d784cd16790491bfe3df80127cf1f624722c86",
+        "from_execution": "20261216T162633Z-981c1df55bc243e7",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:muldiv:store_dropped_declared",
+      "why_selected": "R4 failure_annotated_to_changed_module (4 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "6 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162556Z-406168857c0f49bc",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162506Z-c43d7e03dac74e1f",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162539Z-f47120a5e7ef42e5",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162522Z-7d9475b5f1a14927",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162614Z-8c4128e8c5144ee6",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162632Z-663aed08d23748c6",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "288be51048e2"
+        ],
+        "failures": 6,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "a62ee5217ffabab0c44f4fe45231f8c463ced064bc068e638a07ef8c86112868",
+        "from_execution": "20261216T162632Z-663aed08d23748c6",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:muldiv:store_missing_iss",
+      "why_selected": "R4 failure_annotated_to_changed_module (6 pieces of evidence)"
+    },
+    {
+      "addresses": [
+        "ibex_load_store_unit"
+      ],
+      "diagnostic_value": "high",
+      "diagnostic_value_why": "6 earlier failure(s) of this test are annotated to a changed module (design annotation, inferred)",
+      "evidence": [
+        {
+          "execution": "20261216T162632Z-256cfea99eba4626",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162539Z-415118fc23964390",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162556Z-731c12f340a24619",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162522Z-f992db3cf00b4ed0",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162614Z-764b2a3da0f14525",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        },
+        {
+          "execution": "20261216T162506Z-9fed6a5040b54a58",
+          "failure_signature": "288be51048e2",
+          "module": "ibex_load_store_unit",
+          "name": "failure_annotated_to_changed_module",
+          "path": "Failure -FAILURE_AFFECTS_MODULE-> Module (design annotation)",
+          "rule": "R4",
+          "strength": "inferred"
+        }
+      ],
+      "history": {
+        "failed_signatures": [
+          "0577c692336f",
+          "288be51048e2"
+        ],
+        "failures": 12,
+        "intermittent": false,
+        "recorded_runs": 6,
+        "regressions_on_these_files": []
+      },
+      "priority": "high",
+      "repeats": 1,
+      "rules": [
+        "R4"
+      ],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "626ac25ae598ad2480465d558d1941f3915b4a89acb54c88e3fe2b92ff2d5a23",
+        "from_execution": "20261216T162632Z-256cfea99eba4626",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:muldiv:store_missing_rtl",
+      "why_selected": "R4 failure_annotated_to_changed_module (6 pieces of evidence)"
+    },
+    {
+      "addresses": [],
+      "diagnostic_value": "low",
+      "diagnostic_value_why": "not linked to the change",
+      "evidence": [],
+      "history": {
+        "intermittent": false,
+        "recorded_runs": 6
+      },
+      "priority": "optional",
+      "repeats": 1,
+      "rules": [],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "36fe91f7f6014dfaf8c6af560114d4cdf5d816eaf08996caaaf054e927e4101b",
+        "from_execution": "20261216T162625Z-61b7b979fe784bd8",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:arith_branch:base",
+      "why_selected": "no path to the change; no run with a verdict (6 recorded, latest 20261216T162625Z-61b7b979fe784bd8 is incomplete), so a run restores a baseline"
+    },
+    {
+      "addresses": [],
+      "diagnostic_value": "low",
+      "diagnostic_value_why": "not linked to the change",
+      "evidence": [],
+      "history": {
+        "intermittent": false,
+        "recorded_runs": 6
+      },
+      "priority": "optional",
+      "repeats": 1,
+      "rules": [],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "4ea067ddd362a49aba6204d1843fa3bdf7ada614f46fd3e255665b4842e6fd1e",
+        "from_execution": "20261216T162638Z-18a6e5b033074f2d",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:csr:base",
+      "why_selected": "no path to the change; no run with a verdict (6 recorded, latest 20261216T162638Z-18a6e5b033074f2d is incomplete), so a run restores a baseline"
+    },
+    {
+      "addresses": [],
+      "diagnostic_value": "low",
+      "diagnostic_value_why": "not linked to the change",
+      "evidence": [],
+      "history": {
+        "intermittent": false,
+        "recorded_runs": 6
+      },
+      "priority": "optional",
+      "repeats": 1,
+      "rules": [],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "11b58fadf3e5a41ee6234b11b23497b7f7d76de0f28da21cc5020f73f8f87271",
+        "from_execution": "20261216T162634Z-82641f3b63c64d85",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:loadstore:base",
+      "why_selected": "no path to the change; no run with a verdict (6 recorded, latest 20261216T162634Z-82641f3b63c64d85 is incomplete), so a run restores a baseline"
+    },
+    {
+      "addresses": [],
+      "diagnostic_value": "low",
+      "diagnostic_value_why": "not linked to the change",
+      "evidence": [],
+      "history": {
+        "intermittent": false,
+        "recorded_runs": 6
+      },
+      "priority": "optional",
+      "repeats": 1,
+      "rules": [],
+      "status": "not run (recommendation only)",
+      "suggested_setup": {
+        "config_sha": "c5d7313a2b4622d9f530daad9a660e635ece53abb47f5c00279d7305d00bda48",
+        "from_execution": "20261216T162629Z-482ce6808b4e490d",
+        "inputs": [
+          "iss.jsonl",
+          "rtl.jsonl"
+        ],
+        "seed": null,
+        "tools": {
+          "python": "3.13.18"
+        }
+      },
+      "test": "ibex-mut:muldiv:base",
+      "why_selected": "no path to the change; no run with a verdict (6 recorded, latest 20261216T162629Z-482ce6808b4e490d is incomplete), so a run restores a baseline"
+    },
+    {
+      "addresses": [],
+      "diagnostic_value": "low",
+      "diagnostic_value_why": "not linked to the change",
+      "evidence": [],
+      "history": {
+        "intermittent": false,
+        "recorded_runs": 0
+      },
+      "priority": "optional",
+      "repeats": 1,
+      "rules": [],
+      "status": "not run (recommendation only)",
+      "suggested_setup": null,
+      "test": "ibex-rtl:arith_branch",
+      "why_selected": "no path to the change; no recorded run, so a run restores a baseline"
+    },
+    {
+      "addresses": [],
+      "diagnostic_value": "low",
+      "diagnostic_value_why": "not linked to the change",
+      "evidence": [],
+      "history": {
+        "intermittent": false,
+        "recorded_runs": 0
+      },
+      "priority": "optional",
+      "repeats": 1,
+      "rules": [],
+      "status": "not run (recommendation only)",
+      "suggested_setup": null,
+      "test": "ibex-rtl:csr",
+      "why_selected": "no path to the change; no recorded run, so a run restores a baseline"
+    },
+    {
+      "addresses": [],
+      "diagnostic_value": "low",
+      "diagnostic_value_why": "not linked to the change",
+      "evidence": [],
+      "history": {
+        "intermittent": false,
+        "recorded_runs": 0
+      },
+      "priority": "optional",
+      "repeats": 1,
+      "rules": [],
+      "status": "not run (recommendation only)",
+      "suggested_setup": null,
+      "test": "ibex-rtl:muldiv",
+      "why_selected": "no path to the change; no recorded run, so a run restores a baseline"
+    },
+    {
+      "addresses": [],
+      "diagnostic_value": "low",
+      "diagnostic_value_why": "not linked to the change",
+      "evidence": [],
+      "history": {
+        "intermittent": false,
+        "recorded_runs": 0
+      },
+      "priority": "optional",
+      "repeats": 1,
+      "rules": [],
+      "status": "not run (recommendation only)",
+      "suggested_setup": null,
+      "test": "ibex-rtl:trap",
+      "why_selected": "no path to the change; no recorded run, so a run restores a baseline"
+    }
+  ],
+  "schema": "ava-intel-recommend/1.0",
+  "suggested_campaigns": [
+    {
+      "name": "mandatory",
+      "runs": 1,
+      "tests": [
+        "ibex-rtl:loadstore"
+      ]
+    },
+    {
+      "name": "high",
+      "runs": 22,
+      "tests": [
+        "ibex-mut:arith_branch:store_address",
+        "ibex-mut:arith_branch:store_data",
+        "ibex-mut:arith_branch:store_dropped_declared",
+        "ibex-mut:arith_branch:store_missing_iss",
+        "ibex-mut:arith_branch:store_missing_rtl",
+        "ibex-mut:csr:store_address",
+        "ibex-mut:csr:store_data",
+        "ibex-mut:csr:store_dropped_declared",
+        "ibex-mut:csr:store_missing_iss",
+        "ibex-mut:csr:store_missing_rtl",
+        "ibex-mut:loadstore:extra_write",
+        "ibex-mut:loadstore:store_address",
+        "ibex-mut:loadstore:store_data",
+        "ibex-mut:loadstore:store_dropped_declared",
+        "ibex-mut:loadstore:store_missing_iss",
+        "ibex-mut:loadstore:store_missing_rtl",
+        "ibex-mut:muldiv:extra_write",
+        "ibex-mut:muldiv:store_address",
+        "ibex-mut:muldiv:store_data",
+        "ibex-mut:muldiv:store_dropped_declared",
+        "ibex-mut:muldiv:store_missing_iss",
+        "ibex-mut:muldiv:store_missing_rtl"
+      ]
+    },
+    {
+      "name": "optional",
+      "runs": 8,
+      "tests": [
+        "ibex-mut:arith_branch:base",
+        "ibex-mut:csr:base",
+        "ibex-mut:loadstore:base",
+        "ibex-mut:muldiv:base",
+        "ibex-rtl:arith_branch",
+        "ibex-rtl:csr",
+        "ibex-rtl:muldiv",
+        "ibex-rtl:trap"
+      ]
+    }
+  ]
+}
