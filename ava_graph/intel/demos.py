@@ -32,7 +32,7 @@ def _w(out: Path, name: str, obj: Any) -> None:
         p.write_text(obj, encoding="utf-8")
     else:
         p.write_text(json.dumps(obj, indent=2, sort_keys=True, default=str), encoding="utf-8")
-    sys.stdout.write(f"wrote {p}\n")
+    sys.stdout.write(f"wrote {ascii(str(p))[1:-1]}\n")   # ASCII on any console
 
 
 def fixture(out: Path) -> None:
