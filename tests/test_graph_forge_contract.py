@@ -7,6 +7,7 @@ available, so a change on either side shows up here.
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -31,7 +32,8 @@ def ours(name: str) -> dict:
         return {"error": str(e)}
     return {"status": r["status"], "test_key": forge.test_key(r),
             "findings": [{k: f[k] for k in ("sig", "type", "field", "mnemonic", "occurrences",
-                                            "labels")} for f in forge.findings(r)]}
+                                            "labels")} for f in forge.findings(r)],
+            "ci": r.get("ci")}
 
 
 @pytest.mark.parametrize("name", sorted(GOLDEN["reports"]))
@@ -114,3 +116,110 @@ def test_forge_event_points_at_the_sealed_report(tmp_path):
     assert ev["body_sha256"] == art["sha256"]
     with pytest.raises(forge.ForgeContractError):
         forge.forge_event(g, "no-such-execution")
+
+
+def test_golden_covers_forges_ci_rules():
+    r = GOLDEN["reports"]
+    assert r["ci_github.json"]["ci"]["pr_id"] == "221"             # a number becomes a string
+    assert r["ci_unknown_keys_dropped.json"]["ci"] == {"commit": "658ea75d"}
+    assert r["ci_empty_values.json"]["ci"] is None
+    assert all("error" in r[n] for n in r if n.startswith("bad_ci_"))
+
+
+@pytest.mark.parametrize("raw,err", [
+    ({"commit": "a" * 65}, "ci.commit is longer than 64 characters"),
+    ({"commit": "abc123\n"}, "ci.commit has characters that are not allowed"),
+    ({"pr_id": True}, "ci.pr_id must be a string"),
+    ({"pr_id": -1}, "ci.pr_id must be a string"),
+    ({"workspace": "x" * 9000}, "ci is too large"),
+])
+def test_ci_rejections_match_forges_wording(raw, err):
+    with pytest.raises(forge.ForgeContractError, match="^" + re.escape(err) + "$"):
+        forge.parse_ci(raw)
+
+
+@pytest.mark.skipif(not HAVE_GIT, reason="git not installed")
+def test_forge_event_names_the_clean_commit(tmp_path):
+    g, _, runs, commits = H.scenario(tmp_path)
+    rec, _ = runs["bad"]
+    ev = forge.forge_event(g, rec["execution_id"])
+    # the scenario's remote is not GitHub, so only the commit is named
+    assert ev["ci"] == {"commit": commits["c2"]}, ev["ci_note"]
+
+
+@pytest.mark.skipif(not HAVE_GIT, reason="git not installed")
+def test_a_dirty_tree_sends_no_commit(tmp_path):
+    repo = H.make_repo(tmp_path)
+    (repo / "rtl" / "alu.sv").write_bytes(b"module alu; endmodule // edited, not committed\n")
+    rec, work = H.run(tmp_path, repo, name="dirty")
+    assert rec["source"]["dirty"] is True
+    g = H.build(repo, [(rec, work)])
+    ev = forge.forge_event(g, rec["execution_id"])
+    assert ev["ci"] is None and "dirty" in ev["ci_note"]
+    body = (work / "bug_report.json").read_bytes()
+    assert forge.forge_body(ev, body) == body                    # sent unchanged
+
+
+@pytest.mark.parametrize("remote,full", [
+    ("https://github.com/HUNT-001/ai-chip-design-platform.git", "HUNT-001/ai-chip-design-platform"),
+    ("git@github.com:HUNT-001/ava.git", "HUNT-001/ava"),
+    ("https://gitlab.com/HUNT-001/x.git", None),
+    ("https://github.com.evil.example/HUNT-001/x", None),
+    ("unknown", None),
+])
+def test_only_a_github_remote_names_a_repository(remote, full):
+    g = forge.GraphStore()
+    xid, _ = g.upsert_node("Execution", {"id": "x-123456"})
+    rid, _ = g.upsert_node("Revision", {"repo": remote, "commit": "a" * 40, "dirty": False})
+    g.upsert_edge("EXECUTION_AT_REVISION", xid, rid, strength="recorded", provenance=["record:x"])
+    ci, _ = forge.ci_for_execution(g, xid)
+    assert ci["commit"] == "a" * 40
+    assert ci.get("repo_full_name") == full
+    assert (ci.get("provider") == "github") == (full is not None)
+
+
+@pytest.mark.skipif(not HAVE_GIT, reason="git not installed")
+def test_forge_body_adds_ci_only_to_the_sealed_bytes(tmp_path):
+    g, _, runs, commits = H.scenario(tmp_path)
+    rec, work = runs["bad"]
+    ev = forge.forge_event(g, rec["execution_id"])
+    raw = (work / "bug_report.json").read_bytes()
+    body = forge.forge_body(ev, raw)
+    sent = forge.parse_report(body)
+    assert sent["ci"]["commit"] == commits["c2"]
+    original = json.loads(raw)
+    assert {k: v for k, v in json.loads(body).items() if k != "ci"} == original
+    with pytest.raises(forge.ForgeContractError, match="no longer match"):
+        forge.forge_body(ev, raw + b" ")
+    other = dict(original, ci={"commit": "b" * 40})
+    tampered = json.dumps(other).encode()
+    with pytest.raises(forge.ForgeContractError, match="different ci"):
+        forge.forge_body(dict(ev, body_sha256=forge.hashlib.sha256(tampered).hexdigest()), tampered)
+
+
+@pytest.mark.skipif(not (HAVE_GIT and shutil.which("node") and os.environ.get("AVA_FORGE_DIR")),
+                    reason="needs git, node and AVA_FORGE_DIR pointing at an ava-triage-forge clone")
+def test_forges_own_code_keeps_the_commit_we_send(tmp_path):
+    """End to end: sealed record, graph, forge_event, forge_body, then Forge's
+    own parseReport and findings on the exact bytes we would POST."""
+    g, _, runs, commits = H.scenario(tmp_path)
+    rec, work = runs["bad"]
+    ev = forge.forge_event(g, rec["execution_id"])
+    body = forge.forge_body(ev, (work / "bug_report.json").read_bytes())
+    (tmp_path / "body.json").write_bytes(body)
+    script = (
+        "import { readFileSync } from 'node:fs';"
+        "import { pathToFileURL } from 'node:url';"
+        "import { join } from 'node:path';"
+        "const t = await import(pathToFileURL(join(process.env.AVA_FORGE_DIR, 'src/core/triage.js')).href);"
+        "const r = t.parseReport(readFileSync(process.argv[1], 'utf8'));"
+        "console.log(JSON.stringify({ci: r.ci ?? null, sigs: t.findings(r, 'x').map((f) => f.sig),"
+        " test_key: t.testKey(r)}));"
+    )
+    out = subprocess.run(["node", "--input-type=module", "-e", script, str(tmp_path / "body.json")],
+                         check=True, capture_output=True, text=True, encoding="utf-8").stdout
+    got = json.loads(out)
+    mine = forge.parse_report(body)
+    assert got["ci"] == ev["ci"] and got["ci"]["commit"] == commits["c2"]
+    assert got["sigs"] == [f["sig"] for f in forge.findings(mine)]
+    assert got["test_key"] == forge.test_key(mine)

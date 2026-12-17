@@ -1,9 +1,21 @@
 {
- "forge_commit": "26ff117fd3964e5c32266d361236d0d970557de7",
+ "forge_commit": "482501a0d37f1d67293fc9729f7270aa0bacf3a6",
  "produced_by": "ava-triage-forge src/core/triage.js",
  "reports": {
   "bad_array.json": {
    "error": "not an AVA bug_report.json"
+  },
+  "bad_ci_branch_dotdot.json": {
+   "error": "ci.branch has characters that are not allowed"
+  },
+  "bad_ci_commit.json": {
+   "error": "ci.commit has characters that are not allowed"
+  },
+  "bad_ci_not_object.json": {
+   "error": "ci must be an object"
+  },
+  "bad_ci_provider.json": {
+   "error": "ci.provider must be one of bitbucket, github"
   },
   "bad_no_status.json": {
    "error": "not an AVA bug_report.json (needs status or passed, and mismatches[])"
@@ -31,7 +43,8 @@
       "ava-sig-596433ed2071"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "bug_report_reg.json": {
    "status": "failed",
@@ -50,12 +63,14 @@
       "ava-sig-d31618c58a41"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "bug_report_reg_pass.json": {
    "status": "passed",
    "test_key": "3fe6f3fe5619370b",
-   "findings": []
+   "findings": [],
+   "ci": null
   },
   "bug_report_trap.json": {
    "status": "failed",
@@ -74,12 +89,14 @@
       "ava-sig-d48cefbb49f0"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "campaign_arith_branch_base.json": {
    "status": "incomplete",
    "test_key": "56d1591801f45464",
-   "findings": []
+   "findings": [],
+   "ci": null
   },
   "campaign_arith_branch_extra_write.json": {
    "status": "failed",
@@ -98,7 +115,8 @@
       "ava-sig-81152b6190a9"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "campaign_arith_branch_first_register_value.json": {
    "status": "failed",
@@ -117,7 +135,8 @@
       "ava-sig-2d8d63e53e96"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "campaign_arith_branch_instr_word.json": {
    "status": "failed",
@@ -136,7 +155,8 @@
       "ava-sig-c287fc075faa"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "campaign_arith_branch_later_register_write.json": {
    "status": "failed",
@@ -155,7 +175,8 @@
       "ava-sig-2d8d63e53e96"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "campaign_arith_branch_missing_write_iss.json": {
    "status": "failed",
@@ -174,7 +195,8 @@
       "ava-sig-3cd46f270627"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "campaign_arith_branch_missing_write_rtl.json": {
    "status": "failed",
@@ -193,7 +215,8 @@
       "ava-sig-3cd46f270627"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "campaign_arith_branch_register_name.json": {
    "status": "failed",
@@ -212,7 +235,8 @@
       "ava-sig-3cd46f270627"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "campaign_arith_branch_short_log_1.json": {
    "status": "failed",
@@ -231,7 +255,8 @@
       "ava-sig-d38707886df8"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "campaign_arith_branch_short_log_20pct.json": {
    "status": "failed",
@@ -250,7 +275,8 @@
       "ava-sig-d0ec1c1a14fa"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "campaign_arith_branch_spurious_store_declared.json": {
    "status": "failed",
@@ -269,7 +295,8 @@
       "ava-sig-c0f115626aeb"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "campaign_arith_branch_store_address.json": {
    "status": "failed",
@@ -301,7 +328,8 @@
       "ava-sig-0577c692336f"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "campaign_arith_branch_store_data.json": {
    "status": "failed",
@@ -320,7 +348,8 @@
       "ava-sig-5e906f223144"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "campaign_arith_branch_store_dropped_declared.json": {
    "status": "failed",
@@ -352,7 +381,8 @@
       "ava-sig-0577c692336f"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "campaign_arith_branch_store_missing_iss.json": {
    "status": "failed",
@@ -371,7 +401,8 @@
       "ava-sig-288be51048e2"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "campaign_arith_branch_store_missing_rtl.json": {
    "status": "failed",
@@ -403,7 +434,8 @@
       "ava-sig-0577c692336f"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "campaign_arith_branch_x0_nonzero_first.json": {
    "status": "failed",
@@ -422,7 +454,8 @@
       "ava-sig-aa4647de7f60"
      ]
     }
-   ]
+   ],
+   "ci": null
   },
   "campaign_arith_branch_x0_nonzero_not_first.json": {
    "status": "failed",
@@ -441,7 +474,77 @@
       "ava-sig-aa4647de7f60"
      ]
     }
-   ]
+   ],
+   "ci": null
+  },
+  "ci_empty_values.json": {
+   "status": "failed",
+   "test_key": "3fe6f3fe5619370b",
+   "findings": [
+    {
+     "sig": "d31618c58a41",
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-regmismatch",
+      "ava-instr-mul",
+      "ava-sig-d31618c58a41"
+     ]
+    }
+   ],
+   "ci": null
+  },
+  "ci_github.json": {
+   "status": "failed",
+   "test_key": "3fe6f3fe5619370b",
+   "findings": [
+    {
+     "sig": "d31618c58a41",
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-regmismatch",
+      "ava-instr-mul",
+      "ava-sig-d31618c58a41"
+     ]
+    }
+   ],
+   "ci": {
+    "provider": "github",
+    "repo_full_name": "HUNT-001/ai-chip-design-platform",
+    "commit": "658ea75d70d15e3710c5709c52b0093d44944e06",
+    "branch": "main",
+    "pr_id": "221",
+    "build_number": "7"
+   }
+  },
+  "ci_unknown_keys_dropped.json": {
+   "status": "failed",
+   "test_key": "3fe6f3fe5619370b",
+   "findings": [
+    {
+     "sig": "d31618c58a41",
+     "type": "REGMISMATCH",
+     "field": "rd_val",
+     "mnemonic": "mul",
+     "occurrences": 1,
+     "labels": [
+      "ava",
+      "ava-regmismatch",
+      "ava-instr-mul",
+      "ava-sig-d31618c58a41"
+     ]
+    }
+   ],
+   "ci": {
+    "commit": "658ea75d"
+   }
   }
  }
 }

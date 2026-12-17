@@ -28,6 +28,7 @@ for (const name of readdirSync(join(here, 'reports')).sort()) {
         sig: f.sig, type: f.type, field: f.field, mnemonic: f.mnemonic,
         occurrences: f.evidence.length, labels: t.labels(f),
       })),
+      ci: r.ci ?? null,
     };
   } catch (e) {
     entry = { error: e.message };

@@ -7,6 +7,7 @@
   schema       print the schema (JSON, or Markdown with --markdown)
   serve        run the query service on 127.0.0.1 (tokens from a file)
   token-hash   print the sha256 of a token read from stdin, for the tokens file
+  forge-body   write the exact body to POST to Forge for one execution (sends nothing)
   bench        graph-vs-SQL benchmark (see docs/graph/GRAPH_VS_SQL_BENCHMARK.md)
 
 Examples:
@@ -14,6 +15,8 @@ Examples:
   python -m ava_graph query --graph graph.json investigate_regression \\
          --args '{"execution_id": "...", "index": 0}'
   python -m ava_graph audit --graph graph.json --records runs/
+  python -m ava_graph forge-body --graph graph.json --execution <id> \\
+         --report runs/<id>/bug_report.json --out body.json
 
 Exit: 0 success; 2 the audit found errors or the question was refused;
 1 bad usage or unreadable input.
@@ -27,7 +30,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from . import api, audit, pipeline, schema as S
+from . import api, audit, forge, pipeline, schema as S
 from .store import GraphStore
 
 
@@ -118,6 +121,21 @@ def cmd_serve(a) -> int:
     return 0
 
 
+def cmd_forge_body(a) -> int:
+    g = GraphStore.load(Path(a.graph))
+    try:
+        ev = forge.forge_event(g, a.execution)
+        body = forge.forge_body(ev, Path(a.report).read_bytes())
+    except forge.ForgeContractError as e:
+        print(f"refused: {e}", file=sys.stderr)
+        return 2
+    Path(a.out).write_bytes(body)
+    _emit({"run": ev["query"]["run"], "trust": ev["trust"], "ci": ev["ci"],
+           "ci_note": ev["ci_note"], "report_sha256": ev["body_sha256"],
+           "body": str(a.out), "body_bytes": len(body)})
+    return 0
+
+
 def cmd_bench(a) -> int:
     from .bench import run
     return run.main(a.rest)
@@ -172,6 +190,13 @@ def main(argv=None) -> int:
     p.add_argument("--repo", type=Path, default=None)
     p.add_argument("--rate", type=int, default=120, help="requests per token per minute")
     p.set_defaults(fn=cmd_serve)
+
+    p = sub.add_parser("forge-body", help="write the body to POST to Forge's ava-ingest webtrigger")
+    p.add_argument("--graph", required=True)
+    p.add_argument("--execution", required=True, help="execution id; also Forge's run id")
+    p.add_argument("--report", required=True, help="the execution's sealed bug_report.json")
+    p.add_argument("--out", required=True)
+    p.set_defaults(fn=cmd_forge_body)
 
     p = sub.add_parser("bench", help="arguments after `bench` go to ava_graph.bench.run")
     p.add_argument("rest", nargs=argparse.REMAINDER)
