@@ -52,6 +52,11 @@ def _same_setup(g: GraphStore, a: str, b: str) -> bool:
             and Q._inputs(g, a) == Q._inputs(g, b))
 
 
+def _sources(g: GraphStore, xid: str) -> Dict[str, str]:
+    return {e["props"].get("path"): g.nodes[e["dst"]]["props"]["sha256"]
+            for e in g.out_edges(xid, "EXECUTION_READS_EVIDENCE") if e["props"].get("role") == "source"}
+
+
 def _history(g: GraphStore, fid: str, xf: str, budget: Q.Budget) -> Dict[str, Any]:
     p = g.nodes[fid]["props"]
     out: Dict[str, Any] = {}
@@ -88,6 +93,7 @@ def _commit_contradictions(g: GraphStore, cid: str, xf: str, sig: Optional[str],
     test = (g.out(xf, "EXECUTION_RUNS_TEST") or [None])[0]
     if not test:
         return out
+    cf, _, _ = Q.revision_of(g, xf)
     for x in g.inn(test, "EXECUTION_RUNS_TEST"):
         if x == xf or not _same_setup(g, x, xf):
             continue
@@ -98,7 +104,10 @@ def _commit_contradictions(g: GraphStore, cid: str, xf: str, sig: Optional[str],
         includes = cid in Q.ancestors(g, cx, budget)
         sigs = {g.nodes[f]["props"].get("signature") for f in Q.failures_of_execution(g, x)}
         outcome = g.nodes[x]["props"].get("outcome")
-        if includes and outcome == "pass":
+        if includes and outcome == "pass" and (cx == cf or _sources(g, x) == _sources(g, xf)):
+            # a pass at the failure's own commit always speaks against it; a pass
+            # at a later commit that read other source bytes may come from a
+            # later change (a fix), so it counts only if the bytes are the same
             out.append({"execution": g.nodes[x]["props"]["id"], "commit": g.nodes[cx]["props"]["sha"][:12],
                         "why": "this run includes the commit and passed"})
         elif not includes and sig and sig in sigs:

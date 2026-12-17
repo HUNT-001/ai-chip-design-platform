@@ -7,6 +7,21 @@ All notable changes to AVA — Autonomic Verification Agent are documented here.
 ## [Unreleased]
 
 ### Added
+- **Regression intelligence on the evidence graph** (`ava_graph/intel/`,
+  docs in `docs/intel/`). Compares campaigns, revisions or two executions and
+  gives each test one status; classifies every pass-to-fail step as a source
+  change, an environment change, confounded, intermittent, contradictory or
+  insufficient provenance, and names only commits that changed what the test
+  read. Root-cause hypotheses get ids, evidence tiers (confirmed, strongly
+  supported, weak, insufficient evidence), the relationships traversed,
+  contradictions from history, missing evidence and the next run that would
+  settle them. Deterministic failure clustering at five levels. RTL change
+  impact by four documented rules, explained test recommendations (nothing is
+  run), and explanations keyed by Forge's run id, signature and testKey. Ten
+  new reader operations, `python -m ava_graph explain` and `scenario`, a
+  labelled synthetic regression history and `python -m ava_graph.intel.evaluate`.
+  The Day 4 root-cause report no longer counts a later pass on fixed sources
+  as evidence against the commit that introduced the fault.
 - **The Forge request names the commit.** `ava_graph.forge` follows AVA Triage
   for Jira's optional `ci` object (Forge 482501a): `forge_event` adds the
   execution's commit, only from a clean recorded tree, and the GitHub

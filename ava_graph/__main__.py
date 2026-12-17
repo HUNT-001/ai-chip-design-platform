@@ -9,6 +9,8 @@
   token-hash   print the sha256 of a token read from stdin, for the tokens file
   forge-body   write the exact body to POST to Forge for one execution (sends nothing)
   bench        graph-vs-SQL benchmark (see docs/graph/GRAPH_VS_SQL_BENCHMARK.md)
+  explain      Markdown explanation of one execution or Forge signature (docs/intel/)
+  scenario     build the labelled synthetic regression history (needs git) and save it
 
 Examples:
   python -m ava_graph build --records runs/ --ibex ../ibex --out graph.json
@@ -17,6 +19,8 @@ Examples:
   python -m ava_graph audit --graph graph.json --records runs/
   python -m ava_graph forge-body --graph graph.json --execution <id> \\
          --report runs/<id>/bug_report.json --out body.json
+  python -m ava_graph query --graph graph.json compare_campaigns --args '{"base":"n1","new":"n2"}'
+  python -m ava_graph explain --graph graph.json --execution <id>
 
 Exit: 0 success; 2 the audit found errors or the question was refused;
 1 bad usage or unreadable input.
@@ -141,6 +145,30 @@ def cmd_bench(a) -> int:
     return run.main(a.rest)
 
 
+def cmd_explain(a) -> int:
+    from .intel import explain as E
+    g = GraphStore.load(Path(a.graph))
+    doc = E.explain_signature(g, a.signature) if a.signature else E.explain_execution(g, a.execution)
+    if a.json:
+        _emit(doc)
+    else:
+        sys.stdout.write(E.render_markdown(doc))
+    return 0
+
+
+def cmd_scenario(a) -> int:
+    from .intel import scenarios as SC
+    w = SC.build()
+    try:
+        w["graph"].save(Path(a.out))
+        _emit({"saved": a.out, "stats": w["graph"].stats(),
+               "commits": {k: v[:12] for k, v in w["commits"].items()},
+               "note": "synthetic fixture history; see docs/intel/DAY_6_VALIDATION_REPORT.md"})
+    finally:
+        SC.cleanup(w)
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m ava_graph", description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -201,6 +229,18 @@ def main(argv=None) -> int:
     p = sub.add_parser("bench", help="arguments after `bench` go to ava_graph.bench.run")
     p.add_argument("rest", nargs=argparse.REMAINDER)
     p.set_defaults(fn=cmd_bench)
+
+    p = sub.add_parser("explain", help="explain one execution (Forge run id) or one Forge signature")
+    p.add_argument("--graph", required=True)
+    grp = p.add_mutually_exclusive_group(required=True)
+    grp.add_argument("--execution")
+    grp.add_argument("--signature")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_explain)
+
+    p = sub.add_parser("scenario", help="build and save the labelled synthetic history")
+    p.add_argument("--out", required=True)
+    p.set_defaults(fn=cmd_scenario)
 
     a = ap.parse_args(argv)
     try:

@@ -1,0 +1,98 @@
+[
+  {
+    "baseline": "fx-n1-t-add-1",
+    "cause": "source_change",
+    "failing": "fx-n2-t-add-1",
+    "failures": [
+      "Failure:4ded100ad7dcd51615ac"
+    ],
+    "reasons": [
+      "the source bytes the runs read differ: _src/rtl/alu.sv; nothing else recorded differs"
+    ],
+    "repo_files_changed": [
+      "rtl/alu.sv"
+    ],
+    "sources_changed": [
+      "_src/rtl/alu.sv"
+    ],
+    "test": "t-add"
+  },
+  {
+    "baseline": "fx-n1-t-addi-1",
+    "cause": "source_change",
+    "failing": "fx-n2-t-addi-1",
+    "failures": [
+      "Failure:cdbb9160b65e29c63af5"
+    ],
+    "reasons": [
+      "the source bytes the runs read differ: _src/rtl/alu.sv; nothing else recorded differs"
+    ],
+    "repo_files_changed": [
+      "rtl/alu.sv"
+    ],
+    "sources_changed": [
+      "_src/rtl/alu.sv"
+    ],
+    "test": "t-addi"
+  },
+  {
+    "baseline": "fx-n2-t-csr-1",
+    "cause": "environment_or_configuration",
+    "failing": "fx-n3-t-csr-1",
+    "failures": [
+      "Failure:3415c10c2359515d7d26"
+    ],
+    "reasons": [
+      "recorded inputs, tools differ; the source bytes read are identical"
+    ],
+    "repo_files_changed": [],
+    "sources_changed": [],
+    "test": "t-csr"
+  },
+  {
+    "baseline": "fx-n1-t-lsu-1",
+    "cause": "insufficient_provenance",
+    "failing": "fx-n2-t-lsu-1",
+    "failures": [
+      "Failure:f9894354a7274f5be037"
+    ],
+    "reasons": [
+      "the failing run's tree was dirty=True: its sources are not the commit's"
+    ],
+    "repo_files_changed": [
+      "rtl/lsu.sv"
+    ],
+    "sources_changed": [
+      "_src/rtl/lsu.sv"
+    ],
+    "test": "t-lsu"
+  },
+  {
+    "baseline": "fx-n1-t-mul-1",
+    "cause": "intermittent",
+    "failing": "fx-n2-t-mul-1",
+    "failures": [
+      "Failure:a4363e93b342b8c41010"
+    ],
+    "reasons": [
+      "at the failing run's exact setup the test also passed (fx-n2-t-mul-2)"
+    ],
+    "repo_files_changed": [],
+    "sources_changed": [],
+    "test": "t-mul"
+  },
+  {
+    "baseline": "fx-n1-t-shift-1",
+    "cause": "contradictory_evidence",
+    "failing": "fx-n2-t-shift-1",
+    "failures": [
+      "Failure:05589ce80500997ea532"
+    ],
+    "reasons": [
+      "the failing record's trust is CONTRADICTORY (R2 evidence disagrees with itself or with a re-run)"
+    ],
+    "repo_files_changed": [],
+    "sources_changed": [],
+    "test": "t-shift"
+  }
+]

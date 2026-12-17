@@ -39,6 +39,8 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 from . import forge
 from . import queries as Q
 from . import rootcause as R
+from .intel import clusters as IC, explain as IE, history as IH, impact as II
+from .intel import investigate as IV, recommend as IR
 from .ingest import design, git as gitin, records
 from .store import GraphStore
 
@@ -217,6 +219,84 @@ def op_save(svc, a, b):
     return {"saved": True, "revision": svc.g.revision}
 
 
+# ── Day 6: regression intelligence (all readers; nothing here runs a test) ──
+RUN = r"[\w.:-]{1,80}"
+REPO_PATH = r"[A-Za-z0-9_.\-/]{1,200}"
+
+
+def _list(a: Dict[str, Any], name: str, pattern: str) -> Optional[List[str]]:
+    v = a.get(name)
+    if v is None:
+        return None
+    if not isinstance(v, list) or not 1 <= len(v) <= MAX_LIST:
+        raise ApiError("bad_request", f"{name} must be a list of 1 to {MAX_LIST} strings")
+    return [_s({"v": x}, "v", True, pattern) for x in v]
+
+
+def _q(fn, *args, **kw):
+    try:
+        return fn(*args, **kw)
+    except Q.QueryError as exc:
+        raise ApiError("not_found", str(exc), 404)
+
+
+def op_compare_campaigns(svc, a, b):
+    return IH.compare_campaigns(svc.g, _s(a, "base", True, RUN), _s(a, "new", True, RUN))
+
+
+def op_compare_revisions(svc, a, b):
+    return _q(IH.compare_revisions, svc.g, _s(a, "base", True, SHA), _s(a, "new", True, SHA),
+              _s(a, "campaign", False, RUN))
+
+
+def op_compare_executions(svc, a, b):
+    return _q(IH.compare_executions, svc.g, _s(a, "base", True, RUN), _s(a, "new", True, RUN))
+
+
+def op_regression_events(svc, a, b):
+    return {"events": IH.regression_events(svc.g)}
+
+
+def op_cluster(svc, a, b):
+    level = _s(a, "level", False, r"[a-z_]{1,20}") or "normalized"
+    fs = _list(a, "failures", NODE_ID)
+    return _q(IC.cluster, svc.g, fs, level)
+
+
+def op_investigate(svc, a, b):
+    return IV.investigate(svc.g, _failure(svc.g, a), b)
+
+
+def _change(a):
+    files, mods = _list(a, "files", REPO_PATH), _list(a, "modules", r"[A-Za-z_][\w$]{0,100}")
+    commit = _s(a, "commit", False, SHA)
+    if not (files or mods or commit):
+        raise ApiError("bad_request", "give files, modules or commit")
+    return {"files": files, "modules": mods, "commit": commit, "repo": _s(a, "repo", False)}
+
+
+def op_change_impact(svc, a, b):
+    return _q(II.change_impact, svc.g, **_change(a))
+
+
+def op_recommend(svc, a, b):
+    return _q(IR.recommend_tests, svc.g, **_change(a))
+
+
+def op_explain_execution(svc, a, b):
+    doc = _q(IE.explain_execution, svc.g, _s(a, "execution_id", True, RUN))
+    if a.get("format") == "markdown":
+        doc["markdown"] = IE.render_markdown(doc)
+    return doc
+
+
+def op_explain_signature(svc, a, b):
+    doc = IE.explain_signature(svc.g, _s(a, "signature", True, r"[0-9a-f]{12}"))
+    if a.get("format") == "markdown":
+        doc["markdown"] = IE.render_markdown(doc)
+    return doc
+
+
 OPS: Dict[str, Tuple[str, Op, Optional[str]]] = {
     # name: (role, function, list key that is paginated)
     "stats": ("reader", op_stats, None),
@@ -229,6 +309,16 @@ OPS: Dict[str, Tuple[str, Op, Optional[str]]] = {
     "commit_impact": ("reader", op_commit_impact, "modules"),
     "root_cause_report": ("reader", op_root_cause, None),
     "forge_context": ("reader", op_forge_context, None),
+    "compare_campaigns": ("reader", op_compare_campaigns, "tests"),
+    "compare_revisions": ("reader", op_compare_revisions, "tests"),
+    "compare_executions": ("reader", op_compare_executions, None),
+    "regression_events": ("reader", op_regression_events, "events"),
+    "cluster_failures": ("reader", op_cluster, "clusters"),
+    "investigate_failure": ("reader", op_investigate, None),
+    "change_impact": ("reader", op_change_impact, None),
+    "recommend_tests": ("reader", op_recommend, "recommendations"),
+    "explain_execution": ("reader", op_explain_execution, None),
+    "explain_signature": ("reader", op_explain_signature, None),
     "ingest_execution": ("ingester", op_ingest, None),
     "save": ("admin", op_save, None),
 }

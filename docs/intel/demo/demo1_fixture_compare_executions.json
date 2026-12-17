@@ -1,0 +1,70 @@
+{
+  "base": [
+    {
+      "commit": "209f6c217d08",
+      "config": "a54f3305432e754de117b6ee1338b46e19b62b880db5002de3df97ebd0585b2d",
+      "dirty": false,
+      "execution": "fx-n1-t-add-1",
+      "outcome": "pass",
+      "seed": "1",
+      "signatures": [],
+      "tools": {
+        "minisim": "1.0",
+        "python": "3.13.18"
+      },
+      "trust": "SUPPORTED"
+    }
+  ],
+  "cause": {
+    "baseline": "fx-n1-t-add-1",
+    "cause": "source_change",
+    "commits_that_changed_what_it_read": [
+      {
+        "criteria": [
+          "C1",
+          "C3"
+        ],
+        "sha": "080922eaf05f",
+        "subject": "alu: rework the add path"
+      }
+    ],
+    "differences": {
+      "commit": [
+        "209f6c217d08fa61d41ac0051a4d65e649ac4a6e",
+        "080922eaf05f1397f41b33bf46bb5744aab21b1d"
+      ],
+      "sources": {
+        "_src/rtl/alu.sv": [
+          "3d1c668246237a4642df5984a9570a87098c54f88223762258d4ac0a89734e38",
+          "277f54cd77537ee9f205d2fb7e97cacb995407aa8ebc7ab46ff259aabd460200"
+        ]
+      }
+    },
+    "failing": "fx-n2-t-add-1",
+    "reasons": [
+      "the source bytes the runs read differ: _src/rtl/alu.sv; nothing else recorded differs"
+    ],
+    "regression": true
+  },
+  "new": [
+    {
+      "commit": "080922eaf05f",
+      "config": "a54f3305432e754de117b6ee1338b46e19b62b880db5002de3df97ebd0585b2d",
+      "dirty": false,
+      "execution": "fx-n2-t-add-1",
+      "outcome": "fail",
+      "seed": "1",
+      "signatures": [
+        "1849fa1385e7"
+      ],
+      "tools": {
+        "minisim": "1.0",
+        "python": "3.13.18"
+      },
+      "trust": "FAILED"
+    }
+  ],
+  "query": "compare_executions",
+  "status": "new_failure",
+  "test": "t-add"
+}

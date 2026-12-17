@@ -1,0 +1,3374 @@
+{
+  "base": "92a377510ef3",
+  "behaviour_changed": [
+    "ibex-mut:arith_branch:store_dropped_declared",
+    "ibex-mut:csr:store_dropped_declared",
+    "ibex-mut:muldiv:store_dropped_declared"
+  ],
+  "campaign": null,
+  "counts": {
+    "behaviour_changed": 3,
+    "not_comparable": 29,
+    "still_failing": 48
+  },
+  "intermittent_tests": [],
+  "new": "a67861e0fc41",
+  "query": "compare_revisions",
+  "regressions": [],
+  "tests": [
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "36fe91f7f6014dfaf8c6af560114d4cdf5d816eaf08996caaaf054e927e4101b",
+          "dirty": false,
+          "execution": "20261216T162515Z-f977ac9fb51642e5",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "36fe91f7f6014dfaf8c6af560114d4cdf5d816eaf08996caaaf054e927e4101b",
+          "dirty": false,
+          "execution": "20261216T162532Z-14242d368128430d",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:arith_branch:base",
+      "why": "outcomes ['incomplete'] -> ['incomplete'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "80a9a436b093b3e0d549b908e36d76560dd6c976425cd66eb7748cd3ea002d1d",
+          "dirty": false,
+          "execution": "20261216T162517Z-322309a1e89946c6",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "80a9a436b093b3e0d549b908e36d76560dd6c976425cd66eb7748cd3ea002d1d",
+          "dirty": false,
+          "execution": "20261216T162534Z-de1eb87987674a66",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "81152b6190a9"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:arith_branch:extra_write",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "af56854fe13c9212e28321694762508f4a4522b317628932832947ea1645dd96",
+          "dirty": false,
+          "execution": "20261216T162516Z-6836d666782f4bd4",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "2d8d63e53e96"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "af56854fe13c9212e28321694762508f4a4522b317628932832947ea1645dd96",
+          "dirty": false,
+          "execution": "20261216T162533Z-4f96b89a4b474d56",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "2d8d63e53e96"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "2d8d63e53e96"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:arith_branch:first_register_value"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "41ec04ac903db30a371d1beec266cca9afb1ff1d6499537b1a55777db881f727",
+          "dirty": false,
+          "execution": "20261216T162515Z-33bb10ca961b4def",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "c287fc075faa"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "41ec04ac903db30a371d1beec266cca9afb1ff1d6499537b1a55777db881f727",
+          "dirty": false,
+          "execution": "20261216T162532Z-e6a2448cfdc74b8e",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "c287fc075faa"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "c287fc075faa"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:arith_branch:instr_word"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "9b6c686870fca5a442c7d58bec83f7f49de0aedb6e79903f84f158c943a2747f",
+          "dirty": false,
+          "execution": "20261216T162516Z-a9e65d542e0d4858",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "9b6c686870fca5a442c7d58bec83f7f49de0aedb6e79903f84f158c943a2747f",
+          "dirty": false,
+          "execution": "20261216T162533Z-cc90b7d9cd3a4524",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "2d8d63e53e96"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:arith_branch:later_register_write",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "a084cd5fe8108b6462d9b41c8af20f7c37d2fb8d1c6b5c40666ad30d478fc06b",
+          "dirty": false,
+          "execution": "20261216T162519Z-8e14df0f311c45b8",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "f83151fc3115"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "a084cd5fe8108b6462d9b41c8af20f7c37d2fb8d1c6b5c40666ad30d478fc06b",
+          "dirty": false,
+          "execution": "20261216T162536Z-22ea9754c1a145bb",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "f83151fc3115"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "0577c692336f",
+        "f83151fc3115"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:arith_branch:long_log_1"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "fa408693d47b87f0f832ebf9166364494f8587b6955f5337dae3b59c343bfdc0",
+          "dirty": false,
+          "execution": "20261216T162519Z-291777f54e644488",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "6799929e96d9",
+            "f83151fc3115"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "fa408693d47b87f0f832ebf9166364494f8587b6955f5337dae3b59c343bfdc0",
+          "dirty": false,
+          "execution": "20261216T162536Z-dbc5443143184623",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "6799929e96d9",
+            "f83151fc3115"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "0577c692336f",
+        "6799929e96d9",
+        "f83151fc3115"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:arith_branch:long_log_20pct"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "096909ae7a7d5b141fdbba939f087dd0c0a20d4d3f48c7fd9feba5fdcfe2daff",
+          "dirty": false,
+          "execution": "20261216T162516Z-f47e2ffcfc0f4e77",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "096909ae7a7d5b141fdbba939f087dd0c0a20d4d3f48c7fd9feba5fdcfe2daff",
+          "dirty": false,
+          "execution": "20261216T162533Z-664a63cb72a44069",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "3cd46f270627"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:arith_branch:missing_write_iss",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "d4e0e70b4867896586dd1c88386907668803fab12a96a4f27c09c872db40121d",
+          "dirty": false,
+          "execution": "20261216T162516Z-24537571f4df4c6f",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "d4e0e70b4867896586dd1c88386907668803fab12a96a4f27c09c872db40121d",
+          "dirty": false,
+          "execution": "20261216T162533Z-b586ce3e345841e4",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "3cd46f270627"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:arith_branch:missing_write_rtl",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "0ec517f3d544f84fe7e4cc6b815e7e8d7d5bc4f5f498230da90fc9b3b8b15e7d",
+          "dirty": false,
+          "execution": "20261216T162516Z-e551f62366b04641",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "3cd46f270627"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "0ec517f3d544f84fe7e4cc6b815e7e8d7d5bc4f5f498230da90fc9b3b8b15e7d",
+          "dirty": false,
+          "execution": "20261216T162532Z-7581728c13c6451b",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "3cd46f270627"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "3cd46f270627"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:arith_branch:register_name"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "a488b2661e413b5149a0839c9b947bfce625ebc30cb370ab2d284c5a20e35c8c",
+          "dirty": false,
+          "execution": "20261216T162518Z-cbb4b4f99b414a9d",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "d38707886df8"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "a488b2661e413b5149a0839c9b947bfce625ebc30cb370ab2d284c5a20e35c8c",
+          "dirty": false,
+          "execution": "20261216T162536Z-3fa6f4d8b5db460f",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "d38707886df8"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "d38707886df8"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:arith_branch:short_log_1"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "26cb78cc15ee0e410e6dcbd048177c9c5d9855f37984539b4329a69376d69a77",
+          "dirty": false,
+          "execution": "20261216T162519Z-31d8d5eec7fd4409",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "d0ec1c1a14fa"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "26cb78cc15ee0e410e6dcbd048177c9c5d9855f37984539b4329a69376d69a77",
+          "dirty": false,
+          "execution": "20261216T162536Z-54d24669e3014c84",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "d0ec1c1a14fa"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "d0ec1c1a14fa"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:arith_branch:short_log_20pct"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "3a8f8f938a21f185b0a7e72e065cb617a7f266eb21f4643c2e4af9a880eb1cff",
+          "dirty": false,
+          "execution": "20261216T162518Z-a9f8420716af47a8",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "3a8f8f938a21f185b0a7e72e065cb617a7f266eb21f4643c2e4af9a880eb1cff",
+          "dirty": false,
+          "execution": "20261216T162535Z-c3291cc42dbd42ac",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "c0f115626aeb"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:arith_branch:spurious_store_declared",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "9ec9455731af599c9c4f7d4b9867a1fc472507ef9639cac71485b1060391bf19",
+          "dirty": false,
+          "execution": "20261216T162517Z-282c09d9f528471e",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "596433ed2071"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "9ec9455731af599c9c4f7d4b9867a1fc472507ef9639cac71485b1060391bf19",
+          "dirty": false,
+          "execution": "20261216T162534Z-0a885c5f76584501",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "596433ed2071"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "0577c692336f",
+        "596433ed2071"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:arith_branch:store_address"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "778c3f4ce908b59ce91761314816effbc37162ea3e3282156647e5ed82eec335",
+          "dirty": false,
+          "execution": "20261216T162517Z-d5563da1e838404e",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "5e906f223144"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "778c3f4ce908b59ce91761314816effbc37162ea3e3282156647e5ed82eec335",
+          "dirty": false,
+          "execution": "20261216T162535Z-30a207f4d0984984",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "5e906f223144"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "5e906f223144"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:arith_branch:store_data"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "25bb1076bb1712dde00ddb2416f535f627633e5f443813b6aef2f41d151cd199",
+          "dirty": false,
+          "execution": "20261216T162518Z-4cfcfa6d45a14cd6",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "25bb1076bb1712dde00ddb2416f535f627633e5f443813b6aef2f41d151cd199",
+          "dirty": false,
+          "execution": "20261216T162535Z-398d2944282743ab",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "signatures": {
+        "gone": [],
+        "kept": [
+          "0577c692336f"
+        ],
+        "new": [
+          "288be51048e2"
+        ]
+      },
+      "status": "behaviour_changed",
+      "test": "ibex-mut:arith_branch:store_dropped_declared",
+      "why": "the failure signatures changed; recorded differences: sources"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "be75df7a78ab76989a52ee3e2256d820cf7c39410c89a9b07d95c2b22c1cc04b",
+          "dirty": false,
+          "execution": "20261216T162518Z-7ac0eec6f1aa4599",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "be75df7a78ab76989a52ee3e2256d820cf7c39410c89a9b07d95c2b22c1cc04b",
+          "dirty": false,
+          "execution": "20261216T162535Z-14fc9f492fb34a45",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "288be51048e2"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:arith_branch:store_missing_iss"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "7dd29b6a600432ea81f0bacc25ccee3dbf84d9e73de03b262fb79bf2d3e9d47a",
+          "dirty": false,
+          "execution": "20261216T162518Z-da65c46ec7354105",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "7dd29b6a600432ea81f0bacc25ccee3dbf84d9e73de03b262fb79bf2d3e9d47a",
+          "dirty": false,
+          "execution": "20261216T162535Z-a31b869a2a264f50",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "0577c692336f",
+        "288be51048e2"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:arith_branch:store_missing_rtl"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "60a85e9fbbb19756ac81fad36920bdeddf604f1376f653bd8ea26d4c15ce5028",
+          "dirty": false,
+          "execution": "20261216T162517Z-16b86af0b8c64101",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "aa4647de7f60"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "60a85e9fbbb19756ac81fad36920bdeddf604f1376f653bd8ea26d4c15ce5028",
+          "dirty": false,
+          "execution": "20261216T162534Z-2f91918a247b4c81",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "aa4647de7f60"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "aa4647de7f60"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:arith_branch:x0_nonzero_first"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "68e815a632a36f81e6ad00998a14238b51652085a74c618ad84151a94d51f05a",
+          "dirty": false,
+          "execution": "20261216T162517Z-66f517aad91f499b",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "68e815a632a36f81e6ad00998a14238b51652085a74c618ad84151a94d51f05a",
+          "dirty": false,
+          "execution": "20261216T162534Z-5718368fd58a4933",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:arith_branch:x0_nonzero_not_first",
+      "why": "outcomes ['incomplete'] -> ['incomplete'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "4ea067ddd362a49aba6204d1843fa3bdf7ada614f46fd3e255665b4842e6fd1e",
+          "dirty": false,
+          "execution": "20261216T162528Z-fd1a35b0b8e34c01",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "4ea067ddd362a49aba6204d1843fa3bdf7ada614f46fd3e255665b4842e6fd1e",
+          "dirty": false,
+          "execution": "20261216T162545Z-1c71935370864d27",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:csr:base",
+      "why": "outcomes ['incomplete'] -> ['incomplete'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "949dbae8a6bd1ddfd853c963e0aa121748e7f9b02c55bdf7c36b60691bc553cc",
+          "dirty": false,
+          "execution": "20261216T162529Z-9b0d000996514517",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "949dbae8a6bd1ddfd853c963e0aa121748e7f9b02c55bdf7c36b60691bc553cc",
+          "dirty": false,
+          "execution": "20261216T162546Z-80c10aa41ba7410f",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "894cb7e375e0"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:csr:extra_write",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "45b3fa4119abcb971adbac0afbc7a94a71f45cca1065d71f24f0d4da9020d7e0",
+          "dirty": false,
+          "execution": "20261216T162528Z-5f164bf1128e4087",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "2d8d63e53e96"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "45b3fa4119abcb971adbac0afbc7a94a71f45cca1065d71f24f0d4da9020d7e0",
+          "dirty": false,
+          "execution": "20261216T162545Z-7f5c69f9f995443a",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "2d8d63e53e96"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "2d8d63e53e96"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:csr:first_register_value"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "9a4a6ee297d2911271be060794341dcdb69b4d32d60d87902d09fad17c02c9d9",
+          "dirty": false,
+          "execution": "20261216T162528Z-a7df8b61dd414fb0",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "a36fdcb49341"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "9a4a6ee297d2911271be060794341dcdb69b4d32d60d87902d09fad17c02c9d9",
+          "dirty": false,
+          "execution": "20261216T162545Z-05e0b19ac4d847a9",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "a36fdcb49341"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "a36fdcb49341"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:csr:instr_word"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "be8cd4512ef8d2470d5e387e24f3e51aa40be0adf002f827a6f254a99277f786",
+          "dirty": false,
+          "execution": "20261216T162528Z-cd22bc1f195841d6",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "be8cd4512ef8d2470d5e387e24f3e51aa40be0adf002f827a6f254a99277f786",
+          "dirty": false,
+          "execution": "20261216T162546Z-dc4b90f46c194fcb",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "2d8d63e53e96"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:csr:later_register_write",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "531eff73e38b8b91fdf536c1b7afd9ceb8bdb57a70d3166f4e842db5befde1ef",
+          "dirty": false,
+          "execution": "20261216T162531Z-0be7cac6f62a4997",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "f83151fc3115"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "531eff73e38b8b91fdf536c1b7afd9ceb8bdb57a70d3166f4e842db5befde1ef",
+          "dirty": false,
+          "execution": "20261216T162549Z-f2473672be4241cb",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "f83151fc3115"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "0577c692336f",
+        "f83151fc3115"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:csr:long_log_1"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "fdd331e0d3f74f692349a6a3fb779eefdb0fe42819cbabdebf60ee4e0d9e7536",
+          "dirty": false,
+          "execution": "20261216T162531Z-6cf2cf3a54254ad1",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "6799929e96d9",
+            "f83151fc3115"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "fdd331e0d3f74f692349a6a3fb779eefdb0fe42819cbabdebf60ee4e0d9e7536",
+          "dirty": false,
+          "execution": "20261216T162549Z-bfaf083fae5a4ec1",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "6799929e96d9",
+            "f83151fc3115"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "0577c692336f",
+        "6799929e96d9",
+        "f83151fc3115"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:csr:long_log_20pct"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "2d8a0c1f1c86ada63b0234f70a6d67e68b501e45dbcbe56ec2e45e3d887aca40",
+          "dirty": false,
+          "execution": "20261216T162529Z-1511272e154d4ecd",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "2d8a0c1f1c86ada63b0234f70a6d67e68b501e45dbcbe56ec2e45e3d887aca40",
+          "dirty": false,
+          "execution": "20261216T162546Z-0ecbba0070bf466b",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "3cd46f270627"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:csr:missing_write_iss",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "a704f7d1c345c554837301e84e48fedb574737f3d32c6321a0c74cc0abffd987",
+          "dirty": false,
+          "execution": "20261216T162529Z-b4993b78e513462e",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "a704f7d1c345c554837301e84e48fedb574737f3d32c6321a0c74cc0abffd987",
+          "dirty": false,
+          "execution": "20261216T162546Z-36ca43682a424c17",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "3cd46f270627"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:csr:missing_write_rtl",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "3b7e57091d58bcfe51a147c89faea582cdf8498682a86a855120188af4fbac27",
+          "dirty": false,
+          "execution": "20261216T162528Z-df02f7a51a60433d",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "3cd46f270627"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "3b7e57091d58bcfe51a147c89faea582cdf8498682a86a855120188af4fbac27",
+          "dirty": false,
+          "execution": "20261216T162545Z-1baf6610770f4e9a",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "3cd46f270627"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "3cd46f270627"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:csr:register_name"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "ff7ed0ab0f86f7d5149ee94a3d105a50f616e7dc2fa339aab63535910f48fa0a",
+          "dirty": false,
+          "execution": "20261216T162531Z-f651724495404681",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "d38707886df8"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "ff7ed0ab0f86f7d5149ee94a3d105a50f616e7dc2fa339aab63535910f48fa0a",
+          "dirty": false,
+          "execution": "20261216T162548Z-221340881af4414e",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "d38707886df8"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "d38707886df8"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:csr:short_log_1"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "a4fd211e59b67c5f7afad4b214605593d453afb70d5678e848bbded91238817c",
+          "dirty": false,
+          "execution": "20261216T162531Z-0f6721cae2a54d5e",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "55c35661f9e5"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "a4fd211e59b67c5f7afad4b214605593d453afb70d5678e848bbded91238817c",
+          "dirty": false,
+          "execution": "20261216T162548Z-4bd8b6a40f1e472a",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "55c35661f9e5"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "55c35661f9e5"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:csr:short_log_20pct"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "2c0bffe7026db0ef7f9c9cbad368b3049665391ed30d5438a3fe6c91070ecaf5",
+          "dirty": false,
+          "execution": "20261216T162530Z-fa9baa087d354c17",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "2c0bffe7026db0ef7f9c9cbad368b3049665391ed30d5438a3fe6c91070ecaf5",
+          "dirty": false,
+          "execution": "20261216T162548Z-2ef23c1e384543e9",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "63cf383f9036"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:csr:spurious_store_declared",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "bde716b129058d5ce0cedd51eff0968f0f7f64d1ac5f845ec3d73e2960f2e2a9",
+          "dirty": false,
+          "execution": "20261216T162529Z-7fad84bb85bc4a78",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "596433ed2071"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "bde716b129058d5ce0cedd51eff0968f0f7f64d1ac5f845ec3d73e2960f2e2a9",
+          "dirty": false,
+          "execution": "20261216T162547Z-40f3eb552f9b494b",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "596433ed2071"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "0577c692336f",
+        "596433ed2071"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:csr:store_address"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "86b6a06d1fbc0cebcd092573e0f5b60e33e122f9ac191a123413763db7793de9",
+          "dirty": false,
+          "execution": "20261216T162530Z-7e19dc4d406f42bb",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "5e906f223144"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "86b6a06d1fbc0cebcd092573e0f5b60e33e122f9ac191a123413763db7793de9",
+          "dirty": false,
+          "execution": "20261216T162547Z-9b7d7c86a2714307",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "5e906f223144"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "5e906f223144"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:csr:store_data"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "ef30095224798e59a32fdbc1142a80a47f5feec5d65eca5dc3fb2fc68d59ebd9",
+          "dirty": false,
+          "execution": "20261216T162530Z-3e6bc0ae529b4f7f",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "ef30095224798e59a32fdbc1142a80a47f5feec5d65eca5dc3fb2fc68d59ebd9",
+          "dirty": false,
+          "execution": "20261216T162548Z-e1e85dec52504c57",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "signatures": {
+        "gone": [],
+        "kept": [
+          "0577c692336f"
+        ],
+        "new": [
+          "288be51048e2"
+        ]
+      },
+      "status": "behaviour_changed",
+      "test": "ibex-mut:csr:store_dropped_declared",
+      "why": "the failure signatures changed; recorded differences: sources"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "2b196ac6110f0df750232ba689015cd0b9e5fdd9d9f3e44718e0ec87b5d7b845",
+          "dirty": false,
+          "execution": "20261216T162530Z-527dc8b2d3bc4817",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "2b196ac6110f0df750232ba689015cd0b9e5fdd9d9f3e44718e0ec87b5d7b845",
+          "dirty": false,
+          "execution": "20261216T162547Z-c6ecee3ae0474265",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "288be51048e2"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:csr:store_missing_iss"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "2761ec3b68e19daa714eff9d4c2713da4f27f0b0afc21b955564d3621d351be9",
+          "dirty": false,
+          "execution": "20261216T162530Z-54ac87eb62c64b2d",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "2761ec3b68e19daa714eff9d4c2713da4f27f0b0afc21b955564d3621d351be9",
+          "dirty": false,
+          "execution": "20261216T162547Z-81e1b419094b4acd",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "0577c692336f",
+        "288be51048e2"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:csr:store_missing_rtl"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "f1fcdd184275acf374e3269a40be65ce25f6c8b756eecbe81ea0edd0906dcf88",
+          "dirty": false,
+          "execution": "20261216T162529Z-24de219c3fea452c",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "aa4647de7f60"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "f1fcdd184275acf374e3269a40be65ce25f6c8b756eecbe81ea0edd0906dcf88",
+          "dirty": false,
+          "execution": "20261216T162546Z-140d9510ca8c4ea8",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "aa4647de7f60"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "aa4647de7f60"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:csr:x0_nonzero_first"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "aebad6179b513426da22abf8d5116ac2f7a5f34a17bee64453ae0edd8e3b6f29",
+          "dirty": false,
+          "execution": "20261216T162529Z-0bee4c28c9e74ffa",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "aebad6179b513426da22abf8d5116ac2f7a5f34a17bee64453ae0edd8e3b6f29",
+          "dirty": false,
+          "execution": "20261216T162547Z-04e960a6ab7b490e",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:csr:x0_nonzero_not_first",
+      "why": "outcomes ['incomplete'] -> ['incomplete'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "11b58fadf3e5a41ee6234b11b23497b7f7d76de0f28da21cc5020f73f8f87271",
+          "dirty": false,
+          "execution": "20261216T162523Z-6b93bc3397d64c7b",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "11b58fadf3e5a41ee6234b11b23497b7f7d76de0f28da21cc5020f73f8f87271",
+          "dirty": false,
+          "execution": "20261216T162541Z-17293828e8284e29",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:loadstore:base",
+      "why": "outcomes ['incomplete'] -> ['incomplete'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "d2fb8841ef6dcc9c9ba33168ab82e8420570e926942b89a585a5556e1d6194d0",
+          "dirty": false,
+          "execution": "20261216T162525Z-7c86dcb9987e43a4",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "d2fb8841ef6dcc9c9ba33168ab82e8420570e926942b89a585a5556e1d6194d0",
+          "dirty": false,
+          "execution": "20261216T162542Z-4dcb382f8040491c",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "b05c7aa0a9d6"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:loadstore:extra_write",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "91806b0c8cddf98e75193e2b22772d532f4e303b40069a7cdc8f56edade143c1",
+          "dirty": false,
+          "execution": "20261216T162524Z-4ae717c4696e4eff",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "91121c37ec36"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "91806b0c8cddf98e75193e2b22772d532f4e303b40069a7cdc8f56edade143c1",
+          "dirty": false,
+          "execution": "20261216T162541Z-fcdd74a954a444f9",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "91121c37ec36"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "91121c37ec36"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:loadstore:first_register_value"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "59399538c87c4e4c0310e728a74d601d6512903fdc2f7168599b29c77d5103ca",
+          "dirty": false,
+          "execution": "20261216T162524Z-9fb01fd545a14d1d",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "f439ca303aff"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "59399538c87c4e4c0310e728a74d601d6512903fdc2f7168599b29c77d5103ca",
+          "dirty": false,
+          "execution": "20261216T162541Z-2177e02a9e1a44ec",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "f439ca303aff"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "f439ca303aff"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:loadstore:instr_word"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "a6d42024b05f89d154e31d0b2044b4d081fb23868ad797cdaf14d2e8356deb91",
+          "dirty": false,
+          "execution": "20261216T162524Z-83baf36739e34579",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "a6d42024b05f89d154e31d0b2044b4d081fb23868ad797cdaf14d2e8356deb91",
+          "dirty": false,
+          "execution": "20261216T162541Z-ba220e748aa94615",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "91121c37ec36"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:loadstore:later_register_write",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "0adb4c95bf31d69cbf118c14d82d7c1f52192b6c7d09f34e7ca1fb9b71ed6eaa",
+          "dirty": false,
+          "execution": "20261216T162527Z-45288c5a549842b8",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "f83151fc3115"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "0adb4c95bf31d69cbf118c14d82d7c1f52192b6c7d09f34e7ca1fb9b71ed6eaa",
+          "dirty": false,
+          "execution": "20261216T162544Z-97b52c9a2c7d4195",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "f83151fc3115"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "0577c692336f",
+        "f83151fc3115"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:loadstore:long_log_1"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "27d53aa55dea93dfd7ed9aa4ae455d78996c6556daf4bac58ccc665e2f7f351f",
+          "dirty": false,
+          "execution": "20261216T162527Z-d285f6f269ce4620",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "6799929e96d9",
+            "f83151fc3115"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "27d53aa55dea93dfd7ed9aa4ae455d78996c6556daf4bac58ccc665e2f7f351f",
+          "dirty": false,
+          "execution": "20261216T162545Z-b0c4e134576b4279",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "6799929e96d9",
+            "f83151fc3115"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "0577c692336f",
+        "6799929e96d9",
+        "f83151fc3115"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:loadstore:long_log_20pct"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "faacef3eed1c2e3266a949758917a267de9a66cd855522c76fb7df13d65362e2",
+          "dirty": false,
+          "execution": "20261216T162525Z-5b6db47de9aa47d2",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "faacef3eed1c2e3266a949758917a267de9a66cd855522c76fb7df13d65362e2",
+          "dirty": false,
+          "execution": "20261216T162542Z-1ef99f9ef35c459c",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "40129ee2be9a"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:loadstore:missing_write_iss",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "95f679f4df17508f1d9046a1bc3eadd44ac9066f70d03cbef00c6073093cbce0",
+          "dirty": false,
+          "execution": "20261216T162524Z-55297dca22804cdb",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "95f679f4df17508f1d9046a1bc3eadd44ac9066f70d03cbef00c6073093cbce0",
+          "dirty": false,
+          "execution": "20261216T162542Z-a6781c1c1517472c",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "40129ee2be9a"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:loadstore:missing_write_rtl",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "3d0d9f9258b2fc877cc00e088587ee2db5918800d342c89f424e284ca7c5a465",
+          "dirty": false,
+          "execution": "20261216T162524Z-b8d1d13a269f42df",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "40129ee2be9a"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "3d0d9f9258b2fc877cc00e088587ee2db5918800d342c89f424e284ca7c5a465",
+          "dirty": false,
+          "execution": "20261216T162541Z-7f2ac44fd46948e3",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "40129ee2be9a"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "40129ee2be9a"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:loadstore:register_name"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "9fe3c67bad7cbf8dea6564172c78bee5bf75d3c6bdfc5d7628aeea3d1f78bad6",
+          "dirty": false,
+          "execution": "20261216T162527Z-472217022e1146e3",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "d38707886df8"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "9fe3c67bad7cbf8dea6564172c78bee5bf75d3c6bdfc5d7628aeea3d1f78bad6",
+          "dirty": false,
+          "execution": "20261216T162544Z-736fa076116048e7",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "d38707886df8"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "d38707886df8"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:loadstore:short_log_1"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "96f35678343063557dd789fc3bc047e1cd75f095f42c8824668d2c10ee2cb65e",
+          "dirty": false,
+          "execution": "20261216T162527Z-3a893ea285354285",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "dc7e3e3c8f96"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "96f35678343063557dd789fc3bc047e1cd75f095f42c8824668d2c10ee2cb65e",
+          "dirty": false,
+          "execution": "20261216T162544Z-a470f91abec44e63",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "dc7e3e3c8f96"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "dc7e3e3c8f96"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:loadstore:short_log_20pct"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "cef05ad58702b2f291c7be6fb6c0d1b60c2da478e2a10b4f2876a20f390020d9",
+          "dirty": false,
+          "execution": "20261216T162526Z-58f8db77c7654b65",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "cef05ad58702b2f291c7be6fb6c0d1b60c2da478e2a10b4f2876a20f390020d9",
+          "dirty": false,
+          "execution": "20261216T162543Z-c0d2703f6cfe4721",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "63cf383f9036"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:loadstore:spurious_store_declared",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "59079f7decdb899a0085af7b2cc86ed4f34cce128eb209621c24362fb88c6010",
+          "dirty": false,
+          "execution": "20261216T162525Z-840133525b2b4b72",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "596433ed2071"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "59079f7decdb899a0085af7b2cc86ed4f34cce128eb209621c24362fb88c6010",
+          "dirty": false,
+          "execution": "20261216T162543Z-e26856792b844b43",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "596433ed2071"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "596433ed2071"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:loadstore:store_address"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "ff29af43f5232589ff202f406d72e0b9efc19ea55222842d8546e2cc68dda958",
+          "dirty": false,
+          "execution": "20261216T162526Z-2fb25bfe77654045",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "5e906f223144"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "ff29af43f5232589ff202f406d72e0b9efc19ea55222842d8546e2cc68dda958",
+          "dirty": false,
+          "execution": "20261216T162543Z-58e7264f1de24f50",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "5e906f223144"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "5e906f223144"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:loadstore:store_data"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "100646064a70be18eb3c8e825b872537969c60df5a8bd8726d3923cd86f6b60c",
+          "dirty": false,
+          "execution": "20261216T162527Z-ce100fccb2ba4579",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "100646064a70be18eb3c8e825b872537969c60df5a8bd8726d3923cd86f6b60c",
+          "dirty": false,
+          "execution": "20261216T162544Z-dd98c574ecac48cf",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:loadstore:store_dropped_declared",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "22b3387ba64bf89f3fde50123dc9f5fbe768259280a94f891a92f2aa9313f189",
+          "dirty": false,
+          "execution": "20261216T162526Z-ea306c25b4e44cc4",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "22b3387ba64bf89f3fde50123dc9f5fbe768259280a94f891a92f2aa9313f189",
+          "dirty": false,
+          "execution": "20261216T162543Z-75007b91e4bd467c",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "288be51048e2"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:loadstore:store_missing_iss"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "9a5badcc472110e2411c0b139aeb1c9b6ff1612aee105e52da585179d7cd7623",
+          "dirty": false,
+          "execution": "20261216T162526Z-e634b9f8cf7b483d",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "9a5badcc472110e2411c0b139aeb1c9b6ff1612aee105e52da585179d7cd7623",
+          "dirty": false,
+          "execution": "20261216T162543Z-fd722821822c4f0f",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "288be51048e2"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:loadstore:store_missing_rtl"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "387147459754a246d3194782cb39302d4788f79654219bb55a0e47464baa9a5d",
+          "dirty": false,
+          "execution": "20261216T162525Z-22453392d6e844f6",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "d469143cdca8"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "387147459754a246d3194782cb39302d4788f79654219bb55a0e47464baa9a5d",
+          "dirty": false,
+          "execution": "20261216T162542Z-25ed2bb6ed4f4c63",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "d469143cdca8"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "d469143cdca8"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:loadstore:x0_nonzero_first"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "3c223ad23d32f4abd2bed7bb32b7cd35ca3280e08e6001738f4fc41757e7076a",
+          "dirty": false,
+          "execution": "20261216T162525Z-d310d14039f949de",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "3c223ad23d32f4abd2bed7bb32b7cd35ca3280e08e6001738f4fc41757e7076a",
+          "dirty": false,
+          "execution": "20261216T162542Z-832c5d516ae2481d",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:loadstore:x0_nonzero_not_first",
+      "why": "outcomes ['incomplete'] -> ['incomplete'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "c5d7313a2b4622d9f530daad9a660e635ece53abb47f5c00279d7305d00bda48",
+          "dirty": false,
+          "execution": "20261216T162519Z-a42a0683c1c043d5",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "c5d7313a2b4622d9f530daad9a660e635ece53abb47f5c00279d7305d00bda48",
+          "dirty": false,
+          "execution": "20261216T162536Z-d3d5592f543949b7",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:muldiv:base",
+      "why": "outcomes ['incomplete'] -> ['incomplete'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "3f2a7691c3988dca84969e874772467c9968db2eb5ce794a004c23ab298d68ea",
+          "dirty": false,
+          "execution": "20261216T162521Z-3745f249b726493f",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "3f2a7691c3988dca84969e874772467c9968db2eb5ce794a004c23ab298d68ea",
+          "dirty": false,
+          "execution": "20261216T162538Z-fbd08547ff954e8c",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "b05c7aa0a9d6"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:muldiv:extra_write",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "563d5632c84c7fb271ac8b9b8a9e57af0b2b776d606dec16cff4aac29a9e0253",
+          "dirty": false,
+          "execution": "20261216T162520Z-09f2d9539d5b40ac",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "2d8d63e53e96"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "563d5632c84c7fb271ac8b9b8a9e57af0b2b776d606dec16cff4aac29a9e0253",
+          "dirty": false,
+          "execution": "20261216T162537Z-2ec85bcc859147f2",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "2d8d63e53e96"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "2d8d63e53e96"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:muldiv:first_register_value"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "c7942bf1236269b88f22b7898e4a4e84adaa5bbb7a1ec38837af236fd714201b",
+          "dirty": false,
+          "execution": "20261216T162519Z-fafd98b355224cfe",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "1526253914a1"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "c7942bf1236269b88f22b7898e4a4e84adaa5bbb7a1ec38837af236fd714201b",
+          "dirty": false,
+          "execution": "20261216T162537Z-2b99758e61c64dd9",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "1526253914a1"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "1526253914a1"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:muldiv:instr_word"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "9dc66b9dce2f5f522b030ef401772d0ea015f211233680ba082996e66a0fe50b",
+          "dirty": false,
+          "execution": "20261216T162520Z-d8a6925b9ad442c7",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "9dc66b9dce2f5f522b030ef401772d0ea015f211233680ba082996e66a0fe50b",
+          "dirty": false,
+          "execution": "20261216T162537Z-0a2d72fab4554e78",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "2d8d63e53e96"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:muldiv:later_register_write",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "09f79b2f2d11e250043e074fa9086ffc92b20ca7481e36ce9cd201d8ed26196b",
+          "dirty": false,
+          "execution": "20261216T162523Z-61cb266a701b4c81",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "f83151fc3115"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "09f79b2f2d11e250043e074fa9086ffc92b20ca7481e36ce9cd201d8ed26196b",
+          "dirty": false,
+          "execution": "20261216T162540Z-7dde3626f3654272",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "f83151fc3115"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "0577c692336f",
+        "f83151fc3115"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:muldiv:long_log_1"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "12e1fc2ab3e73a3a54c6fe66f8099cd6323556e4c2f329bb50a93237de935124",
+          "dirty": false,
+          "execution": "20261216T162523Z-8a22be3042a64f1d",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "6799929e96d9",
+            "f83151fc3115"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "12e1fc2ab3e73a3a54c6fe66f8099cd6323556e4c2f329bb50a93237de935124",
+          "dirty": false,
+          "execution": "20261216T162540Z-1fbe989610994764",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "6799929e96d9",
+            "f83151fc3115"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "0577c692336f",
+        "6799929e96d9",
+        "f83151fc3115"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:muldiv:long_log_20pct"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "0c50958485beb499a848fefd17ce435fb7eedd02fac18ad5ac60849aee687a0a",
+          "dirty": false,
+          "execution": "20261216T162520Z-3a21ff4f9f0b4ba9",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "0c50958485beb499a848fefd17ce435fb7eedd02fac18ad5ac60849aee687a0a",
+          "dirty": false,
+          "execution": "20261216T162538Z-458c4d7082104cc2",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "3cd46f270627"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:muldiv:missing_write_iss",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "c2c7e84947f012db54f42809a9a02416d11e2ef06d0c2f21648623c00784c85c",
+          "dirty": false,
+          "execution": "20261216T162520Z-1b98c79ae934423b",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "c2c7e84947f012db54f42809a9a02416d11e2ef06d0c2f21648623c00784c85c",
+          "dirty": false,
+          "execution": "20261216T162537Z-ac070206e651468c",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "3cd46f270627"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:muldiv:missing_write_rtl",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "961082bf31f8c1230aa05203e05d56958a88d1c41f5d3fb27e1787ffc3239910",
+          "dirty": false,
+          "execution": "20261216T162520Z-411b60bf51aa4319",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "3cd46f270627"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "961082bf31f8c1230aa05203e05d56958a88d1c41f5d3fb27e1787ffc3239910",
+          "dirty": false,
+          "execution": "20261216T162537Z-a85a8b905dce4642",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "3cd46f270627"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "3cd46f270627"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:muldiv:register_name"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "7359b77a623e3d77a497e390d901d08f32017013136f817aa65b45702bb733c6",
+          "dirty": false,
+          "execution": "20261216T162522Z-910c41b57656457a",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "d38707886df8"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "7359b77a623e3d77a497e390d901d08f32017013136f817aa65b45702bb733c6",
+          "dirty": false,
+          "execution": "20261216T162540Z-0436250f6f6442c4",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "d38707886df8"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "d38707886df8"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:muldiv:short_log_1"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "599c43cf54d2042570abef3a118027daad6b872c4320755efd6b47007d559d66",
+          "dirty": false,
+          "execution": "20261216T162523Z-9b9b8ff066c74f07",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "a96bc033895f"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "599c43cf54d2042570abef3a118027daad6b872c4320755efd6b47007d559d66",
+          "dirty": false,
+          "execution": "20261216T162540Z-51b36f65b6d049b5",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "a96bc033895f"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "a96bc033895f"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:muldiv:short_log_20pct"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "c154d6d4577fc71b18627b1a77e2ecff37fe8534fd81e23c1536b06425935bf6",
+          "dirty": false,
+          "execution": "20261216T162522Z-c8d7ef63e8d74053",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "c154d6d4577fc71b18627b1a77e2ecff37fe8534fd81e23c1536b06425935bf6",
+          "dirty": false,
+          "execution": "20261216T162539Z-647aa98e7cff4a9f",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "4ef1a41bfe9e"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:muldiv:spurious_store_declared",
+      "why": "outcomes ['incomplete'] -> ['fail'] include a run with no verdict"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "b9a7ff974fd2e54fd780c1a5e1f27e45efbb488121f39af6a8097d91ed67ceef",
+          "dirty": false,
+          "execution": "20261216T162521Z-b26c6ff15f924ca9",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "596433ed2071"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "b9a7ff974fd2e54fd780c1a5e1f27e45efbb488121f39af6a8097d91ed67ceef",
+          "dirty": false,
+          "execution": "20261216T162538Z-fb7c5013bca54375",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "596433ed2071"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "0577c692336f",
+        "596433ed2071"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:muldiv:store_address"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "9b7bc499db6a7ad8f88a11d1d75b91d67b485b5251094d06d7d29e29706d1ed9",
+          "dirty": false,
+          "execution": "20261216T162521Z-8425dc41f7bc4349",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "5e906f223144"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "9b7bc499db6a7ad8f88a11d1d75b91d67b485b5251094d06d7d29e29706d1ed9",
+          "dirty": false,
+          "execution": "20261216T162539Z-305b751dbe554a58",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "5e906f223144"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "5e906f223144"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:muldiv:store_data"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "59542b694c9d6407e8931bcea5d784cd16790491bfe3df80127cf1f624722c86",
+          "dirty": false,
+          "execution": "20261216T162522Z-0c76b7c059734b8a",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "59542b694c9d6407e8931bcea5d784cd16790491bfe3df80127cf1f624722c86",
+          "dirty": false,
+          "execution": "20261216T162540Z-8e735153f34b4daf",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "signatures": {
+        "gone": [],
+        "kept": [
+          "0577c692336f"
+        ],
+        "new": [
+          "288be51048e2"
+        ]
+      },
+      "status": "behaviour_changed",
+      "test": "ibex-mut:muldiv:store_dropped_declared",
+      "why": "the failure signatures changed; recorded differences: sources"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "a62ee5217ffabab0c44f4fe45231f8c463ced064bc068e638a07ef8c86112868",
+          "dirty": false,
+          "execution": "20261216T162522Z-7d9475b5f1a14927",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "a62ee5217ffabab0c44f4fe45231f8c463ced064bc068e638a07ef8c86112868",
+          "dirty": false,
+          "execution": "20261216T162539Z-f47120a5e7ef42e5",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "288be51048e2"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:muldiv:store_missing_iss"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "626ac25ae598ad2480465d558d1941f3915b4a89acb54c88e3fe2b92ff2d5a23",
+          "dirty": false,
+          "execution": "20261216T162522Z-f992db3cf00b4ed0",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "626ac25ae598ad2480465d558d1941f3915b4a89acb54c88e3fe2b92ff2d5a23",
+          "dirty": false,
+          "execution": "20261216T162539Z-415118fc23964390",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "0577c692336f",
+            "288be51048e2"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "0577c692336f",
+        "288be51048e2"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:muldiv:store_missing_rtl"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "ab20438017dd758f8d0e4a06cdbdef9057a69350c7496d59862055de27a83c48",
+          "dirty": false,
+          "execution": "20261216T162521Z-4eff9e8bff754f1d",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "aa4647de7f60"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "ab20438017dd758f8d0e4a06cdbdef9057a69350c7496d59862055de27a83c48",
+          "dirty": false,
+          "execution": "20261216T162538Z-d311e81595c542d8",
+          "outcome": "fail",
+          "seed": null,
+          "signatures": [
+            "aa4647de7f60"
+          ],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        }
+      ],
+      "repeated_signatures": [
+        "aa4647de7f60"
+      ],
+      "status": "still_failing",
+      "test": "ibex-mut:muldiv:x0_nonzero_first"
+    },
+    {
+      "base": [
+        {
+          "commit": "92a377510ef3",
+          "config": "16286c33972aa083cfc2a5a0c1fe4244a971941aa1b75d06fc8f6b3a2d39cf80",
+          "dirty": false,
+          "execution": "20261216T162521Z-93de4d14c51d4d8d",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "differences": [
+        "commit",
+        "sources"
+      ],
+      "new": [
+        {
+          "commit": "a67861e0fc41",
+          "config": "16286c33972aa083cfc2a5a0c1fe4244a971941aa1b75d06fc8f6b3a2d39cf80",
+          "dirty": false,
+          "execution": "20261216T162538Z-97e652f9ef33496c",
+          "outcome": "incomplete",
+          "seed": null,
+          "signatures": [],
+          "tools": {
+            "python": "3.13.18"
+          },
+          "trust": "INCOMPLETE"
+        }
+      ],
+      "status": "not_comparable",
+      "test": "ibex-mut:muldiv:x0_nonzero_not_first",
+      "why": "outcomes ['incomplete'] -> ['incomplete'] include a run with no verdict"
+    }
+  ]
+}

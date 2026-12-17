@@ -1,0 +1,52 @@
+[
+  {
+    "base": "c344dd403ed7",
+    "behaviour_changed": [],
+    "counts": {
+      "not_comparable": 29,
+      "still_failing": 51
+    },
+    "new": "92a377510ef3"
+  },
+  {
+    "base": "92a377510ef3",
+    "behaviour_changed": [
+      "ibex-mut:arith_branch:store_dropped_declared",
+      "ibex-mut:csr:store_dropped_declared",
+      "ibex-mut:muldiv:store_dropped_declared"
+    ],
+    "counts": {
+      "behaviour_changed": 3,
+      "not_comparable": 29,
+      "still_failing": 48
+    },
+    "new": "a67861e0fc41"
+  },
+  {
+    "base": "a67861e0fc41",
+    "behaviour_changed": [],
+    "counts": {
+      "not_comparable": 8,
+      "still_failing": 72
+    },
+    "new": "da660a4fa71f"
+  },
+  {
+    "base": "da660a4fa71f",
+    "behaviour_changed": [],
+    "counts": {
+      "not_comparable": 4,
+      "still_failing": 76
+    },
+    "new": "670b827bf924"
+  },
+  {
+    "base": "670b827bf924",
+    "behaviour_changed": [],
+    "counts": {
+      "not_comparable": 4,
+      "still_failing": 76
+    },
+    "new": "0f4fab9f2225"
+  }
+]
