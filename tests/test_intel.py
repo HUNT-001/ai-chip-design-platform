@@ -2,6 +2,7 @@
 in ava_graph.intel.scenarios.  The labels were written before the engines and
 describe what the fixture was built to contain; passing them shows the engines
 recover that, not real-world accuracy."""
+import copy
 import json
 import secrets
 import sys
@@ -15,6 +16,7 @@ from evidence_helpers import HAVE_GIT  # noqa: E402
 pytestmark = pytest.mark.skipif(not HAVE_GIT, reason="git not installed")
 
 from ava_graph import api, forge  # noqa: E402
+from ava_graph import queries as Q  # noqa: E402
 from ava_graph.intel import clusters as CL  # noqa: E402
 from ava_graph.intel import explain as E  # noqa: E402
 from ava_graph.intel import history as H  # noqa: E402
@@ -159,6 +161,54 @@ def test_a_later_pass_on_fixed_sources_does_not_contradict_the_commit(world):
     fixes = inv["history"]["fixes_of_this_signature"]
     assert any(f["then_passed"] == world["executions"][("n4", "t-add", 1)]
                and f["sources_changed"] == ["rtl/alu.sv"] for f in fixes)
+
+
+
+# ── a weak or dirty baseline (the passing side) ─────────────────────────
+def _weakened(world, keys, mode):
+    """A copy of the fixture graph where the passing runs in ``keys`` are weak
+    (trust INCOMPLETE) or dirty (their revision marked dirty).  The revision is
+    shared by every run at that commit, so ``dirty`` weakens all of them."""
+    g = copy.deepcopy(world["graph"])
+    for k in keys:
+        x = g.find("Execution", id=world["executions"][k])
+        if mode == "trust":
+            g.nodes[x]["props"]["trust"] = "INCOMPLETE"
+        else:
+            g.nodes[Q.revision_of(g, x)[1]]["props"]["dirty"] = True
+    return g
+
+
+@pytest.mark.parametrize("mode", ["trust", "dirty"])
+def test_a_pass_on_a_weak_or_dirty_record_is_caveated(world, mode):
+    ex = world["executions"]
+    g = _weakened(world, [("n1", "t-sub", 1), ("n4", "t-add", 1)], mode)
+    stable = H.compare_executions(g, ex[("n1", "t-sub", 1)], ex[("n2", "t-sub", 1)])
+    assert stable["status"] == "stable_pass"
+    assert "passing" in stable.get("caveat", "") and ex[("n1", "t-sub", 1)] in stable["caveat"]
+    fixed = H.compare_executions(g, ex[("n3", "t-add", 1)], ex[("n4", "t-add", 1)])
+    assert fixed["status"] == "fixed"
+    assert "passing" in fixed.get("caveat", "") and ex[("n4", "t-add", 1)] in fixed["caveat"]
+    clean = H.compare_executions(world["graph"], ex[("n1", "t-sub", 1)], ex[("n2", "t-sub", 1)])
+    assert "caveat" not in clean
+
+
+@pytest.mark.parametrize("mode", ["trust", "dirty"])
+def test_a_weak_or_dirty_baseline_names_no_commit(world, mode):
+    ex = world["executions"]
+    g = _weakened(world, [("n1", "t-add", 1)], mode)
+    inv = I.investigate(g, SC.failure_of(world, ("n2", "t-add", 1)))
+    assert inv["gate"] is None
+    assert inv["comparison"]["baseline"] == ex[("n1", "t-add", 1)]
+    c = inv["conclusion"]
+    assert c["tier"] not in ("confirmed", "strongly_supported") and c["commit"] is None
+    commit = next(h for h in inv["hypotheses"] if h["kind"] == "commit")
+    assert commit["tier"] == "weak"
+    assert inv.get("baseline_gate") and inv["baseline_gate"] in commit["missing_evidence"]
+    # the new_failure classification is unchanged: the comparison already says so
+    row = H.compare_executions(g, ex[("n1", "t-add", 1)], ex[("n2", "t-add", 1)])
+    assert row["status"] == "new_failure" and row["cause"]["cause"] == "insufficient_provenance"
+    assert I.investigate(world["graph"], SC.failure_of(world, ("n2", "t-add", 1))).get("baseline_gate") is None
 
 
 # ── impact and recommendations ──────────────────────────────────────────
