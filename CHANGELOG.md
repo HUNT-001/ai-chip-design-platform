@@ -6,6 +6,16 @@ All notable changes to AVA — Autonomic Verification Agent are documented here.
 
 ## [Unreleased]
 
+### Added
+- **The Forge request names the commit.** `ava_graph.forge` follows AVA Triage
+  for Jira's optional `ci` object (Forge 482501a): `forge_event` adds the
+  execution's commit, only from a clean recorded tree, and the GitHub
+  repository when the remote is github.com. `forge_body` writes the exact body
+  to POST, refusing a report whose bytes no longer match the sealed record.
+  New command `python -m ava_graph forge-body` (writes the body, sends
+  nothing). The Forge golden file is regenerated at 482501a with 7 `ci`
+  fixtures; the 26 earlier reports give the same answers as at 26ff117.
+
 ### Fixed
 - **A skipped verifier is no longer a pass (#161).** The simulators' commit logs
   now reach `rtl_commit.jsonl` / `iss_commit.jsonl`, so the AGENT_H trace

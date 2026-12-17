@@ -23,11 +23,16 @@ This adapter speaks that contract from the graph's side:
   request Forge's webtrigger accepts, so a graph update and a Forge update
   can come from the same sealed record
 
-What is missing on the Forge side (documented in FORGE_GRAPH_INTEGRATION.md):
-the webtrigger takes a bare bug_report.json, with no execution record, no
-record digest and no commit.  A report that arrives that way cannot become an
-Execution in the graph, because the graph only takes sealed records; the
-adapter reports such a report as ``not_ingested`` rather than inventing one.
+* ``parse_ci`` and ``forge_body`` follow Forge's optional ``ci`` object
+  (Forge 482501a, ``src/core/ci.js``): ``forge_event`` names the commit the
+  execution ran at, and ``forge_body`` adds it to the sealed report it sends,
+  so the Jira issue links back to that commit
+
+What is still missing on the Forge side (documented in FORGE_GRAPH_INTEGRATION.md):
+Forge keeps no record digest (it drops ``ci`` keys it does not know), so a
+report that reaches Forge cannot be traced to its sealed execution record
+from Forge alone.  The graph only takes sealed records; the adapter reports a
+bare report as ``not_ingested`` rather than inventing one.
 """
 from __future__ import annotations
 
@@ -47,6 +52,66 @@ MAX_REPORT_BYTES = 2_000_000                      # Forge's MAX_REPORT_BYTES
 
 class ForgeContractError(ValueError):
     pass
+
+
+# Forge's optional ``ci`` object (src/core/ci.js at 482501a).  Same fields,
+# limits, patterns and messages; a key Forge does not know is dropped.
+CI_PROVIDERS = ("bitbucket", "github")
+MAX_CI_BYTES = 2048
+_CI_TEXT = r"[\w.\-/ +@#:()\[\]]+"
+CI_FIELDS = (
+    ("provider", 16, r"[a-z]+"),
+    ("workspace", 100, r"[\w.-]+"),
+    ("repo_full_name", 200, r"[\w.-]+/[\w.-]+"),
+    ("commit", 64, r"(?i:[0-9a-f]{7,64})"),
+    ("branch", 250, _CI_TEXT),
+    ("pr_id", 12, r"\d+"),
+    ("pipeline_uuid", 64, r"[{}\w-]+"),
+    ("build_number", 12, r"\d+"),
+)
+_CI_RE = {k: re.compile(rx, re.ASCII) for k, _, rx in CI_FIELDS}
+
+
+def _js_len(s: str) -> int:
+    return len(s.encode("utf-16-le")) // 2           # String.length counts UTF-16 units
+
+
+def _js_bytes(v: Any) -> int:
+    return len(json.dumps(v, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+
+def parse_ci(raw: Any) -> Optional[Dict[str, str]]:
+    """Forge's ``parseCi``: a clean ``ci`` object, ``None`` when there is none."""
+    if raw is None:
+        return None
+    if not isinstance(raw, dict):
+        raise ForgeContractError("ci must be an object")
+    if _js_bytes(raw) > MAX_CI_BYTES * 4:
+        raise ForgeContractError("ci is too large")
+    out: Dict[str, str] = {}
+    for key, most, _ in CI_FIELDS:
+        v = raw.get(key)
+        if v is None or v == "":
+            continue
+        if (isinstance(v, (int, float)) and not isinstance(v, bool) and float(v).is_integer()
+                and 0 <= v <= 2 ** 53 - 1):
+            v = str(int(v))                       # Number.isSafeInteger, then String()
+        if not isinstance(v, str):
+            raise ForgeContractError(f"ci.{key} must be a string")
+        if _js_len(v) > most:
+            raise ForgeContractError(f"ci.{key} is longer than {most} characters")
+        if not _CI_RE[key].fullmatch(v):
+            raise ForgeContractError(f"ci.{key} has characters that are not allowed")
+        out[key] = v
+    if not out:
+        return None
+    if "branch" in out and any(p in ("..", ".") for p in out["branch"].split("/")):
+        raise ForgeContractError("ci.branch has characters that are not allowed")
+    if "provider" in out and out["provider"] not in CI_PROVIDERS:
+        raise ForgeContractError(f"ci.provider must be one of {', '.join(CI_PROVIDERS)}")
+    if _js_bytes(out) > MAX_CI_BYTES:
+        raise ForgeContractError("ci is too large")
+    return out
 
 
 def parse_report(body: bytes) -> Dict[str, Any]:
@@ -70,6 +135,11 @@ def parse_report(body: bytes) -> Dict[str, Any]:
         raise ForgeContractError("report says passed but lists mismatches")
     if not isinstance(d.get("status"), str):
         d["status"] = "passed" if d.get("passed") else "failed"
+    ci = parse_ci(d.get("ci"))
+    if ci:
+        d["ci"] = ci
+    else:
+        d.pop("ci", None)
     return d
 
 
@@ -120,11 +190,64 @@ def forge_event(g: GraphStore, execution_id: str) -> Dict[str, Any]:
     if len(reports) != 1:
         raise ForgeContractError("the execution has no single bug_report.json output")
     check_run_id(execution_id)
+    ci, ci_note = ci_for_execution(g, xid)
     return {"method": "POST", "query": {"run": execution_id}, "headers": ["x-ava-token"],
             "body_path": reports[0]["props"].get("path"),
             "body_sha256": g.nodes[reports[0]["dst"]]["props"]["sha256"],
             "trust": g.nodes[xid]["props"].get("trust"),
-            "note": "send the file only if its sha256 matches body_sha256"}
+            "ci": ci, "ci_note": ci_note,
+            "note": "build the body with forge_body(), which checks body_sha256 first"}
+
+
+_GITHUB_REMOTE = re.compile(
+    r"(?:https://github\.com/|ssh://git@github\.com/|git@github\.com:)"
+    r"([\w.-]+/[\w.-]+?)(?:\.git)?/?", re.ASCII)
+
+
+def ci_for_execution(g: GraphStore, xid: str):
+    """The ``ci`` object for an execution: the commit it ran at, and the GitHub
+    repository when the record's remote is one.  Only from the recorded
+    revision; a dirty or unknown tree gives no commit, because the commit alone
+    would not describe what ran.  Returns ``(ci or None, reason)``."""
+    revs = list(g.out_edges(xid, "EXECUTION_AT_REVISION"))
+    if not revs:
+        return None, "the record names no source revision"
+    rev = g.nodes[revs[0]["dst"]]["props"]
+    commit = rev.get("commit")
+    if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{7,64}", commit):
+        return None, "the record names no commit"
+    if rev.get("dirty") is not False:
+        return None, "the source tree was dirty or its state unknown, so the commit does not describe what ran"
+    ci: Dict[str, str] = {"commit": commit}
+    m = _GITHUB_REMOTE.fullmatch(str(rev.get("repo") or ""))
+    if m:
+        ci = {"provider": "github", "repo_full_name": m.group(1), **ci}
+    try:
+        return parse_ci(ci), "commit from the record's clean source revision"
+    except ForgeContractError as exc:
+        return None, f"not sent: {exc}"
+
+
+def forge_body(event: Dict[str, Any], report_bytes: bytes) -> bytes:
+    """The request body for ``event``: the sealed bug report, checked against
+    the record's sha256, with the event's ``ci`` added.  Refuses a report whose
+    bytes changed, one Forge would reject, and one that already carries a
+    different ``ci``."""
+    if hashlib.sha256(report_bytes).hexdigest() != event.get("body_sha256"):
+        raise ForgeContractError("the report's bytes no longer match the sealed record")
+    parse_report(report_bytes)
+    if not event.get("ci"):
+        return report_bytes
+    d = json.loads(report_bytes)
+    own = parse_ci(d.get("ci")) if "ci" in d else None
+    if own is not None and own != event["ci"]:
+        raise ForgeContractError("the report already carries a different ci")
+    d["ci"] = event["ci"]
+    body = json.dumps(d, ensure_ascii=True, separators=(",", ":")).encode("ascii")
+    if len(body) > MAX_REPORT_BYTES:
+        raise ForgeContractError("report too large")
+    parse_report(body)
+    return body
 
 
 def context_for_signature(g: GraphStore, signature: str, budget: Optional[Q.Budget] = None,
