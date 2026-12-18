@@ -58,7 +58,7 @@
             ]
           }
         },
-        "failing": "fx-n2-t-add-1",
+        "failing": "fx-n2-t-add-2",
         "reasons": [
           "the source bytes the runs read differ: _src/rtl/alu.sv; nothing else recorded differs"
         ],
@@ -70,6 +70,22 @@
           "config": "a54f3305432e754de117b6ee1338b46e19b62b880db5002de3df97ebd0585b2d",
           "dirty": false,
           "execution": "fx-n2-t-add-1",
+          "outcome": "fail",
+          "seed": "1",
+          "signatures": [
+            "1849fa1385e7"
+          ],
+          "tools": {
+            "minisim": "1.0",
+            "python": "3.13.18"
+          },
+          "trust": "FAILED"
+        },
+        {
+          "commit": "080922eaf05f",
+          "config": "a54f3305432e754de117b6ee1338b46e19b62b880db5002de3df97ebd0585b2d",
+          "dirty": false,
+          "execution": "fx-n2-t-add-2",
           "outcome": "fail",
           "seed": "1",
           "signatures": [

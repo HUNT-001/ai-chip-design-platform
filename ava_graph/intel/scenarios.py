@@ -120,11 +120,12 @@ TOOL_FAILS = {"t-csr": "2.0"}
 # campaign -> (commit label, tool version, runs).  A run is (test, options).
 PLAN = [
     ("n1", "c1", "1.0", [(t, {}) for t in TESTS]),
-    ("n2", "c2", "1.0", [("t-add", {}), ("t-addi", {}), ("t-sub", {}), ("t-top", {}),
+    ("n2", "c2", "1.0", [("t-add", {}), ("t-add", {"reproduces": 1, "n": 2}), ("t-addi", {}),
+                         ("t-sub", {}), ("t-top", {}),
                          ("t-mul", {"forced": "fail"}), ("t-mul", {"forced": "pass", "n": 2}),
                          ("t-lsu", {"dirty": True}), ("t-csr", {}),
                          ("t-shift", {"forced": "fail", "disputed": True})]),
-    ("n3", "c3", "2.0", [(t, {}) for t in TESTS]),
+    ("n3", "c3", "2.0", [(t, {}) for t in TESTS] + [("t-csr", {"reproduces": 1, "n": 2})]),
     ("n4", "c4", "2.0", [(t, {}) for t in TESTS]),
 ]
 COMMITS = [("c1", "initial minicore", {"rtl/" + k: v for k, v in RTL_1.items()} | {"README.md": "minicore\n"}),
@@ -161,7 +162,7 @@ LABELS: Dict[str, Any] = {
                  ("n2", "t-shift", 1): "shift-disputed"},
     # root-cause: failure -> (tier, kind of the leading hypothesis, commit label or None)
     "rootcause": {("n2", "t-add", 1): ("confirmed", "commit", "c2"),
-                  ("n2", "t-addi", 1): ("confirmed", "commit", "c2"),
+                  ("n2", "t-addi", 1): ("strongly_supported", "commit", "c2"),
                   ("n3", "t-add", 1): ("strongly_supported", "commit", "c2"),
                   ("n3", "t-csr", 1): ("confirmed", "environment", None),
                   ("n2", "t-mul", 1): ("weak", None, None),
@@ -242,6 +243,10 @@ def _run(tmp: Path, repo: Path, campaign: str, test: str, tool: str, opts: Dict[
                            outputs=["bug_report.json"], repo=repo,
                            tools=[{"name": "minisim", "version": tool}])
     rec["source"]["repo"] = REPO_URL
+    if opts.get("reproduces"):
+        # a re-run of the same setup that cites the original record, as ava_evidence.repro does
+        rec["reproduction"] = {"of": f"fx-{campaign}-{test}-{opts['reproduces']}",
+                               "of_digest": opts["of_digest"]}
     if opts.get("disputed"):
         rec["independent_checks"] = [{"checker": "re-run on a second simulator (fixture)",
                                       "kind": "rerun", "result": "pass"}]
@@ -252,7 +257,7 @@ def build(tmp: Optional[Path] = None) -> Dict[str, Any]:
     """Build the history.  Returns {graph, repo, commits, executions, labels, tmp}.
 
     ``executions`` maps (campaign, test, n) to the execution id.  Needs git and
-    takes about 2 to 4 seconds (32 real processes)."""
+    takes about 2 to 4 seconds (34 real processes)."""
     tmp = Path(tmp or tempfile.mkdtemp(prefix="ava-intel-"))
     repo = tmp / "repo"
     repo.mkdir(parents=True)
@@ -262,6 +267,7 @@ def build(tmp: Optional[Path] = None) -> Dict[str, Any]:
     by_commit = {label: (subject, files) for label, subject, files in COMMITS}
     runs: List[Tuple[Dict[str, Any], Path]] = []
     executions: Dict[Tuple[str, str, int], str] = {}
+    runs_by_key: Dict[Tuple[str, str, int], Dict[str, Any]] = {}
     for campaign, label, tool, plan in PLAN:
         subject, files = by_commit[label]
         for path, text in files.items():
@@ -272,12 +278,16 @@ def build(tmp: Optional[Path] = None) -> Dict[str, Any]:
         for test, opts in plan:
             if opts.get("dirty"):
                 _write(repo / "rtl" / "lsu.sv", LSU_DIRTY)
+            if opts.get("reproduces"):
+                orig = runs_by_key[(campaign, test, opts["reproduces"])]
+                opts = dict(opts, of_digest=orig["record_digest"])
             try:
                 rec, work = _run(tmp, repo, campaign, test, tool, opts)
             finally:
                 if opts.get("dirty"):
                     _git(repo, "checkout", "--", "rtl/lsu.sv")
             runs.append((rec, work))
+            runs_by_key[(campaign, test, opts.get("n", 1))] = rec
             executions[(campaign, test, opts.get("n", 1))] = rec["execution_id"]
     g = GraphStore()
     rtl.ingest_rtl(g, REPO_URL, rtl.scan_tree(repo))

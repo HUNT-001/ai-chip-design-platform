@@ -19,11 +19,12 @@ Test `t-csr` at commit `5257a3c7c261`; signatures `21989029880e`
 
 ## What could be related
 
-- [derived] 1 other failure(s) share the exact key 21989029880e (tests t-csr)
-- [inferred] 1 other failure(s) share the normalized key CSRMISMATCH|rd_val|csr (tests t-csr)
-- [inferred] 1 other failure(s) share the module key ['csr'] (tests t-csr)
-- [inferred] 1 other failure(s) share the module_family key ['csr'] (tests t-csr)
-- [derived] 2 other failure(s) share the conditions key n3 @ 5257a3c7c261 (tests t-add, t-addi, t-csr)
+- [derived] 2 other failure(s) share the exact key 21989029880e (tests t-csr)
+- [inferred] 2 other failure(s) share the normalized key CSRMISMATCH|rd_val|csr (tests t-csr)
+- [inferred] 2 other failure(s) share the module key ['csr'] (tests t-csr)
+- [inferred] 2 other failure(s) share the module_family key ['csr'] (tests t-csr)
+- [derived] 3 other failure(s) share the conditions key n3 @ 5257a3c7c261 (tests t-add, t-addi, t-csr)
+- [derived] the same signature failed this test in fx-n3-t-csr-2
 - [derived] the same signature failed this test in fx-n4-t-csr-1
 
 ## Hypotheses
@@ -33,14 +34,14 @@ Conclusion tier: **confirmed**. the recorded environment changed between the bas
 - H1 [weak] the failing instruction executes in csr (rtl/csr.sv) by the design annotation
   - why this tier: rests on the design annotation (an inferred link), not on a recorded dependency
   - for: annotation link
-  - for: 1 other failure(s) are annotated to this module
-  - missing: the failing execution has not been reproduced; no traced dependency from the failing instruction to this module's logic
+  - for: 2 other failure(s) are annotated to this module
+  - missing: no traced dependency from the failing instruction to this module's logic
   - next: run the module's own directed tests and compare against the reference model at the failing instruction; the annotation is a design table, not a traced dependency
 - H2 [confirmed] the recorded environment changed between the baseline and the failing run
-  - why this tier: only the recorded environment differs between the baseline and the failing run; the source bytes read are identical
+  - why this tier: only the recorded environment differs between the baseline and the failing run; the source bytes read are identical, and the failing run was reproduced
   - for: the input files differ between the two runs
   - for: tool versions differ: {'minisim': ['1.0', '2.0']}
-  - missing: the failing execution has not been reproduced; no run of the failing commit with the baseline's environment
+  - missing: no run of the failing commit with the baseline's environment
   - next: re-run the failing commit with the baseline's tools and inputs, and the baseline commit with the failing run's tools and inputs, to isolate the environment factor
 
 ## Affected modules

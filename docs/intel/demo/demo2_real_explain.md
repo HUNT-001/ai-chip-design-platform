@@ -30,10 +30,10 @@ Test `ibex-mut:arith_branch:store_dropped_declared` at commit `a67861e0fc41`; si
 
 ## Hypotheses
 
-Conclusion tier: **confirmed**. the configuration records an injected trace fault (store_dropped_declared); the failure is the comparator detecting it, not a defect observed in RTL.
+Conclusion tier: **strongly_supported**. the configuration records an injected trace fault (store_dropped_declared); the failure is the comparator detecting it, not a defect observed in RTL.
 
-- H1 [confirmed] the configuration records an injected trace fault (store_dropped_declared); the failure is the comparator detecting it, not a defect observed in RTL
-  - why this tier: the run's own configuration records the injected fault
+- H1 [strongly_supported] the configuration records an injected trace fault (store_dropped_declared); the failure is the comparator detecting it, not a defect observed in RTL
+  - why this tier: the run's configuration records an injected fault, but that record is the expected answer, not a verification: no control run without the fault passed at the same setup; the failing run has not been reproduced, so the isolation rests on one run
   - for: config.mutation = store_dropped_declared
   - missing: the failing execution has not been reproduced
   - next: re-run with the configured fault removed; the failure should disappear

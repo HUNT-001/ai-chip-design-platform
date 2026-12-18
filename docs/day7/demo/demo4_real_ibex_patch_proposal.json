@@ -1,0 +1,5 @@
+{
+ "proposed": false,
+ "why": "no source patch: the conclusion is strongly_supported / configuration",
+ "suggestion": "re-run with the configured fault removed; the failure should disappear"
+}

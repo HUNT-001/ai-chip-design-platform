@@ -41,6 +41,7 @@ from . import queries as Q
 from . import rootcause as R
 from .intel import clusters as IC, explain as IE, history as IH, impact as II
 from .intel import investigate as IV, recommend as IR
+from .intel import debug as ID, patch as IP
 from .ingest import design, git as gitin, records
 from .store import GraphStore
 
@@ -297,6 +298,58 @@ def op_explain_signature(svc, a, b):
     return doc
 
 
+# ── Day 7: debugging and patch decisions (no op runs a test or applies a patch) ──
+PATCH_ID = r"P-[0-9a-f]{12}"
+
+
+def op_debug_failure(svc, a, b):
+    doc = ID.debug_failure(svc.g, _failure(svc.g, a), b)
+    if a.get("format") == "markdown":
+        doc["markdown"] = ID.render_markdown(doc)
+    return doc
+
+
+def op_forge_debug_panel(svc, a, b):
+    from . import forge
+    try:
+        return forge.debug_panel(svc.g, _s(a, "signature", True, r"[0-9a-f]{12}"), svc.patch_root, b)
+    except forge.ForgeContractError as exc:
+        raise ApiError("bad_request", str(exc))
+
+
+def _patch_dir(svc, a):
+    if svc.patch_root is None:
+        raise ApiError("forbidden", "this service has no patch root", 403)
+    pdir = svc.patch_root / _s(a, "patch_id", True, PATCH_ID)
+    if not pdir.is_dir():
+        raise ApiError("not_found", "no such patch", 404)
+    return pdir
+
+
+def op_patch_status(svc, a, b):
+    pdir = _patch_dir(svc, a)
+    try:
+        rec = IP.load(pdir)
+    except IP.PatchError as exc:
+        return {"patch_id": pdir.name, "state": "UNTRUSTED", "problem": str(exc)}
+    val = (pdir / "validation.json")
+    return {"patch_id": rec["patch_id"], "state": rec["state"], "record": rec,
+            "validation": json.loads(val.read_text(encoding="utf-8")) if val.exists() else None,
+            "audit": IP.read_log(pdir / "audit.jsonl"), "audit_chain": IP.verify_log(pdir / "audit.jsonl")}
+
+
+def op_patch_decision(svc, a, b):
+    pdir = _patch_dir(svc, a)
+    action = _s(a, "action", True, r"approve_validation|accept|reject")
+    engineer = _s(a, "engineer", True, r"[\w .@'-]{1,80}")
+    with svc._lock:
+        try:
+            state = IP.transition(pdir, engineer, action, {"via": "api", "note": _s(a, "note", False)})
+        except IP.PatchError as exc:
+            raise ApiError("conflict", str(exc), 409)
+    return {"patch_id": pdir.name, "state": state, "pushed": False, "merged": False}
+
+
 OPS: Dict[str, Tuple[str, Op, Optional[str]]] = {
     # name: (role, function, list key that is paginated)
     "stats": ("reader", op_stats, None),
@@ -320,6 +373,10 @@ OPS: Dict[str, Tuple[str, Op, Optional[str]]] = {
     "explain_execution": ("reader", op_explain_execution, None),
     "explain_signature": ("reader", op_explain_signature, None),
     "ingest_execution": ("ingester", op_ingest, None),
+    "debug_failure": ("reader", op_debug_failure, None),
+    "forge_debug_panel": ("reader", op_forge_debug_panel, None),
+    "patch_status": ("reader", op_patch_status, None),
+    "patch_decision": ("admin", op_patch_decision, None),
     "save": ("admin", op_save, None),
 }
 
@@ -328,7 +385,8 @@ class GraphService:
     def __init__(self, g: GraphStore, tokens: Dict[str, str], *, audit_log: Optional[Path] = None,
                  snapshot: Optional[Path] = None, ingest_root: Optional[Path] = None,
                  repo: Optional[Path] = None, repo_url: str = "",
-                 rate_per_minute: int = 120, budget: Optional[Dict[str, int]] = None):
+                 rate_per_minute: int = 120, budget: Optional[Dict[str, int]] = None,
+                 patch_root: Optional[Path] = None):
         """``tokens`` maps the sha256 of a token to a role."""
         bad = [r for r in tokens.values() if r not in ROLES]
         if bad:
@@ -340,6 +398,7 @@ class GraphService:
         self.ingest_root = Path(ingest_root).resolve() if ingest_root else None
         self.repo = Path(repo) if repo else None
         self.repo_url = repo_url
+        self.patch_root = Path(patch_root).resolve() if patch_root else None
         self.rate = rate_per_minute
         self.budget = dict(budget or DEFAULT_BUDGET)
         self._lock = threading.RLock()

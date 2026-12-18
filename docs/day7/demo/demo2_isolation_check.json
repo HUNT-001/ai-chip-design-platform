@@ -1,0 +1,25 @@
+{
+ "refs_before": {
+  "refs": [
+   "refs/heads/main 46c3b478e637da643c13014723cc187feb55d751"
+  ],
+  "head": "46c3b478e637da643c13014723cc187feb55d751",
+  "status": ""
+ },
+ "refs_after": {
+  "refs": [
+   "refs/heads/main 46c3b478e637da643c13014723cc187feb55d751"
+  ],
+  "head": "46c3b478e637da643c13014723cc187feb55d751",
+  "status": ""
+ },
+ "unchanged": true,
+ "branches_after": [
+  "*",
+  "main"
+ ],
+ "worktrees_after": [
+  "<tmp>/repo  46c3b47 [main]"
+ ],
+ "note": "ava-patch and ava-validate branches and worktrees are removed after validation; main and every other ref are compared before and after"
+}

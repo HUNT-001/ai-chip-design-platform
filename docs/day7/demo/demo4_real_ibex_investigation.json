@@ -1,0 +1,1070 @@
+{
+ "schema": "ava-debug-report/1.0",
+ "failure": "Failure:2fcad08693f72bcbd74f",
+ "execution": "20261216T162604Z-af7ac96fc1834100",
+ "test": "ibex-mut:csr:store_address",
+ "campaign": "ibex-trace-mutations",
+ "commit": "da660a4fa71f",
+ "conclusion": {
+  "tier": "strongly_supported",
+  "hypothesis": "H1",
+  "kind": "configuration",
+  "commit": null,
+  "statement": "the configuration records an injected trace fault (store_address); the failure is the comparator detecting it, not a defect observed in RTL",
+  "is_verified_fact": false,
+  "note": "a tier grades the evidence in the graph; it is not a probability and not a proof",
+  "tier_rationale": "the run's configuration records an injected fault, but that record is the expected answer, not a verification: no control run without the fault passed at the same setup; the failing run has not been reproduced, so the isolation rests on one run",
+  "missing_evidence": [
+   "the failing execution has not been reproduced"
+  ]
+ },
+ "steps": {
+  "1_execution_and_evidence": {
+   "execution": "20261216T162604Z-af7ac96fc1834100",
+   "outcome": "fail",
+   "signatures": [
+    "0577c692336f",
+    "596433ed2071"
+   ],
+   "evidence": [
+    {
+     "node": "Evidence:81d5aae79407dec69924",
+     "path": ".evidence_logs/20261216T162556Z-9c2135fbd2e24202/stdout.txt",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "node": "Evidence:c27d83a1b0ccfee1e4dd",
+     "path": "bug_report.json",
+     "sha256": "be5342f74b0ed81f9eb397b3815141187a41d2d36ea0531100d8737815b67a57"
+    }
+   ],
+   "reproductions": []
+  },
+  "2_provenance": {
+   "trust": "FAILED",
+   "trust_rule": "R3 the run failed",
+   "commit": "da660a4fa71fdb9f278b91d32dfa303be36ccafb",
+   "dirty": false,
+   "missing_fields": [
+    "seed"
+   ],
+   "not_observed": [
+    "field_not_reported:csrs:rtl",
+    "field_not_reported:privilege:rtl",
+    "field_not_reported:trap:rtl"
+   ],
+   "complete": false,
+   "problems": [
+    "not observed by the recorder: field_not_reported:csrs:rtl, field_not_reported:privilege:rtl, field_not_reported:trap:rtl"
+   ],
+   "note": "integrity here means the graph's recorded digests and trust rule; a SHA-256 is not a signature and says nothing about who produced the record"
+  },
+  "3_rtl_modules": {
+   "files": [
+    {
+     "path": "AGENT_D/compare_commitlogs.py",
+     "modules": []
+    }
+   ],
+   "modules": [],
+   "depends_on": {}
+  },
+  "4_revision_changes": {
+   "comparison": {
+    "status": "no_baseline",
+    "why": [
+     "no earlier execution of this test with outcome in ['pass'] at an ancestor commit"
+    ]
+   },
+   "changed_files_read": [],
+   "candidate_commits": []
+  },
+  "5_history": {
+   "history": {
+    "test_timeline": [
+     {
+      "execution": "20261216T162513Z-ede28afda13540b6",
+      "campaign": "ibex-trace-mutations",
+      "outcome": "fail",
+      "trust": "FAILED",
+      "commit": "c344dd403ed7",
+      "dirty": false,
+      "tools": {
+       "python": "3.13.18"
+      },
+      "setup": "cf593363df88d28d",
+      "signatures": [
+       "0577c692336f",
+       "596433ed2071"
+      ]
+     },
+     {
+      "execution": "20261216T162529Z-7fad84bb85bc4a78",
+      "campaign": "ibex-trace-mutations",
+      "outcome": "fail",
+      "trust": "FAILED",
+      "commit": "92a377510ef3",
+      "dirty": false,
+      "tools": {
+       "python": "3.13.18"
+      },
+      "setup": "63dccf749f8db3f7",
+      "signatures": [
+       "0577c692336f",
+       "596433ed2071"
+      ]
+     },
+     {
+      "execution": "20261216T162547Z-40f3eb552f9b494b",
+      "campaign": "ibex-trace-mutations",
+      "outcome": "fail",
+      "trust": "FAILED",
+      "commit": "a67861e0fc41",
+      "dirty": false,
+      "tools": {
+       "python": "3.13.18"
+      },
+      "setup": "0998ad1bffa4e10e",
+      "signatures": [
+       "0577c692336f",
+       "596433ed2071"
+      ]
+     },
+     {
+      "execution": "20261216T162604Z-af7ac96fc1834100",
+      "campaign": "ibex-trace-mutations",
+      "outcome": "fail",
+      "trust": "FAILED",
+      "commit": "da660a4fa71f",
+      "dirty": false,
+      "tools": {
+       "python": "3.13.18"
+      },
+      "setup": "79f4da6ae5508eaf",
+      "signatures": [
+       "0577c692336f",
+       "596433ed2071"
+      ]
+     },
+     {
+      "execution": "20261216T162622Z-a04e06b5951b4f1a",
+      "campaign": "ibex-trace-mutations",
+      "outcome": "fail",
+      "trust": "FAILED",
+      "commit": "670b827bf924",
+      "dirty": false,
+      "tools": {
+       "python": "3.13.18"
+      },
+      "setup": "d7bcd43929d4dad4",
+      "signatures": [
+       "0577c692336f",
+       "596433ed2071"
+      ]
+     },
+     {
+      "execution": "20261216T162640Z-d30fdaf18f2d435b",
+      "campaign": "ibex-trace-mutations",
+      "outcome": "fail",
+      "trust": "FAILED",
+      "commit": "0f4fab9f2225",
+      "dirty": false,
+      "tools": {
+       "python": "3.13.18"
+      },
+      "setup": "4c22237f1756f02a",
+      "signatures": [
+       "0577c692336f",
+       "596433ed2071"
+      ]
+     }
+    ],
+    "same_signature_in_this_test": [
+     {
+      "execution": "20261216T162513Z-ede28afda13540b6",
+      "campaign": "ibex-trace-mutations",
+      "commit": "c344dd403ed7"
+     },
+     {
+      "execution": "20261216T162529Z-7fad84bb85bc4a78",
+      "campaign": "ibex-trace-mutations",
+      "commit": "92a377510ef3"
+     },
+     {
+      "execution": "20261216T162547Z-40f3eb552f9b494b",
+      "campaign": "ibex-trace-mutations",
+      "commit": "a67861e0fc41"
+     },
+     {
+      "execution": "20261216T162622Z-a04e06b5951b4f1a",
+      "campaign": "ibex-trace-mutations",
+      "commit": "670b827bf924"
+     },
+     {
+      "execution": "20261216T162640Z-d30fdaf18f2d435b",
+      "campaign": "ibex-trace-mutations",
+      "commit": "0f4fab9f2225"
+     }
+    ],
+    "fixes_of_this_signature": []
+   },
+   "related": {
+    "exact": {
+     "failures": [
+      "Failure:023020469a8961321aba",
+      "Failure:2cd2882d28589cdedce2",
+      "Failure:340d8b7f37871bd394aa",
+      "Failure:3e231857355cbfdd5442",
+      "Failure:4565e968160831c90425",
+      "Failure:4adde84cf8159edc9d70",
+      "Failure:4cc7db93811c09d72c0e",
+      "Failure:56a0f64f4a8fc3a7af00",
+      "Failure:5866624a4a37752c3d54",
+      "Failure:7d87302a59ee9a99e82e",
+      "Failure:7eaf91e67fcc8a2342e5",
+      "Failure:8376f57d6398bdd6bcf6",
+      "Failure:921dd4a45732b3d12ddf",
+      "Failure:a2bd8ce1f41b315c41aa",
+      "Failure:a2f5b7eb8323fe7900de",
+      "Failure:a4d4d08bc048e60d750f",
+      "Failure:b391b2b8aec3f7d038bd",
+      "Failure:c5e7ba34ffaf13a68718",
+      "Failure:d3893ef87ecd3e31b8d5",
+      "Failure:e263523b53839af6211e",
+      "Failure:eb2e3201a5674f58349e",
+      "Failure:ef6967e1b466bb72266c",
+      "Failure:f09265231c76f3db4ddb"
+     ],
+     "shared": "596433ed2071",
+     "strength": "derived",
+     "tests": [
+      "ibex-mut:arith_branch:store_address",
+      "ibex-mut:csr:store_address",
+      "ibex-mut:loadstore:store_address",
+      "ibex-mut:muldiv:store_address"
+     ],
+     "campaigns": [
+      "ibex-trace-mutations"
+     ]
+    },
+    "normalized": {
+     "failures": [
+      "Failure:023020469a8961321aba",
+      "Failure:2cd2882d28589cdedce2",
+      "Failure:340d8b7f37871bd394aa",
+      "Failure:3e231857355cbfdd5442",
+      "Failure:4565e968160831c90425",
+      "Failure:4adde84cf8159edc9d70",
+      "Failure:4cc7db93811c09d72c0e",
+      "Failure:56a0f64f4a8fc3a7af00",
+      "Failure:5866624a4a37752c3d54",
+      "Failure:7d87302a59ee9a99e82e",
+      "Failure:7eaf91e67fcc8a2342e5",
+      "Failure:8376f57d6398bdd6bcf6",
+      "Failure:921dd4a45732b3d12ddf",
+      "Failure:a2bd8ce1f41b315c41aa",
+      "Failure:a2f5b7eb8323fe7900de",
+      "Failure:a4d4d08bc048e60d750f",
+      "Failure:b391b2b8aec3f7d038bd",
+      "Failure:c5e7ba34ffaf13a68718",
+      "Failure:d3893ef87ecd3e31b8d5",
+      "Failure:e263523b53839af6211e",
+      "Failure:eb2e3201a5674f58349e",
+      "Failure:ef6967e1b466bb72266c",
+      "Failure:f09265231c76f3db4ddb"
+     ],
+     "shared": "MEMMISMATCH|mem_addr|ibex_load_store_unit",
+     "strength": "derived or inferred",
+     "tests": [
+      "ibex-mut:arith_branch:store_address",
+      "ibex-mut:csr:store_address",
+      "ibex-mut:loadstore:store_address",
+      "ibex-mut:muldiv:store_address"
+     ],
+     "campaigns": [
+      "ibex-trace-mutations"
+     ]
+    },
+    "module": {
+     "failures": [
+      "Failure:0116b1590e74e407d17d",
+      "Failure:023020469a8961321aba",
+      "Failure:031f21411f76e1439b02",
+      "Failure:099fd5135e08e69617fa",
+      "Failure:0aea8fe4141f588dc227",
+      "Failure:0c20a0b88034c832e135",
+      "Failure:0f1c6f31a8910a898863",
+      "Failure:0fa6d12618fbd071c329",
+      "Failure:109c668641e2202cb11c",
+      "Failure:12aff7b782651a89345f",
+      "Failure:1d1f0f84abf7bc2dc3d1",
+      "Failure:1f2bfc8f9f838e991665",
+      "Failure:1fe61550b60c7b3a3ae9",
+      "Failure:20f97f100472faefad75",
+      "Failure:21da8c58e62bd94207e8",
+      "Failure:236c75ab4cd82a3ca538",
+      "Failure:23a7f757a3455e04dc8f",
+      "Failure:2515896391612430d8d6",
+      "Failure:260b6d09a65751cb1a7e",
+      "Failure:27a37a6ed33fb9101598",
+      "Failure:2cd2882d28589cdedce2",
+      "Failure:2e04ca71be8813d13055",
+      "Failure:2eb372f2f00e187100ce",
+      "Failure:340d8b7f37871bd394aa",
+      "Failure:3b0e2ab2128d1c56f2a0",
+      "Failure:3cf1855fa7732d5a353b",
+      "Failure:3e231857355cbfdd5442",
+      "Failure:3fae30209362993b5f97",
+      "Failure:40cfceb145006526f4f7",
+      "Failure:42adeccb2b1f2adaf5d8",
+      "Failure:4502fdb553be056a9b7e",
+      "Failure:4565e968160831c90425",
+      "Failure:47726a0b9b08722e788f",
+      "Failure:48ff0aaf4bea46a1b9f4",
+      "Failure:4adde84cf8159edc9d70",
+      "Failure:4cc7db93811c09d72c0e",
+      "Failure:4eb3974cb0992fced30c",
+      "Failure:4f4cef0d496d1c26ea0e",
+      "Failure:5062c6237ec7fef125d2",
+      "Failure:50cbd71dcc3cf263fc1e",
+      "Failure:50df4d57456f9a1c09a4",
+      "Failure:552c09b7df13cd728e0f",
+      "Failure:56a0f64f4a8fc3a7af00",
+      "Failure:574150a294ae8046729b",
+      "Failure:5866624a4a37752c3d54",
+      "Failure:58841b900e6cb8a04aa8",
+      "Failure:605f956a581e10cc99e8",
+      "Failure:63aab2e0feb968f609e5",
+      "Failure:64d7a98e080742bed62b",
+      "Failure:66c8ea6a157fbbdf2bb0",
+      "Failure:685994e5d04f97f31b1a",
+      "Failure:69e2fd695bf72fa0f60f",
+      "Failure:6d60a3af81bf9a52d28e",
+      "Failure:6ecbeefd00f0a5c38da5",
+      "Failure:70ff0d7fc8562fcb0647",
+      "Failure:73988a6508f1090f62d7",
+      "Failure:78fe693ddd81b682ebee",
+      "Failure:7d87302a59ee9a99e82e",
+      "Failure:7eaf91e67fcc8a2342e5",
+      "Failure:7f1928018120137db4b2",
+      "Failure:82b02fe7c1c45b3678cb",
+      "Failure:8376f57d6398bdd6bcf6",
+      "Failure:83ff3a5382e23db42746",
+      "Failure:885d37aa0a60850e2f46",
+      "Failure:8a4524bedd5dc9a93c8d",
+      "Failure:921dd4a45732b3d12ddf",
+      "Failure:93221ee95b025b7f2268",
+      "Failure:95aee28c2c382e791323",
+      "Failure:9efff4930eeccbbef00c",
+      "Failure:a2bd8ce1f41b315c41aa",
+      "Failure:a2f5b7eb8323fe7900de",
+      "Failure:a4d4d08bc048e60d750f",
+      "Failure:a7471ffdc4beeaf0bc94",
+      "Failure:a8212aff7bb59e81455d",
+      "Failure:ab0225006cccbfe01f64",
+      "Failure:abde09ca94c0c36d4073",
+      "Failure:af0c6310eca2e9dc189e",
+      "Failure:b00ea1866c90af5d5eaa",
+      "Failure:b391b2b8aec3f7d038bd",
+      "Failure:b421fd24588753cae0bf",
+      "Failure:b4efe1d8556bf82c8e93",
+      "Failure:b5cf62a7b9a87ad4f155",
+      "Failure:b6da1742a27ee64d7ecd",
+      "Failure:ba54830580c4c128ec82",
+      "Failure:c1dd1d1e9a0af3cfb0b7",
+      "Failure:c21aa02e27ec7adb6a11",
+      "Failure:c22dd586bbac93b669b0",
+      "Failure:c4f05c2077e20895184d",
+      "Failure:c5e7ba34ffaf13a68718",
+      "Failure:c67bb28d0a7bad6b70c5",
+      "Failure:c70f9340ec2fbd43047c",
+      "Failure:c7fdcde96edf58630c3d",
+      "Failure:c89348c85203aba551d5",
+      "Failure:cc89e60ff7eb68d4e689",
+      "Failure:cc9b3e8a2905a6ca3086",
+      "Failure:cf87b062f10837b16b31",
+      "Failure:d01585da09bafc6a9d50",
+      "Failure:d3893ef87ecd3e31b8d5",
+      "Failure:d39e4a5e66b3656557a6",
+      "Failure:d4347c6e55332005a089",
+      "Failure:d83a8667c26f8f48abc8",
+      "Failure:d88da6791ac09b27d061",
+      "Failure:d94a4cff1f157c929506",
+      "Failure:dba1ac1a04966206b92d",
+      "Failure:e263523b53839af6211e",
+      "Failure:e3a6861b585e0e181bf9",
+      "Failure:e56a0edee1f4052eef19",
+      "Failure:e828a33956fbd3150319",
+      "Failure:e9b6a4a2b209b6c56864",
+      "Failure:eab3e1787a4fd5b4d196",
+      "Failure:eb2e3201a5674f58349e",
+      "Failure:ebd5dcd877f567ad4fef",
+      "Failure:ef6967e1b466bb72266c",
+      "Failure:f00e0bd153ef33249d0f",
+      "Failure:f09265231c76f3db4ddb",
+      "Failure:f39f4378281175750181",
+      "Failure:f708091467bc2c6db46e",
+      "Failure:f89044f1a8183977c608",
+      "Failure:fa5773fb7fa7689af571"
+     ],
+     "shared": [
+      "ibex_load_store_unit"
+     ],
+     "strength": "inferred",
+     "tests": [
+      "ibex-mut:arith_branch:store_address",
+      "ibex-mut:arith_branch:store_data",
+      "ibex-mut:arith_branch:store_dropped_declared",
+      "ibex-mut:arith_branch:store_missing_iss",
+      "ibex-mut:arith_branch:store_missing_rtl",
+      "ibex-mut:csr:store_address",
+      "ibex-mut:csr:store_data",
+      "ibex-mut:csr:store_dropped_declared",
+      "ibex-mut:csr:store_missing_iss",
+      "ibex-mut:csr:store_missing_rtl",
+      "ibex-mut:loadstore:extra_write",
+      "ibex-mut:loadstore:store_address",
+      "ibex-mut:loadstore:store_data",
+      "ibex-mut:loadstore:store_dropped_declared",
+      "ibex-mut:loadstore:store_missing_iss",
+      "ibex-mut:loadstore:store_missing_rtl",
+      "ibex-mut:muldiv:extra_write",
+      "ibex-mut:muldiv:store_address",
+      "ibex-mut:muldiv:store_data",
+      "ibex-mut:muldiv:store_dropped_declared",
+      "ibex-mut:muldiv:store_missing_iss",
+      "ibex-mut:muldiv:store_missing_rtl"
+     ],
+     "campaigns": [
+      "ibex-trace-mutations"
+     ]
+    },
+    "module_family": {
+     "failures": [
+      "Failure:0116b1590e74e407d17d",
+      "Failure:023020469a8961321aba",
+      "Failure:031f21411f76e1439b02",
+      "Failure:099fd5135e08e69617fa",
+      "Failure:0aea8fe4141f588dc227",
+      "Failure:0c20a0b88034c832e135",
+      "Failure:0f1c6f31a8910a898863",
+      "Failure:0fa6d12618fbd071c329",
+      "Failure:109c668641e2202cb11c",
+      "Failure:12aff7b782651a89345f",
+      "Failure:1d1f0f84abf7bc2dc3d1",
+      "Failure:1f2bfc8f9f838e991665",
+      "Failure:1fe61550b60c7b3a3ae9",
+      "Failure:20f97f100472faefad75",
+      "Failure:21da8c58e62bd94207e8",
+      "Failure:236c75ab4cd82a3ca538",
+      "Failure:23a7f757a3455e04dc8f",
+      "Failure:2515896391612430d8d6",
+      "Failure:260b6d09a65751cb1a7e",
+      "Failure:27a37a6ed33fb9101598",
+      "Failure:2cd2882d28589cdedce2",
+      "Failure:2e04ca71be8813d13055",
+      "Failure:2eb372f2f00e187100ce",
+      "Failure:340d8b7f37871bd394aa",
+      "Failure:3b0e2ab2128d1c56f2a0",
+      "Failure:3cf1855fa7732d5a353b",
+      "Failure:3e231857355cbfdd5442",
+      "Failure:3fae30209362993b5f97",
+      "Failure:40cfceb145006526f4f7",
+      "Failure:42adeccb2b1f2adaf5d8",
+      "Failure:4502fdb553be056a9b7e",
+      "Failure:4565e968160831c90425",
+      "Failure:47726a0b9b08722e788f",
+      "Failure:48ff0aaf4bea46a1b9f4",
+      "Failure:4adde84cf8159edc9d70",
+      "Failure:4cc7db93811c09d72c0e",
+      "Failure:4eb3974cb0992fced30c",
+      "Failure:4f4cef0d496d1c26ea0e",
+      "Failure:5062c6237ec7fef125d2",
+      "Failure:50cbd71dcc3cf263fc1e",
+      "Failure:50df4d57456f9a1c09a4",
+      "Failure:552c09b7df13cd728e0f",
+      "Failure:56a0f64f4a8fc3a7af00",
+      "Failure:574150a294ae8046729b",
+      "Failure:5866624a4a37752c3d54",
+      "Failure:58841b900e6cb8a04aa8",
+      "Failure:605f956a581e10cc99e8",
+      "Failure:63aab2e0feb968f609e5",
+      "Failure:64d7a98e080742bed62b",
+      "Failure:66c8ea6a157fbbdf2bb0",
+      "Failure:685994e5d04f97f31b1a",
+      "Failure:69e2fd695bf72fa0f60f",
+      "Failure:6d60a3af81bf9a52d28e",
+      "Failure:6ecbeefd00f0a5c38da5",
+      "Failure:70ff0d7fc8562fcb0647",
+      "Failure:73988a6508f1090f62d7",
+      "Failure:78fe693ddd81b682ebee",
+      "Failure:7d87302a59ee9a99e82e",
+      "Failure:7eaf91e67fcc8a2342e5",
+      "Failure:7f1928018120137db4b2",
+      "Failure:82b02fe7c1c45b3678cb",
+      "Failure:8376f57d6398bdd6bcf6",
+      "Failure:83ff3a5382e23db42746",
+      "Failure:885d37aa0a60850e2f46",
+      "Failure:8a4524bedd5dc9a93c8d",
+      "Failure:921dd4a45732b3d12ddf",
+      "Failure:93221ee95b025b7f2268",
+      "Failure:95aee28c2c382e791323",
+      "Failure:9efff4930eeccbbef00c",
+      "Failure:a2bd8ce1f41b315c41aa",
+      "Failure:a2f5b7eb8323fe7900de",
+      "Failure:a4d4d08bc048e60d750f",
+      "Failure:a7471ffdc4beeaf0bc94",
+      "Failure:a8212aff7bb59e81455d",
+      "Failure:ab0225006cccbfe01f64",
+      "Failure:abde09ca94c0c36d4073",
+      "Failure:af0c6310eca2e9dc189e",
+      "Failure:b00ea1866c90af5d5eaa",
+      "Failure:b391b2b8aec3f7d038bd",
+      "Failure:b421fd24588753cae0bf",
+      "Failure:b4efe1d8556bf82c8e93",
+      "Failure:b5cf62a7b9a87ad4f155",
+      "Failure:b6da1742a27ee64d7ecd",
+      "Failure:ba54830580c4c128ec82",
+      "Failure:c1dd1d1e9a0af3cfb0b7",
+      "Failure:c21aa02e27ec7adb6a11",
+      "Failure:c22dd586bbac93b669b0",
+      "Failure:c4f05c2077e20895184d",
+      "Failure:c5e7ba34ffaf13a68718",
+      "Failure:c67bb28d0a7bad6b70c5",
+      "Failure:c70f9340ec2fbd43047c",
+      "Failure:c7fdcde96edf58630c3d",
+      "Failure:c89348c85203aba551d5",
+      "Failure:cc89e60ff7eb68d4e689",
+      "Failure:cc9b3e8a2905a6ca3086",
+      "Failure:cf87b062f10837b16b31",
+      "Failure:d01585da09bafc6a9d50",
+      "Failure:d3893ef87ecd3e31b8d5",
+      "Failure:d39e4a5e66b3656557a6",
+      "Failure:d4347c6e55332005a089",
+      "Failure:d83a8667c26f8f48abc8",
+      "Failure:d88da6791ac09b27d061",
+      "Failure:d94a4cff1f157c929506",
+      "Failure:dba1ac1a04966206b92d",
+      "Failure:e263523b53839af6211e",
+      "Failure:e3a6861b585e0e181bf9",
+      "Failure:e56a0edee1f4052eef19",
+      "Failure:e828a33956fbd3150319",
+      "Failure:e9b6a4a2b209b6c56864",
+      "Failure:eab3e1787a4fd5b4d196",
+      "Failure:eb2e3201a5674f58349e",
+      "Failure:ebd5dcd877f567ad4fef",
+      "Failure:ef6967e1b466bb72266c",
+      "Failure:f00e0bd153ef33249d0f",
+      "Failure:f09265231c76f3db4ddb",
+      "Failure:f39f4378281175750181",
+      "Failure:f708091467bc2c6db46e",
+      "Failure:f89044f1a8183977c608",
+      "Failure:fa5773fb7fa7689af571"
+     ],
+     "shared": [
+      "ibex_load_store_unit"
+     ],
+     "strength": "inferred",
+     "tests": [
+      "ibex-mut:arith_branch:store_address",
+      "ibex-mut:arith_branch:store_data",
+      "ibex-mut:arith_branch:store_dropped_declared",
+      "ibex-mut:arith_branch:store_missing_iss",
+      "ibex-mut:arith_branch:store_missing_rtl",
+      "ibex-mut:csr:store_address",
+      "ibex-mut:csr:store_data",
+      "ibex-mut:csr:store_dropped_declared",
+      "ibex-mut:csr:store_missing_iss",
+      "ibex-mut:csr:store_missing_rtl",
+      "ibex-mut:loadstore:extra_write",
+      "ibex-mut:loadstore:store_address",
+      "ibex-mut:loadstore:store_data",
+      "ibex-mut:loadstore:store_dropped_declared",
+      "ibex-mut:loadstore:store_missing_iss",
+      "ibex-mut:loadstore:store_missing_rtl",
+      "ibex-mut:muldiv:extra_write",
+      "ibex-mut:muldiv:store_address",
+      "ibex-mut:muldiv:store_data",
+      "ibex-mut:muldiv:store_dropped_declared",
+      "ibex-mut:muldiv:store_missing_iss",
+      "ibex-mut:muldiv:store_missing_rtl"
+     ],
+     "campaigns": [
+      "ibex-trace-mutations"
+     ]
+    },
+    "conditions": {
+     "failures": [
+      "Failure:0116b1590e74e407d17d",
+      "Failure:023020469a8961321aba",
+      "Failure:05d2f7f65121815cced7",
+      "Failure:065c978c75f0a9a1e0b0",
+      "Failure:07359b3c6f352dab958c",
+      "Failure:0b04c9282fe4ba6ca81e",
+      "Failure:0fa6d12618fbd071c329",
+      "Failure:109c668641e2202cb11c",
+      "Failure:11454b969c7a7fa386c2",
+      "Failure:14bbd0c08277505d66e6",
+      "Failure:14be81a5577a789ee43b",
+      "Failure:191d369fb616d1fd13de",
+      "Failure:1a1732223c044cad9e64",
+      "Failure:1a95c8d8d7ceb69ee031",
+      "Failure:1d1f0f84abf7bc2dc3d1",
+      "Failure:1dda76197d79f13bc74c",
+      "Failure:218b91e84c7110cb070f",
+      "Failure:21da8c58e62bd94207e8",
+      "Failure:22cd46004ad5d4d99205",
+      "Failure:250b866ed83b37071db7",
+      "Failure:25e94ea1b9ed0272339b",
+      "Failure:2796a5331284ee46d651",
+      "Failure:2a910161e5d985807840",
+      "Failure:2d7b675e7fb681f0e82f",
+      "Failure:2e54a8b716e2bae48765",
+      "Failure:30c6151fac7f18d30f38",
+      "Failure:3201c2f7e55d14ea707e",
+      "Failure:340d8b7f37871bd394aa",
+      "Failure:34645eb9a495d680d33d",
+      "Failure:3ab13f8e2cb3e07d3af7",
+      "Failure:3cf1855fa7732d5a353b",
+      "Failure:3dc35b71a9f89e2223d9",
+      "Failure:40b5b602ef5f308b76e2",
+      "Failure:43613b9b9ec11a81864d",
+      "Failure:44df0b079b7e36221c49",
+      "Failure:4807b8be90f07fbe4ce5",
+      "Failure:48ff0aaf4bea46a1b9f4",
+      "Failure:49ff1b71530dcb615489",
+      "Failure:4eb3974cb0992fced30c",
+      "Failure:541e5b69237ff732c819",
+      "Failure:545912201e1ac577a539",
+      "Failure:5512999dcedfd0696f62",
+      "Failure:55a061c37e057050cb38",
+      "Failure:5932f17d3d406f9c994e",
+      "Failure:5d0b04d3a6cd84f74f03",
+      "Failure:5f1126c58a4100dddfbe",
+      "Failure:6170108dc4beb015cac1",
+      "Failure:64d7a98e080742bed62b",
+      "Failure:67c9552ad87b3b9689cb",
+      "Failure:69b0318e8e7f7f2316b6",
+      "Failure:6b899f47f0b6c4c67e97",
+      "Failure:6e1f2091cfbf5afb7b95",
+      "Failure:757e3fa22039a5a3622d",
+      "Failure:77fd60e7dea04802aa4a",
+      "Failure:78a480fc10c89b2d9477",
+      "Failure:78fe693ddd81b682ebee",
+      "Failure:790220c5849afaf5a14b",
+      "Failure:7a3b20d042b495e252da",
+      "Failure:7a4b49c6e529872e714e",
+      "Failure:7b55a13144be297176c2",
+      "Failure:7f1928018120137db4b2",
+      "Failure:823c6ede965e605fe8fb",
+      "Failure:82e6f64416e84041f85e",
+      "Failure:8a4524bedd5dc9a93c8d",
+      "Failure:8ba0a26e4e32cbf27c37",
+      "Failure:9314537c3d1e8c5eb674",
+      "Failure:93d9163fe39f07aba7f9",
+      "Failure:96d232c669c299fe8822",
+      "Failure:9cc8f09da9cc893b4a1f",
+      "Failure:a04f3b4f3e161dd61ae7",
+      "Failure:a0b99e68afab9a7b77fa",
+      "Failure:a1eb31fb859e6e955542",
+      "Failure:a25c680f93fe1c416114",
+      "Failure:a2da40e279dd4decb04e",
+      "Failure:a61c5817495a19723373",
+      "Failure:a840821cebbcd3c1b461",
+      "Failure:ab575d941ec62a19256b",
+      "Failure:aca3e4de76279bf61885",
+      "Failure:acd7219aca2afd3638a1",
+      "Failure:ad9782920737e6c4b8be",
+      "Failure:afb148cd8d967b7d4cc3",
+      "Failure:b35d53784db652066846",
+      "Failure:b470a72533dec0f8d25c",
+      "Failure:b4c634ae414b68b92df4",
+      "Failure:b5cf62a7b9a87ad4f155",
+      "Failure:b7561049ca131cc17342",
+      "Failure:b7e5d990781557c7271c",
+      "Failure:b8565a951f4c4f5e2437",
+      "Failure:ba3c6c5b51c0a69168f6",
+      "Failure:ba54830580c4c128ec82",
+      "Failure:bbe1628e36e8f17c106a",
+      "Failure:bd70edee60262629ea66",
+      "Failure:c228d686130365256293",
+      "Failure:c5f7345cf25ed2c6fa79",
+      "Failure:cc89e60ff7eb68d4e689",
+      "Failure:cfb4e50ffa0109ce6ece",
+      "Failure:d1582dc495acc4e0837d",
+      "Failure:d1987c4de985aee8b9a1",
+      "Failure:d285094ccc4a44ab919e",
+      "Failure:d6ffb305456967419993",
+      "Failure:d83a8667c26f8f48abc8",
+      "Failure:d84e95dd6a1f825912a2",
+      "Failure:d931a30f1bb23e9dbce5",
+      "Failure:dba1ac1a04966206b92d",
+      "Failure:dcb261c39ab0abc8e87b",
+      "Failure:dd103c7ea8b2544fe547",
+      "Failure:ddebf669d1887287ab83",
+      "Failure:dea73ca4252d7fdfc0bc",
+      "Failure:e263523b53839af6211e",
+      "Failure:e3a6861b585e0e181bf9",
+      "Failure:e493f92e6affb1199be2",
+      "Failure:e4a479a60e74ee4bc098",
+      "Failure:e5ca2ef06b8d13ecd556",
+      "Failure:e624941ffd0c8b88c5b8",
+      "Failure:e9812b41e6e898be65a5",
+      "Failure:ee978a6ffe9598765961",
+      "Failure:f11134fd90937705ab22",
+      "Failure:f63330c4978985d74d44"
+     ],
+     "shared": "ibex-trace-mutations @ da660a4fa71f",
+     "strength": "recorded",
+     "tests": [
+      "ibex-mut:arith_branch:extra_write",
+      "ibex-mut:arith_branch:first_register_value",
+      "ibex-mut:arith_branch:instr_word",
+      "ibex-mut:arith_branch:later_register_write",
+      "ibex-mut:arith_branch:long_log_1",
+      "ibex-mut:arith_branch:long_log_20pct",
+      "ibex-mut:arith_branch:missing_write_iss",
+      "ibex-mut:arith_branch:missing_write_rtl",
+      "ibex-mut:arith_branch:register_name",
+      "ibex-mut:arith_branch:short_log_1",
+      "ibex-mut:arith_branch:short_log_20pct",
+      "ibex-mut:arith_branch:spurious_store_declared",
+      "ibex-mut:arith_branch:store_address",
+      "ibex-mut:arith_branch:store_data",
+      "ibex-mut:arith_branch:store_dropped_declared",
+      "ibex-mut:arith_branch:store_missing_iss",
+      "ibex-mut:arith_branch:store_missing_rtl",
+      "ibex-mut:arith_branch:x0_nonzero_first",
+      "ibex-mut:arith_branch:x0_nonzero_not_first",
+      "ibex-mut:csr:extra_write",
+      "ibex-mut:csr:first_register_value",
+      "ibex-mut:csr:instr_word",
+      "ibex-mut:csr:later_register_write",
+      "ibex-mut:csr:long_log_1",
+      "ibex-mut:csr:long_log_20pct",
+      "ibex-mut:csr:missing_write_iss",
+      "ibex-mut:csr:missing_write_rtl",
+      "ibex-mut:csr:register_name",
+      "ibex-mut:csr:short_log_1",
+      "ibex-mut:csr:short_log_20pct",
+      "ibex-mut:csr:spurious_store_declared",
+      "ibex-mut:csr:store_address",
+      "ibex-mut:csr:store_data",
+      "ibex-mut:csr:store_dropped_declared",
+      "ibex-mut:csr:store_missing_iss",
+      "ibex-mut:csr:store_missing_rtl",
+      "ibex-mut:csr:x0_nonzero_first",
+      "ibex-mut:csr:x0_nonzero_not_first",
+      "ibex-mut:loadstore:extra_write",
+      "ibex-mut:loadstore:first_register_value",
+      "ibex-mut:loadstore:instr_word",
+      "ibex-mut:loadstore:later_register_write",
+      "ibex-mut:loadstore:long_log_1",
+      "ibex-mut:loadstore:long_log_20pct",
+      "ibex-mut:loadstore:missing_write_iss",
+      "ibex-mut:loadstore:missing_write_rtl",
+      "ibex-mut:loadstore:register_name",
+      "ibex-mut:loadstore:short_log_1",
+      "ibex-mut:loadstore:short_log_20pct",
+      "ibex-mut:loadstore:spurious_store_declared",
+      "ibex-mut:loadstore:store_address",
+      "ibex-mut:loadstore:store_data",
+      "ibex-mut:loadstore:store_dropped_declared",
+      "ibex-mut:loadstore:store_missing_iss",
+      "ibex-mut:loadstore:store_missing_rtl",
+      "ibex-mut:loadstore:x0_nonzero_first",
+      "ibex-mut:loadstore:x0_nonzero_not_first",
+      "ibex-mut:muldiv:extra_write",
+      "ibex-mut:muldiv:first_register_value",
+      "ibex-mut:muldiv:instr_word",
+      "ibex-mut:muldiv:later_register_write",
+      "ibex-mut:muldiv:long_log_1",
+      "ibex-mut:muldiv:long_log_20pct",
+      "ibex-mut:muldiv:missing_write_iss",
+      "ibex-mut:muldiv:missing_write_rtl",
+      "ibex-mut:muldiv:register_name",
+      "ibex-mut:muldiv:short_log_1",
+      "ibex-mut:muldiv:short_log_20pct",
+      "ibex-mut:muldiv:spurious_store_declared",
+      "ibex-mut:muldiv:store_address",
+      "ibex-mut:muldiv:store_data",
+      "ibex-mut:muldiv:store_dropped_declared",
+      "ibex-mut:muldiv:store_missing_iss",
+      "ibex-mut:muldiv:store_missing_rtl",
+      "ibex-mut:muldiv:x0_nonzero_first",
+      "ibex-mut:muldiv:x0_nonzero_not_first"
+     ],
+     "campaigns": [
+      "ibex-trace-mutations"
+     ]
+    }
+   }
+  },
+  "6_hypotheses": [
+   {
+    "id": "H1",
+    "kind": "configuration",
+    "tier": "strongly_supported",
+    "tier_rationale": "the run's configuration records an injected fault, but that record is the expected answer, not a verification: no control run without the fault passed at the same setup; the failing run has not been reproduced, so the isolation rests on one run",
+    "suspected_cause": "the configuration records an injected trace fault (store_address); the failure is the comparator detecting it, not a defect observed in RTL",
+    "rests_on": "recorded",
+    "commits": [],
+    "modules": []
+   },
+   {
+    "id": "H2",
+    "kind": "module",
+    "tier": "weak",
+    "tier_rationale": "rests on the design annotation (an inferred link), not on a recorded dependency",
+    "suspected_cause": "the failing instruction executes in ibex_load_store_unit (rtl/ibex_load_store_unit.sv) by the design annotation",
+    "rests_on": "inferred",
+    "commits": [],
+    "modules": [
+     "ibex_load_store_unit"
+    ]
+   }
+  ],
+  "7_evidence": [
+   {
+    "id": "H1",
+    "supporting": [
+     {
+      "fact": "config.mutation = store_address",
+      "path": [
+       {
+        "edge": "EXECUTION_USES_CONFIGURATION",
+        "from": "Execution:00c76dae9b7265dd6a7b",
+        "to": "Configuration:20c29633442187bb7b2f",
+        "strength": "recorded",
+        "provenance": [
+         "record:20261216T162604Z-af7ac96fc1834100@abba5936564bad8f9bb5c3241321fb0aff9e363e619f0e1f7a45b867ced40f95"
+        ]
+       }
+      ]
+     }
+    ],
+    "contradicting": [],
+    "set_aside": [],
+    "relationships_traversed": [
+     {
+      "from": "Failure:596433ed2071",
+      "edge": "FAILURE_OCCURS_IN_EXECUTION",
+      "to": "Execution:20261216T162604Z-af7ac96fc1834100"
+     },
+     {
+      "from": "Execution:20261216T162604Z-af7ac96fc1834100",
+      "edge": "EXECUTION_RUNS_TEST",
+      "to": "Test:ibex-mut:csr:store_address"
+     },
+     {
+      "from": "Execution:20261216T162604Z-af7ac96fc1834100",
+      "edge": "EXECUTION_AT_REVISION",
+      "to": "Revision:Revision:3e6a29030b4f281ada68"
+     },
+     {
+      "from": "Revision:Revision:3e6a29030b4f281ada68",
+      "edge": "REVISION_OF_COMMIT",
+      "to": "Commit:da660a4fa71f"
+     }
+    ]
+   },
+   {
+    "id": "H2",
+    "supporting": [
+     {
+      "fact": "annotation link",
+      "path": [
+       {
+        "edge": "FAILURE_AFFECTS_MODULE",
+        "from": "Failure:2fcad08693f72bcbd74f",
+        "to": "Module:d225ed9dba0e578d8be3",
+        "strength": "inferred",
+        "provenance": [
+         "annotation:ibex-implemented-in@1"
+        ]
+       }
+      ]
+     },
+     {
+      "fact": "119 other failure(s) are annotated to this module"
+     }
+    ],
+    "contradicting": [],
+    "set_aside": [],
+    "relationships_traversed": [
+     {
+      "from": "Failure:596433ed2071",
+      "edge": "FAILURE_OCCURS_IN_EXECUTION",
+      "to": "Execution:20261216T162604Z-af7ac96fc1834100"
+     },
+     {
+      "from": "Execution:20261216T162604Z-af7ac96fc1834100",
+      "edge": "EXECUTION_RUNS_TEST",
+      "to": "Test:ibex-mut:csr:store_address"
+     },
+     {
+      "from": "Execution:20261216T162604Z-af7ac96fc1834100",
+      "edge": "EXECUTION_AT_REVISION",
+      "to": "Revision:Revision:3e6a29030b4f281ada68"
+     },
+     {
+      "from": "Revision:Revision:3e6a29030b4f281ada68",
+      "edge": "REVISION_OF_COMMIT",
+      "to": "Commit:da660a4fa71f"
+     },
+     {
+      "from": "Failure:596433ed2071",
+      "edge": "FAILURE_AFFECTS_MODULE",
+      "to": "Module:rtl/ibex_load_store_unit.sv"
+     },
+     {
+      "from": "SourceFile:rtl/ibex_load_store_unit.sv",
+      "edge": "FILE_CONTAINS_MODULE",
+      "to": "Module:rtl/ibex_load_store_unit.sv"
+     }
+    ]
+   }
+  ],
+  "8_diagnostic_tests": {
+   "per_hypothesis": {
+    "H1": "re-run with the configured fault removed; the failure should disappear",
+    "H2": "run the module's own directed tests and compare against the reference model at the failing instruction; the annotation is a design table, not a traced dependency"
+   },
+   "regression_tests": [],
+   "executed": false,
+   "note": "recommendations only; none of these tests was run by this report"
+  }
+ },
+ "audit_trail": [
+  {
+   "step": 1,
+   "name": "execution and evidence",
+   "query": "history.facts + EXECUTION_PRODUCES_EVIDENCE",
+   "args": {
+    "failure": "Failure:2fcad08693f72bcbd74f"
+   },
+   "found": {
+    "execution": "20261216T162604Z-af7ac96fc1834100",
+    "test": "ibex-mut:csr:store_address",
+    "outcome": "fail"
+   },
+   "ms": 0.0
+  },
+  {
+   "step": 2,
+   "name": "provenance",
+   "query": "provenance check",
+   "args": {
+    "execution": "20261216T162604Z-af7ac96fc1834100"
+   },
+   "found": {
+    "complete": false,
+    "problems": [
+     "not observed by the recorder: field_not_reported:csrs:rtl, field_not_reported:privilege:rtl, field_not_reported:trap:rtl"
+    ]
+   },
+   "ms": 0.0
+  },
+  {
+   "step": 3,
+   "name": "RTL modules",
+   "query": "history.repo_paths + FILE_CONTAINS_MODULE + MODULE_DEPENDS_ON_MODULE",
+   "args": {
+    "execution": "20261216T162604Z-af7ac96fc1834100"
+   },
+   "found": {
+    "files": 1,
+    "modules": []
+   },
+   "ms": 0.0
+  },
+  {
+   "step": 4,
+   "name": "revision changes",
+   "query": "investigate_regression + classify_failure + history.differences",
+   "args": {
+    "failure": "Failure:2fcad08693f72bcbd74f"
+   },
+   "found": {
+    "baseline": null,
+    "class": null,
+    "changed_files_read": [],
+    "commits": []
+   },
+   "ms": 0.0
+  },
+  {
+   "step": 5,
+   "name": "history",
+   "query": "investigate.history + clusters.related_failures",
+   "args": {
+    "failure": "Failure:2fcad08693f72bcbd74f"
+   },
+   "found": {
+    "timeline_runs": 6,
+    "same_signature": 5,
+    "fixes_seen": 0
+   },
+   "ms": 0.0
+  },
+  {
+   "step": 6,
+   "name": "ranked hypotheses",
+   "query": "investigate.investigate",
+   "args": {
+    "failure": "Failure:2fcad08693f72bcbd74f"
+   },
+   "found": {
+    "hypotheses": [
+     [
+      "H1",
+      "configuration",
+      "strongly_supported"
+     ],
+     [
+      "H2",
+      "module",
+      "weak"
+     ]
+    ]
+   },
+   "ms": 0.0
+  },
+  {
+   "step": 7,
+   "name": "support and contradiction",
+   "query": "investigate.investigate (evidence lists)",
+   "args": {
+    "failure": "Failure:2fcad08693f72bcbd74f"
+   },
+   "found": {
+    "H1": {
+     "support": 1,
+     "contradicting": 0,
+     "set_aside": 0
+    },
+    "H2": {
+     "support": 2,
+     "contradicting": 0,
+     "set_aside": 0
+    }
+   },
+   "ms": 0.0
+  },
+  {
+   "step": 8,
+   "name": "diagnostic tests",
+   "query": "recommend.recommend_tests",
+   "args": {
+    "files": []
+   },
+   "found": {
+    "recommended": [],
+    "why_none": "no changed file to select tests from"
+   },
+   "ms": 0.0
+  }
+ ],
+ "is_verified_fact": false,
+ "note": "every item cites graph ids; a tier grades the recorded evidence, it is not a probability"
+}

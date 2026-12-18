@@ -15,9 +15,14 @@ Tiers, strongest first.  They grade the evidence, not a probability:
     the graph contradicts it.  For a commit: the source bytes differ, nothing
     else recorded differs, and this is the only commit between the two runs that
     changed what the test read.  For the environment: config, seed, tools or
-    inputs differ and the source bytes read are identical.  For an injected
-    fault: the run's own configuration records it.  ``confirmed`` means the
-    records leave no other recorded candidate; it is not proof of mechanism.
+    inputs differ and the source bytes read are identical.  In every case the
+    failing run must also have been reproduced with the same outcome.  For an
+    injected fault the configuration naming it is the expected answer, not a
+    verification: a passing control run without the fault (same commit,
+    sources, tools and seed) and a reproduction are both required.  Without the
+    reproduction, or the control, the hypothesis is at most
+    ``strongly_supported``.  ``confirmed`` means the records leave no other
+    recorded candidate; it is not proof of mechanism.
 ``strongly_supported``
     Rests on recorded or derived facts, has no contradiction, and is the only
     such hypothesis for its question, but the comparison did not isolate it
@@ -129,6 +134,21 @@ def _signature_history(g: GraphStore, cur: Dict[str, Any], sig: Optional[str]) -
             "fixes_of_this_signature": fixes}
 
 
+def _separated(runs: List[Dict[str, Any]], eid: str, cur: Dict[str, Any]) -> bool:
+    """True when run ``eid`` and the failing run belong to different failure episodes:
+    a strong, clean pass of the test lies between them in time, with the same
+    configuration, seed, tools and inputs as either of them.  The current failure's
+    episode starts after the last such pass, so a run before it (or after the next one)
+    neither supports nor contradicts a cause for this failure."""
+    ids = [f["execution"] for f in runs]
+    if eid not in ids or cur["execution"] not in ids:
+        return False
+    i, j = sorted((ids.index(eid), ids.index(cur["execution"])))
+    envs = {_env_of(runs[ids.index(eid)]), _env_of(cur)}
+    return any(f["outcome"] == "pass" and f["trust"] in STRONG and f["dirty"] is False
+               and _env_of(f) in envs for f in runs[i + 1:j])
+
+
 def _history_contradictions(g: GraphStore, h: Dict[str, Any], cur: Dict[str, Any],
                             base: Optional[Dict[str, Any]], sig: Optional[str],
                             cls: Optional[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -139,6 +159,8 @@ def _history_contradictions(g: GraphStore, h: Dict[str, Any], cur: Dict[str, Any
         for f in runs:
             if f["execution"] == cur["execution"] or not sig or sig not in f["signatures"] or not f["commit_node"]:
                 continue
+            if _separated(runs, f["execution"], cur):
+                continue
             if cid not in Q.ancestors(g, f["commit_node"], Q.Budget()) and f["commit_node"] != cid:
                 out.append({"execution": f["execution"], "commit": (f["commit"] or "")[:12],
                             "why": "the same failure occurs at a commit that does not include this one "
@@ -146,7 +168,7 @@ def _history_contradictions(g: GraphStore, h: Dict[str, Any], cur: Dict[str, Any
     if h["kind"] == "environment" and base:
         for f in runs:
             if (f["execution"] != cur["execution"] and sig and sig in f["signatures"]
-                    and _env_of(f) == _env_of(base)):
+                    and _env_of(f) == _env_of(base) and not _separated(runs, f["execution"], cur)):
                 out.append({"execution": f["execution"], "commit": (f["commit"] or "")[:12],
                             "why": "the same failure already occurred with the baseline's configuration, "
                                    "seed, tools and inputs, so the environment change is not needed to "
@@ -159,8 +181,34 @@ def _history_contradictions(g: GraphStore, h: Dict[str, Any], cur: Dict[str, Any
     return [c for c in out if (c["execution"], c["why"]) not in seen]
 
 
+def _control_runs(g: GraphStore, cur: Dict[str, Any]) -> List[str]:
+    """Passing runs of the same test, strong and clean, at the failing run's commit, sources,
+    tools, inputs and seed, whose configuration records no injected fault: a control that
+    shows the fault, not something else, separates pass from fail."""
+    out = []
+    for f in H.executions_of(g, test=cur["test"]):
+        if f["execution"] == cur["execution"] or f["outcome"] != "pass":
+            continue
+        if f["trust"] not in STRONG or f["dirty"] is not False:
+            continue
+        if any(f[k] != cur[k] for k in ("commit", "sources", "tools", "seed")):
+            continue
+        if Q.origin(Q.execution_brief(g, f["node"])) is None:
+            out.append(f["execution"])
+    return out
+
+
+def _reproduced(cur: Dict[str, Any]) -> bool:
+    reps = cur.get("reproductions") or []
+    return bool(reps) and all(r["outcome"] == cur["outcome"] for r in reps)
+
+
+_NOT_REPRODUCED = "the failing run has not been reproduced, so the isolation rests on one run"
+
+
 def _tier(h: Dict[str, Any], gate: Optional[str], cls: Optional[Dict[str, Any]],
-          n_commit: int, clean_unique: bool) -> tuple:
+          n_commit: int, clean_unique: bool, reproduced: bool = False,
+          controls: Optional[List[str]] = None) -> tuple:
     if gate:
         return "insufficient_evidence", gate
     if h["kind"] == "intermittency":
@@ -172,13 +220,26 @@ def _tier(h: Dict[str, Any], gate: Optional[str], cls: Optional[Dict[str, Any]],
         return "weak", "rests on the design annotation (an inferred link), not on a recorded dependency"
     c = cls["cause"] if cls else None
     if h["kind"] == "configuration":
-        return "confirmed", "the run's own configuration records the injected fault"
+        # the configuration naming the fault is the expected answer, not a verification of it
+        if controls and reproduced:
+            return "confirmed", ("a control run without the injected fault passed at the same commit, "
+                                 f"sources, tools and seed ({', '.join(controls[:3])}), and the failing "
+                                 "run was reproduced")
+        missing = [m for m, ok in (("no control run without the fault passed at the same setup", controls),
+                                   (_NOT_REPRODUCED, reproduced)) if not ok]
+        return "strongly_supported", ("the run's configuration records an injected fault, but that "
+                                      "record is the expected answer, not a verification: "
+                                      + "; ".join(missing))
     if h["kind"] == "commit" and c == "source_change" and n_commit == 1:
-        return "confirmed", ("only the source bytes differ between the baseline and the failing run, "
-                             "and this is the only intervening commit that changed what the test read")
+        why = ("only the source bytes differ between the baseline and the failing run, "
+               "and this is the only intervening commit that changed what the test read")
+        return ("confirmed", why + ", and the failing run was reproduced") if reproduced else \
+            ("strongly_supported", why + "; but " + _NOT_REPRODUCED)
     if h["kind"] == "environment" and c == "environment_or_configuration":
-        return "confirmed", ("only the recorded environment differs between the baseline and the "
-                             "failing run; the source bytes read are identical")
+        why = ("only the recorded environment differs between the baseline and the "
+               "failing run; the source bytes read are identical")
+        return ("confirmed", why + ", and the failing run was reproduced") if reproduced else \
+            ("strongly_supported", why + "; but " + _NOT_REPRODUCED)
     if clean_unique:
         return "strongly_supported", (
             "recorded or derived support, no contradiction, and no rival without a contradiction; "
@@ -250,17 +311,25 @@ def investigate(g: GraphStore, fid: str, budget: Optional[Q.Budget] = None) -> D
                                  {"fact": "failed at the same setup", "executions": same[0]["failed"]}],
                      "contradictions": []})
 
+    runs = H.executions_of(g, test=cur["test"])
     for h in hyps:
-        h["contradictions"] = list(h.get("contradictions", [])) + _history_contradictions(
-            g, h, cur, base, sig, cls)
+        # a contradiction from a separate, already-ended failure episode is set aside, visibly
+        own = list(h.get("contradictions", []))
+        h["set_aside"] = [dict(c, reason="separate failure episode: a pass at the same setup lies between "
+                                         "it and this failure") for c in own
+                          if _separated(runs, c["execution"], cur)]
+        kept = [c for c in own if not _separated(runs, c["execution"], cur)]
+        h["contradictions"] = kept + _history_contradictions(g, h, cur, base, sig, cls)
 
     n_commit = sum(1 for h in hyps if h["kind"] == "commit")
+    reproduced = _reproduced(cur)
+    controls = _control_runs(g, cur) if any(h["kind"] == "configuration" for h in hyps) else []
     out_h = []
     for i, h in enumerate(sorted(hyps, key=lambda h: (h["explains"] != "why_it_fails", h.get("rank", 99))), 1):
         rivals = [o for o in hyps if o is not h and o["explains"] == h["explains"]
                   and not o["contradictions"] and o["rests_on"] != S.INFERRED and o["kind"] != "intermittency"]
         clean_unique = not rivals
-        tier, why = _tier(h, gate, cls, n_commit, clean_unique)
+        tier, why = _tier(h, gate, cls, n_commit, clean_unique, reproduced, controls)
         if baseline_gate and h["kind"] in ("commit", "environment") and \
                 TIERS.index(tier) < TIERS.index("weak"):
             tier, why = "weak", baseline_gate
@@ -291,6 +360,7 @@ def investigate(g: GraphStore, fid: str, budget: Optional[Q.Budget] = None) -> D
                       "suspected_cause": h["statement"], "tier": tier, "tier_rationale": why,
                       "rests_on": h["rests_on"],
                       "supporting_evidence": h["support"], "contradicting_evidence": h["contradictions"],
+                      "set_aside_evidence": h.get("set_aside", []),
                       "relationships_traversed": path, "commits": commits, "modules": modules,
                       "missing_evidence": missing, "recommended_investigation": _NEXT[h["kind"]]})
 

@@ -7,6 +7,24 @@ All notable changes to AVA — Autonomic Verification Agent are documented here.
 ## [Unreleased]
 
 ### Added
+- **Debugging workflow, isolated patches and patch validation** (`ava_graph/intel/`,
+  docs in `docs/day7/`). `debug_failure` runs a nine-step investigation with an
+  audit trail and returns `ava-debug-report/1.0`. `patch.py` proposes a revert of
+  the suspect commit's hunks (or registers a hand-written diff) as a file outside
+  the repository, checks the diff (size, paths, file modes, no test or build
+  scripts), applies it only in a throwaway worktree with repository hooks off,
+  and keeps a hash-chained audit log with an approval state machine.
+  `patch_validation.py` runs patched and control worktrees through a runner and
+  grades the result (PATCH_REJECTED, PATCH_NOT_TESTED, TESTS_FAILED,
+  PARTIALLY_VALIDATED, REQUIRES_HARDWARE_VALIDATION,
+  VALIDATED_IN_AVAILABLE_ENVIRONMENT), or writes a local handoff script when
+  there is no runner. New reader ops `debug_failure`, `forge_debug_panel`,
+  `patch_status`; admin op `patch_decision`; commands `python -m ava_graph debug`
+  and `patch`. Nothing pushes or merges.
+- **Holdout validation and test-selection evaluation** on a seeded synthetic
+  design with mutation faults (`holdout.py`, `validation.py`, `selection.py`),
+  with the engine run in a separate process that never sees the ground truth.
+
 - **Regression intelligence on the evidence graph** (`ava_graph/intel/`,
   docs in `docs/intel/`). Compares campaigns, revisions or two executions and
   gives each test one status; classifies every pass-to-fail step as a source
@@ -55,6 +73,14 @@ All notable changes to AVA — Autonomic Verification Agent are documented here.
   `INSUFFICIENT_EVIDENCE`.
 
 ### Changed
+- A root-cause hypothesis is **confirmed** only after an independent check: the
+  failure reproduced, and for a fault recorded in the configuration, a control
+  run without it passed. The configuration label alone now gives at most
+  strongly supported.
+- Contradictions from an earlier failure episode (separated from this failure by
+  a clean pass at the same setup) are listed as set-aside evidence and no longer
+  block a commit conclusion.
+
 - **Commit-log schema 2.2.0 (#177, PR 1 of 4).** A log may declare the fields its
   producer reports in a first-line header record, `{"_header": {"schema_version":
   "2.2.0", "fields_reported": [...]}}`. Only the identity fields stay required on

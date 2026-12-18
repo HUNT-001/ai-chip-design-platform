@@ -296,3 +296,92 @@ def context_for_signature(g: GraphStore, signature: str, budget: Optional[Q.Budg
         "authority": Q.weakest_authority(r["trust"] for r in rows),
         "visited": b.visited, "truncated": b.truncated,
     }
+
+
+# ── Day 7: the debugging panel payload (ava-debug/1.0) ──────────────────
+# Forge keeps app storage values small; the panel payload is capped and says so.
+DEBUG_SCHEMA = "ava-debug/1.0"
+MAX_PANEL_BYTES = 120_000
+MAX_DIFF_CHARS = 8_000
+PATCH_ID_RE = re.compile(r"^P-[0-9a-f]{12}$")
+
+
+def _patches_for(patch_root, failure: str) -> List[Dict[str, Any]]:
+    from pathlib import Path
+    from .intel import patch as P
+    out = []
+    root = Path(patch_root) if patch_root else None
+    if not root or not root.is_dir():
+        return out
+    for pdir in sorted(p for p in root.iterdir() if PATCH_ID_RE.match(p.name)):
+        try:
+            rec = P.load(pdir)
+        except P.PatchError as exc:
+            out.append({"patch_id": pdir.name, "state": "UNTRUSTED", "problem": str(exc)})
+            continue
+        if failure not in rec["failure_ids"]:
+            continue
+        val = {}
+        if (pdir / "validation.json").exists():
+            val = json.loads((pdir / "validation.json").read_text(encoding="utf-8"))
+        diff = (pdir / "patch.diff").read_text(encoding="utf-8")
+        steps = val.get("steps", {})
+        out.append({
+            "patch_id": rec["patch_id"], "state": rec["state"], "origin": rec["origin"],
+            "source_revision": rec["source_revision"][:12], "modified_files": rec["modified_files"],
+            "hypothesis": rec["root_cause_hypothesis"], "explanation": rec["defect_explanation"],
+            "before_after": rec["before_after"],
+            "diff": diff[:MAX_DIFF_CHARS], "diff_truncated": len(diff) > MAX_DIFF_CHARS,
+            "validation": {"status": val.get("status", "PATCH_NOT_TESTED"),
+                           "progress": sorted(k for k in steps if k[:1].isdigit()),
+                           "new_failures": steps.get("7_new_failures"),
+                           "results": [{"test": r["test"], "group": r["group"],
+                                        "before": (r.get("control") or {}).get("outcome"),
+                                        "after": (r.get("patched") or {}).get("outcome")}
+                                       for r in steps.get("6_comparison", [])],
+                           "hardware_executed": False},
+            "risks": rec["possible_side_effects"]
+            + ([] if steps.get("2_elaboration", {}).get("executed") else
+               ["no HDL elaboration ran in the validating environment"] if val else []),
+            "audit": [{"seq": e["seq"], "at": e["at"], "actor": e["actor"], "action": e["action"]}
+                      for e in P.read_log(pdir / "audit.jsonl")],
+            "audit_chain_ok": P.verify_log(pdir / "audit.jsonl")["ok"],
+            "next_actions": sorted(a for (s, a) in P.TRANSITIONS if s == rec["state"] and a in P.ENGINEER_ACTIONS),
+        })
+    return out
+
+
+def debug_panel(g: GraphStore, signature: str, patch_root=None, budget: Optional[Q.Budget] = None
+                ) -> Dict[str, Any]:
+    """Everything the Forge issue ``ava-sig-<signature>`` can show about debugging its latest failure.
+
+    Read-only: the engineer's decisions (approve validation, accept, reject) go
+    through the API op ``patch_decision`` with an admin token, never through this payload."""
+    from .intel import debug as D
+    ctx = context_for_signature(g, signature, budget)
+    if not ctx["known"]:
+        return {"schema": DEBUG_SCHEMA, **ctx}
+    bid = g.find("Bug", signature=signature)
+    fids = g.out(bid, "BUG_ASSOCIATED_WITH_FAILURE")
+    latest = max(fids, key=lambda f: (g.nodes[Q.execution_of_failure(g, f)[0]]["props"].get("started_at") or "", f))
+    rep = D.debug_failure(g, latest, budget)
+    s = rep["steps"]
+    doc = {
+        "schema": DEBUG_SCHEMA, "signature": signature, "label": f"ava-sig-{signature}",
+        "original_execution": {"execution": rep["execution"], "test": rep["test"], "commit": rep["commit"]},
+        "failure": {"id": latest, "signatures": s["1_execution_and_evidence"]["signatures"]},
+        "provenance": s["2_provenance"],
+        "evidence": s["1_execution_and_evidence"]["evidence"][:20],
+        "conclusion": rep["conclusion"],
+        "hypotheses": s["6_hypotheses"],
+        "diagnostic_tests": s["8_diagnostic_tests"],
+        "patches": _patches_for(patch_root, latest),
+        "checkpoints": ["engineer approves validation before any test runs on a patch",
+                        "engineer accepts or rejects after validation; nothing is pushed or merged by AVA"],
+    }
+    raw = json.dumps(doc)
+    if len(raw.encode()) > MAX_PANEL_BYTES:
+        doc["hypotheses"] = [{k: h[k] for k in ("id", "kind", "tier")} for h in doc["hypotheses"]]
+        doc["evidence"] = doc["evidence"][:5]
+        doc["truncated"] = True
+    return doc

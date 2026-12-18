@@ -1,0 +1,143 @@
+{
+ "activity": "comparison",
+ "artifacts": [
+  {
+   "path": "config.json",
+   "required": true,
+   "role": "input",
+   "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "size": 2
+  },
+  {
+   "path": "fail.json",
+   "required": true,
+   "role": "input",
+   "sha256": "af89c1e04d75207c500651b292b18b498a9332f2be4ecf7f57da390c00f58c3d",
+   "size": 4376
+  },
+  {
+   "path": "pass.json",
+   "required": true,
+   "role": "input",
+   "sha256": "7aed7226d8c822ce0485a98504bfe9fcc838ab236204a3d9e5db4c5f61d4d17e",
+   "size": 1657
+  },
+  {
+   "path": "sim.py",
+   "required": true,
+   "role": "input",
+   "sha256": "64d6b147655da041b61509fe9bdbd913daa4f07e8af319a43edb2dc32b30bffe",
+   "size": 1838
+  },
+  {
+   "path": "spec.json",
+   "required": true,
+   "role": "input",
+   "sha256": "3eb90cc54be87960b8140d03ffa73ef2879546bfddccbc1c646aea4282727a5f",
+   "size": 56
+  },
+  {
+   "path": "tool.json",
+   "required": true,
+   "role": "input",
+   "sha256": "9fa1f357cd2f27bcd308ce3030511e51d6cdfa59f041c3bfcdc4b2849f773d51",
+   "size": 38
+  },
+  {
+   "path": ".evidence_logs/P-18b9b0360183-control-t-sub/stderr.txt",
+   "required": false,
+   "role": "log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": ".evidence_logs/P-18b9b0360183-control-t-sub/stdout.txt",
+   "required": false,
+   "role": "log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "bug_report.json",
+   "required": true,
+   "role": "output",
+   "sha256": "7aed7226d8c822ce0485a98504bfe9fcc838ab236204a3d9e5db4c5f61d4d17e",
+   "size": 1657
+  },
+  {
+   "path": "_src/rtl/alu_sub.sv",
+   "required": true,
+   "role": "source",
+   "sha256": "71b54305e57209590482da6a374c0730b354666445178654d386bfc428dd94b2",
+   "size": 95
+  },
+  {
+   "path": "_src/rtl/decode.sv",
+   "required": true,
+   "role": "source",
+   "sha256": "b7f6711cbd8ee7710c5500e12069b8df2e5eab2252891f530ffd7df7843b4833",
+   "size": 90
+  }
+ ],
+ "campaign_id": "k-validate",
+ "claims": [],
+ "environment": {
+  "machine": "x86_64",
+  "os": "Linux",
+  "os_release": "6.18.44-fc-v2836",
+  "python": "3.13.18"
+ },
+ "evidence_refs": [],
+ "execution": {
+  "command": [
+   "{python}",
+   "sim.py"
+  ],
+  "duration_s": 0.024588,
+  "ended_at": "2026-12-18T08:50:52.845551Z",
+  "exit_semantics": "posix",
+  "exit_status": 0,
+  "observed_by": "process_exit",
+  "outcome": "pass",
+  "started_at": "2026-12-18T08:50:52.821393Z"
+ },
+ "execution_id": "P-18b9b0360183-control-t-sub",
+ "independent_checks": [],
+ "lineage": {},
+ "producer": "ava-evidence",
+ "reproduction": {
+  "attempts": [],
+  "of": null
+ },
+ "schema": "ava-evidence/1.0",
+ "seed": 1,
+ "source": {
+  "commit": "575408168b2512f83deb8820d119caac32927a3a",
+  "dirty": false,
+  "dirty_paths": [],
+  "notes": [
+   "no remote.origin.url"
+  ],
+  "repo": "test://tinysoc"
+ },
+ "test": {
+  "config": {
+   "bench": "t-sub",
+   "design": "fixture/tinysoc@1"
+  },
+  "config_sha256": "f0458d3456c4479239bac78de774b6666316cbea373044198735fbc8bb9d4b5f",
+  "id": "t-sub"
+ },
+ "tools": [
+  {
+   "implementation": "CPython",
+   "name": "python",
+   "version": "3.13.18"
+  },
+  {
+   "name": "tinysim",
+   "version": "3.0"
+  }
+ ],
+ "record_digest": "2a7a146b68674237e5c87af2d307e7629fe475541805a2432bfc5049a3d590ed"
+}

@@ -1,0 +1,25 @@
+{
+ "event": {
+  "index": 3,
+  "class": "regression",
+  "mutated": {
+   "rtl/alu_and.sv": {
+    "from": "a & b",
+    "to": "a ^ b"
+   }
+  },
+  "commit": "575408168b2512f83deb8820d119caac32927a3a",
+  "files": [
+   "rtl/alu_and.sv"
+  ],
+  "campaign": "k-ed2c6634e1"
+ },
+ "failure": {
+  "execution": "x-2cdc44803f",
+  "test": "t-and",
+  "class": "regression",
+  "expected": "commit",
+  "commit": "575408168b2512f83deb8820d119caac32927a3a"
+ },
+ "note": "never given to the engine; shown here to check it"
+}
