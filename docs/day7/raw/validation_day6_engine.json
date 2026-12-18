@@ -1,0 +1,2097 @@
+{
+ "machine": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39"
+ },
+ "limitations": [
+  "synthetic design (9 one-line modules) and a Python reference simulator; no Verilator, Spike or Vivado ran",
+  "the generator, its fault classes and the engine were written by the same person, so the holdout is independent of the development seeds, not of the author's assumptions",
+  "faults are single operator mutations; real defects (timing, X-propagation, protocol) are not modelled",
+  "one regression per event at most per module; ten classes, each seen once per history",
+  "these are behaviour checks against a known construction, not accuracy on real regressions"
+ ],
+ "dev": {
+  "engine": "day6-main",
+  "engine_root": "<main worktree at 4bbaf028>",
+  "engine_file_sha256_16": {
+   "ava_graph/intel/investigate.py": "2906efceec42c50b",
+   "ava_graph/intel/history.py": "afdad39aa4c842eb",
+   "ava_graph/rootcause.py": "c9b8e33587ce3a82",
+   "ava_graph/queries.py": "81dbbeba413ae078"
+  },
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "dataset": {
+   "histories": 3,
+   "rows": 594,
+   "failures": 55,
+   "positives": 35,
+   "events": 33,
+   "event_classes": {
+    "multiple": 3,
+    "dependent_module": 3,
+    "contradictory": 3,
+    "unrelated_module": 3,
+    "seed_dependent": 3,
+    "tool_change": 3,
+    "regression": 3,
+    "config_change": 3,
+    "benign_refactor": 3,
+    "missing_provenance": 3,
+    "docs_only": 3
+   },
+   "failure_expectations": {
+    "commit": 39,
+    "abstain": 7,
+    "environment": 9
+   }
+  },
+  "regression_detection": {
+   "tp": 35,
+   "fp": 0,
+   "tn": 559,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "root_cause": {
+   "tp": 24,
+   "fp": 0,
+   "tn": 7,
+   "fn": 24,
+   "precision": 1.0,
+   "recall": 0.5,
+   "f1": 0.667
+  },
+  "confirmed_precision": 1.0,
+  "confirmed": {
+   "correct": 24
+  },
+  "tiers": {
+   "confirmed": 24,
+   "insufficient_evidence": 7,
+   "weak": 24
+  },
+  "leakage": {
+   "graph_markers": {
+    "1": [],
+    "2": [],
+    "3": []
+   },
+   "engine_imports": []
+  },
+  "per_seed": [
+   {
+    "regression_detection": {
+     "tp": 12,
+     "tn": 186
+    },
+    "regression_by_class": {
+     "multiple": {
+      "tp": 3,
+      "tn": 6
+     },
+     "restore": {
+      "tn": 99
+     },
+     "dependent_module": {
+      "tn": 7,
+      "tp": 2
+     },
+     "contradictory": {
+      "tn": 9
+     },
+     "unrelated_module": {
+      "tp": 6,
+      "tn": 3
+     },
+     "seed_dependent": {
+      "tn": 9
+     },
+     "tool_change": {
+      "tn": 9
+     },
+     "regression": {
+      "tn": 8,
+      "tp": 1
+     },
+     "config_change": {
+      "tn": 9
+     },
+     "benign_refactor": {
+      "tn": 9
+     },
+     "missing_provenance": {
+      "tn": 9
+     },
+     "docs_only": {
+      "tn": 9
+     }
+    },
+    "regression_errors": [],
+    "root_cause": {
+     "tp": 8,
+     "tn": 3,
+     "fn": 7
+    },
+    "root_cause_by_class": {
+     "multiple": {
+      "tp": 3
+     },
+     "dependent_module": {
+      "tp": 2
+     },
+     "contradictory": {
+      "tn": 1
+     },
+     "unrelated_module": {
+      "fn": 3,
+      "tp": 3
+     },
+     "seed_dependent": {
+      "fn": 1
+     },
+     "tool_change": {
+      "fn": 1
+     },
+     "regression": {
+      "fn": 1
+     },
+     "config_change": {
+      "fn": 1
+     },
+     "missing_provenance": {
+      "tn": 2
+     }
+    },
+    "root_cause_errors": [
+     {
+      "class": "unrelated_module",
+      "test": "t-add",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "unrelated_module",
+      "test": "t-addi",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "unrelated_module",
+      "test": "t-sub",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "seed_dependent",
+      "test": "t-mul",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "tool_change",
+      "test": "t-sll",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "regression",
+      "test": "t-sub",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "config_change",
+      "test": "t-add",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     }
+    ],
+    "tiers": {
+     "confirmed": 8,
+     "insufficient_evidence": 3,
+     "weak": 7
+    },
+    "confirmed": {
+     "correct": 8
+    },
+    "seed": 1,
+    "inference_seconds": 0.44
+   },
+   {
+    "regression_detection": {
+     "tp": 12,
+     "tn": 186
+    },
+    "regression_by_class": {
+     "unrelated_module": {
+      "tp": 6,
+      "tn": 3
+     },
+     "restore": {
+      "tn": 99
+     },
+     "contradictory": {
+      "tn": 9
+     },
+     "tool_change": {
+      "tn": 9
+     },
+     "config_change": {
+      "tn": 9
+     },
+     "docs_only": {
+      "tn": 9
+     },
+     "dependent_module": {
+      "tn": 7,
+      "tp": 2
+     },
+     "multiple": {
+      "tp": 3,
+      "tn": 6
+     },
+     "seed_dependent": {
+      "tn": 9
+     },
+     "missing_provenance": {
+      "tn": 9
+     },
+     "benign_refactor": {
+      "tn": 9
+     },
+     "regression": {
+      "tn": 8,
+      "tp": 1
+     }
+    },
+    "regression_errors": [],
+    "root_cause": {
+     "tp": 8,
+     "tn": 2,
+     "fn": 8
+    },
+    "root_cause_by_class": {
+     "unrelated_module": {
+      "tp": 6
+     },
+     "contradictory": {
+      "tn": 1
+     },
+     "tool_change": {
+      "fn": 1
+     },
+     "config_change": {
+      "fn": 1
+     },
+     "dependent_module": {
+      "tp": 2
+     },
+     "multiple": {
+      "fn": 3
+     },
+     "seed_dependent": {
+      "fn": 1
+     },
+     "missing_provenance": {
+      "tn": 1
+     },
+     "regression": {
+      "fn": 2
+     }
+    },
+    "root_cause_errors": [
+     {
+      "class": "tool_change",
+      "test": "t-sll",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "config_change",
+      "test": "t-add",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "multiple",
+      "test": "t-add",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "multiple",
+      "test": "t-addi",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "multiple",
+      "test": "t-csr",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "seed_dependent",
+      "test": "t-mul",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "regression",
+      "test": "t-csr",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "regression",
+      "test": "t-csr",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     }
+    ],
+    "tiers": {
+     "confirmed": 8,
+     "insufficient_evidence": 2,
+     "weak": 8
+    },
+    "confirmed": {
+     "correct": 8
+    },
+    "seed": 2,
+    "inference_seconds": 0.44
+   },
+   {
+    "regression_detection": {
+     "tn": 187,
+     "tp": 11
+    },
+    "regression_by_class": {
+     "benign_refactor": {
+      "tn": 9
+     },
+     "restore": {
+      "tn": 99
+     },
+     "seed_dependent": {
+      "tn": 9
+     },
+     "multiple": {
+      "tn": 7,
+      "tp": 2
+     },
+     "regression": {
+      "tn": 8,
+      "tp": 1
+     },
+     "contradictory": {
+      "tn": 9
+     },
+     "config_change": {
+      "tn": 9
+     },
+     "unrelated_module": {
+      "tp": 6,
+      "tn": 3
+     },
+     "docs_only": {
+      "tn": 9
+     },
+     "dependent_module": {
+      "tn": 7,
+      "tp": 2
+     },
+     "missing_provenance": {
+      "tn": 9
+     },
+     "tool_change": {
+      "tn": 9
+     }
+    },
+    "regression_errors": [],
+    "root_cause": {
+     "fn": 9,
+     "tp": 8,
+     "tn": 2
+    },
+    "root_cause_by_class": {
+     "seed_dependent": {
+      "fn": 1
+     },
+     "multiple": {
+      "tp": 3
+     },
+     "regression": {
+      "tp": 2
+     },
+     "contradictory": {
+      "tn": 1
+     },
+     "config_change": {
+      "fn": 1
+     },
+     "unrelated_module": {
+      "fn": 6,
+      "tp": 1
+     },
+     "dependent_module": {
+      "tp": 2
+     },
+     "missing_provenance": {
+      "tn": 1
+     },
+     "tool_change": {
+      "fn": 1
+     }
+    },
+    "root_cause_errors": [
+     {
+      "class": "seed_dependent",
+      "test": "t-mul",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "config_change",
+      "test": "t-add",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "unrelated_module",
+      "test": "t-add",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "unrelated_module",
+      "test": "t-and",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "unrelated_module",
+      "test": "t-mul",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "unrelated_module",
+      "test": "t-sll",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "unrelated_module",
+      "test": "t-sll",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "unrelated_module",
+      "test": "t-sub",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "tool_change",
+      "test": "t-sll",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     }
+    ],
+    "tiers": {
+     "weak": 9,
+     "confirmed": 8,
+     "insufficient_evidence": 2
+    },
+    "confirmed": {
+     "correct": 8
+    },
+    "seed": 3,
+    "inference_seconds": 0.48
+   }
+  ]
+ },
+ "holdout": {
+  "engine": "day6-main",
+  "engine_root": "<main worktree at 4bbaf028>",
+  "engine_file_sha256_16": {
+   "ava_graph/intel/investigate.py": "2906efceec42c50b",
+   "ava_graph/intel/history.py": "afdad39aa4c842eb",
+   "ava_graph/rootcause.py": "c9b8e33587ce3a82",
+   "ava_graph/queries.py": "81dbbeba413ae078"
+  },
+  "seeds": [
+   101,
+   102,
+   103,
+   104,
+   105
+  ],
+  "dataset": {
+   "histories": 5,
+   "rows": 990,
+   "failures": 89,
+   "positives": 56,
+   "events": 55,
+   "event_classes": {
+    "multiple": 5,
+    "unrelated_module": 5,
+    "docs_only": 5,
+    "benign_refactor": 5,
+    "config_change": 5,
+    "regression": 5,
+    "contradictory": 5,
+    "seed_dependent": 5,
+    "dependent_module": 5,
+    "tool_change": 5,
+    "missing_provenance": 5
+   },
+   "failure_expectations": {
+    "commit": 64,
+    "environment": 15,
+    "abstain": 10
+   }
+  },
+  "regression_detection": {
+   "tp": 56,
+   "fp": 0,
+   "tn": 934,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "root_cause": {
+   "tp": 42,
+   "fp": 0,
+   "tn": 10,
+   "fn": 37,
+   "precision": 1.0,
+   "recall": 0.532,
+   "f1": 0.694
+  },
+  "confirmed_precision": 1.0,
+  "confirmed": {
+   "correct": 42
+  },
+  "tiers": {
+   "confirmed": 42,
+   "weak": 37,
+   "insufficient_evidence": 10
+  },
+  "leakage": {
+   "graph_markers": {
+    "101": [],
+    "102": [],
+    "103": [],
+    "104": [],
+    "105": []
+   },
+   "engine_imports": []
+  },
+  "per_seed": [
+   {
+    "regression_detection": {
+     "tn": 187,
+     "tp": 11
+    },
+    "regression_by_class": {
+     "multiple": {
+      "tn": 7,
+      "tp": 2
+     },
+     "restore": {
+      "tn": 99
+     },
+     "unrelated_module": {
+      "tp": 6,
+      "tn": 3
+     },
+     "docs_only": {
+      "tn": 9
+     },
+     "benign_refactor": {
+      "tn": 9
+     },
+     "config_change": {
+      "tn": 9
+     },
+     "regression": {
+      "tn": 8,
+      "tp": 1
+     },
+     "contradictory": {
+      "tn": 9
+     },
+     "seed_dependent": {
+      "tn": 9
+     },
+     "dependent_module": {
+      "tn": 7,
+      "tp": 2
+     },
+     "tool_change": {
+      "tn": 9
+     },
+     "missing_provenance": {
+      "tn": 9
+     }
+    },
+    "regression_errors": [],
+    "root_cause": {
+     "tp": 13,
+     "fn": 5,
+     "tn": 2
+    },
+    "root_cause_by_class": {
+     "multiple": {
+      "tp": 3
+     },
+     "unrelated_module": {
+      "tp": 5,
+      "fn": 2
+     },
+     "config_change": {
+      "fn": 1
+     },
+     "regression": {
+      "tp": 2
+     },
+     "contradictory": {
+      "tn": 1
+     },
+     "seed_dependent": {
+      "fn": 1
+     },
+     "dependent_module": {
+      "tp": 3
+     },
+     "tool_change": {
+      "fn": 1
+     },
+     "missing_provenance": {
+      "tn": 1
+     }
+    },
+    "root_cause_errors": [
+     {
+      "class": "unrelated_module",
+      "test": "t-and",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "unrelated_module",
+      "test": "t-sll",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "config_change",
+      "test": "t-add",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "seed_dependent",
+      "test": "t-mul",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "tool_change",
+      "test": "t-sll",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     }
+    ],
+    "tiers": {
+     "confirmed": 13,
+     "weak": 5,
+     "insufficient_evidence": 2
+    },
+    "confirmed": {
+     "correct": 13
+    },
+    "seed": 101,
+    "inference_seconds": 0.48
+   },
+   {
+    "regression_detection": {
+     "tn": 187,
+     "tp": 11
+    },
+    "regression_by_class": {
+     "regression": {
+      "tn": 8,
+      "tp": 1
+     },
+     "restore": {
+      "tn": 99
+     },
+     "unrelated_module": {
+      "tp": 6,
+      "tn": 3
+     },
+     "tool_change": {
+      "tn": 9
+     },
+     "benign_refactor": {
+      "tn": 9
+     },
+     "multiple": {
+      "tn": 7,
+      "tp": 2
+     },
+     "dependent_module": {
+      "tn": 7,
+      "tp": 2
+     },
+     "config_change": {
+      "tn": 9
+     },
+     "contradictory": {
+      "tn": 9
+     },
+     "seed_dependent": {
+      "tn": 9
+     },
+     "missing_provenance": {
+      "tn": 9
+     },
+     "docs_only": {
+      "tn": 9
+     }
+    },
+    "regression_errors": [],
+    "root_cause": {
+     "tp": 9,
+     "fn": 5,
+     "tn": 2
+    },
+    "root_cause_by_class": {
+     "regression": {
+      "tp": 1
+     },
+     "unrelated_module": {
+      "tp": 6
+     },
+     "tool_change": {
+      "fn": 1
+     },
+     "multiple": {
+      "fn": 2
+     },
+     "dependent_module": {
+      "tp": 2
+     },
+     "config_change": {
+      "fn": 1
+     },
+     "contradictory": {
+      "tn": 1
+     },
+     "seed_dependent": {
+      "fn": 1
+     },
+     "missing_provenance": {
+      "tn": 1
+     }
+    },
+    "root_cause_errors": [
+     {
+      "class": "tool_change",
+      "test": "t-sll",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "multiple",
+      "test": "t-sll",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "multiple",
+      "test": "t-sub",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "config_change",
+      "test": "t-add",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "seed_dependent",
+      "test": "t-mul",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     }
+    ],
+    "tiers": {
+     "confirmed": 9,
+     "weak": 5,
+     "insufficient_evidence": 2
+    },
+    "confirmed": {
+     "correct": 9
+    },
+    "seed": 102,
+    "inference_seconds": 0.48
+   },
+   {
+    "regression_detection": {
+     "tn": 186,
+     "tp": 12
+    },
+    "regression_by_class": {
+     "contradictory": {
+      "tn": 9
+     },
+     "restore": {
+      "tn": 99
+     },
+     "regression": {
+      "tn": 8,
+      "tp": 1
+     },
+     "config_change": {
+      "tn": 9
+     },
+     "docs_only": {
+      "tn": 9
+     },
+     "multiple": {
+      "tp": 3,
+      "tn": 6
+     },
+     "missing_provenance": {
+      "tn": 9
+     },
+     "seed_dependent": {
+      "tn": 9
+     },
+     "dependent_module": {
+      "tn": 7,
+      "tp": 2
+     },
+     "benign_refactor": {
+      "tn": 9
+     },
+     "tool_change": {
+      "tn": 9
+     },
+     "unrelated_module": {
+      "tp": 6,
+      "tn": 3
+     }
+    },
+    "regression_errors": [],
+    "root_cause": {
+     "tn": 2,
+     "tp": 5,
+     "fn": 11
+    },
+    "root_cause_by_class": {
+     "contradictory": {
+      "tn": 1
+     },
+     "regression": {
+      "tp": 1
+     },
+     "config_change": {
+      "fn": 1
+     },
+     "multiple": {
+      "fn": 2,
+      "tp": 1
+     },
+     "missing_provenance": {
+      "tn": 1
+     },
+     "seed_dependent": {
+      "fn": 1
+     },
+     "dependent_module": {
+      "tp": 2
+     },
+     "tool_change": {
+      "fn": 1
+     },
+     "unrelated_module": {
+      "fn": 6,
+      "tp": 1
+     }
+    },
+    "root_cause_errors": [
+     {
+      "class": "config_change",
+      "test": "t-add",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "multiple",
+      "test": "t-add",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "multiple",
+      "test": "t-csr",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "seed_dependent",
+      "test": "t-mul",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "tool_change",
+      "test": "t-sll",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "unrelated_module",
+      "test": "t-add",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "unrelated_module",
+      "test": "t-addi",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "unrelated_module",
+      "test": "t-addi",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "unrelated_module",
+      "test": "t-mul",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "unrelated_module",
+      "test": "t-sll",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "unrelated_module",
+      "test": "t-sub",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     }
+    ],
+    "tiers": {
+     "insufficient_evidence": 2,
+     "confirmed": 5,
+     "weak": 11
+    },
+    "confirmed": {
+     "correct": 5
+    },
+    "seed": 103,
+    "inference_seconds": 0.5
+   },
+   {
+    "regression_detection": {
+     "tn": 187,
+     "tp": 11
+    },
+    "regression_by_class": {
+     "config_change": {
+      "tn": 9
+     },
+     "restore": {
+      "tn": 99
+     },
+     "unrelated_module": {
+      "tp": 6,
+      "tn": 3
+     },
+     "dependent_module": {
+      "tn": 7,
+      "tp": 2
+     },
+     "seed_dependent": {
+      "tn": 9
+     },
+     "benign_refactor": {
+      "tn": 9
+     },
+     "contradictory": {
+      "tn": 9
+     },
+     "docs_only": {
+      "tn": 9
+     },
+     "multiple": {
+      "tn": 7,
+      "tp": 2
+     },
+     "missing_provenance": {
+      "tn": 9
+     },
+     "tool_change": {
+      "tn": 9
+     },
+     "regression": {
+      "tn": 8,
+      "tp": 1
+     }
+    },
+    "regression_errors": [],
+    "root_cause": {
+     "fn": 8,
+     "tp": 8,
+     "tn": 2
+    },
+    "root_cause_by_class": {
+     "config_change": {
+      "fn": 1
+     },
+     "unrelated_module": {
+      "fn": 1,
+      "tp": 6
+     },
+     "dependent_module": {
+      "tp": 2
+     },
+     "seed_dependent": {
+      "fn": 1
+     },
+     "contradictory": {
+      "tn": 1
+     },
+     "multiple": {
+      "fn": 3
+     },
+     "missing_provenance": {
+      "tn": 1
+     },
+     "tool_change": {
+      "fn": 1
+     },
+     "regression": {
+      "fn": 1
+     }
+    },
+    "root_cause_errors": [
+     {
+      "class": "config_change",
+      "test": "t-add",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "unrelated_module",
+      "test": "t-add",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "seed_dependent",
+      "test": "t-mul",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "multiple",
+      "test": "t-csr",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "multiple",
+      "test": "t-sub",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "multiple",
+      "test": "t-sub",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "tool_change",
+      "test": "t-sll",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "regression",
+      "test": "t-and",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     }
+    ],
+    "tiers": {
+     "weak": 8,
+     "confirmed": 8,
+     "insufficient_evidence": 2
+    },
+    "confirmed": {
+     "correct": 8
+    },
+    "seed": 104,
+    "inference_seconds": 0.52
+   },
+   {
+    "regression_detection": {
+     "tn": 187,
+     "tp": 11
+    },
+    "regression_by_class": {
+     "tool_change": {
+      "tn": 9
+     },
+     "restore": {
+      "tn": 99
+     },
+     "unrelated_module": {
+      "tp": 6,
+      "tn": 3
+     },
+     "dependent_module": {
+      "tn": 7,
+      "tp": 2
+     },
+     "multiple": {
+      "tn": 7,
+      "tp": 2
+     },
+     "contradictory": {
+      "tn": 9
+     },
+     "config_change": {
+      "tn": 9
+     },
+     "docs_only": {
+      "tn": 9
+     },
+     "regression": {
+      "tn": 8,
+      "tp": 1
+     },
+     "benign_refactor": {
+      "tn": 9
+     },
+     "seed_dependent": {
+      "tn": 9
+     },
+     "missing_provenance": {
+      "tn": 9
+     }
+    },
+    "regression_errors": [],
+    "root_cause": {
+     "fn": 8,
+     "tp": 7,
+     "tn": 2
+    },
+    "root_cause_by_class": {
+     "tool_change": {
+      "fn": 1
+     },
+     "unrelated_module": {
+      "tp": 5,
+      "fn": 1
+     },
+     "dependent_module": {
+      "tp": 2
+     },
+     "multiple": {
+      "fn": 3
+     },
+     "contradictory": {
+      "tn": 1
+     },
+     "config_change": {
+      "fn": 1
+     },
+     "regression": {
+      "fn": 1
+     },
+     "seed_dependent": {
+      "fn": 1
+     },
+     "missing_provenance": {
+      "tn": 1
+     }
+    },
+    "root_cause_errors": [
+     {
+      "class": "tool_change",
+      "test": "t-sll",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "unrelated_module",
+      "test": "t-sll",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "multiple",
+      "test": "t-and",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "multiple",
+      "test": "t-sub",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "multiple",
+      "test": "t-sub",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "config_change",
+      "test": "t-add",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "regression",
+      "test": "t-sub",
+      "expected": "commit",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "commit",
+        "weak"
+       ]
+      ]
+     },
+     {
+      "class": "seed_dependent",
+      "test": "t-mul",
+      "expected": "environment",
+      "cell": "fn",
+      "tier": "weak",
+      "kind": null,
+      "gate": null,
+      "hypotheses": [
+       [
+        "module",
+        "weak"
+       ],
+       [
+        "environment",
+        "weak"
+       ]
+      ]
+     }
+    ],
+    "tiers": {
+     "weak": 8,
+     "confirmed": 7,
+     "insufficient_evidence": 2
+    },
+    "confirmed": {
+     "correct": 7
+    },
+    "seed": 105,
+    "inference_seconds": 0.43
+   }
+  ]
+ }
+}

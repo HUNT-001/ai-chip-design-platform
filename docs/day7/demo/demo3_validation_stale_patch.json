@@ -1,0 +1,13 @@
+{
+ "schema": "ava-patch-validation/1.0",
+ "patch_id": "P-38ffda8cef71",
+ "status": "PATCH_REJECTED",
+ "steps": {
+  "1_applicability": {
+   "applies": false,
+   "detail": "error: patch failed: rtl/alu_and.sv:1\nerror: rtl/alu_and.sv: patch does not apply"
+  }
+ },
+ "hardware_executed": false,
+ "note": "simulation results only; no hardware was used"
+}

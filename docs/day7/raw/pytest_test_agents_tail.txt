@@ -1,0 +1,8 @@
+  <repo>/tests/test_agents.py:788: PytestUnknownMarkWarning: Unknown pytest.mark.asyncio - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.asyncio
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_agents.py::TestAVAOrchestrator::test_ava_generate_suite_smoke
+============= 1 failed, 499 passed, 1 skipped, 2 warnings in 0.65s =============
+EXIT=1

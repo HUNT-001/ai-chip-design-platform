@@ -1,0 +1,83 @@
+{
+ "schema": "ava-patch/1.0",
+ "patch_id": "P-18b9b0360183",
+ "origin": "revert-hunks",
+ "source_revision": "575408168b2512f83deb8820d119caac32927a3a",
+ "failure_ids": [
+  "Failure:ef55416d9c8949c29dc3"
+ ],
+ "executions": [
+  "x-2cdc44803f"
+ ],
+ "root_cause_hypothesis": {
+  "tier": "strongly_supported",
+  "kind": "commit",
+  "commit": "575408168b25",
+  "statement": "commit 575408168b25 changed what the run depended on between the baseline and the failure",
+  "tier_rationale": "only the source bytes differ between the baseline and the failing run, and this is the only intervening commit that changed what the test read; but the failing run has not been reproduced, so the isolation rests on one run"
+ },
+ "modified_files": [
+  "rtl/alu_and.sv"
+ ],
+ "locations": [
+  {
+   "file": "rtl/alu_and.sv",
+   "line": 1
+  }
+ ],
+ "defect_explanation": "commit 575408168b25 changed rtl/alu_and.sv; the failing run read these bytes and the baseline run, which passed, read the previous ones",
+ "before_after": [
+  {
+   "file": "rtl/alu_and.sv",
+   "line": 1,
+   "before": [
+    "  assign y = a ^ b;"
+   ],
+   "after": [
+    "  assign y = a & b;"
+   ]
+  }
+ ],
+ "reasoning": "the investigation graded the commit strongly_supported (only the source bytes differ between the baseline and the failing run, and this is the only intervening commit that changed what the test read; but the failing run has not been reproduced, so the isolation rests on one run); reversing only its hunks in the files the test read restores what the passing baseline executed, and leaves the commit's other files (none) alone",
+ "affected": {
+  "modules": [
+   "alu_and"
+  ],
+  "dependent_modules": [],
+  "tests_direct": [
+   "t-and"
+  ],
+  "tests_inferred": [],
+  "recommended": [
+   "t-and"
+  ]
+ },
+ "possible_side_effects": [
+  "every test that reads rtl/alu_and.sv runs the changed code: t-and",
+  "if the suspect commit's change to these lines was intended (a feature or another fix), this revert removes it as well"
+ ],
+ "expected_behavior": "t-and passes at the failing run's setup, and no test that passed before the patch fails after it",
+ "validation_plan": [
+  "check that the patch applies to the source revision in a fresh worktree",
+  "syntax/elaboration check of each modified file with the design's front end",
+  "targeted: re-run t-and at the failing run's setup",
+  "recommended: run the tests recommend_tests selects for the modified files",
+  "broader: run every test the graph knows for this design",
+  "control: run the same tests on the unpatched source revision with the same setup",
+  "compare patched against control per test; any pass -> fail is a new failure",
+  "record and seal every run; ingest into a separate graph and compare executions"
+ ],
+ "tests": {
+  "targeted": [
+   "t-and"
+  ],
+  "recommended": [
+   "t-and"
+  ]
+ },
+ "hardware_targets": [],
+ "pushed": false,
+ "merged": false,
+ "created_at": "2026-12-18T08:50:51Z",
+ "diff_sha256": "4a6e28389addc9f973e3c7b3ba1a62bab83f614169769e48b5d470ad07a3c376"
+}

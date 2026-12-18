@@ -1,0 +1,9 @@
+diff --git a/rtl/alu_and.sv b/rtl/alu_and.sv
+index 7c7516d..d68db3d 100644
+--- a/rtl/alu_and.sv
++++ b/rtl/alu_and.sv
+@@ -1,3 +1,3 @@
+ module alu_and(input [31:0] a, input [31:0] b, output [31:0] y);
+-  assign y = a ^ b;
++  assign y = a & b;
+ endmodule

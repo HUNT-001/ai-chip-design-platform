@@ -1,0 +1,6 @@
+dev regression {'tp': 35, 'fp': 0, 'tn': 559, 'fn': 0, 'precision': 1.0, 'recall': 1.0, 'f1': 1.0} 
+   root_cause {'tp': 24, 'fp': 0, 'tn': 7, 'fn': 24, 'precision': 1.0, 'recall': 0.5, 'f1': 0.667} 
+   confirmed {'correct': 24} tiers {'confirmed': 24, 'insufficient_evidence': 7, 'weak': 24} leaks {} []
+holdout regression {'tp': 56, 'fp': 0, 'tn': 934, 'fn': 0, 'precision': 1.0, 'recall': 1.0, 'f1': 1.0} 
+   root_cause {'tp': 42, 'fp': 0, 'tn': 10, 'fn': 37, 'precision': 1.0, 'recall': 0.532, 'f1': 0.694} 
+   confirmed {'correct': 42} tiers {'confirmed': 42, 'weak': 37, 'insufficient_evidence': 10} leaks {} []

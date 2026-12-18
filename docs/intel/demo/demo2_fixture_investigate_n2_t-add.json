@@ -32,8 +32,7 @@
   },
   "day4_report": {
     "next_steps": [
-      "check the module link with a directed RTL test of that instruction; the link is an annotation, not a trace through the RTL",
-      "reproduce the execution from its record (ava_evidence repro) and compare outcomes"
+      "check the module link with a directed RTL test of that instruction; the link is an annotation, not a trace through the RTL"
     ],
     "verdict": {
       "why_it_changed": {
@@ -80,6 +79,11 @@
     ],
     "same_signature_in_this_test": [
       {
+        "campaign": "n2",
+        "commit": "080922eaf05f",
+        "execution": "fx-n2-t-add-2"
+      },
+      {
         "campaign": "n3",
         "commit": "5257a3c7c261",
         "execution": "fx-n3-t-add-1"
@@ -105,6 +109,22 @@
         "commit": "080922eaf05f",
         "dirty": false,
         "execution": "fx-n2-t-add-1",
+        "outcome": "fail",
+        "setup": "22bb9d697841eb58",
+        "signatures": [
+          "1849fa1385e7"
+        ],
+        "tools": {
+          "minisim": "1.0",
+          "python": "3.13.18"
+        },
+        "trust": "FAILED"
+      },
+      {
+        "campaign": "n2",
+        "commit": "080922eaf05f",
+        "dirty": false,
+        "execution": "fx-n2-t-add-2",
         "outcome": "fail",
         "setup": "22bb9d697841eb58",
         "signatures": [
@@ -155,7 +175,6 @@
       "id": "H1",
       "kind": "module",
       "missing_evidence": [
-        "the failing execution has not been reproduced",
         "no traced dependency from the failing instruction to this module's logic"
       ],
       "modules": [
@@ -196,6 +215,7 @@
         }
       ],
       "rests_on": "inferred",
+      "set_aside_evidence": [],
       "supporting_evidence": [
         {
           "fact": "annotation link",
@@ -212,7 +232,7 @@
           ]
         },
         {
-          "fact": "3 other failure(s) are annotated to this module"
+          "fact": "4 other failure(s) are annotated to this module"
         }
       ],
       "suspected_cause": "the failing instruction executes in alu (rtl/alu.sv) by the design annotation",
@@ -230,7 +250,6 @@
       "id": "H2",
       "kind": "commit",
       "missing_evidence": [
-        "the failing execution has not been reproduced",
         "no run isolates this commit alone (parent vs commit, same setup)"
       ],
       "modules": [
@@ -276,6 +295,7 @@
         }
       ],
       "rests_on": "derived",
+      "set_aside_evidence": [],
       "supporting_evidence": [
         {
           "detail": [
@@ -294,12 +314,10 @@
       ],
       "suspected_cause": "commit 080922eaf05f changed what the run depended on between the baseline and the failure",
       "tier": "confirmed",
-      "tier_rationale": "only the source bytes differ between the baseline and the failing run, and this is the only intervening commit that changed what the test read"
+      "tier_rationale": "only the source bytes differ between the baseline and the failing run, and this is the only intervening commit that changed what the test read, and the failing run was reproduced"
     }
   ],
-  "missing_information": [
-    "the failing execution has not been reproduced"
-  ],
+  "missing_information": [],
   "query": "investigate_failure",
   "related_failures": {
     "conditions": {
@@ -308,6 +326,7 @@
       ],
       "failures": [
         "Failure:05589ce80500997ea532",
+        "Failure:85b1ef8d01ba9755f8bf",
         "Failure:a4363e93b342b8c41010",
         "Failure:cdbb9160b65e29c63af5",
         "Failure:f9894354a7274f5be037"
@@ -328,6 +347,7 @@
         "n3"
       ],
       "failures": [
+        "Failure:85b1ef8d01ba9755f8bf",
         "Failure:f20a728ef7ff43b4dcc1"
       ],
       "shared": "1849fa1385e7",
@@ -343,6 +363,7 @@
       ],
       "failures": [
         "Failure:7b72a59537664c6a79fe",
+        "Failure:85b1ef8d01ba9755f8bf",
         "Failure:cdbb9160b65e29c63af5",
         "Failure:f20a728ef7ff43b4dcc1"
       ],
@@ -363,6 +384,7 @@
       "failures": [
         "Failure:05589ce80500997ea532",
         "Failure:7b72a59537664c6a79fe",
+        "Failure:85b1ef8d01ba9755f8bf",
         "Failure:a4363e93b342b8c41010",
         "Failure:cdbb9160b65e29c63af5",
         "Failure:f20a728ef7ff43b4dcc1"
@@ -387,6 +409,7 @@
       ],
       "failures": [
         "Failure:7b72a59537664c6a79fe",
+        "Failure:85b1ef8d01ba9755f8bf",
         "Failure:cdbb9160b65e29c63af5",
         "Failure:f20a728ef7ff43b4dcc1"
       ],
@@ -402,5 +425,5 @@
   "test": "t-add",
   "truncated": [],
   "trust": "FAILED",
-  "visited": 19
+  "visited": 26
 }

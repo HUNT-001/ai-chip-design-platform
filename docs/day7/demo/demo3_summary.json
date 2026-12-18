@@ -1,0 +1,25 @@
+{
+ "good_patch": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+ "bad_patch": "TESTS_FAILED",
+ "bad_patch_new_failures": [
+  "t-add",
+  "t-addi",
+  "t-mul",
+  "t-sll",
+  "t-sub"
+ ],
+ "stale_patch": "PATCH_REJECTED",
+ "tampered_patch": "PATCH_REJECTED",
+ "tamper_detail": {
+  "tamper_or_log_check": "patch.diff does not match the digest in patch.json: modified after proposal"
+ },
+ "validation_before_approval": "validation needs engineer approval first (state is PROPOSED)",
+ "no_runner": "PATCH_NOT_TESTED",
+ "decision_on_good_patch": "ACCEPTED",
+ "audit_chain_good_patch": {
+  "ok": true,
+  "entries": 4,
+  "head": "1c5d374197d09b067149b1c5404dd97178a4a03e8216294c2c52be219ec31962"
+ },
+ "source_revision": "575408168b25"
+}

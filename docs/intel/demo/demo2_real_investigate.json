@@ -16,7 +16,7 @@
     "kind": "configuration",
     "note": "a tier grades the evidence in the graph; it is not a probability and not a proof",
     "statement": "the configuration records an injected trace fault (store_dropped_declared); the failure is the comparator detecting it, not a defect observed in RTL",
-    "tier": "confirmed"
+    "tier": "strongly_supported"
   },
   "day4_report": {
     "next_steps": [
@@ -206,6 +206,7 @@
         }
       ],
       "rests_on": "recorded",
+      "set_aside_evidence": [],
       "supporting_evidence": [
         {
           "fact": "config.mutation = store_dropped_declared",
@@ -223,8 +224,8 @@
         }
       ],
       "suspected_cause": "the configuration records an injected trace fault (store_dropped_declared); the failure is the comparator detecting it, not a defect observed in RTL",
-      "tier": "confirmed",
-      "tier_rationale": "the run's own configuration records the injected fault"
+      "tier": "strongly_supported",
+      "tier_rationale": "the run's configuration records an injected fault, but that record is the expected answer, not a verification: no control run without the fault passed at the same setup; the failing run has not been reproduced, so the isolation rests on one run"
     },
     {
       "commits": [],
@@ -273,6 +274,7 @@
         }
       ],
       "rests_on": "inferred",
+      "set_aside_evidence": [],
       "supporting_evidence": [
         {
           "fact": "annotation link",

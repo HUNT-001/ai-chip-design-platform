@@ -1,0 +1,236 @@
+{
+ "schema": "ava-patch-validation/1.0",
+ "patch_id": "P-18b9b0360183",
+ "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+ "steps": {
+  "1_applicability": {
+   "applies": true,
+   "detail": "c0de3ba11317a665ffd041572badaa30104abdab"
+  },
+  "2_elaboration": {
+   "executed": true,
+   "ok": true,
+   "tool": "tinysoc front end (fixture)",
+   "detail": "1 file(s) parsed"
+  },
+  "6_comparison": [
+   {
+    "test": "t-and",
+    "group": "3_targeted",
+    "control": {
+     "execution": "P-18b9b0360183-control-t-and",
+     "outcome": "fail",
+     "record_digest": "272730c7bf11d43439d8daf31aeebc1e40584f3bb350c7045a580928b10edfac",
+     "trust": "FAILED",
+     "dirty": false,
+     "commit": "575408168b25"
+    },
+    "patched": {
+     "execution": "P-18b9b0360183-patched-t-and",
+     "outcome": "pass",
+     "record_digest": "35c27a1db4c1bec65dc3cc69736951ee407a298417ef008d98c44bf227c60063",
+     "trust": "SUPPORTED",
+     "dirty": false,
+     "commit": "c0de3ba11317"
+    },
+    "comparison": {
+     "status": "fixed"
+    }
+   },
+   {
+    "test": "t-add",
+    "group": "5_broader",
+    "control": {
+     "execution": "P-18b9b0360183-control-t-add",
+     "outcome": "pass",
+     "record_digest": "36d37879a7a24eff71dbdb1d83cd3bae8dabeb9886de517497ca03d1441ec01e",
+     "trust": "SUPPORTED",
+     "dirty": false,
+     "commit": "575408168b25"
+    },
+    "patched": {
+     "execution": "P-18b9b0360183-patched-t-add",
+     "outcome": "pass",
+     "record_digest": "c5053583bf50218f37196dca224be74bbff697b00c997ccbd24d60d08ad0ba09",
+     "trust": "SUPPORTED",
+     "dirty": false,
+     "commit": "c0de3ba11317"
+    },
+    "comparison": {
+     "status": "stable_pass"
+    }
+   },
+   {
+    "test": "t-addi",
+    "group": "5_broader",
+    "control": {
+     "execution": "P-18b9b0360183-control-t-addi",
+     "outcome": "pass",
+     "record_digest": "2dfa76462e5cb5927732d49bc4df92d01c5514099245b212fd079afe5b4b47d4",
+     "trust": "SUPPORTED",
+     "dirty": false,
+     "commit": "575408168b25"
+    },
+    "patched": {
+     "execution": "P-18b9b0360183-patched-t-addi",
+     "outcome": "pass",
+     "record_digest": "840fe2a5d9d1a35ab8df583ead723a1e5fe7568867b596b4eb4bd483a0cb7e8e",
+     "trust": "SUPPORTED",
+     "dirty": false,
+     "commit": "c0de3ba11317"
+    },
+    "comparison": {
+     "status": "stable_pass"
+    }
+   },
+   {
+    "test": "t-csr",
+    "group": "5_broader",
+    "control": {
+     "execution": "P-18b9b0360183-control-t-csr",
+     "outcome": "pass",
+     "record_digest": "3752139694ab14aa93d95ab40288e18eb56f4d2d501b856b901ac8eb0431a562",
+     "trust": "SUPPORTED",
+     "dirty": false,
+     "commit": "575408168b25"
+    },
+    "patched": {
+     "execution": "P-18b9b0360183-patched-t-csr",
+     "outcome": "pass",
+     "record_digest": "e541acf53809b8f97163019e0a3fc26b7af7c2d6a34f67891d80ede047185c9a",
+     "trust": "SUPPORTED",
+     "dirty": false,
+     "commit": "c0de3ba11317"
+    },
+    "comparison": {
+     "status": "stable_pass"
+    }
+   },
+   {
+    "test": "t-lw",
+    "group": "5_broader",
+    "control": {
+     "execution": "P-18b9b0360183-control-t-lw",
+     "outcome": "pass",
+     "record_digest": "6870e315ab44a3cdbbb23c31fd0be4e209f04503462ab2f3e938c430fae44cc2",
+     "trust": "SUPPORTED",
+     "dirty": false,
+     "commit": "575408168b25"
+    },
+    "patched": {
+     "execution": "P-18b9b0360183-patched-t-lw",
+     "outcome": "pass",
+     "record_digest": "3c48cdcd3c98a125197116933468db72c6be1b4d46c3bb02a240f6e6b0f254d1",
+     "trust": "SUPPORTED",
+     "dirty": false,
+     "commit": "c0de3ba11317"
+    },
+    "comparison": {
+     "status": "stable_pass"
+    }
+   },
+   {
+    "test": "t-mul",
+    "group": "5_broader",
+    "control": {
+     "execution": "P-18b9b0360183-control-t-mul",
+     "outcome": "pass",
+     "record_digest": "d5483cef16edec257a39a149a3c1c46045437ab2ecc1e4ace546e1af2f7fd41c",
+     "trust": "SUPPORTED",
+     "dirty": false,
+     "commit": "575408168b25"
+    },
+    "patched": {
+     "execution": "P-18b9b0360183-patched-t-mul",
+     "outcome": "pass",
+     "record_digest": "2861eb52fb403611ee26bf856e572615d33b19e109ed151317960d179e7c39fe",
+     "trust": "SUPPORTED",
+     "dirty": false,
+     "commit": "c0de3ba11317"
+    },
+    "comparison": {
+     "status": "stable_pass"
+    }
+   },
+   {
+    "test": "t-sll",
+    "group": "5_broader",
+    "control": {
+     "execution": "P-18b9b0360183-control-t-sll",
+     "outcome": "pass",
+     "record_digest": "cbaaf58a2259cdf3646775ed44a037b3d4ad9a1af6c4d8d9ac5416a94e8147b5",
+     "trust": "SUPPORTED",
+     "dirty": false,
+     "commit": "575408168b25"
+    },
+    "patched": {
+     "execution": "P-18b9b0360183-patched-t-sll",
+     "outcome": "pass",
+     "record_digest": "725acbe37ca467ea320d7bb4e43267e8681352619ceb536350dad9412897d7aa",
+     "trust": "SUPPORTED",
+     "dirty": false,
+     "commit": "c0de3ba11317"
+    },
+    "comparison": {
+     "status": "stable_pass"
+    }
+   },
+   {
+    "test": "t-sub",
+    "group": "5_broader",
+    "control": {
+     "execution": "P-18b9b0360183-control-t-sub",
+     "outcome": "pass",
+     "record_digest": "2a7a146b68674237e5c87af2d307e7629fe475541805a2432bfc5049a3d590ed",
+     "trust": "SUPPORTED",
+     "dirty": false,
+     "commit": "575408168b25"
+    },
+    "patched": {
+     "execution": "P-18b9b0360183-patched-t-sub",
+     "outcome": "pass",
+     "record_digest": "745cb0b82d62a21a5c91fbf36a1eb9a8cb96be4260463e7324ad067294677dc3",
+     "trust": "SUPPORTED",
+     "dirty": false,
+     "commit": "c0de3ba11317"
+    },
+    "comparison": {
+     "status": "stable_pass"
+    }
+   },
+   {
+    "test": "t-sw",
+    "group": "5_broader",
+    "control": {
+     "execution": "P-18b9b0360183-control-t-sw",
+     "outcome": "pass",
+     "record_digest": "02e88ea962ebb2fa75b588c96e7b7476bb5518089c1fb2bdc43e70f8cdd2fbe1",
+     "trust": "SUPPORTED",
+     "dirty": false,
+     "commit": "575408168b25"
+    },
+    "patched": {
+     "execution": "P-18b9b0360183-patched-t-sw",
+     "outcome": "pass",
+     "record_digest": "c4b3eab282ef86a3ffb8a1ca602749bdab39440e9fc27025e42f1c970775b1d4",
+     "trust": "SUPPORTED",
+     "dirty": false,
+     "commit": "c0de3ba11317"
+    },
+    "comparison": {
+     "status": "stable_pass"
+    }
+   }
+  ],
+  "7_new_failures": [],
+  "8_provenance": {
+   "runs": 18,
+   "not_run": [],
+   "weak_or_dirty": [],
+   "patched_commit": "c0de3ba11317a665ffd041572badaa30104abdab",
+   "source_revision": "575408168b2512f83deb8820d119caac32927a3a"
+  }
+ },
+ "hardware_executed": false,
+ "note": "simulation results only; no hardware was used"
+}

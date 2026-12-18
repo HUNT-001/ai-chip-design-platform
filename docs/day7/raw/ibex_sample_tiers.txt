@@ -1,0 +1,3 @@
+Leading hypothesis of every Failure in the Day 4 sample graph (sample_graph.json.gz, sha256 1c389cd4...ec74)
+Day 6 engine (main 4bbaf028): Counter({("configuration", "confirmed"): 646})
+Day 7 engine (feat/day7-debugging): Counter({("configuration", "strongly_supported"): 646})
