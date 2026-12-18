@@ -31,6 +31,8 @@ checkpoint: validation only starts in state APPROVED_FOR_VALIDATION.
 from __future__ import annotations
 
 import json
+import re
+import shlex
 import shutil
 import tempfile
 from pathlib import Path
@@ -227,14 +229,15 @@ echo "  python -m ava_graph patch decide --dir {pdir} --decision accept|reject -
 def handoff_script(rec: Dict[str, Any], pdir: Path) -> Path:
     """Write a reproducible local validation script for a design with no runner here."""
     hdl = [f for f in rec["modified_files"] if f.endswith((".sv", ".v"))]
-    lint = (f'(cd "$WT" && verilator --lint-only -Wno-fatal {" ".join(hdl)})' if hdl else
+    lint = (f'(cd "$WT" && verilator --lint-only -Wno-fatal {" ".join(shlex.quote(f) for f in hdl)})' if hdl else
             "# no HDL file modified")
     ibex = any("ibex" in f.lower() for f in rec["modified_files"])
     tests = ("(cd \"$WT\" && bash validation/ibex/build_ibex.sh && bash validation/ibex/build_programs.sh "
              "&& bash validation/ibex/run_ibex.sh)\n"
              "(cd \"$CTL\" && bash validation/ibex/build_ibex.sh && bash validation/ibex/build_programs.sh && "
              "bash validation/ibex/run_ibex.sh)") if ibex else \
-        "# TESTS=\"" + " ".join(dict.fromkeys(rec["tests"]["targeted"] + rec["tests"]["recommended"])) + "\"\n# run each in $WT (patched) and in $CTL (unpatched), with the failing run's seed, tools and config"
+        "# TESTS=" + " ".join(re.sub(r"[^A-Za-z0-9_.:-]", "_", x) for x in dict.fromkeys(
+            rec["tests"]["targeted"] + rec["tests"]["recommended"])) + "\n# run each in $WT (patched) and in $CTL (unpatched), with the failing run's seed, tools and config"
     diff = (pdir / "patch.diff")
     patch = diff.as_posix() if diff.is_absolute() else "$(pwd)/" + diff.as_posix()
     path = pdir / "handoff_validate.sh"

@@ -53,6 +53,8 @@ MAX_FILES = 10
 EXECUTED_PATTERNS = (r"\.(sh|bash|py|tcl|mk|pl|rb|js|ps1|bat|cmd)$", r"(^|/)(Makefile|GNUmakefile|Dockerfile)$",
                      r"(^|/)\.github/", r"(^|/)validation/", r"(^|/)scripts?/", r"(^|/)tests?/",
                      r"(^|/)\.gitattributes$", r"(^|/)\.gitmodules$")
+# a changed path may hold only these characters: nothing a shell or a script treats as syntax
+SAFE_PATH = re.compile(r"[A-Za-z0-9_./+-]+")
 HARDWARE_PATTERNS = (r"\.xdc$", r"\.sdc$", r"(^|/)constraints?/", r"(^|/)fpga/", r"\.bit$", r"(^|/)boards?/")
 ENGINEER_ACTIONS = {"approve_validation", "accept", "reject"}
 TRANSITIONS = {
@@ -172,7 +174,8 @@ def check_diff(diff: str, repo: Path, rev: str) -> List[str]:
     for a, b in files:
         if a != b:
             bad.append(f"rename {a} -> {b}")
-        if a.startswith("/") or "\\" in a or ".." in Path(a).parts or a.startswith(".git"):
+        if (a.startswith("/") or "\\" in a or ".." in Path(a).parts or a.startswith(".git")
+                or not SAFE_PATH.fullmatch(a)):
             bad.append(f"unsafe path {a}")
             continue
         if any(re.search(p, a) for p in EXECUTED_PATTERNS):
