@@ -43,7 +43,7 @@ def sha(w, c):
 def test_the_fixture_is_what_it_claims(world):
     g = world["graph"]
     st = g.stats()["node_kinds"]
-    assert st["Execution"] == 33 and st["Failure"] == 9 and st["Commit"] == 4
+    assert st["Execution"] == 35 and st["Failure"] == 11 and st["Commit"] == 4  # 2 reproductions
     trust = {k: g.nodes[g.find("Execution", id=e)]["props"]["trust"] for k, e in world["executions"].items()}
     assert trust[("n2", "t-shift", 1)] == "CONTRADICTORY"
     assert {trust[k] for k in trust if k != ("n2", "t-shift", 1)} <= {"SUPPORTED", "FAILED"}
@@ -121,7 +121,9 @@ def test_clustering_scores_are_what_the_design_documents(world):
 def test_related_failures_name_the_level(world):
     rel = CL.related_failures(world["graph"], SC.failure_of(world, ("n2", "t-add", 1)))
     assert set(rel) >= {"exact", "normalized", "module"}
-    assert len(rel["exact"]["failures"]) == 1
+    # the other failures with the exact signature: its reproduction and the same test in n3
+    assert set(rel["exact"]["failures"]) == {SC.failure_of(world, ("n2", "t-add", 2)),
+                                             SC.failure_of(world, ("n3", "t-add", 1))}
 
 
 # ── root-cause investigation ────────────────────────────────────────────

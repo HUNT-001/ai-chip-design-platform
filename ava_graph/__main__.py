@@ -119,7 +119,7 @@ def cmd_serve(a) -> int:
     snap = Path(a.graph)
     svc = api.GraphService(GraphStore.load(snap), tokens, audit_log=Path(a.audit_log),
                            snapshot=snap, ingest_root=a.ingest_root, repo=a.repo,
-                           repo_url=pipeline.REPO_URL, rate_per_minute=a.rate)
+                           repo_url=pipeline.REPO_URL, rate_per_minute=a.rate, patch_root=a.patch_root)
     print(f"serving {snap} on http://{a.host}:{a.port}/ (audit log {a.audit_log})", file=sys.stderr)
     make_server(a.host, a.port, api.wsgi_app(svc)).serve_forever()
     return 0
@@ -166,6 +166,48 @@ def cmd_scenario(a) -> int:
                "note": "synthetic fixture history; see docs/intel/DAY_6_VALIDATION_REPORT.md"})
     finally:
         SC.cleanup(w)
+    return 0
+
+
+def cmd_debug(a) -> int:
+    from .intel import debug as D
+    g = GraphStore.load(Path(a.graph))
+    fid = a.failure or g.find("Failure", execution=a.execution, index=0)
+    if not fid:
+        print("error: no failure for that execution", file=sys.stderr)
+        return 1
+    doc = D.debug_failure(g, fid)
+    if a.json:
+        _emit(doc)
+    else:
+        sys.stdout.write(D.render_markdown(doc))
+    return 0
+
+
+def cmd_patch(a) -> int:
+    from .intel import patch as P
+    try:
+        return _patch(a)
+    except P.PatchError as exc:  # a refused step is an answer, not a crash
+        print(f"refused: {exc}", file=sys.stderr)
+        return 2
+
+
+def _patch(a) -> int:
+    from .intel import debug as D, patch as P, patch_validation as PV
+    if a.action == "propose":
+        g = GraphStore.load(Path(a.graph))
+        fid = a.failure or g.find("Failure", execution=a.execution, index=0)
+        _emit(P.propose(g, D.debug_failure(g, fid), Path(a.repo), Path(a.out), actor=a.engineer or "system"))
+    elif a.action == "decide":
+        _emit({"state": P.transition(Path(a.dir), a.engineer, a.decision, {"via": "cli", "note": a.note})})
+    elif a.action == "status":
+        rec = P.load(Path(a.dir))
+        _emit({"state": rec["state"], "audit_chain": P.verify_log(Path(a.dir) / "audit.jsonl"), "record": rec})
+    elif a.action == "validate":
+        g = GraphStore.load(Path(a.graph))
+        # no runner for a real design in this command: it writes the local handoff and reports PATCH_NOT_TESTED
+        _emit(PV.validate(Path(a.dir), Path(a.repo), g, None, None, handoff=PV.handoff_script))
     return 0
 
 
@@ -217,6 +259,7 @@ def main(argv=None) -> int:
     p.add_argument("--ingest-root", type=Path, default=None)
     p.add_argument("--repo", type=Path, default=None)
     p.add_argument("--rate", type=int, default=120, help="requests per token per minute")
+    p.add_argument("--patch-root", type=Path, default=None, help="directory of patch proposals (Day 7)")
     p.set_defaults(fn=cmd_serve)
 
     p = sub.add_parser("forge-body", help="write the body to POST to Forge's ava-ingest webtrigger")
@@ -241,6 +284,27 @@ def main(argv=None) -> int:
     p = sub.add_parser("scenario", help="build and save the labelled synthetic history")
     p.add_argument("--out", required=True)
     p.set_defaults(fn=cmd_scenario)
+
+    p = sub.add_parser("debug", help="the Day 7 nine-step investigation of one failure")
+    p.add_argument("--graph", required=True)
+    g1 = p.add_mutually_exclusive_group(required=True)
+    g1.add_argument("--failure")
+    g1.add_argument("--execution")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_debug)
+
+    p = sub.add_parser("patch", help="propose, decide on, inspect or hand off a patch (never pushes)")
+    p.add_argument("action", choices=["propose", "decide", "status", "validate"])
+    p.add_argument("--graph")
+    p.add_argument("--failure")
+    p.add_argument("--execution")
+    p.add_argument("--repo")
+    p.add_argument("--out")
+    p.add_argument("--dir")
+    p.add_argument("--decision", choices=["approve_validation", "accept", "reject"])
+    p.add_argument("--engineer")
+    p.add_argument("--note")
+    p.set_defaults(fn=cmd_patch)
 
     a = ap.parse_args(argv)
     try:
