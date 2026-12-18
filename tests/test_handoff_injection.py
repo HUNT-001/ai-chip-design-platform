@@ -8,10 +8,12 @@ from ava_graph.intel import patch as P, patch_validation as PV
 BAD_NAMES = ["rtl/x;touch${IFS}PWNED;.sv", "rtl/x$(id).sv", "rtl/x`id`.sv", "rtl/x|id.sv", "rtl/x&id.sv"]
 
 
-def _repo(tmp_path: Path, name: str):
+def _repo(tmp_path: Path):
+    # the bad name is never created on disk: Windows cannot hold | in a file name, and
+    # check_diff refuses the path from the diff text before it looks at the tree
     r = tmp_path / "repo"
     (r / "rtl").mkdir(parents=True)
-    (r / name).write_text("x\n", encoding="utf-8")
+    (r / "rtl" / "ok.sv").write_text("x\n", encoding="utf-8")
     for a in (["init", "-q"], ["config", "user.email", "a@b"], ["config", "user.name", "a"],
               ["add", "-A"], ["commit", "-qm", "c"]):
         subprocess.run(["git", "-C", str(r), *a], check=True, capture_output=True)
@@ -22,7 +24,7 @@ def _repo(tmp_path: Path, name: str):
 
 @pytest.mark.parametrize("name", BAD_NAMES)
 def test_check_diff_refuses_shell_characters_in_a_path(tmp_path, name):
-    r, rev = _repo(tmp_path, name)
+    r, rev = _repo(tmp_path)
     diff = f"diff --git a/{name} b/{name}\n--- a/{name}\n+++ b/{name}\n@@ -1 +1 @@\n-x\n+y\n"
     assert any("unsafe path" in p for p in P.check_diff(diff, r, rev))
 
