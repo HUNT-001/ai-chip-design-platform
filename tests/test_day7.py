@@ -54,7 +54,7 @@ def test_saved_graph_carries_no_ground_truth(world, tmp_path):
     world["graph"].save(p)
     assert V.leakage(p, world["truth"]) == []
     planted = tmp_path / "leak.json"
-    planted.write_text(p.read_text() + '\n"' + world["truth"]["note"] + '"', encoding="utf-8")
+    planted.write_text(p.read_text(encoding="utf-8") + '\n"' + world["truth"]["note"] + '"', encoding="utf-8")
     assert V.leakage(planted, world["truth"]) != []
 
 
