@@ -81,12 +81,17 @@ def leakage(graph_file: Path, truth: Dict[str, Any]) -> List[str]:
     return found
 
 
+CAMPAIGN_HARNESS = {"bench", "benchmark", "demos8"}
+
+
 def engine_imports(root: Path = ROOT) -> List[str]:
     """Engine modules that import the generator, the fixture or the scorer."""
     bad = []
     for py in sorted((root / "ava_graph").rglob("*.py")):
         if py.parent.name == "intel" and py.stem in NOT_ENGINE:
             continue
+        if py.parent.name == "campaign" and py.stem in CAMPAIGN_HARNESS:
+            continue  # Day 8 fixture, benchmark and demos; campaign.benchmark.engine_imports guards its engines
         tree = ast.parse(py.read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             names = []

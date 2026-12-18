@@ -116,6 +116,8 @@ UNREACHED = {
 
 #: Never executed (static scan only).  Research track: see #149.
 EXCLUDED = {
+    'ava_graph/campaign/benchmark.py': 'evaluation tooling, not a product CLI: runs the Day 8 campaign benchmark for minutes on the synthetic tinysoc-c fixture; prints ASCII strategy names and numbers; not driven, but tests/test_day8.py runs the dev-seed benchmark directly',
+    'ava_graph/campaign/demos8.py': 'demo tooling, not a product CLI: writes the Day 8 demo JSON from real fixture runs and prints one json.dumps summary line, ASCII by default; not driven, but tests/test_day8.py drives the same risk, planner and scheduler code',
     'ava_evidence/__main__.py': 'package CLI (python -m ava_evidence), not an AGENT_*/root script; it prints only ASCII-escaped json.dumps and ASCII-escaped errors; an ASCII console is driven in tests/test_reproducibility.py::test_cli_under_an_ascii_console',
     'ava_graph/__main__.py': 'package CLI (python -m ava_graph), not an AGENT_*/root script; stdout gets only ASCII-escaped json.dumps, the ASCII schema table and a hex token hash; messages go to stderr; driven by tests/test_graph_cli.py, which checks the output is ASCII',
     'ava_graph/bench/report.py': 'benchmark tooling, not a product CLI: writes the Markdown tables for docs/graph/GRAPH_VS_SQL_BENCHMARK.md; render() is driven by tests/test_graph_bench.py, which checks the output is ASCII',

@@ -1,0 +1,3681 @@
+{
+ "schema": "ava-campaign-benchmark/1.0",
+ "seeds": [
+  7
+ ],
+ "dev_seed": 7,
+ "scenarios": [
+  "small_change",
+  "multi_module",
+  "previous_regression",
+  "known_root_cause",
+  "new_fault",
+  "intermittent",
+  "config_only",
+  "low_risk",
+  "high_impact",
+  "incomplete_coverage"
+ ],
+ "budgets": [
+  "25% of run-all measured cost",
+  "50% of run-all measured cost"
+ ],
+ "engine_imports_fixture": [],
+ "summary": {
+  "strategies": {
+   "run_all": {
+    "detection_rate": 0.875,
+    "precision": 0.193,
+    "recall": 0.875,
+    "selected": 11,
+    "cost_s": 0.4633,
+    "time_to_first_failure_s": 0.1834,
+    "redundancy": 0.182,
+    "coverage_retained": 0.889,
+    "recall_at_25%_budget": 0.317,
+    "detection_at_25%_budget": 0.5,
+    "recall_at_50%_budget": 0.478,
+    "detection_at_50%_budget": 0.625
+   },
+   "random": {
+    "detection_rate": 0.395,
+    "precision": 0.195,
+    "recall": 0.255,
+    "selected": 2.4,
+    "cost_s": 0.1056,
+    "time_to_first_failure_s": 0.0662,
+    "redundancy": 0.04,
+    "coverage_retained": 0.388,
+    "recall_at_25%_budget": 0.274,
+    "detection_at_25%_budget": 0.461,
+    "recall_at_50%_budget": 0.462,
+    "detection_at_50%_budget": 0.596
+   },
+   "dependency": {
+    "detection_rate": 0.75,
+    "precision": 0.857,
+    "recall": 0.75,
+    "selected": 1.7,
+    "cost_s": 0.0843,
+    "time_to_first_failure_s": 0.0359,
+    "redundancy": 0.128,
+    "coverage_retained": 0.778,
+    "recall_at_25%_budget": 0.772,
+    "detection_at_25%_budget": 0.875,
+    "recall_at_50%_budget": 0.857,
+    "detection_at_50%_budget": 0.875
+   },
+   "historical": {
+    "detection_rate": 0.5,
+    "precision": 0.219,
+    "recall": 0.348,
+    "selected": 4,
+    "cost_s": 0.2613,
+    "time_to_first_failure_s": 0.1192,
+    "redundancy": 0.25,
+    "coverage_retained": 0.556,
+    "recall_at_25%_budget": 0.237,
+    "detection_at_25%_budget": 0.5,
+    "recall_at_50%_budget": 0.254,
+    "detection_at_50%_budget": 0.5
+   },
+   "risk_weighted": {
+    "detection_rate": 0.875,
+    "precision": 0.768,
+    "recall": 0.875,
+    "selected": 2.4,
+    "cost_s": 0.1177,
+    "time_to_first_failure_s": 0.0413,
+    "redundancy": 0.13,
+    "coverage_retained": 0.889,
+    "recall_at_25%_budget": 0.772,
+    "detection_at_25%_budget": 0.875,
+    "recall_at_50%_budget": 0.857,
+    "detection_at_50%_budget": 0.875
+   },
+   "recommendation": {
+    "detection_rate": 0.875,
+    "precision": 1.0,
+    "recall": 0.875,
+    "selected": 1.7,
+    "cost_s": 0.1962,
+    "time_to_first_failure_s": 0.0706,
+    "redundancy": 0.128,
+    "coverage_retained": 0.778,
+    "recall_at_25%_budget": 0.772,
+    "detection_at_25%_budget": 0.875,
+    "recall_at_50%_budget": 0.857,
+    "detection_at_50%_budget": 0.875
+   },
+   "combined": {
+    "detection_rate": 1.0,
+    "precision": 0.683,
+    "recall": 1.0,
+    "selected": 2.4,
+    "cost_s": 0.2129,
+    "time_to_first_failure_s": 0.0787,
+    "redundancy": 0.085,
+    "coverage_retained": 0.889,
+    "recall_at_25%_budget": 0.772,
+    "detection_at_25%_budget": 0.875,
+    "recall_at_50%_budget": 0.857,
+    "detection_at_50%_budget": 0.875
+   }
+  },
+  "by_scenario": {
+   "small_change": {
+    "run_all": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      11
+     ]
+    },
+    "random": {
+     "detected": [
+      0.195
+     ],
+     "selected": [
+      2
+     ]
+    },
+    "dependency": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      1
+     ]
+    },
+    "historical": {
+     "detected": [
+      false
+     ],
+     "selected": [
+      4
+     ]
+    },
+    "risk_weighted": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      1
+     ]
+    },
+    "recommendation": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      1
+     ]
+    },
+    "combined": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      2
+     ]
+    }
+   },
+   "multi_module": {
+    "run_all": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      11
+     ]
+    },
+    "random": {
+     "detected": [
+      0.96
+     ],
+     "selected": [
+      5
+     ]
+    },
+    "dependency": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      4
+     ]
+    },
+    "historical": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      4
+     ]
+    },
+    "risk_weighted": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      4
+     ]
+    },
+    "recommendation": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      4
+     ]
+    },
+    "combined": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      5
+     ]
+    }
+   },
+   "previous_regression": {
+    "run_all": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      11
+     ]
+    },
+    "random": {
+     "detected": [
+      0.175
+     ],
+     "selected": [
+      2
+     ]
+    },
+    "dependency": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      1
+     ]
+    },
+    "historical": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      4
+     ]
+    },
+    "risk_weighted": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      1
+     ]
+    },
+    "recommendation": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      1
+     ]
+    },
+    "combined": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      2
+     ]
+    }
+   },
+   "known_root_cause": {
+    "run_all": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      11
+     ]
+    },
+    "random": {
+     "detected": [
+      0.535
+     ],
+     "selected": [
+      3
+     ]
+    },
+    "dependency": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      2
+     ]
+    },
+    "historical": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      4
+     ]
+    },
+    "risk_weighted": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      2
+     ]
+    },
+    "recommendation": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      2
+     ]
+    },
+    "combined": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      3
+     ]
+    }
+   },
+   "new_fault": {
+    "run_all": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      11
+     ]
+    },
+    "random": {
+     "detected": [
+      0.08
+     ],
+     "selected": [
+      1
+     ]
+    },
+    "dependency": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      1
+     ]
+    },
+    "historical": {
+     "detected": [
+      false
+     ],
+     "selected": [
+      4
+     ]
+    },
+    "risk_weighted": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      1
+     ]
+    },
+    "recommendation": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      1
+     ]
+    },
+    "combined": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      1
+     ]
+    }
+   },
+   "intermittent": {
+    "run_all": {
+     "detected": [
+      false
+     ],
+     "selected": [
+      11
+     ]
+    },
+    "random": {
+     "detected": [
+      0.0
+     ],
+     "selected": [
+      2
+     ]
+    },
+    "dependency": {
+     "detected": [
+      false
+     ],
+     "selected": [
+      1
+     ]
+    },
+    "historical": {
+     "detected": [
+      false
+     ],
+     "selected": [
+      4
+     ]
+    },
+    "risk_weighted": {
+     "detected": [
+      false
+     ],
+     "selected": [
+      1
+     ]
+    },
+    "recommendation": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      1
+     ]
+    },
+    "combined": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      2
+     ]
+    }
+   },
+   "config_only": {
+    "run_all": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      11
+     ]
+    },
+    "random": {
+     "detected": [
+      0.215
+     ],
+     "selected": [
+      2
+     ]
+    },
+    "dependency": {
+     "detected": [
+      false
+     ],
+     "selected": [
+      0
+     ]
+    },
+    "historical": {
+     "detected": [
+      false
+     ],
+     "selected": [
+      4
+     ]
+    },
+    "risk_weighted": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      7
+     ]
+    },
+    "recommendation": {
+     "detected": [
+      false
+     ],
+     "selected": [
+      0
+     ]
+    },
+    "combined": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      2
+     ]
+    }
+   },
+   "low_risk": {
+    "run_all": {
+     "detected": [
+      null
+     ],
+     "selected": [
+      11
+     ]
+    },
+    "random": {
+     "detected": [
+      null
+     ],
+     "selected": [
+      0
+     ]
+    },
+    "dependency": {
+     "detected": [
+      null
+     ],
+     "selected": [
+      0
+     ]
+    },
+    "historical": {
+     "detected": [
+      null
+     ],
+     "selected": [
+      4
+     ]
+    },
+    "risk_weighted": {
+     "detected": [
+      null
+     ],
+     "selected": [
+      0
+     ]
+    },
+    "recommendation": {
+     "detected": [
+      null
+     ],
+     "selected": [
+      0
+     ]
+    },
+    "combined": {
+     "detected": [
+      null
+     ],
+     "selected": [
+      0
+     ]
+    }
+   },
+   "high_impact": {
+    "run_all": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      11
+     ]
+    },
+    "random": {
+     "detected": [
+      1.0
+     ],
+     "selected": [
+      7
+     ]
+    },
+    "dependency": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      7
+     ]
+    },
+    "historical": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      4
+     ]
+    },
+    "risk_weighted": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      7
+     ]
+    },
+    "recommendation": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      7
+     ]
+    },
+    "combined": {
+     "detected": [
+      true
+     ],
+     "selected": [
+      7
+     ]
+    }
+   },
+   "incomplete_coverage": {
+    "run_all": {
+     "detected": [
+      null
+     ],
+     "selected": [
+      11
+     ]
+    },
+    "random": {
+     "detected": [
+      null
+     ],
+     "selected": [
+      0
+     ]
+    },
+    "dependency": {
+     "detected": [
+      null
+     ],
+     "selected": [
+      0
+     ]
+    },
+    "historical": {
+     "detected": [
+      null
+     ],
+     "selected": [
+      4
+     ]
+    },
+    "risk_weighted": {
+     "detected": [
+      null
+     ],
+     "selected": [
+      0
+     ]
+    },
+    "recommendation": {
+     "detected": [
+      null
+     ],
+     "selected": [
+      0
+     ]
+    },
+    "combined": {
+     "detected": [
+      null
+     ],
+     "selected": [
+      0
+     ]
+    }
+   }
+  },
+  "scheduling": {
+   "campaigns_executed": 10,
+   "states": [
+    "COMPLETED"
+   ],
+   "mean_parallel_efficiency": 0.29,
+   "audit_chains_ok": true,
+   "adaptive_decisions": 17
+  }
+ },
+ "per_scenario": [
+  {
+   "seed": 7,
+   "scenario": "small_change",
+   "files": [
+    "rtl/alu_sub.sv"
+   ],
+   "config": [],
+   "positives": [
+    "t-sub"
+   ],
+   "positive_fail_rate": {
+    "t-sub": 1.0
+   },
+   "undetectable_change": false,
+   "risk": {
+    "overall": "medium",
+    "modules": [
+     {
+      "module": "alu_sub",
+      "level": "medium",
+      "score": 3,
+      "relation": "direct",
+      "confidence": "complete"
+     },
+     {
+      "module": "core",
+      "level": "medium",
+      "score": 3,
+      "relation": "transitive",
+      "confidence": "insufficient"
+     }
+    ],
+    "gap_flagged": [
+     "core"
+    ]
+   },
+   "own_selection": {
+    "run_all": {
+     "selected": 11,
+     "detected_any": true,
+     "precision": 0.09090909090909091,
+     "recall": 1.0,
+     "cost_s": 0.4661,
+     "time_to_first_failure_s": 0.4248,
+     "redundancy": 0.182,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "dependency": {
+     "selected": 1,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.036,
+     "time_to_first_failure_s": 0.036,
+     "redundancy": 0.0,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "historical": {
+     "selected": 4,
+     "detected_any": false,
+     "precision": 0.0,
+     "recall": 0.0,
+     "cost_s": 0.2628,
+     "time_to_first_failure_s": null,
+     "redundancy": 0.25,
+     "coverage_retained": 0.0,
+     "false_alarm_runs": null
+    },
+    "risk_weighted": {
+     "selected": 1,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.036,
+     "time_to_first_failure_s": 0.036,
+     "redundancy": 0.0,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "recommendation": {
+     "selected": 1,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.036,
+     "time_to_first_failure_s": 0.036,
+     "redundancy": 0.0,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "combined": {
+     "selected": 2,
+     "detected_any": true,
+     "precision": 0.5,
+     "recall": 1.0,
+     "cost_s": 0.0592,
+     "time_to_first_failure_s": 0.0592,
+     "redundancy": 0.0,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "random": {
+     "selected": 2,
+     "detected_any": 0.195,
+     "precision": 0.0975,
+     "recall": 0.195,
+     "cost_s": 0.0895,
+     "time_to_first_failure_s": 0.0526,
+     "redundancy": 0.0225,
+     "coverage_retained": 0.195,
+     "false_alarm_runs": null,
+     "note": "mean of 200 seeded shuffles, each the size of the combined selection"
+    }
+   },
+   "at_budget": {
+    "25%": {
+     "run_all": {
+      "selected": 4,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.1083
+     },
+     "random": {
+      "selected": 3.305,
+      "detected_any": 0.315,
+      "recall": 0.315,
+      "cost_s": 0.1074
+     },
+     "dependency": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.0954
+     },
+     "historical": {
+      "selected": 2,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.0949
+     },
+     "risk_weighted": {
+      "selected": 4,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.1081
+     },
+     "recommendation": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.0954
+     },
+     "combined": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.0997
+     }
+    },
+    "50%": {
+     "run_all": {
+      "selected": 7,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.2078
+     },
+     "random": {
+      "selected": 5.765,
+      "detected_any": 0.505,
+      "recall": 0.505,
+      "cost_s": 0.2229
+     },
+     "dependency": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2033
+     },
+     "historical": {
+      "selected": 3,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.2215
+     },
+     "risk_weighted": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2033
+     },
+     "recommendation": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2033
+     },
+     "combined": {
+      "selected": 6,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2193
+     }
+    }
+   },
+   "plan": {
+    "campaign_id": "CP-01f778adeb1c",
+    "selected": [
+     "t-decode",
+     "t-sub"
+    ],
+    "repeats": {
+     "t-decode": 1,
+     "t-sub": 1
+    },
+    "estimated_sequential_s": 0.0586,
+    "estimated_parallel_s": 0.0586
+   },
+   "execution": {
+    "state": "COMPLETED",
+    "runs": 3,
+    "failing_tests": [
+     "t-sub"
+    ],
+    "blocked": [],
+    "measured_wall_s": 0.1506,
+    "measured_run_sum_s": 0.0742,
+    "parallel_efficiency": 0.246,
+    "decisions": [
+     {
+      "rule": "A2",
+      "key": "t-sub",
+      "modification": {
+       "add_runs": {
+        "t-sub": 1
+       }
+      }
+     }
+    ],
+    "audit_chain_ok": true
+   }
+  },
+  {
+   "seed": 7,
+   "scenario": "multi_module",
+   "files": [
+    "rtl/agu.sv",
+    "rtl/alu_and.sv"
+   ],
+   "config": [],
+   "positives": [
+    "t-agu",
+    "t-and",
+    "t-lw",
+    "t-sw"
+   ],
+   "positive_fail_rate": {
+    "t-agu": 1.0,
+    "t-sw": 1.0,
+    "t-lw": 1.0,
+    "t-and": 1.0
+   },
+   "undetectable_change": false,
+   "risk": {
+    "overall": "medium",
+    "modules": [
+     {
+      "module": "agu",
+      "level": "medium",
+      "score": 4,
+      "relation": "direct",
+      "confidence": "partial"
+     },
+     {
+      "module": "alu_and",
+      "level": "medium",
+      "score": 3,
+      "relation": "direct",
+      "confidence": "complete"
+     },
+     {
+      "module": "core",
+      "level": "medium",
+      "score": 3,
+      "relation": "transitive",
+      "confidence": "insufficient"
+     }
+    ],
+    "gap_flagged": [
+     "core"
+    ]
+   },
+   "own_selection": {
+    "run_all": {
+     "selected": 11,
+     "detected_any": true,
+     "precision": 0.36363636363636365,
+     "recall": 1.0,
+     "cost_s": 0.4719,
+     "time_to_first_failure_s": 0.0811,
+     "redundancy": 0.182,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "dependency": {
+     "selected": 4,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.1439,
+     "time_to_first_failure_s": 0.0238,
+     "redundancy": 0.25,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "historical": {
+     "selected": 4,
+     "detected_any": true,
+     "precision": 0.5,
+     "recall": 0.5,
+     "cost_s": 0.2682,
+     "time_to_first_failure_s": 0.0416,
+     "redundancy": 0.25,
+     "coverage_retained": 0.5,
+     "false_alarm_runs": null
+    },
+    "risk_weighted": {
+     "selected": 4,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.1439,
+     "time_to_first_failure_s": 0.0238,
+     "redundancy": 0.25,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "recommendation": {
+     "selected": 4,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.1439,
+     "time_to_first_failure_s": 0.0238,
+     "redundancy": 0.25,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "combined": {
+     "selected": 5,
+     "detected_any": true,
+     "precision": 0.8,
+     "recall": 1.0,
+     "cost_s": 0.1667,
+     "time_to_first_failure_s": 0.0238,
+     "redundancy": 0.2,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "random": {
+     "selected": 5,
+     "detected_any": 0.96,
+     "precision": 0.356,
+     "recall": 0.445,
+     "cost_s": 0.2146,
+     "time_to_first_failure_s": 0.0984,
+     "redundancy": 0.073,
+     "coverage_retained": 0.65,
+     "false_alarm_runs": null,
+     "note": "mean of 200 seeded shuffles, each the size of the combined selection"
+    }
+   },
+   "at_budget": {
+    "25%": {
+     "run_all": {
+      "selected": 4,
+      "detected_any": true,
+      "recall": 0.25,
+      "cost_s": 0.107
+     },
+     "random": {
+      "selected": 3.305,
+      "detected_any": 0.87,
+      "recall": 0.315,
+      "cost_s": 0.1075
+     },
+     "dependency": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 0.75,
+      "cost_s": 0.1031
+     },
+     "historical": {
+      "selected": 2,
+      "detected_any": true,
+      "recall": 0.25,
+      "cost_s": 0.0962
+     },
+     "risk_weighted": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 0.75,
+      "cost_s": 0.1062
+     },
+     "recommendation": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 0.75,
+      "cost_s": 0.1031
+     },
+     "combined": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 0.75,
+      "cost_s": 0.1062
+     }
+    },
+    "50%": {
+     "run_all": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 0.75,
+      "cost_s": 0.2091
+     },
+     "random": {
+      "selected": 5.765,
+      "detected_any": 0.91,
+      "recall": 0.54,
+      "cost_s": 0.2249
+     },
+     "dependency": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2272
+     },
+     "historical": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 0.25,
+      "cost_s": 0.2274
+     },
+     "risk_weighted": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2211
+     },
+     "recommendation": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2272
+     },
+     "combined": {
+      "selected": 6,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2213
+     }
+    }
+   },
+   "plan": {
+    "campaign_id": "CP-8a7d024e1bdc",
+    "selected": [
+     "t-agu",
+     "t-decode",
+     "t-lw",
+     "t-sw",
+     "t-and"
+    ],
+    "repeats": {
+     "t-agu": 1,
+     "t-decode": 1,
+     "t-lw": 1,
+     "t-sw": 1,
+     "t-and": 1
+    },
+    "estimated_sequential_s": 0.1643,
+    "estimated_parallel_s": 0.0998
+   },
+   "execution": {
+    "state": "COMPLETED",
+    "runs": 5,
+    "failing_tests": [
+     "t-agu",
+     "t-and"
+    ],
+    "blocked": [
+     "t-lw",
+     "t-sw"
+    ],
+    "measured_wall_s": 0.1596,
+    "measured_run_sum_s": 0.1303,
+    "parallel_efficiency": 0.408,
+    "decisions": [
+     {
+      "rule": "A2",
+      "key": "t-agu",
+      "modification": {
+       "add_runs": {
+        "t-agu": 1
+       }
+      }
+     },
+     {
+      "rule": "A2",
+      "key": "t-and",
+      "modification": {
+       "add_runs": {
+        "t-and": 1
+       }
+      }
+     },
+     {
+      "rule": "A4",
+      "key": "t-lw",
+      "modification": {
+       "block": [
+        "t-lw"
+       ]
+      }
+     },
+     {
+      "rule": "A4",
+      "key": "t-sw",
+      "modification": {
+       "block": [
+        "t-sw"
+       ]
+      }
+     }
+    ],
+    "audit_chain_ok": true
+   }
+  },
+  {
+   "seed": 7,
+   "scenario": "previous_regression",
+   "files": [
+    "rtl/shifter.sv"
+   ],
+   "config": [],
+   "positives": [
+    "t-sll"
+   ],
+   "positive_fail_rate": {
+    "t-sll": 1.0
+   },
+   "undetectable_change": false,
+   "risk": {
+    "overall": "high",
+    "modules": [
+     {
+      "module": "shifter",
+      "level": "high",
+      "score": 6,
+      "relation": "direct",
+      "confidence": "complete"
+     },
+     {
+      "module": "core",
+      "level": "medium",
+      "score": 3,
+      "relation": "transitive",
+      "confidence": "insufficient"
+     }
+    ],
+    "gap_flagged": [
+     "core"
+    ]
+   },
+   "own_selection": {
+    "run_all": {
+     "selected": 11,
+     "detected_any": true,
+     "precision": 0.09090909090909091,
+     "recall": 1.0,
+     "cost_s": 0.4453,
+     "time_to_first_failure_s": 0.3677,
+     "redundancy": 0.182,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "dependency": {
+     "selected": 1,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.0559,
+     "time_to_first_failure_s": 0.0559,
+     "redundancy": 0.0,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "historical": {
+     "selected": 4,
+     "detected_any": true,
+     "precision": 0.25,
+     "recall": 1.0,
+     "cost_s": 0.2455,
+     "time_to_first_failure_s": 0.2041,
+     "redundancy": 0.25,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "risk_weighted": {
+     "selected": 1,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.0559,
+     "time_to_first_failure_s": 0.0559,
+     "redundancy": 0.0,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "recommendation": {
+     "selected": 1,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.0559,
+     "time_to_first_failure_s": 0.0559,
+     "redundancy": 0.0,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "combined": {
+     "selected": 2,
+     "detected_any": true,
+     "precision": 0.5,
+     "recall": 1.0,
+     "cost_s": 0.078,
+     "time_to_first_failure_s": 0.078,
+     "redundancy": 0.0,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "random": {
+     "selected": 2,
+     "detected_any": 0.175,
+     "precision": 0.0875,
+     "recall": 0.175,
+     "cost_s": 0.0849,
+     "time_to_first_failure_s": 0.079,
+     "redundancy": 0.0225,
+     "coverage_retained": 0.175,
+     "false_alarm_runs": null,
+     "note": "mean of 200 seeded shuffles, each the size of the combined selection"
+    }
+   },
+   "at_budget": {
+    "25%": {
+     "run_all": {
+      "selected": 4,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.1067
+     },
+     "random": {
+      "selected": 3.305,
+      "detected_any": 0.25,
+      "recall": 0.25,
+      "cost_s": 0.1064
+     },
+     "dependency": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.1142
+     },
+     "historical": {
+      "selected": 2,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.0963
+     },
+     "risk_weighted": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.1005
+     },
+     "recommendation": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.1142
+     },
+     "combined": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.1005
+     }
+    },
+    "50%": {
+     "run_all": {
+      "selected": 7,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.204
+     },
+     "random": {
+      "selected": 5.765,
+      "detected_any": 0.45,
+      "recall": 0.45,
+      "cost_s": 0.2152
+     },
+     "dependency": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2195
+     },
+     "historical": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2041
+     },
+     "risk_weighted": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2195
+     },
+     "recommendation": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2195
+     },
+     "combined": {
+      "selected": 6,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2082
+     }
+    }
+   },
+   "plan": {
+    "campaign_id": "CP-70d465955011",
+    "selected": [
+     "t-decode",
+     "t-sll"
+    ],
+    "repeats": {
+     "t-decode": 1,
+     "t-sll": 1
+    },
+    "estimated_sequential_s": 0.078,
+    "estimated_parallel_s": 0.078
+   },
+   "execution": {
+    "state": "COMPLETED",
+    "runs": 3,
+    "failing_tests": [
+     "t-sll"
+    ],
+    "blocked": [],
+    "measured_wall_s": 0.1492,
+    "measured_run_sum_s": 0.0746,
+    "parallel_efficiency": 0.25,
+    "decisions": [
+     {
+      "rule": "A2",
+      "key": "t-sll",
+      "modification": {
+       "add_runs": {
+        "t-sll": 1
+       }
+      }
+     }
+    ],
+    "audit_chain_ok": true
+   }
+  },
+  {
+   "seed": 7,
+   "scenario": "known_root_cause",
+   "files": [
+    "rtl/lsu.sv"
+   ],
+   "config": [],
+   "positives": [
+    "t-lw",
+    "t-sw"
+   ],
+   "positive_fail_rate": {
+    "t-sw": 1.0,
+    "t-lw": 1.0
+   },
+   "undetectable_change": false,
+   "risk": {
+    "overall": "high",
+    "modules": [
+     {
+      "module": "lsu",
+      "level": "high",
+      "score": 7,
+      "relation": "direct",
+      "confidence": "partial"
+     },
+     {
+      "module": "core",
+      "level": "medium",
+      "score": 3,
+      "relation": "transitive",
+      "confidence": "insufficient"
+     }
+    ],
+    "gap_flagged": [
+     "core"
+    ]
+   },
+   "own_selection": {
+    "run_all": {
+     "selected": 11,
+     "detected_any": true,
+     "precision": 0.18181818181818182,
+     "recall": 1.0,
+     "cost_s": 0.4578,
+     "time_to_first_failure_s": 0.2097,
+     "redundancy": 0.182,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "dependency": {
+     "selected": 2,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.0887,
+     "time_to_first_failure_s": 0.0447,
+     "redundancy": 0.5,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "historical": {
+     "selected": 4,
+     "detected_any": true,
+     "precision": 0.5,
+     "recall": 1.0,
+     "cost_s": 0.2566,
+     "time_to_first_failure_s": 0.0447,
+     "redundancy": 0.25,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "risk_weighted": {
+     "selected": 2,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.0887,
+     "time_to_first_failure_s": 0.0447,
+     "redundancy": 0.5,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "recommendation": {
+     "selected": 2,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.0887,
+     "time_to_first_failure_s": 0.0447,
+     "redundancy": 0.5,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "combined": {
+     "selected": 3,
+     "detected_any": true,
+     "precision": 0.6666666666666666,
+     "recall": 1.0,
+     "cost_s": 0.1119,
+     "time_to_first_failure_s": 0.0679,
+     "redundancy": 0.333,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "random": {
+     "selected": 3,
+     "detected_any": 0.535,
+     "precision": 0.2033,
+     "recall": 0.305,
+     "cost_s": 0.1291,
+     "time_to_first_failure_s": 0.0768,
+     "redundancy": 0.0383,
+     "coverage_retained": 0.535,
+     "false_alarm_runs": null,
+     "note": "mean of 200 seeded shuffles, each the size of the combined selection"
+    }
+   },
+   "at_budget": {
+    "25%": {
+     "run_all": {
+      "selected": 4,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.1067
+     },
+     "random": {
+      "selected": 3.305,
+      "detected_any": 0.535,
+      "recall": 0.295,
+      "cost_s": 0.1084
+     },
+     "dependency": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.118
+     },
+     "historical": {
+      "selected": 2,
+      "detected_any": true,
+      "recall": 0.5,
+      "cost_s": 0.0987
+     },
+     "risk_weighted": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.1111
+     },
+     "recommendation": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.118
+     },
+     "combined": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.1119
+     }
+    },
+    "50%": {
+     "run_all": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 0.5,
+      "cost_s": 0.2097
+     },
+     "random": {
+      "selected": 5.765,
+      "detected_any": 0.74,
+      "recall": 0.5425,
+      "cost_s": 0.2209
+     },
+     "dependency": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2313
+     },
+     "historical": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 0.5,
+      "cost_s": 0.2126
+     },
+     "risk_weighted": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2178
+     },
+     "recommendation": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2313
+     },
+     "combined": {
+      "selected": 6,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2137
+     }
+    }
+   },
+   "plan": {
+    "campaign_id": "CP-8591f2488d0a",
+    "selected": [
+     "t-agu",
+     "t-lw",
+     "t-sw"
+    ],
+    "repeats": {
+     "t-agu": 1,
+     "t-lw": 1,
+     "t-sw": 1
+    },
+    "estimated_sequential_s": 0.1063,
+    "estimated_parallel_s": 0.0646
+   },
+   "execution": {
+    "state": "COMPLETED",
+    "runs": 5,
+    "failing_tests": [
+     "t-lw",
+     "t-sw"
+    ],
+    "blocked": [],
+    "measured_wall_s": 0.156,
+    "measured_run_sum_s": 0.124,
+    "parallel_efficiency": 0.397,
+    "decisions": [
+     {
+      "rule": "A2",
+      "key": "t-lw",
+      "modification": {
+       "add_runs": {
+        "t-lw": 1
+       }
+      }
+     },
+     {
+      "rule": "A2",
+      "key": "t-sw",
+      "modification": {
+       "add_runs": {
+        "t-sw": 1
+       }
+      }
+     }
+    ],
+    "audit_chain_ok": true
+   }
+  },
+  {
+   "seed": 7,
+   "scenario": "new_fault",
+   "files": [
+    "rtl/csr.sv"
+   ],
+   "config": [],
+   "positives": [
+    "t-csr"
+   ],
+   "positive_fail_rate": {
+    "t-csr": 1.0
+   },
+   "undetectable_change": false,
+   "risk": {
+    "overall": "medium",
+    "modules": [
+     {
+      "module": "core",
+      "level": "medium",
+      "score": 3,
+      "relation": "transitive",
+      "confidence": "insufficient"
+     },
+     {
+      "module": "csr",
+      "level": "medium",
+      "score": 3,
+      "relation": "direct",
+      "confidence": "complete"
+     }
+    ],
+    "gap_flagged": [
+     "core"
+    ]
+   },
+   "own_selection": {
+    "run_all": {
+     "selected": 11,
+     "detected_any": true,
+     "precision": 0.09090909090909091,
+     "recall": 1.0,
+     "cost_s": 0.4664,
+     "time_to_first_failure_s": 0.1401,
+     "redundancy": 0.182,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "dependency": {
+     "selected": 1,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.0246,
+     "time_to_first_failure_s": 0.0246,
+     "redundancy": 0.0,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "historical": {
+     "selected": 4,
+     "detected_any": false,
+     "precision": 0.0,
+     "recall": 0.0,
+     "cost_s": 0.2668,
+     "time_to_first_failure_s": null,
+     "redundancy": 0.25,
+     "coverage_retained": 0.0,
+     "false_alarm_runs": null
+    },
+    "risk_weighted": {
+     "selected": 1,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.0246,
+     "time_to_first_failure_s": 0.0246,
+     "redundancy": 0.0,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "recommendation": {
+     "selected": 1,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.0246,
+     "time_to_first_failure_s": 0.0246,
+     "redundancy": 0.0,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "combined": {
+     "selected": 1,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.0246,
+     "time_to_first_failure_s": 0.0246,
+     "redundancy": 0.0,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "random": {
+     "selected": 1,
+     "detected_any": 0.08,
+     "precision": 0.08,
+     "recall": 0.08,
+     "cost_s": 0.0456,
+     "time_to_first_failure_s": 0.0246,
+     "redundancy": 0.0,
+     "coverage_retained": 0.08,
+     "false_alarm_runs": null,
+     "note": "mean of 200 seeded shuffles, each the size of the combined selection"
+    }
+   },
+   "at_budget": {
+    "25%": {
+     "run_all": {
+      "selected": 4,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.1048
+     },
+     "random": {
+      "selected": 3.305,
+      "detected_any": 0.36,
+      "recall": 0.36,
+      "cost_s": 0.1065
+     },
+     "dependency": {
+      "selected": 4,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.1048
+     },
+     "historical": {
+      "selected": 2,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.0961
+     },
+     "risk_weighted": {
+      "selected": 4,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.0986
+     },
+     "recommendation": {
+      "selected": 4,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.1048
+     },
+     "combined": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.1075
+     }
+    },
+    "50%": {
+     "run_all": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2041
+     },
+     "random": {
+      "selected": 5.765,
+      "detected_any": 0.615,
+      "recall": 0.615,
+      "cost_s": 0.2224
+     },
+     "dependency": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.204
+     },
+     "historical": {
+      "selected": 3,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.2249
+     },
+     "risk_weighted": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.1996
+     },
+     "recommendation": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.204
+     },
+     "combined": {
+      "selected": 6,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.208
+     }
+    }
+   },
+   "plan": {
+    "campaign_id": "CP-3852626c2a42",
+    "selected": [
+     "t-csr"
+    ],
+    "repeats": {
+     "t-csr": 1
+    },
+    "estimated_sequential_s": 0.0254,
+    "estimated_parallel_s": 0.0254
+   },
+   "execution": {
+    "state": "COMPLETED",
+    "runs": 2,
+    "failing_tests": [
+     "t-csr"
+    ],
+    "blocked": [],
+    "measured_wall_s": 0.1041,
+    "measured_run_sum_s": 0.0532,
+    "parallel_efficiency": 0.256,
+    "decisions": [
+     {
+      "rule": "A2",
+      "key": "t-csr",
+      "modification": {
+       "add_runs": {
+        "t-csr": 1
+       }
+      }
+     }
+    ],
+    "audit_chain_ok": true
+   }
+  },
+  {
+   "seed": 7,
+   "scenario": "intermittent",
+   "files": [
+    "rtl/mul.sv"
+   ],
+   "config": [],
+   "positives": [
+    "t-mul"
+   ],
+   "positive_fail_rate": {
+    "t-mul": 0.625
+   },
+   "undetectable_change": false,
+   "risk": {
+    "overall": "high",
+    "modules": [
+     {
+      "module": "mul",
+      "level": "high",
+      "score": 6,
+      "relation": "direct",
+      "confidence": "complete"
+     },
+     {
+      "module": "core",
+      "level": "medium",
+      "score": 3,
+      "relation": "transitive",
+      "confidence": "insufficient"
+     }
+    ],
+    "gap_flagged": [
+     "core"
+    ]
+   },
+   "own_selection": {
+    "run_all": {
+     "selected": 11,
+     "detected_any": false,
+     "precision": 0.0,
+     "recall": 0.0,
+     "cost_s": 0.4695,
+     "time_to_first_failure_s": null,
+     "redundancy": 0.182,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "dependency": {
+     "selected": 1,
+     "detected_any": false,
+     "precision": 0.0,
+     "recall": 0.0,
+     "cost_s": 0.13,
+     "time_to_first_failure_s": null,
+     "redundancy": 0.0,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "historical": {
+     "selected": 4,
+     "detected_any": false,
+     "precision": 0.0,
+     "recall": 0.0,
+     "cost_s": 0.2667,
+     "time_to_first_failure_s": null,
+     "redundancy": 0.25,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "risk_weighted": {
+     "selected": 1,
+     "detected_any": false,
+     "precision": 0.0,
+     "recall": 0.0,
+     "cost_s": 0.13,
+     "time_to_first_failure_s": null,
+     "redundancy": 0.0,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "recommendation": {
+     "selected": 1,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.7037,
+     "time_to_first_failure_s": 0.2786,
+     "redundancy": 0.0,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "combined": {
+     "selected": 2,
+     "detected_any": true,
+     "precision": 0.5,
+     "recall": 1.0,
+     "cost_s": 0.7272,
+     "time_to_first_failure_s": 0.3021,
+     "redundancy": 0.0,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "random": {
+     "selected": 2,
+     "detected_any": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "cost_s": 0.0904,
+     "time_to_first_failure_s": null,
+     "redundancy": 0.0225,
+     "coverage_retained": 0.225,
+     "false_alarm_runs": null,
+     "note": "mean of 200 seeded shuffles, each the size of the combined selection"
+    }
+   },
+   "at_budget": {
+    "25%": {
+     "run_all": {
+      "selected": 4,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.1082
+     },
+     "random": {
+      "selected": 3.305,
+      "detected_any": 0.0,
+      "recall": 0.0,
+      "cost_s": 0.1074
+     },
+     "dependency": {
+      "selected": 4,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.1082
+     },
+     "historical": {
+      "selected": 2,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.0952
+     },
+     "risk_weighted": {
+      "selected": 4,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.102
+     },
+     "recommendation": {
+      "selected": 4,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.1082
+     },
+     "combined": {
+      "selected": 3,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.1068
+     }
+    },
+    "50%": {
+     "run_all": {
+      "selected": 7,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.2082
+     },
+     "random": {
+      "selected": 5.765,
+      "detected_any": 0.0,
+      "recall": 0.0,
+      "cost_s": 0.2241
+     },
+     "dependency": {
+      "selected": 5,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.2367
+     },
+     "historical": {
+      "selected": 3,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.2252
+     },
+     "risk_weighted": {
+      "selected": 5,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.232
+     },
+     "recommendation": {
+      "selected": 7,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.2082
+     },
+     "combined": {
+      "selected": 6,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.2085
+     }
+    }
+   },
+   "plan": {
+    "campaign_id": "CP-2362c1eeccba",
+    "selected": [
+     "t-decode",
+     "t-mul"
+    ],
+    "repeats": {
+     "t-decode": 1,
+     "t-mul": 5
+    },
+    "estimated_sequential_s": 0.6559,
+    "estimated_parallel_s": 0.6559
+   },
+   "execution": {
+    "state": "COMPLETED",
+    "runs": 6,
+    "failing_tests": [
+     "t-mul"
+    ],
+    "blocked": [],
+    "measured_wall_s": 0.2993,
+    "measured_run_sum_s": 0.1517,
+    "parallel_efficiency": 0.253,
+    "decisions": [],
+    "audit_chain_ok": true
+   }
+  },
+  {
+   "seed": 7,
+   "scenario": "config_only",
+   "files": [],
+   "config": [
+    "t-add"
+   ],
+   "positives": [
+    "t-add"
+   ],
+   "positive_fail_rate": {
+    "t-add": 1.0
+   },
+   "undetectable_change": false,
+   "risk": {
+    "overall": "medium",
+    "modules": [
+     {
+      "module": "decode",
+      "level": "medium",
+      "score": 4,
+      "relation": "configuration",
+      "confidence": "complete"
+     },
+     {
+      "module": "alu_add",
+      "level": "low",
+      "score": 2,
+      "relation": "configuration",
+      "confidence": "complete"
+     }
+    ],
+    "gap_flagged": []
+   },
+   "own_selection": {
+    "run_all": {
+     "selected": 11,
+     "detected_any": true,
+     "precision": 0.09090909090909091,
+     "recall": 1.0,
+     "cost_s": 0.4638,
+     "time_to_first_failure_s": 0.0294,
+     "redundancy": 0.182,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "dependency": {
+     "selected": 0,
+     "detected_any": false,
+     "precision": null,
+     "recall": 0.0,
+     "cost_s": 0.0,
+     "time_to_first_failure_s": null,
+     "redundancy": null,
+     "coverage_retained": 0.0,
+     "false_alarm_runs": null
+    },
+    "historical": {
+     "selected": 4,
+     "detected_any": false,
+     "precision": 0.0,
+     "recall": 0.0,
+     "cost_s": 0.2639,
+     "time_to_first_failure_s": null,
+     "redundancy": 0.25,
+     "coverage_retained": 0.5,
+     "false_alarm_runs": null
+    },
+    "risk_weighted": {
+     "selected": 7,
+     "detected_any": true,
+     "precision": 0.14285714285714285,
+     "recall": 1.0,
+     "cost_s": 0.3334,
+     "time_to_first_failure_s": 0.0817,
+     "redundancy": 0.143,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "recommendation": {
+     "selected": 0,
+     "detected_any": false,
+     "precision": null,
+     "recall": 0.0,
+     "cost_s": 0.0,
+     "time_to_first_failure_s": null,
+     "redundancy": null,
+     "coverage_retained": 0.0,
+     "false_alarm_runs": null
+    },
+    "combined": {
+     "selected": 2,
+     "detected_any": true,
+     "precision": 0.5,
+     "recall": 1.0,
+     "cost_s": 0.0522,
+     "time_to_first_failure_s": 0.0522,
+     "redundancy": 0.0,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "random": {
+     "selected": 2,
+     "detected_any": 0.215,
+     "precision": 0.1075,
+     "recall": 0.215,
+     "cost_s": 0.0891,
+     "time_to_first_failure_s": 0.0585,
+     "redundancy": 0.0225,
+     "coverage_retained": 0.63,
+     "false_alarm_runs": null,
+     "note": "mean of 200 seeded shuffles, each the size of the combined selection"
+    }
+   },
+   "at_budget": {
+    "25%": {
+     "run_all": {
+      "selected": 4,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.1061
+     },
+     "random": {
+      "selected": 3.305,
+      "detected_any": 0.38,
+      "recall": 0.38,
+      "cost_s": 0.1065
+     },
+     "dependency": {
+      "selected": 4,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.1061
+     },
+     "historical": {
+      "selected": 2,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.0962
+     },
+     "risk_weighted": {
+      "selected": 4,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.1042
+     },
+     "recommendation": {
+      "selected": 4,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.1061
+     },
+     "combined": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.1068
+     }
+    },
+    "50%": {
+     "run_all": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2061
+     },
+     "random": {
+      "selected": 5.765,
+      "detected_any": 0.545,
+      "recall": 0.545,
+      "cost_s": 0.2215
+     },
+     "dependency": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2061
+     },
+     "historical": {
+      "selected": 3,
+      "detected_any": false,
+      "recall": 0.0,
+      "cost_s": 0.2223
+     },
+     "risk_weighted": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2298
+     },
+     "recommendation": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2061
+     },
+     "combined": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 1.0,
+      "cost_s": 0.2298
+     }
+    }
+   },
+   "plan": {
+    "campaign_id": "CP-3de8b3c66194",
+    "selected": [
+     "t-decode",
+     "t-add"
+    ],
+    "repeats": {
+     "t-decode": 1,
+     "t-add": 1
+    },
+    "estimated_sequential_s": 0.052,
+    "estimated_parallel_s": 0.052
+   },
+   "execution": {
+    "state": "COMPLETED",
+    "runs": 3,
+    "failing_tests": [
+     "t-add"
+    ],
+    "blocked": [],
+    "measured_wall_s": 0.1567,
+    "measured_run_sum_s": 0.0816,
+    "parallel_efficiency": 0.26,
+    "decisions": [
+     {
+      "rule": "A2",
+      "key": "t-add",
+      "modification": {
+       "add_runs": {
+        "t-add": 1
+       }
+      }
+     }
+    ],
+    "audit_chain_ok": true
+   }
+  },
+  {
+   "seed": 7,
+   "scenario": "low_risk",
+   "files": [
+    "README.md"
+   ],
+   "config": [],
+   "positives": [],
+   "positive_fail_rate": {},
+   "undetectable_change": false,
+   "risk": {
+    "overall": "low",
+    "modules": [],
+    "gap_flagged": []
+   },
+   "own_selection": {
+    "run_all": {
+     "selected": 11,
+     "detected_any": null,
+     "precision": null,
+     "recall": null,
+     "cost_s": 0.4486,
+     "time_to_first_failure_s": null,
+     "redundancy": 0.182,
+     "coverage_retained": null,
+     "false_alarm_runs": 11
+    },
+    "dependency": {
+     "selected": 0,
+     "detected_any": null,
+     "precision": null,
+     "recall": null,
+     "cost_s": 0.0,
+     "time_to_first_failure_s": null,
+     "redundancy": null,
+     "coverage_retained": null,
+     "false_alarm_runs": 0
+    },
+    "historical": {
+     "selected": 4,
+     "detected_any": null,
+     "precision": null,
+     "recall": null,
+     "cost_s": 0.2477,
+     "time_to_first_failure_s": null,
+     "redundancy": 0.25,
+     "coverage_retained": null,
+     "false_alarm_runs": 4
+    },
+    "risk_weighted": {
+     "selected": 0,
+     "detected_any": null,
+     "precision": null,
+     "recall": null,
+     "cost_s": 0.0,
+     "time_to_first_failure_s": null,
+     "redundancy": null,
+     "coverage_retained": null,
+     "false_alarm_runs": 0
+    },
+    "recommendation": {
+     "selected": 0,
+     "detected_any": null,
+     "precision": null,
+     "recall": null,
+     "cost_s": 0.0,
+     "time_to_first_failure_s": null,
+     "redundancy": null,
+     "coverage_retained": null,
+     "false_alarm_runs": 0
+    },
+    "combined": {
+     "selected": 0,
+     "detected_any": null,
+     "precision": null,
+     "recall": null,
+     "cost_s": 0.0,
+     "time_to_first_failure_s": null,
+     "redundancy": null,
+     "coverage_retained": null,
+     "false_alarm_runs": 0
+    },
+    "random": {
+     "selected": 0,
+     "detected_any": null,
+     "precision": null,
+     "recall": null,
+     "cost_s": 0.0,
+     "time_to_first_failure_s": null,
+     "redundancy": null,
+     "coverage_retained": null,
+     "false_alarm_runs": 0,
+     "note": "mean of 200 seeded shuffles, each the size of the combined selection"
+    }
+   },
+   "at_budget": {
+    "25%": {
+     "run_all": {
+      "selected": 4,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.107
+     },
+     "random": {
+      "selected": 3.305,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.1069
+     },
+     "dependency": {
+      "selected": 4,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.107
+     },
+     "historical": {
+      "selected": 2,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.0967
+     },
+     "risk_weighted": {
+      "selected": 4,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.0992
+     },
+     "recommendation": {
+      "selected": 4,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.107
+     },
+     "combined": {
+      "selected": 3,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.1057
+     }
+    },
+    "50%": {
+     "run_all": {
+      "selected": 7,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.2066
+     },
+     "random": {
+      "selected": 5.765,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.2167
+     },
+     "dependency": {
+      "selected": 7,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.2066
+     },
+     "historical": {
+      "selected": 3,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.206
+     },
+     "risk_weighted": {
+      "selected": 7,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.2009
+     },
+     "recommendation": {
+      "selected": 7,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.2066
+     },
+     "combined": {
+      "selected": 6,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.2083
+     }
+    }
+   },
+   "plan": {
+    "campaign_id": "CP-ade8fafd2083",
+    "selected": [],
+    "repeats": {},
+    "estimated_sequential_s": 0,
+    "estimated_parallel_s": 0.0
+   },
+   "execution": {
+    "state": "COMPLETED",
+    "runs": 0,
+    "failing_tests": [],
+    "blocked": [],
+    "measured_wall_s": 0.0,
+    "measured_run_sum_s": 0,
+    "parallel_efficiency": null,
+    "decisions": [],
+    "audit_chain_ok": true
+   }
+  },
+  {
+   "seed": 7,
+   "scenario": "high_impact",
+   "files": [
+    "rtl/decode.sv"
+   ],
+   "config": [],
+   "positives": [
+    "t-add",
+    "t-addi",
+    "t-and",
+    "t-decode",
+    "t-mul",
+    "t-sll",
+    "t-sub"
+   ],
+   "positive_fail_rate": {
+    "t-decode": 1.0,
+    "t-and": 1.0,
+    "t-mul": 1.0,
+    "t-addi": 1.0,
+    "t-add": 1.0,
+    "t-sub": 1.0,
+    "t-sll": 1.0
+   },
+   "undetectable_change": false,
+   "risk": {
+    "overall": "high",
+    "modules": [
+     {
+      "module": "decode",
+      "level": "high",
+      "score": 5,
+      "relation": "direct",
+      "confidence": "complete"
+     },
+     {
+      "module": "core",
+      "level": "medium",
+      "score": 3,
+      "relation": "transitive",
+      "confidence": "insufficient"
+     }
+    ],
+    "gap_flagged": [
+     "core"
+    ]
+   },
+   "own_selection": {
+    "run_all": {
+     "selected": 11,
+     "detected_any": true,
+     "precision": 0.6363636363636364,
+     "recall": 1.0,
+     "cost_s": 0.4944,
+     "time_to_first_failure_s": 0.0307,
+     "redundancy": 0.182,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "dependency": {
+     "selected": 7,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.3643,
+     "time_to_first_failure_s": 0.0307,
+     "redundancy": 0.143,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "historical": {
+     "selected": 4,
+     "detected_any": true,
+     "precision": 0.5,
+     "recall": 0.2857142857142857,
+     "cost_s": 0.2874,
+     "time_to_first_failure_s": 0.1866,
+     "redundancy": 0.25,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "risk_weighted": {
+     "selected": 7,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.3643,
+     "time_to_first_failure_s": 0.0221,
+     "redundancy": 0.143,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "recommendation": {
+     "selected": 7,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.9096,
+     "time_to_first_failure_s": 0.0307,
+     "redundancy": 0.143,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "combined": {
+     "selected": 7,
+     "detected_any": true,
+     "precision": 1.0,
+     "recall": 1.0,
+     "cost_s": 0.9096,
+     "time_to_first_failure_s": 0.0221,
+     "redundancy": 0.143,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null
+    },
+    "random": {
+     "selected": 7,
+     "detected_any": 1.0,
+     "precision": 0.625,
+     "recall": 0.625,
+     "cost_s": 0.3123,
+     "time_to_first_failure_s": 0.0734,
+     "redundancy": 0.1187,
+     "coverage_retained": 1.0,
+     "false_alarm_runs": null,
+     "note": "mean of 200 seeded shuffles, each the size of the combined selection"
+    }
+   },
+   "at_budget": {
+    "25%": {
+     "run_all": {
+      "selected": 4,
+      "detected_any": true,
+      "recall": 0.2857142857142857,
+      "cost_s": 0.1085
+     },
+     "random": {
+      "selected": 3.305,
+      "detected_any": 0.98,
+      "recall": 0.2757,
+      "cost_s": 0.1096
+     },
+     "dependency": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 0.42857142857142855,
+      "cost_s": 0.0993
+     },
+     "historical": {
+      "selected": 2,
+      "detected_any": true,
+      "recall": 0.14285714285714285,
+      "cost_s": 0.1011
+     },
+     "risk_weighted": {
+      "selected": 4,
+      "detected_any": true,
+      "recall": 0.42857142857142855,
+      "cost_s": 0.1056
+     },
+     "recommendation": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 0.42857142857142855,
+      "cost_s": 0.0993
+     },
+     "combined": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 0.42857142857142855,
+      "cost_s": 0.1121
+     }
+    },
+    "50%": {
+     "run_all": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 0.5714285714285714,
+      "cost_s": 0.2104
+     },
+     "random": {
+      "selected": 5.765,
+      "detected_any": 1.0,
+      "recall": 0.4986,
+      "cost_s": 0.2334
+     },
+     "dependency": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 0.8571428571428571,
+      "cost_s": 0.2416
+     },
+     "historical": {
+      "selected": 3,
+      "detected_any": true,
+      "recall": 0.2857142857142857,
+      "cost_s": 0.2462
+     },
+     "risk_weighted": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 0.8571428571428571,
+      "cost_s": 0.2416
+     },
+     "recommendation": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 0.8571428571428571,
+      "cost_s": 0.2416
+     },
+     "combined": {
+      "selected": 7,
+      "detected_any": true,
+      "recall": 0.8571428571428571,
+      "cost_s": 0.2416
+     }
+    }
+   },
+   "plan": {
+    "campaign_id": "CP-9cb3ddac7b6c",
+    "selected": [
+     "t-decode",
+     "t-sll",
+     "t-mul",
+     "t-addi",
+     "t-add",
+     "t-and",
+     "t-sub"
+    ],
+    "repeats": {
+     "t-decode": 1,
+     "t-sll": 1,
+     "t-mul": 5,
+     "t-addi": 1,
+     "t-add": 1,
+     "t-and": 1,
+     "t-sub": 1
+    },
+    "estimated_sequential_s": 0.8423,
+    "estimated_parallel_s": 0.6559
+   },
+   "execution": {
+    "state": "COMPLETED",
+    "runs": 2,
+    "failing_tests": [
+     "t-decode"
+    ],
+    "blocked": [
+     "t-add",
+     "t-addi",
+     "t-and",
+     "t-mul",
+     "t-sll",
+     "t-sub"
+    ],
+    "measured_wall_s": 0.1033,
+    "measured_run_sum_s": 0.0517,
+    "parallel_efficiency": 0.25,
+    "decisions": [
+     {
+      "rule": "A2",
+      "key": "t-decode",
+      "modification": {
+       "add_runs": {
+        "t-decode": 1
+       }
+      }
+     },
+     {
+      "rule": "A4",
+      "key": "t-sll",
+      "modification": {
+       "block": [
+        "t-sll"
+       ]
+      }
+     },
+     {
+      "rule": "A4",
+      "key": "t-mul",
+      "modification": {
+       "block": [
+        "t-mul"
+       ]
+      }
+     },
+     {
+      "rule": "A4",
+      "key": "t-addi",
+      "modification": {
+       "block": [
+        "t-addi"
+       ]
+      }
+     },
+     {
+      "rule": "A4",
+      "key": "t-add",
+      "modification": {
+       "block": [
+        "t-add"
+       ]
+      }
+     },
+     {
+      "rule": "A4",
+      "key": "t-and",
+      "modification": {
+       "block": [
+        "t-and"
+       ]
+      }
+     },
+     {
+      "rule": "A4",
+      "key": "t-sub",
+      "modification": {
+       "block": [
+        "t-sub"
+       ]
+      }
+     }
+    ],
+    "audit_chain_ok": true
+   }
+  },
+  {
+   "seed": 7,
+   "scenario": "incomplete_coverage",
+   "files": [
+    "rtl/core.sv"
+   ],
+   "config": [],
+   "positives": [],
+   "positive_fail_rate": {},
+   "undetectable_change": true,
+   "risk": {
+    "overall": "high",
+    "modules": [
+     {
+      "module": "core",
+      "level": "high",
+      "score": 5,
+      "relation": "direct",
+      "confidence": "insufficient"
+     }
+    ],
+    "gap_flagged": [
+     "core"
+    ]
+   },
+   "own_selection": {
+    "run_all": {
+     "selected": 11,
+     "detected_any": null,
+     "precision": null,
+     "recall": null,
+     "cost_s": 0.4489,
+     "time_to_first_failure_s": null,
+     "redundancy": 0.182,
+     "coverage_retained": 0.0,
+     "false_alarm_runs": 11
+    },
+    "dependency": {
+     "selected": 0,
+     "detected_any": null,
+     "precision": null,
+     "recall": null,
+     "cost_s": 0.0,
+     "time_to_first_failure_s": null,
+     "redundancy": null,
+     "coverage_retained": 0.0,
+     "false_alarm_runs": 0
+    },
+    "historical": {
+     "selected": 4,
+     "detected_any": null,
+     "precision": null,
+     "recall": null,
+     "cost_s": 0.2474,
+     "time_to_first_failure_s": null,
+     "redundancy": 0.25,
+     "coverage_retained": 0.0,
+     "false_alarm_runs": 4
+    },
+    "risk_weighted": {
+     "selected": 0,
+     "detected_any": null,
+     "precision": null,
+     "recall": null,
+     "cost_s": 0.0,
+     "time_to_first_failure_s": null,
+     "redundancy": null,
+     "coverage_retained": 0.0,
+     "false_alarm_runs": 0
+    },
+    "recommendation": {
+     "selected": 0,
+     "detected_any": null,
+     "precision": null,
+     "recall": null,
+     "cost_s": 0.0,
+     "time_to_first_failure_s": null,
+     "redundancy": null,
+     "coverage_retained": 0.0,
+     "false_alarm_runs": 0
+    },
+    "combined": {
+     "selected": 0,
+     "detected_any": null,
+     "precision": null,
+     "recall": null,
+     "cost_s": 0.0,
+     "time_to_first_failure_s": null,
+     "redundancy": null,
+     "coverage_retained": 0.0,
+     "false_alarm_runs": 0
+    },
+    "random": {
+     "selected": 0,
+     "detected_any": null,
+     "precision": null,
+     "recall": null,
+     "cost_s": 0.0,
+     "time_to_first_failure_s": null,
+     "redundancy": null,
+     "coverage_retained": 0.0,
+     "false_alarm_runs": 0,
+     "note": "mean of 200 seeded shuffles, each the size of the combined selection"
+    }
+   },
+   "at_budget": {
+    "25%": {
+     "run_all": {
+      "selected": 4,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.1055
+     },
+     "random": {
+      "selected": 3.305,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.1069
+     },
+     "dependency": {
+      "selected": 4,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.1055
+     },
+     "historical": {
+      "selected": 2,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.0957
+     },
+     "risk_weighted": {
+      "selected": 4,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.0987
+     },
+     "recommendation": {
+      "selected": 4,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.1055
+     },
+     "combined": {
+      "selected": 3,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.1058
+     }
+    },
+    "50%": {
+     "run_all": {
+      "selected": 7,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.2062
+     },
+     "random": {
+      "selected": 5.765,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.2169
+     },
+     "dependency": {
+      "selected": 7,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.2062
+     },
+     "historical": {
+      "selected": 3,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.205
+     },
+     "risk_weighted": {
+      "selected": 7,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.2014
+     },
+     "recommendation": {
+      "selected": 7,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.2062
+     },
+     "combined": {
+      "selected": 6,
+      "detected_any": null,
+      "recall": null,
+      "cost_s": 0.2083
+     }
+    }
+   },
+   "plan": {
+    "campaign_id": "CP-1059ea91b849",
+    "selected": [],
+    "repeats": {},
+    "estimated_sequential_s": 0,
+    "estimated_parallel_s": 0.0
+   },
+   "execution": {
+    "state": "COMPLETED",
+    "runs": 0,
+    "failing_tests": [],
+    "blocked": [],
+    "measured_wall_s": 0.0,
+    "measured_run_sum_s": 0,
+    "parallel_efficiency": null,
+    "decisions": [],
+    "audit_chain_ok": true
+   }
+  }
+ ],
+ "effectiveness": {
+  "schema": "ava-test-effectiveness/1.0",
+  "tests": {
+   "t-add": {
+    "recorded_runs": 8,
+    "passes": 8,
+    "failures": 0,
+    "source_change_regressions": [],
+    "other_cause_failures": [],
+    "intermittent": false,
+    "modules_read": [
+     "alu_add",
+     "decode"
+    ],
+    "functional_coverage": {
+     "execution": "x-h-lsu-r-t-add-0",
+     "covered": 6,
+     "total": 8,
+     "metric": "functional_bins"
+    },
+    "cost": {
+     "seconds": 0.0288,
+     "basis": "median of 8 measured run(s)",
+     "runs": 8,
+     "min": 0.0283,
+     "max": 0.0294
+    },
+    "mutation_kills": [
+     "config_only@7",
+     "high_impact@7"
+    ]
+   },
+   "t-addi": {
+    "recorded_runs": 8,
+    "passes": 8,
+    "failures": 0,
+    "source_change_regressions": [],
+    "other_cause_failures": [],
+    "intermittent": false,
+    "modules_read": [
+     "alu_add",
+     "decode"
+    ],
+    "functional_coverage": {
+     "execution": "x-h-lsu-r-t-addi-1",
+     "covered": 6,
+     "total": 8,
+     "metric": "functional_bins"
+    },
+    "cost": {
+     "seconds": 0.0286,
+     "basis": "median of 8 measured run(s)",
+     "runs": 8,
+     "min": 0.0283,
+     "max": 0.0295
+    },
+    "mutation_kills": [
+     "high_impact@7"
+    ]
+   },
+   "t-agu": {
+    "recorded_runs": 8,
+    "passes": 8,
+    "failures": 0,
+    "source_change_regressions": [],
+    "other_cause_failures": [],
+    "intermittent": false,
+    "modules_read": [
+     "agu"
+    ],
+    "functional_coverage": {
+     "execution": "x-h-lsu-r-t-agu-2",
+     "covered": 4,
+     "total": 8,
+     "metric": "functional_bins"
+    },
+    "cost": {
+     "seconds": 0.0225,
+     "basis": "median of 8 measured run(s)",
+     "runs": 8,
+     "min": 0.0219,
+     "max": 0.023
+    },
+    "mutation_kills": [
+     "multi_module@7"
+    ]
+   },
+   "t-and": {
+    "recorded_runs": 8,
+    "passes": 8,
+    "failures": 0,
+    "source_change_regressions": [],
+    "other_cause_failures": [],
+    "intermittent": false,
+    "modules_read": [
+     "alu_and",
+     "decode"
+    ],
+    "functional_coverage": {
+     "execution": "x-h-lsu-r-t-and-3",
+     "covered": 6,
+     "total": 8,
+     "metric": "functional_bins"
+    },
+    "cost": {
+     "seconds": 0.0345,
+     "basis": "median of 8 measured run(s)",
+     "runs": 8,
+     "min": 0.0343,
+     "max": 0.0381
+    },
+    "mutation_kills": [
+     "high_impact@7",
+     "multi_module@7"
+    ]
+   },
+   "t-csr": {
+    "recorded_runs": 8,
+    "passes": 8,
+    "failures": 0,
+    "source_change_regressions": [],
+    "other_cause_failures": [],
+    "intermittent": false,
+    "modules_read": [
+     "csr"
+    ],
+    "functional_coverage": {
+     "execution": "x-h-lsu-r-t-csr-4",
+     "covered": 6,
+     "total": 8,
+     "metric": "functional_bins"
+    },
+    "cost": {
+     "seconds": 0.0248,
+     "basis": "median of 8 measured run(s)",
+     "runs": 8,
+     "min": 0.0241,
+     "max": 0.0256
+    },
+    "mutation_kills": [
+     "new_fault@7"
+    ]
+   },
+   "t-decode": {
+    "recorded_runs": 8,
+    "passes": 8,
+    "failures": 0,
+    "source_change_regressions": [],
+    "other_cause_failures": [],
+    "intermittent": false,
+    "modules_read": [
+     "decode"
+    ],
+    "functional_coverage": {
+     "execution": "x-h-lsu-r-t-decode-5",
+     "covered": 4,
+     "total": 8,
+     "metric": "functional_bins"
+    },
+    "cost": {
+     "seconds": 0.022,
+     "basis": "median of 8 measured run(s)",
+     "runs": 8,
+     "min": 0.0217,
+     "max": 0.0228
+    },
+    "mutation_kills": [
+     "high_impact@7"
+    ]
+   },
+   "t-lw": {
+    "recorded_runs": 8,
+    "passes": 7,
+    "failures": 1,
+    "source_change_regressions": [
+     "x-h-lsu-t-lw-6"
+    ],
+    "other_cause_failures": [],
+    "intermittent": false,
+    "modules_read": [
+     "agu",
+     "lsu"
+    ],
+    "functional_coverage": null,
+    "cost": {
+     "seconds": 0.041,
+     "basis": "median of 8 measured run(s)",
+     "runs": 8,
+     "min": 0.0405,
+     "max": 0.0448
+    },
+    "mutation_kills": [
+     "known_root_cause@7",
+     "multi_module@7"
+    ]
+   },
+   "t-mul": {
+    "recorded_runs": 11,
+    "passes": 10,
+    "failures": 1,
+    "source_change_regressions": [],
+    "other_cause_failures": [
+     {
+      "execution": "x-h-mul-t-mul-12",
+      "cause": "intermittent"
+     }
+    ],
+    "intermittent": true,
+    "modules_read": [
+     "decode",
+     "mul"
+    ],
+    "functional_coverage": {
+     "execution": "x-h-lsu-r-t-mul-7",
+     "covered": 5,
+     "total": 8,
+     "metric": "functional_bins"
+    },
+    "cost": {
+     "seconds": 0.1256,
+     "basis": "median of 11 measured run(s)",
+     "runs": 11,
+     "min": 0.107,
+     "max": 0.1456
+    },
+    "mutation_kills": [
+     "high_impact@7",
+     "intermittent@7"
+    ]
+   },
+   "t-sll": {
+    "recorded_runs": 8,
+    "passes": 7,
+    "failures": 1,
+    "source_change_regressions": [
+     "x-h-shift-t-sll-8"
+    ],
+    "other_cause_failures": [],
+    "intermittent": false,
+    "modules_read": [
+     "decode",
+     "shifter"
+    ],
+    "functional_coverage": {
+     "execution": "x-h-lsu-r-t-sll-8",
+     "covered": 6,
+     "total": 8,
+     "metric": "functional_bins"
+    },
+    "cost": {
+     "seconds": 0.0538,
+     "basis": "median of 8 measured run(s)",
+     "runs": 8,
+     "min": 0.0529,
+     "max": 0.0564
+    },
+    "mutation_kills": [
+     "high_impact@7",
+     "previous_regression@7"
+    ]
+   },
+   "t-sub": {
+    "recorded_runs": 8,
+    "passes": 8,
+    "failures": 0,
+    "source_change_regressions": [],
+    "other_cause_failures": [],
+    "intermittent": false,
+    "modules_read": [
+     "alu_sub",
+     "decode"
+    ],
+    "functional_coverage": {
+     "execution": "x-h-lsu-r-t-sub-9",
+     "covered": 6,
+     "total": 8,
+     "metric": "functional_bins"
+    },
+    "cost": {
+     "seconds": 0.0356,
+     "basis": "median of 8 measured run(s)",
+     "runs": 8,
+     "min": 0.0348,
+     "max": 0.0366
+    },
+    "mutation_kills": [
+     "high_impact@7",
+     "small_change@7"
+    ]
+   },
+   "t-sw": {
+    "recorded_runs": 8,
+    "passes": 7,
+    "failures": 1,
+    "source_change_regressions": [
+     "x-h-lsu-t-sw-10"
+    ],
+    "other_cause_failures": [],
+    "intermittent": false,
+    "modules_read": [
+     "agu",
+     "lsu"
+    ],
+    "functional_coverage": null,
+    "cost": {
+     "seconds": 0.041,
+     "basis": "median of 8 measured run(s)",
+     "runs": 8,
+     "min": 0.0402,
+     "max": 0.0439
+    },
+    "mutation_kills": [
+     "known_root_cause@7",
+     "multi_module@7"
+    ]
+   }
+  },
+  "mutation_scenarios": [
+   {
+    "scenario": "small_change@7",
+    "changed": [
+     "rtl/alu_sub.sv"
+    ],
+    "killed_by": [
+     "t-sub"
+    ]
+   },
+   {
+    "scenario": "multi_module@7",
+    "changed": [
+     "rtl/agu.sv",
+     "rtl/alu_and.sv"
+    ],
+    "killed_by": [
+     "t-agu",
+     "t-and",
+     "t-lw",
+     "t-sw"
+    ]
+   },
+   {
+    "scenario": "previous_regression@7",
+    "changed": [
+     "rtl/shifter.sv"
+    ],
+    "killed_by": [
+     "t-sll"
+    ]
+   },
+   {
+    "scenario": "known_root_cause@7",
+    "changed": [
+     "rtl/lsu.sv"
+    ],
+    "killed_by": [
+     "t-lw",
+     "t-sw"
+    ]
+   },
+   {
+    "scenario": "new_fault@7",
+    "changed": [
+     "rtl/csr.sv"
+    ],
+    "killed_by": [
+     "t-csr"
+    ]
+   },
+   {
+    "scenario": "intermittent@7",
+    "changed": [
+     "rtl/mul.sv"
+    ],
+    "killed_by": [
+     "t-mul"
+    ]
+   },
+   {
+    "scenario": "config_only@7",
+    "changed": [
+     "t-add"
+    ],
+    "killed_by": [
+     "t-add"
+    ]
+   },
+   {
+    "scenario": "low_risk@7",
+    "changed": [
+     "README.md"
+    ],
+    "killed_by": []
+   },
+   {
+    "scenario": "high_impact@7",
+    "changed": [
+     "rtl/decode.sv"
+    ],
+    "killed_by": [
+     "t-add",
+     "t-addi",
+     "t-and",
+     "t-decode",
+     "t-mul",
+     "t-sll",
+     "t-sub"
+    ]
+   },
+   {
+    "scenario": "incomplete_coverage@7",
+    "changed": [
+     "rtl/core.sv"
+    ],
+    "killed_by": []
+   }
+  ],
+  "gaps": [
+   {
+    "kind": "module_without_test",
+    "module": "core"
+   },
+   {
+    "kind": "no_coverage_report",
+    "test": "t-lw"
+   },
+   {
+    "kind": "no_coverage_report",
+    "test": "t-sw"
+   },
+   {
+    "kind": "change_no_test_detected",
+    "scenario": "low_risk@7",
+    "changed": [
+     "README.md"
+    ]
+   },
+   {
+    "kind": "change_no_test_detected",
+    "scenario": "incomplete_coverage@7",
+    "changed": [
+     "rtl/core.sv"
+    ]
+   },
+   {
+    "kind": "not_in_graph",
+    "what": "code (line/branch/toggle) coverage"
+   },
+   {
+    "kind": "not_in_graph",
+    "what": "assertion counts and assertion hits"
+   },
+   {
+    "kind": "not_in_graph",
+    "what": "formal results"
+   }
+  ],
+  "note": "counts are recorded runs; coverage is what each run reported; nothing is estimated"
+ },
+ "limitations": [
+  "synthetic design, simulator, faults and cost scale; nothing here is a measurement of a real design",
+  "the scenarios were written together with the engines: a development benchmark with hidden labels",
+  "dependency selection is exact by construction here, because each test reads exactly its own modules",
+  "costs are wall-clock times of fixture processes (tens of milliseconds) and include start-up noise",
+  "random is the mean of seeded shuffles; it is a baseline, not a claim about any real ordering",
+  "the intermittent fault comes from a modelled jitter (operand range from the execution id hash)"
+ ]
+}

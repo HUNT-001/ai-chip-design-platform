@@ -1,0 +1,116 @@
+{
+ "schema": "ava-test-catalog/1.0",
+ "design": "fixture/tinysoc-c@1",
+ "note": "fixture catalog: dependencies, resources and sign-off tests are declared here, not inferred",
+ "resources": {
+  "tinysim": 2,
+  "bigmem": 1
+ },
+ "tests": {
+  "t-add": {
+   "requires": [
+    "t-decode"
+   ],
+   "resources": {
+    "tinysim": 1
+   },
+   "signoff": false,
+   "runner": "fixture"
+  },
+  "t-addi": {
+   "requires": [
+    "t-decode"
+   ],
+   "resources": {
+    "tinysim": 1
+   },
+   "signoff": false,
+   "runner": "fixture"
+  },
+  "t-agu": {
+   "requires": [],
+   "resources": {
+    "tinysim": 1
+   },
+   "signoff": false,
+   "runner": "fixture"
+  },
+  "t-and": {
+   "requires": [
+    "t-decode"
+   ],
+   "resources": {
+    "tinysim": 1
+   },
+   "signoff": false,
+   "runner": "fixture"
+  },
+  "t-csr": {
+   "requires": [],
+   "resources": {
+    "tinysim": 1
+   },
+   "signoff": true,
+   "runner": "fixture"
+  },
+  "t-decode": {
+   "requires": [],
+   "resources": {
+    "tinysim": 1
+   },
+   "signoff": true,
+   "runner": "fixture"
+  },
+  "t-lw": {
+   "requires": [
+    "t-agu"
+   ],
+   "resources": {
+    "tinysim": 1
+   },
+   "signoff": false,
+   "runner": "fixture"
+  },
+  "t-mul": {
+   "requires": [
+    "t-decode"
+   ],
+   "resources": {
+    "tinysim": 1,
+    "bigmem": 1
+   },
+   "signoff": false,
+   "runner": "fixture"
+  },
+  "t-sll": {
+   "requires": [
+    "t-decode"
+   ],
+   "resources": {
+    "tinysim": 1
+   },
+   "signoff": false,
+   "runner": "fixture"
+  },
+  "t-sub": {
+   "requires": [
+    "t-decode"
+   ],
+   "resources": {
+    "tinysim": 1
+   },
+   "signoff": false,
+   "runner": "fixture"
+  },
+  "t-sw": {
+   "requires": [
+    "t-agu"
+   ],
+   "resources": {
+    "tinysim": 1
+   },
+   "signoff": false,
+   "runner": "fixture"
+  }
+ }
+}

@@ -1,0 +1,411 @@
+{
+ "demo1_risk": {
+  "assessment_id": "RA-6f3754f4621a",
+  "overall": "high",
+  "affected_modules": [
+   {
+    "module": "shifter",
+    "level": "high",
+    "score": 6,
+    "relation": "direct",
+    "confidence": "complete"
+   },
+   {
+    "module": "alu_and",
+    "level": "medium",
+    "score": 3,
+    "relation": "direct",
+    "confidence": "complete"
+   },
+   {
+    "module": "core",
+    "level": "medium",
+    "score": 3,
+    "relation": "transitive",
+    "confidence": "insufficient"
+   }
+  ],
+  "interpretation": "overall high: shifter scores 6 (directly_changed, prior_failures_annotated, prior_regression_on_file); 1 high, 2 medium, 0 low of 3 module(s); evidence is incomplete for core",
+  "missing_information": [
+   "core: no test reads it, so a fault here would not be detected by the recorded tests"
+  ],
+  "recommended_actions": [
+   "shifter: run t-sll",
+   "alu_and: run t-and",
+   "core: no test reads it; add a test or record the gap as accepted before sign-off"
+  ]
+ },
+ "demo2_plan": {
+  "campaign_id": "CP-ec871cf5aad2",
+  "budget_s": 0.0556,
+  "selected": [
+   [
+    "t-decode",
+    "mandatory",
+    0,
+    1,
+    0.0224
+   ],
+   [
+    "t-sll",
+    "mandatory",
+    1,
+    1,
+    0.0539
+   ],
+   [
+    "t-and",
+    "mandatory",
+    1,
+    1,
+    0.0348
+   ]
+  ],
+  "excluded": [
+   {
+    "test": "t-add",
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+   },
+   {
+    "test": "t-addi",
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+   },
+   {
+    "test": "t-agu",
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+   },
+   {
+    "test": "t-csr",
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+   },
+   {
+    "test": "t-lw",
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+   },
+   {
+    "test": "t-mul",
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+   },
+   {
+    "test": "t-sub",
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+   },
+   {
+    "test": "t-sw",
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+   }
+  ],
+  "budget": {
+   "budget_s": 0.0556,
+   "full_plan": {
+    "tests": [
+     "t-sll",
+     "t-and",
+     "t-decode"
+    ],
+    "cost_s": 0.1111
+   },
+   "within_budget": {
+    "tests": [
+     "t-sll",
+     "t-and",
+     "t-decode"
+    ],
+    "cost_s": 0.1111
+   },
+   "over_budget": true,
+   "if_cut_to_budget": {
+    "would_run": [
+     "t-decode"
+    ],
+    "would_leave_unrun": [
+     "t-sll",
+     "t-and"
+    ],
+    "note": "not applied: leaving a mandatory test unrun is the engineer's decision; a kept test keeps its prerequisites"
+   },
+   "trade_offs": [
+    "mandatory tests alone need 0.111 s, over the 0.056 s budget; all are kept"
+   ]
+  },
+  "estimated_duration": {
+   "sequential_s": 0.1111,
+   "parallel_s": 0.0763,
+   "lower_bound": false,
+   "unmeasured_tests": [],
+   "basis": "median of measured run times per test x planned repeats; every selected test has a measured run",
+   "measured_duration_s": null,
+   "note": "measured duration is filled in only after execution"
+  }
+ },
+ "demo3_execution": {
+  "refused_before_approval": "campaign is PLANNED; it runs only after an engineer approves it",
+  "state": "COMPLETED",
+  "results": {
+   "runs": 5,
+   "passed": 1,
+   "failed": 4,
+   "blocked": [],
+   "failing_tests": [
+    "t-and",
+    "t-sll"
+   ],
+   "retried": [],
+   "measured_wall_s": 0.1605,
+   "measured_run_sum_s": 0.1292,
+   "estimated_sequential_s": 0.1111,
+   "estimated_parallel_s": 0.0763,
+   "parallel_efficiency": 0.402
+  },
+  "decisions": [
+   {
+    "rule": "A2",
+    "trigger": "t-and failed in its only run",
+    "modification": {
+     "add_runs": {
+      "t-and": 1
+     }
+    },
+    "explanation": "a second run at the same setup separates a deterministic failure from a one-off",
+    "audit_ref": {
+     "hash": "0987a63956350168977c7e5d1b3d1ef8a0b8a41501a80c2a6e28be11368920e9",
+     "seq": 4
+    }
+   },
+   {
+    "rule": "A2",
+    "trigger": "t-sll failed in its only run",
+    "modification": {
+     "add_runs": {
+      "t-sll": 1
+     }
+    },
+    "explanation": "a second run at the same setup separates a deterministic failure from a one-off",
+    "audit_ref": {
+     "hash": "4377ccc43610a198fc04f9f1a432e7f58bbd6712144eaf064ecd4994bbc82c79",
+     "seq": 5
+    }
+   }
+  ],
+  "records": [
+   "CP-ec871cf5aad2-t-and-r1-a0.json",
+   "CP-ec871cf5aad2-t-and-r2-a0.json",
+   "CP-ec871cf5aad2-t-decode-r1-a0.json",
+   "CP-ec871cf5aad2-t-sll-r1-a0.json",
+   "CP-ec871cf5aad2-t-sll-r2-a0.json"
+  ],
+  "audit_chain": {
+   "ok": true,
+   "entries": 7,
+   "head": "a550604925ea94f1282dd154760ef4742104de9c1560c07524c577f697ad5294"
+  },
+  "audit_actions": [
+   "create",
+   "approve",
+   "queue",
+   "start",
+   "adapt",
+   "adapt",
+   "complete"
+  ]
+ },
+ "forge_panel": {
+  "schema": "ava-forge-campaign/1.0",
+  "campaign_id": "CP-ec871cf5aad2",
+  "state": "COMPLETED",
+  "why": {
+   "objective": {
+    "kind": "transitive_dependents",
+    "files": [
+     "rtl/alu_and.sv",
+     "rtl/shifter.sv"
+    ]
+   },
+   "risk": "high",
+   "assessment": "RA-6f3754f4621a"
+  },
+  "changes": {
+   "files": [
+    "rtl/alu_and.sv",
+    "rtl/shifter.sv"
+   ],
+   "config_changes": []
+  },
+  "modules_at_risk": [
+   {
+    "module": "shifter",
+    "level": "high",
+    "score": 6,
+    "relation": "direct",
+    "confidence": "complete"
+   },
+   {
+    "module": "alu_and",
+    "level": "medium",
+    "score": 3,
+    "relation": "direct",
+    "confidence": "complete"
+   },
+   {
+    "module": "core",
+    "level": "medium",
+    "score": 3,
+    "relation": "transitive",
+    "confidence": "insufficient"
+   }
+  ],
+  "selected_tests": [
+   {
+    "test": "t-decode",
+    "priority": "mandatory",
+    "stage": 0,
+    "repeats": 1,
+    "why": [
+     "required before t-sll by the catalog"
+    ],
+    "estimated_s": 0.0224
+   },
+   {
+    "test": "t-sll",
+    "priority": "mandatory",
+    "stage": 1,
+    "repeats": 1,
+    "why": [
+     "mandatory: R1 read_changed_file (rtl/shifter.sv)"
+    ],
+    "estimated_s": 0.0539
+   },
+   {
+    "test": "t-and",
+    "priority": "mandatory",
+    "stage": 1,
+    "repeats": 1,
+    "why": [
+     "mandatory: R1 read_changed_file (rtl/alu_and.sv)"
+    ],
+    "estimated_s": 0.0348
+   }
+  ],
+  "excluded_tests": [
+   {
+    "test": "t-add",
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+   },
+   {
+    "test": "t-addi",
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+   },
+   {
+    "test": "t-agu",
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+   },
+   {
+    "test": "t-csr",
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+   },
+   {
+    "test": "t-lw",
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+   },
+   {
+    "test": "t-mul",
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+   },
+   {
+    "test": "t-sub",
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+   },
+   {
+    "test": "t-sw",
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+   }
+  ],
+  "trade_offs": [
+   "mandatory tests alone need 0.111 s, over the 0.056 s budget; all are kept"
+  ],
+  "unmet_requirements": [
+   "core: no test reads it, so a fault here would not be detected by the recorded tests",
+   "over budget: {'would_run': ['t-decode'], 'would_leave_unrun': ['t-sll', 't-and'], 'note': \"not applied: leaving a mandatory test unrun is the engineer's decision; a kept test keeps its prerequisites\"}"
+  ],
+  "estimated_duration": {
+   "sequential_s": 0.1111,
+   "parallel_s": 0.0763,
+   "lower_bound": false,
+   "unmeasured_tests": [],
+   "basis": "median of measured run times per test x planned repeats; every selected test has a measured run",
+   "measured_duration_s": null,
+   "note": "measured duration is filled in only after execution"
+  },
+  "results": {
+   "runs": 5,
+   "passed": 1,
+   "failed": 4,
+   "errors": 0,
+   "blocked": [],
+   "cancelled": [],
+   "failing_tests": [
+    "t-and",
+    "t-sll"
+   ],
+   "measured_wall_s": 0.1605,
+   "measured_run_sum_s": 0.1292,
+   "parallel_efficiency": 0.402
+  },
+  "adaptive_decisions": [
+   {
+    "rule": "A2",
+    "rule_name": "reproduce_first_failure",
+    "trigger": "t-and failed in its only run",
+    "modification": {
+     "add_runs": {
+      "t-and": 1
+     }
+    },
+    "explanation": "a second run at the same setup separates a deterministic failure from a one-off",
+    "audit_ref": {
+     "hash": "0987a63956350168977c7e5d1b3d1ef8a0b8a41501a80c2a6e28be11368920e9",
+     "seq": 4
+    }
+   },
+   {
+    "rule": "A2",
+    "rule_name": "reproduce_first_failure",
+    "trigger": "t-sll failed in its only run",
+    "modification": {
+     "add_runs": {
+      "t-sll": 1
+     }
+    },
+    "explanation": "a second run at the same setup separates a deterministic failure from a one-off",
+    "audit_ref": {
+     "hash": "4377ccc43610a198fc04f9f1a432e7f58bbd6712144eaf064ecd4994bbc82c79",
+     "seq": 5
+    }
+   }
+  ],
+  "evidence": {
+   "audit_chain": {
+    "ok": true,
+    "entries": 7,
+    "head": "a550604925ea94f1282dd154760ef4742104de9c1560c07524c577f697ad5294"
+   },
+   "records": [
+    "CP-ec871cf5aad2-t-decode-r1-a0",
+    "CP-ec871cf5aad2-t-sll-r1-a0",
+    "CP-ec871cf5aad2-t-and-r1-a0",
+    "CP-ec871cf5aad2-t-and-r2-a0",
+    "CP-ec871cf5aad2-t-sll-r2-a0"
+   ]
+  },
+  "checkpoints": [
+   "an engineer approves the campaign before any test runs",
+   "external runners need an approval that names them",
+   "nothing is pushed, merged or deployed by AVA"
+  ]
+ },
+ "labels": [
+  "synthetic fixture design and simulator",
+  "fixture runs are real processes with sealed records",
+  "the approval name is a demo value, not a real sign-off"
+ ]
+}

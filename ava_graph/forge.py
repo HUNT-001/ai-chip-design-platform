@@ -385,3 +385,50 @@ def debug_panel(g: GraphStore, signature: str, patch_root=None, budget: Optional
         doc["evidence"] = doc["evidence"][:5]
         doc["truncated"] = True
     return doc
+
+
+# ── Day 8: the campaign panel (read-only; approval goes through the API op ``campaign_decision``) ──
+CAMPAIGN_SCHEMA = "ava-forge-campaign/1.0"
+
+
+def campaign_panel(plan: Dict[str, Any], status: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """What a Forge issue can show about a planned or executed verification campaign.
+
+    ``plan`` is a ``campaign.planner.plan`` manifest; ``status`` the scheduler's
+    ``status`` for it, when the campaign has been created.  Nothing here approves
+    or runs a campaign: an engineer approves with the admin-only API op
+    ``campaign_decision``, and execution happens outside this service."""
+    res = (status or {}).get("results") or {}
+    doc = {
+        "schema": CAMPAIGN_SCHEMA, "campaign_id": plan["campaign_id"],
+        "state": (status or {}).get("state", plan.get("state")),
+        "why": {"objective": plan["objective"], "risk": plan["risk"]["overall"],
+                "assessment": plan["risk"]["assessment_id"]},
+        "changes": {"files": plan["steps"]["1_modules"]["files"],
+                    "config_changes": sorted((plan["objective"].get("config_changes") or {}))},
+        "modules_at_risk": plan["risk"]["modules"],
+        "selected_tests": [{"test": s["test"], "priority": s["priority"], "stage": s["stage"], "repeats": s["repeats"],
+                            "why": s["reasons"][:3], "estimated_s": s["estimated_s"]} for s in plan["selected_tests"]],
+        "excluded_tests": plan["excluded_tests"],
+        "trade_offs": plan["budget"]["trade_offs"],
+        "unmet_requirements": (plan["risk"]["missing_information"]
+                               + [f"cost unmeasured: {t}" for t in plan["estimated_duration"]["unmeasured_tests"]]
+                               + ([f"over budget: {plan['budget']['if_cut_to_budget']}"] if plan["budget"]["over_budget"] else [])
+                               + [f"not run: {t}" for t in res.get("unmet", [])]),
+        "estimated_duration": plan["estimated_duration"],
+        "results": None if not res else {k: res.get(k) for k in (
+            "runs", "passed", "failed", "errors", "blocked", "cancelled", "failing_tests", "measured_wall_s",
+            "measured_run_sum_s", "parallel_efficiency")},
+        "adaptive_decisions": [{k: d.get(k) for k in ("rule", "rule_name", "trigger", "modification", "explanation",
+                                                       "audit_ref")} for d in res.get("decisions", [])],
+        "evidence": {"audit_chain": (status or {}).get("audit_chain"),
+                     "records": [r["execution_id"] for r in res.get("results", []) if r.get("record_digest")][:50]},
+        "checkpoints": ["an engineer approves the campaign before any test runs",
+                        "external runners need an approval that names them",
+                        "nothing is pushed, merged or deployed by AVA"],
+    }
+    if len(json.dumps(doc, default=str).encode()) > MAX_PANEL_BYTES:
+        doc["excluded_tests"] = doc["excluded_tests"][:10]
+        doc["evidence"]["records"] = doc["evidence"]["records"][:10]
+        doc["truncated"] = True
+    return doc
