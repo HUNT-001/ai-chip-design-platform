@@ -286,6 +286,17 @@ def _brief(f: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
                               "tools", "config", "seed")} | {"commit": (f["commit"] or "")[:12] or None}
 
 
+def _weak_passes(runs: List[Dict[str, Any]]) -> Optional[str]:
+    """A caveat naming the passing runs whose own record is weak or dirty, or None."""
+    weak = [f for f in runs if f["outcome"] == "pass"
+            and (f["trust"] not in STRONG or f["dirty"] is not False)]
+    if not weak:
+        return None
+    return ("the passing run's own evidence is weak ("
+            + ", ".join(f"{f['execution']}: trust {f['trust']}, dirty={f['dirty']}" for f in weak)
+            + "), so the pass may not reflect the commit's sources")
+
+
 def _compare_test(g, t, fa, fb, flaky) -> Dict[str, Any]:
     oa = {f["outcome"] for f in fa}
     ob = {f["outcome"] for f in fb}
@@ -310,12 +321,21 @@ def _compare_test(g, t, fa, fb, flaky) -> Dict[str, Any]:
         return row
     if oa == {"pass"} and ob == {"pass"}:
         row["status"] = "stable_pass"
+        weak = _weak_passes(fa + fb)
+        if weak:
+            row["caveat"] = weak
     elif oa == {"fail"} and ob == {"pass"}:
         row["status"] = "fixed"
         prev = _rep(fa, "fail")
+        caveats = []
         if prev["trust"] not in STRONG or prev["dirty"] is not False:
-            row["caveat"] = (f"the earlier failure's own evidence was weak (trust {prev['trust']}, "
-                             f"dirty={prev['dirty']}), so it may not have been a defect")
+            caveats.append(f"the earlier failure's own evidence was weak (trust {prev['trust']}, "
+                           f"dirty={prev['dirty']}), so it may not have been a defect")
+        weak = _weak_passes(fb)
+        if weak:
+            caveats.append(weak)
+        if caveats:
+            row["caveat"] = "; ".join(caveats)
     elif oa == {"fail"} and ob == {"fail"}:
         sa, sb = set(_rep(fa, "fail")["signatures"]), set(_rep(fb, "fail")["signatures"])
         if sa == sb:

@@ -1,5 +1,6 @@
 {
   "baseline_from_day4": null,
+  "baseline_gate": null,
   "campaign": "ibex-trace-mutations",
   "commit": "a67861e0fc41",
   "comparison": {

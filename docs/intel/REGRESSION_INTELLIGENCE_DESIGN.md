@@ -30,11 +30,11 @@ give each test one status:
 
 | Status | Rule |
 |---|---|
-| `stable_pass` | passed in both |
+| `stable_pass` | passed in both; caveat if a passing record is weak or dirty |
 | `still_failing` | failed in both with the same signatures (`repeated_signatures`) |
 | `behaviour_changed` | failed in both, signatures differ; lists gone/new/kept and the recorded differences |
 | `new_failure` | passed before, fails now; classified (below) |
-| `fixed` | failed before, passes now; caveat if the earlier failure's record was weak or dirty |
+| `fixed` | failed before, passes now; caveat if the earlier failure's record or the passing record is weak or dirty |
 | `intermittent` | the test passed and failed at one identical setup, anywhere in its history |
 | `added` / `removed` | ran on one side only |
 | `not_comparable` | one side has no verdict (incomplete); the recorded differences are listed |
