@@ -72,7 +72,7 @@ def run(seed: int = 7, engineer: str = "Pavan (demo approval)") -> Dict[str, Any
                                 "audit_actions": [e["action"] for e in st["audit"]]},
             "forge_panel": forge.campaign_panel(plan, st),
             "artifacts": {"risk_assessment.json": risk, "campaign_manifest.json": plan,
-                          "campaign_audit.jsonl": (cdir / "audit.jsonl").read_bytes(),
+                          "campaign_audit_jsonl.txt": (cdir / "audit.jsonl").read_bytes(),
                           "campaign_results.json": st["results"],
                           "sealed_record_sample.json": next(iter(sorted((cdir / "records").iterdir()))).read_bytes(),
                           "test_catalog.json": B.CATALOG},
