@@ -230,8 +230,9 @@ def _write(out: Path, rec: Dict[str, Any], diff: str, actor: str) -> Path:
     if pdir.exists():
         raise PatchError(f"{pdir} exists; a patch id is never reused")
     pdir.mkdir(parents=True)
-    (pdir / "patch.diff").write_text(diff, encoding="utf-8")
-    rec["diff_sha256"] = _sha(diff.encode())
+    # bytes, not text mode: on Windows text mode turns \n into \r\n and the digest no longer matches
+    (pdir / "patch.diff").write_bytes(diff.encode("utf-8"))
+    rec["diff_sha256"] = _sha(diff.encode("utf-8"))
     (pdir / "patch.json").write_text(json.dumps(rec, indent=1), encoding="utf-8")
     append_log(pdir / "audit.jsonl", actor, "propose", {"patch_id": rec["patch_id"],
                                                         "diff_sha256": rec["diff_sha256"],

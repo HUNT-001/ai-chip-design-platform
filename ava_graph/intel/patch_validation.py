@@ -238,6 +238,7 @@ def handoff_script(rec: Dict[str, Any], pdir: Path) -> Path:
     diff = (pdir / "patch.diff")
     patch = diff.as_posix() if diff.is_absolute() else "$(pwd)/" + diff.as_posix()
     path = pdir / "handoff_validate.sh"
-    path.write_text(HANDOFF.format(pid=rec["patch_id"], rev=rec["source_revision"], pdir=pdir.as_posix(), patch=patch,
-                                   lint=lint, tests=tests), encoding="utf-8")
+    # bytes, so bash gets LF line endings even when this runs on Windows
+    path.write_bytes(HANDOFF.format(pid=rec["patch_id"], rev=rec["source_revision"], pdir=pdir.as_posix(), patch=patch,
+                                    lint=lint, tests=tests).encode("utf-8"))
     return path
