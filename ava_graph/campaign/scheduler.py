@@ -103,9 +103,9 @@ def approve(cdir: Path, engineer: str, allow_external: bool = False, note: str =
 
 
 def cancel(cdir: Path, actor: str, reason: str = "") -> str:
-    (Path(cdir) / "CANCEL").write_bytes(reason.encode("utf-8"))
     cur = state(cdir)
     if cur == "STARTED":
+        (Path(cdir) / "CANCEL").write_bytes(reason.encode("utf-8"))
         return cur  # the running scheduler sees the flag and stops launching tasks
     return transition(cdir, actor, "cancel", {"reason": reason})
 
