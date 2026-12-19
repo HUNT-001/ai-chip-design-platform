@@ -4,7 +4,7 @@ Checked 2026-12-19 against `main` `b7568d7f` (Day 8, PR #227). Everything below 
 
 ## Repository state
 - `main` CI green on `b7568d7f` (3.10, 3.11, 3.12, Windows, orchestrator smoke).
-- One open PR: #229, the campaign cancel-marker fix (draft, CI green). Day 9 does not touch `cancel()`, so the two merge independently.
+- PR #229 (the campaign cancel-marker fix) was open when this audit started and merged later the same day. Day 9 does not touch `cancel()`; the branch merges cleanly on top of it.
 - No uncommitted work in the worktree. Day 9 is on `feat/day9-reliability`, local only.
 - Past chats: the "AI chip design platform development" chat came up in search with an earlier audit brief that asked about timeouts, partial writes, resource limits and an error taxonomy. I used only that search excerpt; I did not open the chat. No other chat was asked anything.
 

@@ -12,6 +12,5 @@ Ordered by risk removed per hour. Times are estimates for one person.
 | 6 | Tool-specific exit semantics, and detection of limit hits (D9) | memory exhaustion reads as a fail | 0.5 day |
 | 7 | Include run directories in backups, with a size cap; a retention policy (D12, D16) | restored records lose artifact re-hashing | 0.5 day |
 | 8 | Forge: health and campaign panels on `ava-triage-forge`, after M7 (Dec 21) | X7 | 1 day, Forge side |
-| 9 | Merge #229 and drop its overlap note | open PR | 5 min once you merge |
 
 Not to do: a separate graph database, a message queue or microservices (nothing measured needs them); any API op that runs campaigns; dropping a verdict or a mandatory test to make a run faster.

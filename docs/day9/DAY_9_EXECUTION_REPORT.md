@@ -1,6 +1,6 @@
 # Day 9 execution report
 
-Branch `feat/day9-reliability` from `main` `b7568d7f`, 12 commits (the last one adds these reports), local only: not pushed, no PR, nothing merged or deployed. PR #229 (cancel marker) is independent: Day 9 does not touch `cancel()`.
+Branch `feat/day9-reliability` from `main` `b7568d7f`, 12 commits (the last one adds these reports), local only: not pushed, no PR, nothing merged or deployed. PR #229 (cancel marker) merged on Dec 19 after this branch was cut; Day 9 does not touch `cancel()` and merges cleanly on top of it (`main` `54ad7951`; Day 8 and Day 9 tests pass on the merge).
 
 ## Commits
 | Commit | What |
