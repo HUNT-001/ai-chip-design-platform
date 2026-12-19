@@ -31,12 +31,14 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import re
 import threading
 import time
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from . import forge
+from . import reliability as REL
 from . import queries as Q
 from . import rootcause as R
 from .intel import clusters as IC, explain as IE, history as IH, impact as II
@@ -47,6 +49,12 @@ from .store import GraphStore
 
 ROLES = {"reader": 1, "ingester": 2, "admin": 3}
 MAX_REQUEST_BYTES = 4_000_000
+MAX_JSON_DEPTH = 32
+MAX_BAD_AUTH_PER_MINUTE = 20
+ERROR_CLASS = {  # API error codes -> Day 9 failure classes (None: the caller's own error)
+    "unauthorized": None, "forbidden": None, "bad_request": None, "too_large": None, "rate_limited": None,
+    "not_found": None, "conflict": None, "limit": "analysis_failure", "internal": "analysis_failure",
+    "unavailable": "component_unavailable"}
 MAX_STR = 256
 MAX_LIST = 50
 PAGE_SIZE_MAX = 100
@@ -427,7 +435,49 @@ def op_campaign_decision(svc, a, b):
             "note": "approval records the decision; execution is started outside this service"}
 
 
+def op_health(svc, a, b):
+    """What this service depends on and whether each part is usable now (Day 9).
+
+    ``status`` is ``ok`` when every configured part is usable, ``degraded`` when an
+    optional part is missing or a campaign is stuck, and the check never raises."""
+    import os
+    parts: Dict[str, Any] = {"graph": {"ok": True, "revision": svc.g.revision, "nodes": len(svc.g.nodes),
+                                        "edges": len(svc.g.edges),
+                                        "load_warnings": list(getattr(svc.g, "load_warnings", []))}}
+
+    def _dir(name, path, write):
+        if path is None:
+            parts[name] = {"ok": None, "configured": False}
+            return
+        ok = path.is_dir() and os.access(path, os.W_OK if write else os.R_OK)
+        parts[name] = {"ok": ok, "configured": True}
+
+    _dir("snapshot_dir", svc.snapshot.parent if svc.snapshot else None, True)
+    _dir("ingest_root", svc.ingest_root, False)
+    _dir("patch_root", svc.patch_root, True)
+    _dir("campaign_root", svc.campaign_root, True)
+    if svc.snapshot is not None:
+        jp = svc.snapshot.with_name(svc.snapshot.name + ".journal")
+        parts["snapshot"] = {"ok": True, "snapshot_bytes": svc.snapshot.stat().st_size if svc.snapshot.exists() else 0,
+                             "journal_bytes": jp.stat().st_size if jp.exists() else 0,
+                             "unsaved_writes": len(svc.g._journal)}
+    stuck, states = [], {}
+    if svc.campaign_root is not None and svc.campaign_root.is_dir():
+        from .campaign import scheduler as S
+        for cdir in sorted(svc.campaign_root.glob("CP-*")):
+            try:
+                states[S.state(cdir)] = states.get(S.state(cdir), 0) + 1
+            except (ValueError, OSError):
+                states["UNREADABLE"] = states.get("UNREADABLE", 0) + 1
+        stuck = S.stuck(svc.campaign_root)
+        parts["campaigns"] = {"ok": not stuck, "by_state": states, "stuck": stuck}
+    bad = [k for k, v in parts.items() if v.get("ok") is False]
+    return {"status": "ok" if not bad and not parts["graph"]["load_warnings"] else "degraded",
+            "failing_parts": bad, "parts": parts, "uptime_s": round(time.time() - svc.started, 1)}
+
+
 OPS: Dict[str, Tuple[str, Op, Optional[str]]] = {
+    "health": ("reader", op_health, None),
     # name: (role, function, list key that is paginated)
     "stats": ("reader", op_stats, None),
     "execution_relationships": ("reader", op_execution, "failures"),
@@ -487,6 +537,8 @@ class GraphService:
         self.budget = dict(budget or DEFAULT_BUDGET)
         self._lock = threading.RLock()
         self._hits: Dict[str, List[float]] = {}
+        self._bad_auth: Dict[str, List[float]] = {}
+        self.started = time.time()
 
     def persist(self) -> None:
         if self.snapshot is not None:
@@ -510,14 +562,37 @@ class GraphService:
         hits.append(now)
         self._hits[tid] = hits
 
-    def handle(self, token: Optional[str], request: Any, size: Optional[int] = None) -> Dict[str, Any]:
+    def _check_auth_failures(self, client: str) -> None:
+        now = time.monotonic()
+        with self._lock:
+            recent = [t for t in self._bad_auth.get(client, []) if now - t < 60]
+            self._bad_auth[client] = recent
+            if len(recent) >= MAX_BAD_AUTH_PER_MINUTE:
+                raise ApiError("rate_limited", "too many failed sign-ins from this client; try again later", 429)
+
+    def _note_auth_failure(self, client: str) -> None:
+        with self._lock:
+            self._bad_auth.setdefault(client, []).append(time.monotonic())
+            if len(self._bad_auth) > 10000:  # bounded memory under a spray of client addresses
+                for k in list(self._bad_auth)[:5000]:
+                    del self._bad_auth[k]
+
+    def handle(self, token: Optional[str], request: Any, size: Optional[int] = None,
+               client: str = "-", request_id: Optional[str] = None) -> Dict[str, Any]:
         t0 = time.perf_counter()
         tid, role, op, args = "-", "-", "-", {}
-        status, b = "ok", None
+        status, b, cls = "ok", None, None
+        rid = request_id if isinstance(request_id, str) and re.fullmatch(r"[\w.-]{1,64}", request_id) \
+            else REL.new_id("req")
         try:
             if size is not None and size > MAX_REQUEST_BYTES:
                 raise ApiError("too_large", f"requests are limited to {MAX_REQUEST_BYTES} bytes", 413)
-            tid, role = self._role(token)
+            self._check_auth_failures(client)
+            try:
+                tid, role = self._role(token)
+            except ApiError:
+                self._note_auth_failure(client)
+                raise
             self._rate(tid)
             if not isinstance(request, dict):
                 raise ApiError("bad_request", "the request must be a JSON object")
@@ -550,19 +625,25 @@ class GraphService:
                 result[list_key] = items[start:start + page_size]
                 meta.update(page=page, page_size=page_size, total=len(items),
                             next_page=page + 1 if start + page_size < len(items) else None)
-            return {"ok": True, "op": op, "result": result, "meta": meta}
+            return {"ok": True, "op": op, "result": result, "meta": meta, "request_id": rid}
         except ApiError as e:
             status = e.code
-            return {"ok": False, "op": op, "error": {"code": e.code, "message": e.message},
-                    "status": e.status}
+            cls = ERROR_CLASS.get(e.code)
+            return {"ok": False, "op": op, "error": {"code": e.code, "message": e.message, "error_class": cls},
+                    "status": e.status, "request_id": rid}
         except Exception as e:                          # never leak a traceback to a caller
             status = "internal"
-            return {"ok": False, "op": op, "status": 500,
-                    "error": {"code": "internal", "message": f"internal error ({type(e).__name__})"}}
+            cls = REL.classify(e, stage="presentation" if "forge" in str(op) or "panel" in str(op) else "analysis")
+            return {"ok": False, "op": op, "status": 500, "request_id": rid,
+                    "error": {"code": "internal", "error_class": cls,
+                              "message": f"internal error ({type(e).__name__}); quote request {rid}"}}
         finally:
-            self._audit(tid, role, op, args, status, time.perf_counter() - t0, b)
+            self._audit(tid, role, op, args, status, time.perf_counter() - t0, b, rid, cls)
 
-    def _audit(self, tid, role, op, args, status, secs, b) -> None:
+    def _audit(self, tid, role, op, args, status, secs, b, rid=None, cls=None) -> None:
+        REL.event("api", str(op), status, correlation_id=rid, duration_s=secs, error_class=cls, role=role,
+                  campaign_id=(args.get("campaign_id") if isinstance(args, dict) and isinstance(
+                      args.get("campaign_id"), str) else None))
         if self.audit_log is None:
             return
         safe = {k: v for k, v in args.items() if k != "record"} if isinstance(args, dict) else {}
@@ -573,10 +654,25 @@ class GraphService:
                                                         .encode()).hexdigest(),
                 "ids": ids, "record_digest": (args.get("record") or {}).get("record_digest")
                 if isinstance(args, dict) and isinstance(args.get("record"), dict) else None,
-                "outcome": status, "ms": round(secs * 1000, 2),
+                "outcome": status, "ms": round(secs * 1000, 2), "request_id": rid, "error_class": cls,
                 "visited": b.visited if b else 0, "revision": self.g.revision}
         with self._lock, open(self.audit_log, "a", encoding="utf-8", newline="\n") as fh:
             fh.write(json.dumps(line, sort_keys=True) + "\n")
+
+
+def _depth(obj: Any, limit: int = MAX_JSON_DEPTH + 1) -> int:
+    """Nesting depth of a decoded JSON value, counted iteratively and stopped past ``limit``."""
+    deepest, stack = 0, [(obj, 1)]
+    while stack:
+        cur, d = stack.pop()
+        deepest = max(deepest, d)
+        if deepest > limit:
+            return deepest
+        if isinstance(cur, dict):
+            stack.extend((v, d + 1) for v in cur.values())
+        elif isinstance(cur, list):
+            stack.extend((v, d + 1) for v in cur)
+    return deepest
 
 
 def wsgi_app(svc: GraphService):
@@ -600,8 +696,11 @@ def wsgi_app(svc: GraphService):
         token = auth[7:] if auth.startswith("Bearer ") else None
         try:
             req = json.loads(environ["wsgi.input"].read(n) or b"null")
-        except ValueError:
+        except (ValueError, RecursionError):  # malformed or nested past Python's recursion limit
             req = None
-        out = svc.handle(token, req, size=n)
+        if req is not None and _depth(req) > MAX_JSON_DEPTH:
+            req = None
+        out = svc.handle(token, req, size=n, client=str(environ.get("REMOTE_ADDR") or "-"),
+                         request_id=environ.get("HTTP_X_REQUEST_ID"))
         return reply(200 if out["ok"] else out.get("status", 400), out)
     return app
