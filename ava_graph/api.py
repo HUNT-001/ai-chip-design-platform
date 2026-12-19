@@ -616,7 +616,8 @@ class GraphService:
             b = Q.Budget(**self.budget)
             with self._lock:
                 try:
-                    result = fn(self, args, b)
+                    with IH.memoized(self.g):
+                        result = fn(self, args, b)
                 except Q.QueryLimit as e:
                     raise ApiError("limit", f"the question would visit too much of the graph: {e}", 422)
                 except (Q.QueryError, forge.ForgeContractError) as e:

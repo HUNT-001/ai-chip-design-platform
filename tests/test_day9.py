@@ -402,3 +402,19 @@ def test_campaign_records_are_ingestible(world, tmp_path):
             rec = json.loads((cdir / "records" / f"{r['execution_id']}.json").read_bytes())
             res = records.ingest_record(g, rec, Path(r["run_dir"]))
             assert res.status == "ingested", res.reason
+
+
+def test_execution_facts_memo_is_scoped_and_follows_writes(world):
+    from ava_graph.intel import history as H
+    g = GraphStore()
+    rec, work = world["runs"][0]
+    records.ingest_record(g, rec, work)
+    x = g.find("Execution", id=rec["execution_id"])
+    with H.memoized(g):
+        first = H.facts(g, x)
+        first["outcome"] = "mutated by a caller"
+        assert H.facts(g, x)["outcome"] == rec["execution"]["outcome"]  # callers get copies
+        g.upsert_node("Execution", {"id": rec["execution_id"]}, {"trust": "CHANGED"})
+        assert H.facts(g, x)["trust"] == "CHANGED"  # a write changes the revision, so no stale hit
+    g.nodes[x]["props"]["trust"] = "EDITED IN PLACE"  # outside the block nothing is cached
+    assert H.facts(g, x)["trust"] == "EDITED IN PLACE"

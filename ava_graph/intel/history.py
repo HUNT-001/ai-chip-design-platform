@@ -41,6 +41,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import threading
+from contextlib import contextmanager
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from .. import queries as Q
@@ -75,8 +77,40 @@ def repo_paths(g: GraphStore, xid: str) -> Dict[str, str]:
     return out
 
 
+_MEMO = threading.local()
+
+
+@contextmanager
+def memoized(g: GraphStore):
+    """Within the block, each execution's facts are computed once per graph revision.
+
+    Day 9 profiling showed one risk assessment computing every execution's facts
+    about six times.  The cache lives only for the block, so a later change to the
+    graph, even one made outside the store's API, is never hidden by it."""
+    outer = getattr(_MEMO, "cache", None)
+    if outer is not None and outer[0] is g:
+        yield
+        return
+    _MEMO.cache = (g, {})
+    try:
+        yield
+    finally:
+        _MEMO.cache = outer
+
+
 def facts(g: GraphStore, xid: str) -> Dict[str, Any]:
     """What the graph holds about one execution, flattened for comparison."""
+    cache = getattr(_MEMO, "cache", None)
+    if cache is None or cache[0] is not g:
+        return _facts(g, xid)
+    key = (g.revision, xid)
+    hit = cache[1].get(key)
+    if hit is None:
+        hit = cache[1][key] = _facts(g, xid)
+    return dict(hit)
+
+
+def _facts(g: GraphStore, xid: str) -> Dict[str, Any]:
     p = _p(g, xid)
     cid, rid, _ = Q.revision_of(g, xid)
     rev = _p(g, rid) if rid else {}

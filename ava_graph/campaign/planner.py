@@ -101,6 +101,15 @@ def _fix_budget(sel: Dict[str, Any], order: List[str], chosen: set, requires: Di
 def plan(g: GraphStore, objective: Dict[str, Any], catalog: Optional[Dict[str, Any]] = None,
          constraints: Optional[Dict[str, Any]] = None, source_revision: Optional[str] = None,
          strategy: str = "combined") -> Dict[str, Any]:
+    """Plan a campaign (see the module docstring); execution facts are memoised for the call."""
+    with H.memoized(g):
+        return _plan(g, objective, catalog=catalog, constraints=constraints, source_revision=source_revision,
+                     strategy=strategy)
+
+
+def _plan(g: GraphStore, objective: Dict[str, Any], catalog: Optional[Dict[str, Any]] = None,
+          constraints: Optional[Dict[str, Any]] = None, source_revision: Optional[str] = None,
+          strategy: str = "combined") -> Dict[str, Any]:
     kind = objective.get("kind")
     if kind not in KINDS:
         raise PlanError(f"objective kind must be one of {KINDS}")
