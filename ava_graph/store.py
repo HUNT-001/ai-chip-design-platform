@@ -65,6 +65,7 @@ class GraphStore:
         self._by_kind: Dict[str, Set[str]] = defaultdict(set)
         self._journal: List[Dict[str, Any]] = []
         self.revision = 0                 # bumps on every write that changed something
+        self.load_warnings: List[str] = []  # what load() had to skip (a torn journal tail)
 
     # ── writes ──────────────────────────────────────────────────────────
     def upsert_node(self, kind: str, key: Dict[str, Any], props: Optional[Dict[str, Any]] = None
@@ -204,8 +205,10 @@ class GraphStore:
         """Write a snapshot and start a fresh journal next to it."""
         path = Path(path)
         tmp = path.with_suffix(path.suffix + ".tmp")
-        tmp.write_text(json.dumps(self.to_dict(), sort_keys=True, separators=(",", ":")) + "\n",
-                       encoding="utf-8", newline="\n")
+        with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(self.to_dict(), sort_keys=True, separators=(",", ":")) + "\n")
+            fh.flush()
+            os.fsync(fh.fileno())
         os.replace(tmp, path)
         jp = journal_path(path)
         if jp.exists():
@@ -219,6 +222,8 @@ class GraphStore:
         with open(journal_path(Path(path)), "a", encoding="utf-8", newline="\n") as fh:
             for op in self._journal:
                 fh.write(json.dumps(op, sort_keys=True, separators=(",", ":")) + "\n")
+            fh.flush()
+            os.fsync(fh.fileno())
         n = len(self._journal)
         self._journal = []
         return n
@@ -252,11 +257,25 @@ class GraphStore:
         else:
             g = cls()
         jp = journal_path(path)
+        warnings: List[str] = []
         if jp.exists():
-            for line in jp.read_text(encoding="utf-8").splitlines():
-                if line.strip():
-                    g.apply(json.loads(line))
+            text = jp.read_text(encoding="utf-8")
+            lines = text.split("\n")
+            for i, line in enumerate(lines):
+                if not line.strip():
+                    continue
+                try:
+                    op = json.loads(line)
+                except ValueError:
+                    if i == len(lines) - 1:  # no newline after it: a crash during the last append
+                        warnings.append(f"{jp.name}: torn last entry ({len(line)} bytes) skipped; "
+                                        f"re-ingest or reconcile to restore it")
+                        break
+                    raise GraphError(f"{jp.name}: entry {i + 1} is not valid JSON; the journal is "
+                                     f"damaged, not just cut short")
+                g.apply(op)
         g._journal = []
+        g.load_warnings = warnings
         return g
 
     def apply(self, op: Dict[str, Any]) -> None:
