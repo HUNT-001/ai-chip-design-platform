@@ -1,0 +1,130 @@
+{
+ "note": "after memoising execution facts per call; same machine, same datasets, same args as perf9.json",
+ "rows": [
+  {
+   "executions": 500,
+   "ops": {
+    "assess_risk": {
+     "n": 21,
+     "median_ms": 32.639,
+     "min_ms": 31.433,
+     "max_ms": 35.433,
+     "p95_ms": 34.629
+    },
+    "plan_campaign": {
+     "n": 21,
+     "median_ms": 52.469,
+     "min_ms": 50.105,
+     "max_ms": 62.372,
+     "p95_ms": 55.516
+    },
+    "recommend_tests": {
+     "n": 21,
+     "median_ms": 24.061,
+     "min_ms": 22.896,
+     "max_ms": 26.897,
+     "p95_ms": 26.731
+    },
+    "regression_events": {
+     "n": 21,
+     "median_ms": 17.933,
+     "min_ms": 17.089,
+     "max_ms": 32.023,
+     "p95_ms": 20.068
+    },
+    "change_impact": {
+     "n": 21,
+     "median_ms": 19.171,
+     "min_ms": 17.692,
+     "max_ms": 21.833,
+     "p95_ms": 20.704
+    }
+   }
+  },
+  {
+   "executions": 2000,
+   "ops": {
+    "assess_risk": {
+     "n": 21,
+     "median_ms": 176.214,
+     "min_ms": 171.713,
+     "max_ms": 222.92,
+     "p95_ms": 222.285
+    },
+    "plan_campaign": {
+     "n": 21,
+     "median_ms": 316.961,
+     "min_ms": 279.206,
+     "max_ms": 378.78,
+     "p95_ms": 363.724
+    },
+    "recommend_tests": {
+     "n": 21,
+     "median_ms": 146.456,
+     "min_ms": 140.829,
+     "max_ms": 206.266,
+     "p95_ms": 200.244
+    },
+    "regression_events": {
+     "n": 21,
+     "median_ms": 111.754,
+     "min_ms": 103.803,
+     "max_ms": 176.078,
+     "p95_ms": 168.988
+    },
+    "change_impact": {
+     "n": 21,
+     "median_ms": 114.768,
+     "min_ms": 106.736,
+     "max_ms": 172.523,
+     "p95_ms": 169.23
+    }
+   }
+  },
+  {
+   "executions": 8000,
+   "ops": {
+    "assess_risk": {
+     "n": 7,
+     "median_ms": 1080.325,
+     "min_ms": 875.614,
+     "max_ms": 1147.762,
+     "p95_ms": null,
+     "p95_note": "fewer than 20 samples; p95 not reported"
+    },
+    "plan_campaign": {
+     "n": 7,
+     "median_ms": 1812.325,
+     "min_ms": 1624.742,
+     "max_ms": 1893.343,
+     "p95_ms": null,
+     "p95_note": "fewer than 20 samples; p95 not reported"
+    },
+    "recommend_tests": {
+     "n": 7,
+     "median_ms": 785.395,
+     "min_ms": 570.27,
+     "max_ms": 914.476,
+     "p95_ms": null,
+     "p95_note": "fewer than 20 samples; p95 not reported"
+    },
+    "regression_events": {
+     "n": 7,
+     "median_ms": 529.419,
+     "min_ms": 468.852,
+     "max_ms": 788.383,
+     "p95_ms": null,
+     "p95_note": "fewer than 20 samples; p95 not reported"
+    },
+    "change_impact": {
+     "n": 7,
+     "median_ms": 555.507,
+     "min_ms": 539.461,
+     "max_ms": 784.714,
+     "p95_ms": null,
+     "p95_note": "fewer than 20 samples; p95 not reported"
+    }
+   }
+  }
+ ]
+}

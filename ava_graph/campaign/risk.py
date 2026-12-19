@@ -59,6 +59,14 @@ def _f(fid: str, detail: str, evidence: Iterable[str] = (), points: Optional[int
 def assess(g: GraphStore, files: Optional[Iterable[str]] = None, commit: Optional[str] = None,
            modules: Optional[Iterable[str]] = None, config_changes: Optional[Dict[str, Dict[str, Any]]] = None,
            repo: Optional[str] = None) -> Dict[str, Any]:
+    """Assess the risk of a change (see the module docstring); facts are memoised for the call."""
+    with H.memoized(g):
+        return _assess(g, files=files, commit=commit, modules=modules, config_changes=config_changes, repo=repo)
+
+
+def _assess(g: GraphStore, files: Optional[Iterable[str]] = None, commit: Optional[str] = None,
+            modules: Optional[Iterable[str]] = None, config_changes: Optional[Dict[str, Dict[str, Any]]] = None,
+            repo: Optional[str] = None) -> Dict[str, Any]:
     config_changes = dict(config_changes or {})
     has_change = bool(files or commit or modules)
     imp = IM.change_impact(g, files=files, commit=commit, modules=modules, repo=repo) if has_change else {

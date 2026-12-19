@@ -1,0 +1,106 @@
+{
+ "demo1_failure_and_recovery": {
+  "audit_actions": [
+   "create",
+   "approve",
+   "queue",
+   "start",
+   "interrupt",
+   "approve",
+   "queue",
+   "start",
+   "complete"
+  ],
+  "audit_chain": {
+   "entries": 9,
+   "head": "b34c013febb7285362682043819ff59b984a14ab8842864ae2f933773fe28b4d",
+   "ok": true
+  },
+  "health_while_stuck": {
+   "failing_parts": [
+    "ingest_root",
+    "campaigns"
+   ],
+   "status": "degraded",
+   "stuck": [
+    "CP-d51945121e3a"
+   ]
+  },
+  "queries_answer_while_degraded": true,
+  "reconcile_after_ingest": {
+   "consistent": true,
+   "ingested": [
+    "CP-d51945121e3a-t-and-r1-a0",
+    "CP-d51945121e3a-t-decode-r1-a0",
+    "CP-d51945121e3a-t-sll-r1-a0"
+   ]
+  },
+  "reconcile_before": {
+   "consistent": false,
+   "missing_in_graph": [
+    "CP-d51945121e3a-t-and-r1-a0",
+    "CP-d51945121e3a-t-decode-r1-a0",
+    "CP-d51945121e3a-t-sll-r1-a0"
+   ],
+   "records": 3
+  },
+  "records_left_by_killed_run": 2,
+  "recover": {
+   "records_kept": 2,
+   "records_unverified": [],
+   "state": "BLOCKED"
+  },
+  "resumed_run": {
+   "failing_tests": [],
+   "reused_records": [
+    "CP-d51945121e3a-t-decode-r1-a0",
+    "CP-d51945121e3a-t-sll-r1-a0"
+   ],
+   "runs": 3,
+   "state": "COMPLETED"
+  },
+  "state_after_worker_kill": "STARTED"
+ },
+ "demo3_security": {
+  "host_secret_seen_by_isolated_run": "absent",
+  "isolation_recorded": {
+   "env": "allow-list",
+   "env_names": [
+    "LC_CTYPE",
+    "PATH",
+    "TEMP",
+    "TMP",
+    "TMPDIR"
+   ],
+   "filesystem": "not restricted",
+   "limits": {
+    "cpu_s": 10,
+    "memory_mb": 512
+   },
+   "limits_requested": {
+    "cpu_s": 10,
+    "memory_mb": 512
+   },
+   "network": "not restricted",
+   "sandbox": false
+  },
+  "nested_json_body": "400 Error",
+  "path_traversal_campaign_id": "bad_request",
+  "reader_approves_campaign": "forbidden",
+  "record_edited_after_sealing": {
+   "classes": [
+    "evidence_validation_failure"
+   ],
+   "state": "FAILED"
+  },
+  "token_guessing": {
+   "after_20": "rate_limited",
+   "first": "unauthorized"
+  }
+ },
+ "labels": [
+  "synthetic fixture design and simulator; fixture runs are real processes",
+  "the worker kill is simulated by an exception in the runner",
+  "approval names are demo values, not real sign-offs"
+ ]
+}

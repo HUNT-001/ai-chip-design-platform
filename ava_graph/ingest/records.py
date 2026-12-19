@@ -85,8 +85,9 @@ def ingest_record(g: GraphStore, rec: Dict[str, Any], bases: m.Bases = None,
         if old and old != rec["record_digest"]:
             return IngestResult(eid, "conflict",
                                 f"execution_id {eid} is already in the graph with digest {old[:12]}")
-        if old == rec["record_digest"]:
+        if old == rec["record_digest"] and g.nodes[existing]["props"].get("ingest_complete") is not False:
             return IngestResult(eid, "unchanged", trust=g.nodes[existing]["props"].get("trust"))
+        # same digest but an earlier ingest stopped half-way: run it again (every write is an upsert)
     a = t.assess(rec, base_dir=bases, store=store, validation=val)
     bdirs = m.base_dirs(bases)
     prov = [_prov(rec)]
@@ -99,7 +100,7 @@ def ingest_record(g: GraphStore, rec: Dict[str, Any], bases: m.Bases = None,
         "outcome": ex.get("outcome"), "exit_status": ex.get("exit_status"),
         "exit_semantics": ex.get("exit_semantics"), "observed_by": ex.get("observed_by"),
         "started_at": ex.get("started_at"), "ended_at": ex.get("ended_at"),
-        "trust": a.overall, "trust_rule": a.rule, "stub": False})
+        "trust": a.overall, "trust_rule": a.rule, "stub": False, "ingest_complete": False})
 
     test = rec.get("test") or {}
     tid, _ = g.upsert_node("Test", {"id": str(test.get("id"))})
@@ -189,6 +190,7 @@ def ingest_record(g: GraphStore, rec: Dict[str, Any], bases: m.Bases = None,
             res.failures += _ingest_bug_report(g, rec, art, bdirs, xid, commit_id, res)
         elif name in COVERAGE_NAMES:
             _ingest_coverage(g, rec, art, bdirs, xid, res)
+    g.upsert_node("Execution", {"id": eid}, {"ingest_complete": True})
     return res
 
 

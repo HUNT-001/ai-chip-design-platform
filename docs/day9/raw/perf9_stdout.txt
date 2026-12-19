@@ -1,0 +1,2 @@
+{"wall_s": 618.63, "out": "docs/day9/raw/perf9.json"}
+EXIT 0
