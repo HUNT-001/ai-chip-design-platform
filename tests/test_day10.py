@@ -326,12 +326,52 @@ def test_workspace_ui_never_writes_data_as_html():
     assert "http://" not in html and "https://" not in html  # no external assets
 
 
-def test_demo_setup_stores_only_a_token_hash(tmp_path):
-    from ava_graph import demo10
-    out = demo10.setup(tmp_path / "w", seed=7)
+def test_demo_setup_stores_only_a_token_hash(tmp_path, capsys):
+    from ava_graph.__main__ import main
+    assert main(["demo", "setup", "--workspace", str(tmp_path / "w"), "--seed", "7"]) == 0
+    out = json.loads(capsys.readouterr().out)
     tokens = json.loads((tmp_path / "w" / "tokens.json").read_text(encoding="utf-8"))
     assert list(tokens.values()) == ["reader"]
     assert out["reader_token"] not in json.dumps(tokens)
     assert {p["project_id"] for p in out["projects"]} == {"tinysoc-c", "tinysoc-c-faults"}
-    W.clean(tmp_path / "w")
+    assert main(["demo", "clean", "--workspace", str(tmp_path / "w")]) == 0
     assert not (tmp_path / "w").exists()
+
+
+# --- the CLI subcommands (python -m ava_graph workflow | workspace | demo) ---------------------
+
+def test_cli_workflow_runs_stops_at_approval_and_refuses_bad_input(base, tmp_path, capsys):
+    from ava_graph.__main__ import main
+    ws = str(clone(base, tmp_path))
+    assert main(["workflow", "projects", "--workspace", ws]) == 0
+    assert json.loads(capsys.readouterr().out)[0]["project_id"] == PID
+    assert main(["workflow", "change", "--workspace", ws, "--scenario", "alu_and"]) == 0
+    assert json.loads(capsys.readouterr().out)["files"] == ["rtl/alu_and.sv"]
+    assert main(["workflow", "start", "--workspace", ws, "--objective", "cli"]) == 0
+    capsys.readouterr()
+    assert main(["workflow", "run", "--workspace", ws]) == 0
+    assert json.loads(capsys.readouterr().out)["approval"].startswith("awaiting_approval")
+    assert main(["workflow", "approve", "--workspace", ws, "--by", ENG]) == 0
+    capsys.readouterr()
+    assert main(["workflow", "run", "--workspace", ws, "--until", "evidence"]) == 0
+    capsys.readouterr()
+    assert main(["workflow", "show", "--workspace", ws, "--stage", "evidence"]) == 0
+    assert json.loads(capsys.readouterr().out)["status"] == "completed"
+    assert main(["workflow", "approve", "--workspace", ws, "--what", "patch", "--by", ENG]) == 2  # nothing waits
+    assert main(["workflow", "change", "--workspace", ws, "--scenario", "nope"]) == 2
+    assert main(["workflow", "start", "--workspace", ws, "--project", "../x", "--objective", "x"]) == 2
+
+
+def test_cli_workspace_refuses_to_listen_beyond_this_machine(tmp_path, capsys):
+    from ava_graph.__main__ import main
+    tokens = tmp_path / "t.json"
+    tokens.write_text("{}", encoding="utf-8")
+    assert main(["workspace", "--workspace", str(tmp_path), "--tokens", str(tokens), "--host", "0.0.0.0"]) == 1
+    assert "allow-remote" in capsys.readouterr().err
+
+
+def test_cli_demo_clean_refuses_a_non_workspace(tmp_path, capsys):
+    from ava_graph.__main__ import main
+    (tmp_path / "keep.txt").write_text("x", encoding="utf-8")
+    assert main(["demo", "clean", "--workspace", str(tmp_path)]) == 2
+    assert (tmp_path / "keep.txt").exists()
