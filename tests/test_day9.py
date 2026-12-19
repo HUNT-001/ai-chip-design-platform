@@ -173,3 +173,231 @@ def test_repeated_bad_tokens_from_one_client_are_rate_limited(world):
     assert codes[0] == "unauthorized" and codes[-1] == "rate_limited"
     ok = svc.handle("r", {"op": "stats"}, client="10.0.0.10")
     assert ok["ok"]  # another client is not locked out
+
+
+# ---- failure injection: each test names the failure it simulates -----------------------------
+
+def _svc(world, tmp_path, **kw):
+    return api.GraphService(world["graph"], TOKENS, rate_per_minute=10**6, **kw)
+
+
+def test_duplicate_approval_is_refused_and_logged_once(world, tmp_path):
+    cdir = S.create(tmp_path / "c", _plan(world))
+    errors = []
+
+    def approve():
+        try:
+            S.approve(cdir, "Pavan")
+        except S.CampaignError as e:
+            errors.append(str(e))
+    ts = [threading.Thread(target=approve) for _ in range(8)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    actions = [e["action"] for e in S.status(cdir)["audit"]]
+    assert actions.count("approve") == 1 and len(errors) == 7
+    assert S.status(cdir)["audit_chain"]["ok"]
+
+
+def test_concurrent_runs_of_one_campaign_cannot_both_start(world, tmp_path):
+    cdir = S.create(tmp_path / "c", _plan(world, ["rtl/csr.sv"]))
+    S.approve(cdir, "Pavan")
+    inner = _runner(world, tmp_path)
+    gate = threading.Event()
+
+    def slow(task):
+        gate.wait(10)
+        return inner(task)
+    out = {}
+    t = threading.Thread(target=lambda: out.setdefault("st", S.run(cdir, slow, workers=1, adaptive=False)))
+    t.start()
+    for _ in range(200):
+        if (cdir / "run.lock").exists():
+            break
+        threading.Event().wait(0.01)
+    with pytest.raises(S.CampaignError):
+        S.run(cdir, inner, adaptive=False)
+    gate.set()
+    t.join()
+    assert out["st"]["state"] == "COMPLETED" and out["st"]["audit_chain"]["ok"]
+    assert [e["action"] for e in out["st"]["audit"]].count("start") == 1
+
+
+def test_execution_timeout_is_an_execution_failure_not_a_test_failure(world, tmp_path):
+    from ava_evidence import manifest as m
+    import sys
+    cdir = S.create(tmp_path / "c", _plan(world, ["rtl/csr.sv"]))
+    S.approve(cdir, "Pavan")
+    (tmp_path / "hang.py").write_text("import time\ntime.sleep(30)\n", encoding="utf-8")
+
+    def hangs(task):
+        rec = m.new_record(activity="simulation", test_id=task["test"], execution_id=task["execution_id"],
+                           campaign_id=task["campaign_id"])
+        return m.run_and_record(rec, [sys.executable, "hang.py"], tmp_path, inputs=["hang.py"], timeout=0.5), tmp_path
+    st = S.run(cdir, hangs, adaptive=False)
+    final = [r for r in st["results"]["results"] if r["final"]]
+    assert {r["error_class"] for r in final} == {"execution_failure"}
+    assert st["state"] == "FAILED" and st["results"]["dead_letter"]
+
+
+def test_cpu_exhaustion_is_stopped_by_the_limit_and_recorded(tmp_path):
+    from ava_evidence import manifest as m
+    import os
+    import sys
+    if os.name != "posix":
+        pytest.skip("resource limits are applied on POSIX only")
+    (tmp_path / "spin.py").write_text("while True:\n    pass\n", encoding="utf-8")
+    rec = m.new_record(activity="simulation", test_id="spin")
+    rec = m.run_and_record(rec, [sys.executable, "spin.py"], tmp_path, inputs=["spin.py"], timeout=20,
+                           isolation={"cpu_s": 1})
+    ex = rec["execution"]
+    assert ex["outcome"] == "error" and ex["isolation"]["limits"] == {"cpu_s": 1}
+    assert ex.get("signal") or ex.get("error") == "timeout"
+
+
+def test_runner_component_missing_is_classified_unavailable(world, tmp_path):
+    from ava_graph import reliability as REL
+    cdir = S.create(tmp_path / "c", _plan(world, ["rtl/csr.sv"]))
+    S.approve(cdir, "Pavan")
+
+    def no_tool(task):
+        raise REL.ComponentUnavailable("verilator not installed")
+    st = S.run(cdir, no_tool, adaptive=False)
+    assert {r["error_class"] for r in st["results"]["dead_letter"]} == {"component_unavailable"}
+    retries = [e for e in st["audit"] if e["action"] == "retry"]
+    assert retries and all(e["data"]["error_class"] == "component_unavailable" for e in retries)
+
+
+def test_health_reports_stuck_campaign_and_missing_storage(world, tmp_path):
+    root = tmp_path / "campaigns"
+    root.mkdir()
+    cdir = S.create(root, _plan(world))
+    S.approve(cdir, "Pavan")
+    inner = _runner(world, tmp_path)
+    n = []
+
+    def dies(task):
+        n.append(1)
+        if len(n) == 2:
+            raise KeyboardInterrupt
+        return inner(task)
+    with pytest.raises(KeyboardInterrupt):
+        S.run(cdir, dies, workers=1, adaptive=False)
+    svc = _svc(world, tmp_path, campaign_root=root, ingest_root=tmp_path / "missing-artifacts")
+    h = svc.handle("r", {"op": "health"})["result"]
+    assert h["status"] == "degraded"
+    assert "ingest_root" in h["failing_parts"] and "campaigns" in h["failing_parts"]
+    assert h["parts"]["campaigns"]["stuck"][0]["campaign_id"] == cdir.name
+    S.recover(cdir, "Pavan")
+    h2 = svc.handle("r", {"op": "health"})["result"]
+    assert not h2["parts"]["campaigns"]["stuck"]
+
+
+def test_panel_failure_degrades_to_status_without_panel(world, tmp_path, monkeypatch):
+    from ava_graph import forge
+    root = tmp_path / "campaigns"
+    root.mkdir()
+    cid = S.create(root, _plan(world)).name
+    svc = _svc(world, tmp_path, campaign_root=root)
+
+    def broken(*a, **k):
+        raise KeyError("panel field")
+    monkeypatch.setattr(forge, "campaign_panel", broken)
+    r = svc.handle("r", {"op": "campaign_status", "args": {"campaign_id": cid}})
+    assert r["ok"] and r["result"]["state"] == "PLANNED" and r["result"]["forge_panel"] is None
+    assert r["result"]["panel_error"]["error_class"] == "presentation_failure"
+
+
+def test_torn_campaign_audit_is_untrusted_then_repaired_by_recover(world, tmp_path):
+    root = tmp_path / "campaigns"
+    root.mkdir()
+    cdir = S.create(root, _plan(world))
+    S.approve(cdir, "Pavan")
+    S.transition(cdir, "ava-scheduler", "queue")
+    with open(cdir / "audit.jsonl", "ab") as fh:
+        fh.write(b'{"action": "start", "da')  # crash in the middle of an append
+    svc = _svc(world, tmp_path, campaign_root=root)
+    r = svc.handle("r", {"op": "campaign_status", "args": {"campaign_id": cdir.name}})
+    assert r["ok"] and r["result"]["state"] == "UNTRUSTED"
+    rep = S.recover(cdir, "Pavan")
+    assert rep["state"] == "BLOCKED" and rep["audit_tail_set_aside"]
+    assert S.status(cdir)["audit_chain"]["ok"]
+    assert list(cdir.glob("audit.torn.*"))  # the torn bytes are kept, not deleted
+
+
+def test_api_errors_carry_request_id_and_class(world, tmp_path):
+    svc = _svc(world, tmp_path)
+    r = svc.handle("r", {"op": "patch_decision", "args": {}}, request_id="trace-123")
+    assert r["request_id"] == "trace-123" and r["error"]["code"] == "forbidden"
+    r2 = svc.handle("r", {"op": "stats"}, request_id="bad id with spaces")
+    assert r2["ok"] and r2["request_id"].startswith("req-")
+
+
+def test_restart_reloads_every_ingested_execution(world, tmp_path):
+    snap = tmp_path / "g.json"
+    g = GraphStore()
+    g.save(snap)
+    for rec, work in world["runs"][:5]:
+        records.ingest_record(g, rec, work)
+    g.flush_journal(snap)
+    g2 = GraphStore.load(snap)  # a new process after a restart
+    assert {g.nodes[x]["props"]["id"] for x in g.of_kind("Execution")} == \
+        {g2.nodes[x]["props"]["id"] for x in g2.of_kind("Execution")}
+    assert not g2.load_warnings
+
+
+def test_reconcile_finds_and_repairs_gaps_between_records_and_graph(world, tmp_path):
+    from ava_graph import ops
+    root = tmp_path / "campaigns"
+    root.mkdir()
+    cdir = S.create(root, _plan(world, ["rtl/csr.sv"]))
+    S.approve(cdir, "Pavan")
+    S.run(cdir, _runner(world, tmp_path), adaptive=False)  # records written, graph never told
+    g = GraphStore()
+    rep = ops.reconcile(root, g)
+    assert rep["missing_in_graph"] and not rep["consistent"]
+    bad = next(iter(sorted((cdir / "records").glob("*.json"))))
+    doc = json.loads(bad.read_bytes())
+    doc["execution"]["outcome"] = "pass" if doc["execution"]["outcome"] == "fail" else "fail"
+    bad.write_bytes(json.dumps(doc).encode())  # a record edited after sealing
+    rep2 = ops.reconcile(root, g, ingest=True)
+    assert rep2["unverified_records"] == [f"{cdir.name}/{bad.name}"]
+    assert rep2["ingested"] and all(i["artifacts_rehashed"] for i in rep2["ingested"])
+    assert ops.reconcile(root, g)["missing_in_graph"] == []
+
+
+def test_backup_verify_and_restore_detect_damage_and_mark_restored(world, tmp_path):
+    from ava_graph import ops
+    root = tmp_path / "campaigns"
+    root.mkdir()
+    cdir = S.create(root, _plan(world, ["rtl/csr.sv"]))
+    S.approve(cdir, "Pavan")
+    S.run(cdir, _runner(world, tmp_path), adaptive=False)
+    snap = tmp_path / "g.json"
+    world["graph"].save(snap)
+    pkg = tmp_path / "pkg"
+    info = ops.backup(pkg, snapshot=snap, campaign_root=root)
+    assert ops.verify_package(pkg)["ok"]
+    victim = next(p for p in (pkg / "data" / "campaigns").rglob("*.json") if "records" in p.parts)
+    victim.write_bytes(victim.read_bytes()[:-10])  # storage corruption
+    v = ops.verify_package(pkg)
+    assert not v["ok"] and len(v["changed"]) == 1
+    with pytest.raises(ValueError):
+        ops.restore(pkg, tmp_path / "r1", "Pavan")
+    rep = ops.restore(pkg, tmp_path / "r2", "Pavan", allow_partial=True)
+    assert rep["skipped_damaged"] and rep["restored"] == info["files"] - 1
+    rc = tmp_path / "r2" / "campaigns" / cdir.name
+    assert S.status(rc)["audit"][-1]["action"] == "restore" and S.status(rc)["audit_chain"]["ok"]
+    assert S.state(rc) == S.state(cdir)
+    assert GraphStore.load(tmp_path / "r2" / "graph" / "g.json").revision > 0
+
+
+def test_campaign_records_are_ingestible(world, tmp_path):
+    cdir = S.create(tmp_path / "c", _plan(world))
+    S.approve(cdir, "Pavan")
+    st = S.run(cdir, _runner(world, tmp_path), adaptive=False)
+    g = GraphStore()
+    for r in st["results"]["results"]:
+        if r.get("execution_id") and r.get("record_digest"):
+            rec = json.loads((cdir / "records" / f"{r['execution_id']}.json").read_bytes())
+            res = records.ingest_record(g, rec, Path(r["run_dir"]))
+            assert res.status == "ingested", res.reason
