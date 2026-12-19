@@ -245,6 +245,28 @@ def test_clean_refuses_a_directory_that_is_not_a_workspace(tmp_path):
     assert (tmp_path / "keep.txt").exists()
 
 
+def test_clean_removes_read_only_files_as_windows_requires(tmp_path, monkeypatch):
+    """Windows refuses to delete a read-only file (git object files are read-only); clean must cope."""
+    import os
+    import stat
+    ws = tmp_path / "w"
+    obj = ws / "projects" / "p" / "work" / "repo" / ".git" / "objects" / "03"
+    obj.mkdir(parents=True)
+    f = obj / "fd2785"
+    f.write_bytes(b"x")
+    os.chmod(f, stat.S_IREAD)
+    real_unlink = os.unlink
+
+    def windows_unlink(path, *a, **kw):  # the Windows rule: no write bit, no delete
+        st = os.stat(path, dir_fd=kw.get("dir_fd"), follow_symlinks=False)
+        if not st.st_mode & stat.S_IWUSR:
+            raise PermissionError(13, "Access is denied", str(path))
+        return real_unlink(path, *a, **kw)
+    monkeypatch.setattr(os, "unlink", windows_unlink)
+    W.clean(ws)
+    assert not ws.exists()
+
+
 # --- the workspace (HTTP) ----------------------------------------------------------------------
 
 TOKEN = "t" * 24
