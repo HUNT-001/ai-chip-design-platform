@@ -355,12 +355,20 @@ def run_and_record(record: Dict[str, Any], command: Sequence[str], workdir: Path
                    sources: Iterable[str] = (), repo: Optional[Path] = None,
                    repo_sources: Iterable[str] = (), repo_inputs: Iterable[str] = (),
                    tools: Iterable[Dict[str, Any]] = (), timeout: Optional[float] = None,
-                   exit_semantics: str = "posix") -> Dict[str, Any]:
+                   exit_semantics: str = "posix",
+                   isolation: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Execute ``command`` in ``workdir`` and seal what was observed.
 
     The outcome comes from the process exit status this function saw, never
     from anything the command printed.  stdout and stderr are kept as log
     artifacts.  ``command`` is a list; no shell is involved.
+
+    ``isolation`` (optional) runs the command with an allow-listed environment
+    (``safe_env``) and, on POSIX, resource limits: ``cpu_s``, ``memory_mb``,
+    ``file_mb``.  What was applied is recorded in ``execution.isolation``.  This is
+    process hygiene, not a sandbox: the command can still read the file system and
+    use the network.  Without ``isolation`` the command inherits the caller's
+    environment, as before.
     """
     workdir = Path(workdir)
     rec = dict(record)
@@ -379,9 +387,20 @@ def run_and_record(record: Dict[str, Any], command: Sequence[str], workdir: Path
     started = utc_now()
     t0 = time.monotonic()
     exit_status: Optional[int]
+    run_kw: Dict[str, Any] = {}
+    iso_rec: Optional[Dict[str, Any]] = None
+    if isolation is not None:
+        run_kw["env"] = safe_env(isolation.get("env_allow"))
+        limits = {k: isolation[k] for k in ("cpu_s", "memory_mb", "file_mb") if isolation.get(k)}
+        applied = bool(limits) and os.name == "posix"
+        if applied:
+            run_kw["preexec_fn"] = _limiter(limits)
+        iso_rec = {"env": "allow-list", "env_names": sorted(run_kw["env"]),
+                   "limits": limits if applied else {}, "limits_requested": limits,
+                   "sandbox": False, "network": "not restricted", "filesystem": "not restricted"}
     try:
         proc = subprocess.run(argv, cwd=workdir, capture_output=True,
-                              timeout=timeout, check=False)
+                              timeout=timeout, check=False, **run_kw)
         exit_status, out, err, why = proc.returncode, proc.stdout, proc.stderr, None
     except subprocess.TimeoutExpired as exc:
         exit_status, out, err, why = None, exc.stdout or b"", exc.stderr or b"", "timeout"
@@ -405,7 +424,41 @@ def run_and_record(record: Dict[str, Any], command: Sequence[str], workdir: Path
     }
     if why:
         rec["execution"]["error"] = why
+    if iso_rec is not None:
+        rec["execution"]["isolation"] = iso_rec
+        if exit_status is not None and exit_status < 0 and iso_rec["limits"]:
+            rec["execution"]["signal"] = -exit_status  # e.g. SIGXCPU or SIGKILL from a limit
     return seal(rec)
+
+
+SAFE_ENV_NAMES = ("PATH", "LANG", "LC_ALL", "LC_CTYPE", "TZ", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "TMPDIR",
+                  "VERILATOR_ROOT", "RISCV", "SPIKE", "PYTHONHASHSEED")
+
+
+def safe_env(extra: Optional[Iterable[str]] = None) -> Dict[str, str]:
+    """The environment a recorded command gets under ``isolation``: tool paths and locale only.
+
+    Tokens, cloud credentials and anything else in the caller's environment are left out;
+    ``extra`` adds named variables the caller has decided are safe to pass."""
+    names = set(SAFE_ENV_NAMES) | set(extra or ())
+    env = {k: v for k, v in os.environ.items() if k in names}
+    env.setdefault("PATH", os.defpath)
+    return env
+
+
+def _limiter(limits: Dict[str, Any]):
+    def apply() -> None:  # runs in the child between fork and exec (POSIX only)
+        import resource
+        if limits.get("cpu_s"):
+            n = int(limits["cpu_s"])
+            resource.setrlimit(resource.RLIMIT_CPU, (n, n + 1))
+        if limits.get("memory_mb"):
+            n = int(limits["memory_mb"]) * 1024 * 1024
+            resource.setrlimit(resource.RLIMIT_AS, (n, n))
+        if limits.get("file_mb"):
+            n = int(limits["file_mb"]) * 1024 * 1024
+            resource.setrlimit(resource.RLIMIT_FSIZE, (n, n))
+    return apply
 
 
 def add_claim(record: Dict[str, Any], result: str, by: str, kind: str = "declared",

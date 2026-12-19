@@ -94,6 +94,9 @@ SIM = HO.SIM.replace(
 assert "spec.get(\"vectors\"" in SIM and "coverage_summary" in SIM and '"id": lambda' in SIM
 
 
+ISOLATION = {"cpu_s": 60, "memory_mb": 1024, "file_mb": 64}  # process limits for fixture runs (not a sandbox)
+
+
 def run_test(tmp: Path, repo: Path, eid: str, campaign: str, test: str, *, seed: int = 1,
              config: Optional[Dict[str, Any]] = None, tool: str = "3.0", timeout: int = 120
              ) -> Tuple[Dict[str, Any], Path]:
@@ -119,7 +122,8 @@ def run_test(tmp: Path, repo: Path, eid: str, campaign: str, test: str, *, seed:
     rec = m.run_and_record(rec, ["{python}", "sim.py"], work,
                            inputs=["spec.json", "config.json", "tool.json", "fail.json", "pass.json", "sim.py"],
                            sources=[f"_src/rtl/{mod}.sv" for mod in chain], outputs=outs,
-                           repo=repo, tools=[{"name": TOOL, "version": tool}], timeout=timeout)
+                           repo=repo, tools=[{"name": TOOL, "version": tool}], timeout=timeout,
+                           isolation=ISOLATION)
     rec["source"]["repo"] = REPO_URL
     return m.seal(rec), work
 
