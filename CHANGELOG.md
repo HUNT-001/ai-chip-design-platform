@@ -7,6 +7,23 @@ All notable changes to AVA — Autonomic Verification Agent are documented here.
 ## [Unreleased]
 
 ### Added
+- **End-to-end workflow and engineering workspace** (Day 10; `ava_graph/workflow.py`,
+  `ava_graph/workspace.py`, `ava_graph/web/`, docs in `docs/day10/`). Sixteen stages
+  from project and revision to risk, plan, approval, execution, provenance, evidence
+  validation, graph ingest, regression, root cause, recommendations, patch proposal,
+  patch validation and the workspace view. Each stage ends completed, partial, failed,
+  blocked, unavailable, awaiting approval or skipped, with the reason; a failed stage
+  blocks its dependants instead of being skipped. Failure injection for demonstrations
+  (`tamper_record`, `runner_unavailable`, `analysis_error`, `graph_unavailable`).
+  A read-only local web workspace (token auth, strict CSP, no external assets) shows
+  projects, campaigns, evidence and trust, failure intelligence, investigations and
+  patches, campaign plans and audit logs from the backend, and forwards reader ops to
+  the graph API. `python -m ava_graph demo setup|tour|clean` builds a reproducible
+  synthetic workspace; `scripts/release_check.sh` runs the supported suites with raw
+  output; `ava_graph.bench.perf10` measures the workflow and workspace API.
+  Everything shown ran on the synthetic tinysoc-c design or the Ibex sample: a
+  demonstration, not validation. Untrusted RTL runs with no sandbox and there is
+  no project isolation. The Atlassian Forge app is not changed.
 - **Debugging workflow, isolated patches and patch validation** (`ava_graph/intel/`,
   docs in `docs/day7/`). `debug_failure` runs a nine-step investigation with an
   audit trail and returns `ava-debug-report/1.0`. `patch.py` proposes a revert of

@@ -1,0 +1,7 @@
+date_utc=2026-12-19T18:37:41Z
+git_head=5766333af8b98e6f056b7f654e152817fa34f4ec
+git_dirty=no
+python=3.13.18
+pytest=pytest 9.1.1
+platform=Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39
+cpus=4

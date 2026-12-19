@@ -1,0 +1,1282 @@
+{
+ "failure_handling": {
+  "analysis_error": {
+   "stages": [
+    {
+     "error": null,
+     "reason": null,
+     "stage": "project",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "revision",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "objective",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "risk",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "plan",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "approval",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "execute",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "provenance",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "evidence",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "graph",
+     "status": "completed"
+    },
+    {
+     "error": {
+      "error_class": "analysis_failure",
+      "message": "RuntimeError: regression analysis raised (injected for the demo)",
+      "where": "_regression"
+     },
+     "reason": null,
+     "stage": "regression",
+     "status": "failed"
+    },
+    {
+     "error": null,
+     "reason": "regression is failed",
+     "stage": "root_cause",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "recommend",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": "root_cause is blocked",
+     "stage": "patch_propose",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "patch_propose is blocked",
+     "stage": "patch_validate",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "workspace",
+     "status": "completed"
+    }
+   ],
+   "workflow_id": "WF-17c1269156c54049"
+  },
+  "graph_unavailable": {
+   "stages": [
+    {
+     "error": null,
+     "reason": null,
+     "stage": "project",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "revision",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "objective",
+     "status": "completed"
+    },
+    {
+     "error": {
+      "error_class": "component_unavailable",
+      "message": "ComponentUnavailable: graph snapshot unreadable (injected for the demo)",
+      "where": "graph"
+     },
+     "reason": null,
+     "stage": "risk",
+     "status": "failed"
+    },
+    {
+     "error": null,
+     "reason": "risk is failed",
+     "stage": "plan",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "plan is blocked",
+     "stage": "approval",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "approval is blocked",
+     "stage": "execute",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "execute is blocked",
+     "stage": "provenance",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "execute is blocked",
+     "stage": "evidence",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "evidence is blocked",
+     "stage": "graph",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "graph is blocked",
+     "stage": "regression",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "regression is blocked",
+     "stage": "root_cause",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "graph is blocked",
+     "stage": "recommend",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "root_cause is blocked",
+     "stage": "patch_propose",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "patch_propose is blocked",
+     "stage": "patch_validate",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "workspace",
+     "status": "completed"
+    }
+   ],
+   "workflow_id": "WF-ea53e3acea7b466b"
+  },
+  "runner_unavailable": {
+   "stages": [
+    {
+     "error": null,
+     "reason": null,
+     "stage": "project",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "revision",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "objective",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "risk",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "plan",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "approval",
+     "status": "completed"
+    },
+    {
+     "error": {
+      "error_class": "component_unavailable",
+      "message": "no runner for this design here (the synthetic fixture runner is the only one available in this environment; Verilator/Spike runs happen on the laptop)"
+     },
+     "reason": null,
+     "stage": "execute",
+     "status": "unavailable"
+    },
+    {
+     "error": null,
+     "reason": "execute is unavailable",
+     "stage": "provenance",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "execute is unavailable",
+     "stage": "evidence",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "evidence is blocked",
+     "stage": "graph",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "graph is blocked",
+     "stage": "regression",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "regression is blocked",
+     "stage": "root_cause",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "graph is blocked",
+     "stage": "recommend",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "root_cause is blocked",
+     "stage": "patch_propose",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": "patch_propose is blocked",
+     "stage": "patch_validate",
+     "status": "blocked"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "workspace",
+     "status": "completed"
+    }
+   ],
+   "workflow_id": "WF-32f45445497e46f4"
+  },
+  "tamper_record": {
+   "stages": [
+    {
+     "error": null,
+     "reason": null,
+     "stage": "project",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "revision",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "objective",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "risk",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "plan",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "approval",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "execute",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "provenance",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "evidence",
+     "status": "partial"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "graph",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "regression",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "root_cause",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "recommend",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "patch_propose",
+     "status": "completed"
+    },
+    {
+     "error": null,
+     "reason": "patch validation waits for a named engineer: `workflow approve --what patch --by NAME`",
+     "stage": "patch_validate",
+     "status": "awaiting_approval"
+    },
+    {
+     "error": null,
+     "reason": null,
+     "stage": "workspace",
+     "status": "not_started"
+    }
+   ],
+   "workflow_id": "WF-b1d948dc68404155"
+  }
+ },
+ "ibex_sample": {
+  "executions": 480,
+  "note": "no execution in this sample passes, so no regression can be claimed; the workflow stops at revision because the sample has no repository here",
+  "outcomes": {
+   "fail": 402,
+   "incomplete": 78
+  },
+  "regression_events": 0,
+  "stages": [
+   {
+    "reason": null,
+    "stage": "project",
+    "status": "completed"
+   },
+   {
+    "reason": "no repository for this project: risk, planning and execution need one",
+    "stage": "revision",
+    "status": "blocked"
+   },
+   {
+    "reason": null,
+    "stage": "objective",
+    "status": "completed"
+   },
+   {
+    "reason": "revision is blocked",
+    "stage": "risk",
+    "status": "blocked"
+   },
+   {
+    "reason": "risk is blocked",
+    "stage": "plan",
+    "status": "blocked"
+   },
+   {
+    "reason": "plan is blocked",
+    "stage": "approval",
+    "status": "blocked"
+   },
+   {
+    "reason": "approval is blocked",
+    "stage": "execute",
+    "status": "blocked"
+   },
+   {
+    "reason": "execute is blocked",
+    "stage": "provenance",
+    "status": "blocked"
+   },
+   {
+    "reason": "execute is blocked",
+    "stage": "evidence",
+    "status": "blocked"
+   },
+   {
+    "reason": "evidence is blocked",
+    "stage": "graph",
+    "status": "blocked"
+   },
+   {
+    "reason": "graph is blocked",
+    "stage": "regression",
+    "status": "blocked"
+   },
+   {
+    "reason": "regression is blocked",
+    "stage": "root_cause",
+    "status": "blocked"
+   },
+   {
+    "reason": "graph is blocked",
+    "stage": "recommend",
+    "status": "blocked"
+   },
+   {
+    "reason": "root_cause is blocked",
+    "stage": "patch_propose",
+    "status": "blocked"
+   },
+   {
+    "reason": "patch_propose is blocked",
+    "stage": "patch_validate",
+    "status": "blocked"
+   },
+   {
+    "reason": null,
+    "stage": "workspace",
+    "status": "completed"
+   }
+  ]
+ },
+ "labels": [
+  "synthetic tinysoc-c design and Python reference simulator",
+  "runs are real processes with sealed ava-evidence/1.0 records",
+  "approvals are recorded as engineer:demo-tour, not a person's sign-off",
+  "no Verilator, Spike, Vivado or hardware was used"
+ ],
+ "scenario_A_B_D": {
+  "change": {
+   "commit": "2fc729903a82402e90bc9e8a63f1b1770044bc51",
+   "files": [
+    "rtl/alu_and.sv"
+   ],
+   "scenario": "alu_and"
+  },
+  "stages": [
+   {
+    "duration_s": 0.003,
+    "stage": "project",
+    "status": "completed",
+    "summary": {
+     "data_kind": "synthetic",
+     "name": "tinysoc-c (synthetic demo design)",
+     "project_id": "tinysoc-c",
+     "repo_url": "test://tinysoc-c",
+     "runner": "fixture"
+    }
+   },
+   {
+    "duration_s": 0.081,
+    "stage": "revision",
+    "status": "completed",
+    "summary": {
+     "changed_files": [
+      "rtl/alu_and.sv"
+     ],
+     "dirty": false,
+     "head": "2fc729903a82402e90bc9e8a63f1b1770044bc51",
+     "verified_revision": "bdb986db97f9189b578b0b6c3975f81b119fad40"
+    }
+   },
+   {
+    "duration_s": 0.003,
+    "stage": "objective",
+    "status": "completed",
+    "summary": {
+     "budget_fraction": null,
+     "objective": "Verify the alu_and change before merge"
+    }
+   },
+   {
+    "duration_s": 0.038,
+    "stage": "risk",
+    "status": "completed",
+    "summary": {
+     "affected_modules": [
+      {
+       "confidence": "complete",
+       "level": "medium",
+       "module": "alu_and",
+       "relation": "direct",
+       "score": 3
+      },
+      {
+       "confidence": "insufficient",
+       "level": "medium",
+       "module": "core",
+       "relation": "transitive",
+       "score": 3
+      }
+     ],
+     "assessment_id": "RA-db354eae0c23",
+     "interpretation": "overall medium: alu_and scores 3 (directly_changed); 0 high, 2 medium, 0 low of 2 module(s); evidence is incomplete for core",
+     "missing_information": [
+      "core: no test reads it, so a fault here would not be detected by the recorded tests"
+     ],
+     "overall": "medium"
+    }
+   },
+   {
+    "duration_s": 0.013,
+    "stage": "plan",
+    "status": "completed",
+    "summary": {
+     "budget": {
+      "budget_s": null,
+      "full_plan": {
+       "cost_s": 0.0662,
+       "tests": [
+        "t-and",
+        "t-decode"
+       ]
+      },
+      "if_cut_to_budget": null,
+      "over_budget": false,
+      "trade_offs": [
+       "everything the strategy ranked fits the budget; nothing is traded off"
+      ],
+      "within_budget": {
+       "cost_s": 0.0662,
+       "tests": [
+        "t-and",
+        "t-decode"
+       ]
+      }
+     },
+     "campaign_id": "CP-bc70313d4b86",
+     "estimated_duration": {
+      "basis": "median of measured run times per test x planned repeats; every selected test has a measured run",
+      "lower_bound": false,
+      "measured_duration_s": null,
+      "note": "measured duration is filled in only after execution",
+      "parallel_s": 0.0662,
+      "sequential_s": 0.0662,
+      "unmeasured_tests": []
+     },
+     "excluded": [
+      {
+       "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+       "test": "t-add"
+      },
+      {
+       "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+       "test": "t-addi"
+      },
+      {
+       "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+       "test": "t-agu"
+      },
+      {
+       "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+       "test": "t-csr"
+      },
+      {
+       "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+       "test": "t-lw"
+      },
+      {
+       "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+       "test": "t-mul"
+      },
+      {
+       "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+       "test": "t-sll"
+      },
+      {
+       "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+       "test": "t-sub"
+      },
+      {
+       "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+       "test": "t-sw"
+      }
+     ],
+     "selected": [
+      {
+       "estimated_s": 0.0262,
+       "priority": "mandatory",
+       "stage": 0,
+       "test": "t-decode",
+       "why": [
+        "required before t-and by the catalog"
+       ]
+      },
+      {
+       "estimated_s": 0.04,
+       "priority": "mandatory",
+       "stage": 1,
+       "test": "t-and",
+       "why": [
+        "mandatory: R1 read_changed_file (rtl/alu_and.sv)"
+       ]
+      }
+     ],
+     "unbudgeted_selected": null
+    }
+   },
+   {
+    "duration_s": 0.004,
+    "stage": "approval",
+    "status": "completed",
+    "summary": {
+     "approved_by": "engineer:demo-tour",
+     "campaign_state": "APPROVED",
+     "time": "2026-12-19T17:44:32Z"
+    }
+   },
+   {
+    "duration_s": 0.231,
+    "stage": "execute",
+    "status": "completed",
+    "summary": {
+     "audit_chain": {
+      "entries": 6,
+      "head": "9b1c0ba8bf4477003b287ff5df681dcd1068ca1927c7e36be825d3c51080d9ea",
+      "ok": true
+     },
+     "blocked": [],
+     "campaign_state": "COMPLETED",
+     "estimated_sequential_s": 0.0662,
+     "failed": 2,
+     "failing_tests": [
+      "t-and"
+     ],
+     "measured_wall_s": 0.2255,
+     "passed": 1,
+     "retried": [],
+     "runs": 3
+    }
+   },
+   {
+    "duration_s": 0.004,
+    "stage": "provenance",
+    "status": "completed",
+    "summary": {
+     "complete": 3,
+     "incomplete": 0,
+     "records": 3,
+     "required": [
+      "source.commit",
+      "source_hashes",
+      "test.id",
+      "test.config_sha256",
+      "tools",
+      "seed",
+      "execution.exit_status",
+      "environment",
+      "artifacts"
+     ]
+    }
+   },
+   {
+    "duration_s": 0.006,
+    "stage": "evidence",
+    "status": "completed",
+    "summary": {
+     "records": 3,
+     "rejected": [],
+     "trust_states": {
+      "FAILED": 2,
+      "SUPPORTED": 1
+     }
+    }
+   },
+   {
+    "duration_s": 0.133,
+    "stage": "graph",
+    "status": "completed",
+    "summary": {
+     "edges": [
+      2821,
+      2926
+     ],
+     "excluded_invalid": 0,
+     "ingested": 3,
+     "nodes": [
+      382,
+      398
+     ],
+     "revision": 3389
+    }
+   },
+   {
+    "duration_s": 0.013,
+    "stage": "regression",
+    "status": "completed",
+    "summary": {
+     "campaign_executions": 3,
+     "failing_executions": 2,
+     "failures_without_passing_baseline": [],
+     "regressions": [
+      {
+       "baseline": "x-h-lsu-r-t-and-3",
+       "cause": "source_change",
+       "failing": "CP-bc70313d4b86-t-and-r1-a0",
+       "repo_files_changed": [
+        "rtl/alu_and.sv"
+       ],
+       "test": "t-and"
+      }
+     ]
+    }
+   },
+   {
+    "duration_s": 0.025,
+    "stage": "root_cause",
+    "status": "completed",
+    "summary": {
+     "investigations": [
+      {
+       "commit": "2fc729903a82",
+       "failure": "Failure:9dabd8b3d4ff645da7b0",
+       "files": [
+        "rtl/alu_and.sv"
+       ],
+       "kind": "commit",
+       "missing_evidence": [
+        "the failing execution has not been reproduced",
+        "no run isolates this commit alone (parent vs commit, same setup)"
+       ],
+       "report": "investigation_t-and.json",
+       "test": "t-and",
+       "tier": "strongly_supported"
+      }
+     ]
+    }
+   },
+   {
+    "duration_s": 0.017,
+    "stage": "recommend",
+    "status": "completed",
+    "summary": {
+     "executed": false,
+     "recommendations": [
+      {
+       "addresses": [
+        "alu_and"
+       ],
+       "diagnostic_value": "high",
+       "diagnostic_value_why": "the test regressed before when these files changed",
+       "priority": "mandatory",
+       "test": "t-and"
+      }
+     ],
+     "total": 1
+    }
+   },
+   {
+    "duration_s": 0.122,
+    "stage": "patch_propose",
+    "status": "completed",
+    "summary": {
+     "diff": "diff --git a/rtl/alu_and.sv b/rtl/alu_and.sv\nindex 5894e77..d68db3d 100644\n--- a/rtl/alu_and.sv\n+++ b/rtl/alu_and.sv\n@@ -1,3 +1,3 @@\n module alu_and(input [31:0] a, input [31:0] b, output [31:0] y);\n-  assign y = a | b;\n+  assign y = a & b;\n endmodule\n",
+     "files": [
+      "rtl/alu_and.sv"
+     ],
+     "from": "investigation_t-and.json",
+     "hypothesis": {
+      "commit": "2fc729903a82",
+      "kind": "commit",
+      "statement": "commit 2fc729903a82 changed what the run depended on between the baseline and the failure",
+      "tier": "strongly_supported",
+      "tier_rationale": "only the source bytes differ between the baseline and the failing run, and this is the only intervening commit that changed what the test read; but the failing run has not been reproduced, so the isolation rests on one run"
+     },
+     "origin": "revert-hunks",
+     "patch_id": "P-69ca44648a7f",
+     "state": "PROPOSED"
+    }
+   },
+   {
+    "duration_s": 2.918,
+    "stage": "patch_validate",
+    "status": "completed",
+    "summary": {
+     "applies": true,
+     "approved_by": "engineer:demo-tour",
+     "comparisons": [
+      {
+       "control": "fail",
+       "group": "3_targeted",
+       "patched": "pass",
+       "status": "fixed",
+       "test": "t-and"
+      },
+      {
+       "control": "pass",
+       "group": "5_broader",
+       "patched": "pass",
+       "status": "stable_pass",
+       "test": "t-add"
+      },
+      {
+       "control": "pass",
+       "group": "5_broader",
+       "patched": "pass",
+       "status": "stable_pass",
+       "test": "t-addi"
+      },
+      {
+       "control": "pass",
+       "group": "5_broader",
+       "patched": "pass",
+       "status": "stable_pass",
+       "test": "t-agu"
+      },
+      {
+       "control": "pass",
+       "group": "5_broader",
+       "patched": "pass",
+       "status": "stable_pass",
+       "test": "t-csr"
+      },
+      {
+       "control": "pass",
+       "group": "5_broader",
+       "patched": "pass",
+       "status": "stable_pass",
+       "test": "t-decode"
+      },
+      {
+       "control": "pass",
+       "group": "5_broader",
+       "patched": "pass",
+       "status": "stable_pass",
+       "test": "t-lw"
+      },
+      {
+       "control": "pass",
+       "group": "5_broader",
+       "patched": "pass",
+       "status": "stable_pass",
+       "test": "t-mul"
+      },
+      {
+       "control": "pass",
+       "group": "5_broader",
+       "patched": "pass",
+       "status": "stable_pass",
+       "test": "t-sll"
+      },
+      {
+       "control": "pass",
+       "group": "5_broader",
+       "patched": "pass",
+       "status": "stable_pass",
+       "test": "t-sub"
+      },
+      {
+       "control": "pass",
+       "group": "5_broader",
+       "patched": "pass",
+       "status": "stable_pass",
+       "test": "t-sw"
+      }
+     ],
+     "elaboration": {
+      "executed": true,
+      "ok": true,
+      "tool": "tinysoc front end (fixture)"
+     },
+     "hardware_executed": false,
+     "new_failures": [],
+     "note": "simulation results only; no hardware was used",
+     "provenance": {
+      "not_run": [],
+      "runs": 22,
+      "weak_or_dirty": []
+     },
+     "repository_refs_unchanged": true,
+     "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT"
+    }
+   },
+   {
+    "duration_s": 0.064,
+    "stage": "workspace",
+    "status": "completed",
+    "summary": {
+     "stage_status_counts": {
+      "completed": 15
+     },
+     "view": "reports/WF-2c22ab0e47ee4e53/workspace_view.json"
+    }
+   }
+  ],
+  "workflow_id": "WF-2c22ab0e47ee4e53"
+ },
+ "scenario_C": {
+  "change": {
+   "commit": "48f1cd03f2971b5f3cc227cfb3becf183f19523e",
+   "files": [
+    "rtl/decode.sv"
+   ],
+   "scenario": "decode"
+  },
+  "full": {
+   "plan": {
+    "budget": {
+     "budget_s": null,
+     "full_plan": {
+      "cost_s": 0.8834,
+      "tests": [
+       "t-and",
+       "t-sll",
+       "t-mul",
+       "t-decode",
+       "t-add",
+       "t-addi",
+       "t-sub"
+      ]
+     },
+     "if_cut_to_budget": null,
+     "over_budget": false,
+     "trade_offs": [
+      "everything the strategy ranked fits the budget; nothing is traded off"
+     ],
+     "within_budget": {
+      "cost_s": 0.8834,
+      "tests": [
+       "t-and",
+       "t-sll",
+       "t-mul",
+       "t-decode",
+       "t-add",
+       "t-addi",
+       "t-sub"
+      ]
+     }
+    },
+    "campaign_id": "CP-22d4e579c27f",
+    "estimated_duration": {
+     "basis": "median of measured run times per test x planned repeats; every selected test has a measured run",
+     "lower_bound": false,
+     "measured_duration_s": null,
+     "note": "measured duration is filled in only after execution",
+     "parallel_s": 0.7226,
+     "sequential_s": 0.8834,
+     "unmeasured_tests": []
+    },
+    "excluded": [
+     {
+      "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+      "test": "t-agu"
+     },
+     {
+      "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+      "test": "t-csr"
+     },
+     {
+      "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+      "test": "t-lw"
+     },
+     {
+      "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+      "test": "t-sw"
+     }
+    ],
+    "selected": [
+     {
+      "estimated_s": 0.0267,
+      "priority": "mandatory",
+      "stage": 0,
+      "test": "t-decode",
+      "why": [
+       "mandatory: R1 read_changed_file (rtl/decode.sv)"
+      ]
+     },
+     {
+      "estimated_s": 0.0389,
+      "priority": "mandatory",
+      "stage": 1,
+      "test": "t-and",
+      "why": [
+       "mandatory: R1 read_changed_file (rtl/decode.sv)"
+      ]
+     },
+     {
+      "estimated_s": 0.0576,
+      "priority": "mandatory",
+      "stage": 1,
+      "test": "t-sll",
+      "why": [
+       "mandatory: R1 read_changed_file (rtl/decode.sv)"
+      ]
+     },
+     {
+      "estimated_s": 0.657,
+      "priority": "mandatory",
+      "stage": 1,
+      "test": "t-mul",
+      "why": [
+       "mandatory: R1 read_changed_file (rtl/decode.sv)"
+      ]
+     },
+     {
+      "estimated_s": 0.0322,
+      "priority": "mandatory",
+      "stage": 1,
+      "test": "t-add",
+      "why": [
+       "mandatory: R1 read_changed_file (rtl/decode.sv)"
+      ]
+     },
+     {
+      "estimated_s": 0.0322,
+      "priority": "mandatory",
+      "stage": 1,
+      "test": "t-addi",
+      "why": [
+       "mandatory: R1 read_changed_file (rtl/decode.sv)"
+      ]
+     },
+     {
+      "estimated_s": 0.0388,
+      "priority": "mandatory",
+      "stage": 1,
+      "test": "t-sub",
+      "why": [
+       "mandatory: R1 read_changed_file (rtl/decode.sv)"
+      ]
+     }
+    ],
+    "unbudgeted_selected": null
+   },
+   "risk": {
+    "affected_modules": [
+     {
+      "confidence": "complete",
+      "level": "high",
+      "module": "decode",
+      "relation": "direct",
+      "score": 5
+     },
+     {
+      "confidence": "insufficient",
+      "level": "medium",
+      "module": "core",
+      "relation": "transitive",
+      "score": 3
+     }
+    ],
+    "assessment_id": "RA-d5ec0dc6e74e",
+    "interpretation": "overall high: decode scores 5 (directly_changed, intermittent_reader, coverage_gap); 1 high, 1 medium, 0 low of 2 module(s); evidence is incomplete for core",
+    "missing_information": [
+     "core: no test reads it, so a fault here would not be detected by the recorded tests"
+    ],
+    "overall": "high"
+   }
+  },
+  "limited_budget": {
+   "plan": {
+    "budget": {
+     "budget_s": 0.265,
+     "full_plan": {
+      "cost_s": 0.8834,
+      "tests": [
+       "t-and",
+       "t-sll",
+       "t-mul",
+       "t-decode",
+       "t-add",
+       "t-addi",
+       "t-sub"
+      ]
+     },
+     "if_cut_to_budget": {
+      "note": "not applied: leaving a mandatory test unrun is the engineer's decision; a kept test keeps its prerequisites",
+      "would_leave_unrun": [
+       "t-mul"
+      ],
+      "would_run": [
+       "t-decode",
+       "t-and",
+       "t-sll",
+       "t-add",
+       "t-addi",
+       "t-sub"
+      ]
+     },
+     "over_budget": true,
+     "trade_offs": [
+      "mandatory tests alone need 0.358 s, over the 0.265 s budget; all are kept"
+     ],
+     "within_budget": {
+      "cost_s": 0.8834,
+      "tests": [
+       "t-and",
+       "t-sll",
+       "t-mul",
+       "t-decode",
+       "t-add",
+       "t-addi",
+       "t-sub"
+      ]
+     }
+    },
+    "campaign_id": "CP-85ef6d8ba1ec",
+    "estimated_duration": {
+     "basis": "median of measured run times per test x planned repeats; every selected test has a measured run",
+     "lower_bound": false,
+     "measured_duration_s": null,
+     "note": "measured duration is filled in only after execution",
+     "parallel_s": 0.7226,
+     "sequential_s": 0.8834,
+     "unmeasured_tests": []
+    },
+    "excluded": [
+     {
+      "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+      "test": "t-agu"
+     },
+     {
+      "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+      "test": "t-csr"
+     },
+     {
+      "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+      "test": "t-lw"
+     },
+     {
+      "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+      "test": "t-sw"
+     }
+    ],
+    "selected": [
+     {
+      "estimated_s": 0.0267,
+      "priority": "mandatory",
+      "stage": 0,
+      "test": "t-decode",
+      "why": [
+       "mandatory: R1 read_changed_file (rtl/decode.sv)"
+      ]
+     },
+     {
+      "estimated_s": 0.0389,
+      "priority": "mandatory",
+      "stage": 1,
+      "test": "t-and",
+      "why": [
+       "mandatory: R1 read_changed_file (rtl/decode.sv)"
+      ]
+     },
+     {
+      "estimated_s": 0.0576,
+      "priority": "mandatory",
+      "stage": 1,
+      "test": "t-sll",
+      "why": [
+       "mandatory: R1 read_changed_file (rtl/decode.sv)"
+      ]
+     },
+     {
+      "estimated_s": 0.657,
+      "priority": "mandatory",
+      "stage": 1,
+      "test": "t-mul",
+      "why": [
+       "mandatory: R1 read_changed_file (rtl/decode.sv)"
+      ]
+     },
+     {
+      "estimated_s": 0.0322,
+      "priority": "mandatory",
+      "stage": 1,
+      "test": "t-add",
+      "why": [
+       "mandatory: R1 read_changed_file (rtl/decode.sv)"
+      ]
+     },
+     {
+      "estimated_s": 0.0322,
+      "priority": "mandatory",
+      "stage": 1,
+      "test": "t-addi",
+      "why": [
+       "mandatory: R1 read_changed_file (rtl/decode.sv)"
+      ]
+     },
+     {
+      "estimated_s": 0.0388,
+      "priority": "mandatory",
+      "stage": 1,
+      "test": "t-sub",
+      "why": [
+       "mandatory: R1 read_changed_file (rtl/decode.sv)"
+      ]
+     }
+    ],
+    "unbudgeted_selected": 7
+   }
+  }
+ },
+ "tour_s": 7.27
+}

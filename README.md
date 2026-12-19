@@ -205,6 +205,7 @@ a screenshot of a version nobody runs (see [Recording the demos](#recording-the-
   - [The controls](#the-controls)
   - [The capability ledger](#the-capability-ledger)
   - [Stochastic benchmarks](#stochastic-benchmarks)
+- [Part III — The engineering platform: evidence, graph, intelligence, campaigns, workspace](#part-iii--the-engineering-platform-evidence-graph-intelligence-campaigns-workspace)
 - [Reproducibility](#reproducibility)
 - [Testing](#testing)
 - [What went wrong, and what it changed](#what-went-wrong-and-what-it-changed)
@@ -565,6 +566,51 @@ selection available because there is nothing to select. Shrinking the vector
 count until a bug is sometimes missed would tune the instrument until the
 hypothesis became testable; it was considered, refused, and the refusal is in
 the ledger.
+
+---
+
+## Part III — The engineering platform: evidence, graph, intelligence, campaigns, workspace
+
+> **Scope.** Everything shown here ran on the synthetic tinysoc-c design or the existing Ibex sample, so it is a demonstration, not validation. Untrusted RTL runs with no sandbox, and there is no project isolation. No real RTL bug has been caught yet, and no count of RTL bugs is claimed.
+
+**Problem.** A verification run produces a verdict, but an engineer also needs to know whether to trust it, what changed since it last passed, which module and commit are likely at fault, which tests to run next, and whether a fix holds. **Users:** RTL and verification engineers on a small team, and reviewers who need to check a claim.
+
+| Layer | What it does | Where |
+|---|---|---|
+| AVA | runs tandem RTL/ISS verification and writes bug reports | `ava_patched.py`, `AGENT_*` |
+| Provenance | every run becomes a sealed `ava-evidence/1.0` record: commit, dirty flag, source hashes, tools, seed, configuration digest, observed exit status, artifacts | `ava_evidence/` |
+| VOE checks | validation (COMPLETE … INVALID) and trust (VERIFIED needs a reproduction and an independent check; SUPPORTED is an observed pass with complete evidence) | `ava_evidence/validate.py`, `trust.py`; research kernel in `voe/` |
+| Verification graph | links executions, tests, revisions, files, modules, failures and evidence, with edge strength and provenance | `ava_graph/` |
+| Engineering intelligence | regressions against a recorded passing baseline, failure clusters, graded root-cause hypotheses, test recommendations, risk | `ava_graph/intel/`, `ava_graph/campaign/risk.py` |
+| Debugging | nine-step investigation; a proposed patch validated in throwaway worktrees against a control | `ava_graph/intel/debug.py`, `patch.py`, `patch_validation.py` |
+| Campaigns | risk-based plans, approval by a named engineer, scheduling with dependencies, resources and adaptive rules | `ava_graph/campaign/` |
+| Workflow | the sixteen stages above in order, each with an explicit state; failures block their dependants visibly | `ava_graph/workflow.py` |
+| Workspace | read-only browser view of projects, campaigns, evidence, failures, investigations, plans and audit | `ava_graph/workspace.py`, `ava_graph/web/` |
+
+Forge: `ava_graph/forge.py` produces the event and panel data for the Atlassian Forge triage app, which lives in its own repository.
+
+### Run the demonstration
+
+```bash
+make demo                         # fresh workspace in /tmp/ava-demo, four scenarios, prints a reader token once
+make workspace                    # then open http://127.0.0.1:8765/ and paste the token
+make demo-clean
+```
+
+The demonstration design (tinysoc-c) and its simulator are synthetic; the runs are real processes with sealed records. Nothing in it is a Verilator, Spike, Vivado or FPGA result. Step-by-step: [`docs/day10/DEMO_SCENARIO_GUIDE.md`](docs/day10/DEMO_SCENARIO_GUIDE.md).
+
+### Run the tests
+
+```bash
+make release-check                # supported suite, raw output under release-check/
+make test-platform                # graph, intelligence, campaigns, reliability, workflow, workspace
+```
+
+### Limits
+
+No real RTL bug has been caught end to end yet, no real regression has been shown (the Ibex sample has no passing run), and untrusted RTL is not sandboxed. The full list is in [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md); component status is in [`docs/day10/FINAL_PLATFORM_STATUS_MATRIX.md`](docs/day10/FINAL_PLATFORM_STATUS_MATRIX.md).
+
+More: [`ARCHITECTURE.md`](ARCHITECTURE.md), [`API_DOCUMENTATION.md`](API_DOCUMENTATION.md), [`DEVELOPMENT_SETUP.md`](DEVELOPMENT_SETUP.md), [`TESTING_GUIDE.md`](TESTING_GUIDE.md), [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
 
 ---
 

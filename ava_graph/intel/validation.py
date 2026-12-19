@@ -82,6 +82,10 @@ def leakage(graph_file: Path, truth: Dict[str, Any]) -> List[str]:
 
 
 CAMPAIGN_HARNESS = {"bench", "benchmark", "demos8"}
+# Day 10: the workflow drives the synthetic fixture (its runner, its front end, its controlled
+# changes) and calls the guarded engines; it is not an engine.  tests/test_day10.py checks that
+# it never reads the generator's labels.
+ORCHESTRATION = {"workflow", "demo10"}
 
 
 def engine_imports(root: Path = ROOT) -> List[str]:
@@ -92,6 +96,8 @@ def engine_imports(root: Path = ROOT) -> List[str]:
             continue
         if py.parent.name == "campaign" and py.stem in CAMPAIGN_HARNESS:
             continue  # Day 8 fixture, benchmark and demos; campaign.benchmark.engine_imports guards its engines
+        if py.parent.name == "ava_graph" and py.stem in ORCHESTRATION:
+            continue
         tree = ast.parse(py.read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             names = []
