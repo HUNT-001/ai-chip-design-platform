@@ -253,6 +253,41 @@ def cmd_campaign(a) -> int:
     return 0
 
 
+def cmd_ops(a) -> int:
+    from . import ops
+    from .campaign import scheduler as S
+    if a.action == "reconcile":
+        g = GraphStore.load(Path(a.graph))
+        rep = ops.reconcile(Path(a.campaign_root), g, ingest=a.ingest)
+        if a.ingest and rep["ingested"]:
+            g.save(Path(a.graph))
+        _emit(rep)
+        return 0 if rep["consistent"] else 1
+    if a.action == "backup":
+        _emit(ops.backup(Path(a.out), snapshot=Path(a.graph) if a.graph else None,
+                         campaign_root=Path(a.campaign_root) if a.campaign_root else None,
+                         repo=Path(a.repo) if a.repo else None))
+        return 0
+    if a.action == "verify-backup":
+        rep = ops.verify_package(Path(a.package))
+        _emit(rep)
+        return 0 if rep["ok"] else 1
+    if a.action == "restore":
+        _emit(ops.restore(Path(a.package), Path(a.out), a.engineer or "", allow_partial=a.allow_partial))
+        return 0
+    if a.action == "recover":
+        try:
+            _emit(S.recover(Path(a.dir), a.engineer or "", stale_after_s=a.stale_after))
+        except S.CampaignError as exc:
+            print(f"refused: {exc}", file=sys.stderr)
+            return 2
+        return 0
+    if a.action == "stuck":
+        _emit(S.stuck(Path(a.campaign_root)))
+        return 0
+    return 2
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m ava_graph", description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -349,6 +384,20 @@ def main(argv=None) -> int:
     p.add_argument("--engineer")
     p.add_argument("--note")
     p.set_defaults(fn=cmd_patch)
+
+    p = sub.add_parser("ops", help="Day 9: reconcile records and graph, backup, verify, restore, recover")
+    p.add_argument("action", choices=["reconcile", "backup", "verify-backup", "restore", "recover", "stuck"])
+    p.add_argument("--graph")
+    p.add_argument("--campaign-root")
+    p.add_argument("--ingest", action="store_true", help="reconcile: ingest records the graph is missing")
+    p.add_argument("--out")
+    p.add_argument("--package")
+    p.add_argument("--repo")
+    p.add_argument("--dir", help="recover: the campaign directory")
+    p.add_argument("--engineer")
+    p.add_argument("--stale-after", type=float, default=None)
+    p.add_argument("--allow-partial", action="store_true")
+    p.set_defaults(fn=cmd_ops)
 
     p = sub.add_parser("campaign", help="Day 8: assess risk, plan, approve, run (fixture only) or inspect a campaign")
     p.add_argument("action", choices=["risk", "plan", "approve", "cancel", "status", "run"])

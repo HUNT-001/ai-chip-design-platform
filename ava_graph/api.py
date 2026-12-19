@@ -415,9 +415,14 @@ def op_campaign_status(svc, a, b):
     cdir = _campaign_dir(svc, a)
     try:
         st = S.status(cdir)
+    except (S.CampaignError, ValueError) as exc:
+        return {"campaign_id": cdir.name, "state": "UNTRUSTED", "problem": str(exc)[:300],
+                "error_class": "evidence_validation_failure"}
+    try:
         return {**st, "forge_panel": forge.campaign_panel(S.load(cdir), st)}
-    except S.CampaignError as exc:
-        return {"campaign_id": cdir.name, "state": "UNTRUSTED", "problem": str(exc)}
+    except Exception as exc:  # noqa: BLE001 - the status stands even if the panel cannot be built
+        return {**st, "forge_panel": None,
+                "panel_error": {"error_class": "presentation_failure", "error": type(exc).__name__}}
 
 
 def op_campaign_decision(svc, a, b):
