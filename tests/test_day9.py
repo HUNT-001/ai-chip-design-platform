@@ -136,3 +136,40 @@ def test_interrupted_campaign_is_recovered_and_resumed(world, tmp_path):
     reused = [r for r in st["results"]["results"] if r.get("reused")]
     assert len(reused) == 2
     assert all(r["record_digest"] for r in reused)
+
+
+# ---- security reproductions (red on main b7568d7f) -------------------------------------------
+
+def test_isolated_run_does_not_pass_host_secrets_and_records_the_limits(tmp_path, monkeypatch):
+    from ava_evidence import manifest as m
+    import sys
+    monkeypatch.setenv("AVA_FAKE_SECRET", "s3cr3t-value")
+    (tmp_path / "probe.py").write_text("import os\nprint(os.environ.get('AVA_FAKE_SECRET', 'absent'))\n",
+                                       encoding="utf-8")
+    rec = m.new_record(activity="simulation", test_id="probe")
+    rec = m.run_and_record(rec, [sys.executable, "probe.py"], tmp_path, inputs=["probe.py"],
+                           isolation={"cpu_s": 10, "memory_mb": 512})
+    out = (tmp_path / ".evidence_logs" / rec["execution_id"] / "stdout.txt").read_text(encoding="utf-8")
+    assert "s3cr3t" not in out and out.strip() == "absent"
+    iso = rec["execution"]["isolation"]
+    assert iso["env"] == "allow-list" and iso["sandbox"] is False
+
+
+def test_deeply_nested_request_is_rejected_not_crashing(world):
+    import io
+    svc = api.GraphService(world["graph"], TOKENS, rate_per_minute=10**6)
+    body = b"[" * 200000 + b"]" * 200000
+    environ = {"REQUEST_METHOD": "POST", "CONTENT_LENGTH": str(len(body)), "HTTP_AUTHORIZATION": "Bearer r",
+               "wsgi.input": io.BytesIO(body), "REMOTE_ADDR": "10.0.0.1"}
+    seen = {}
+    out = api.wsgi_app(svc)(environ, lambda s, h: seen.setdefault("status", s))
+    doc = json.loads(b"".join(out))
+    assert not doc["ok"] and seen["status"].startswith("400")
+
+
+def test_repeated_bad_tokens_from_one_client_are_rate_limited(world):
+    svc = api.GraphService(world["graph"], TOKENS, rate_per_minute=10**6)
+    codes = [svc.handle(f"guess-{i}", {"op": "stats"}, client="10.0.0.9")["error"]["code"] for i in range(40)]
+    assert codes[0] == "unauthorized" and codes[-1] == "rate_limited"
+    ok = svc.handle("r", {"op": "stats"}, client="10.0.0.10")
+    assert ok["ok"]  # another client is not locked out
