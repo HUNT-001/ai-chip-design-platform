@@ -29,18 +29,25 @@ The exit code is the verdict, and it does not depend on the console encoding. Cu
 
 ### What `completed` means today
 
-`completed` means: every instruction the core retired has the same PC as Spike's, and each instruction wrote the same registers with the same values (a write on one side only fails; x0 written with zero is ignored, and x0 written non-zero fails on either side), from the ELF entry through the program's end (its terminal self-loop; a core whose testbench halts on a store never retires it, and may declare that, see the table). The simulators ran to the end and nothing else that gates the verdict objected. It does not mean the core is correct beyond that.
+`completed` means: every instruction the core retired matches Spike's from the ELF entry through the program's end (its terminal self-loop; a core whose testbench halts on a store never retires it, and may declare that, see the table). Matching means the same PC, the same instruction word and the same register writes (a write on one side only fails; x0 written with zero is ignored, and x0 written non-zero fails on either side). When both logs report them, it also means the same stores, explicit CSR writes, privilege level and traps. A field that one log reports and the other does not makes the run `incomplete`, not `completed` (#164), except between two headerless logs (see the table). The simulators ran to the end, and nothing else that gates the verdict objected. It does not mean the core is correct beyond that: the rows marked "no" below are not compared. [docs/dut_commit_log.md](docs/dut_commit_log.md) is the field-by-field reference, [tests/test_comparator_mutation_table.py](tests/test_comparator_mutation_table.py) checks the PC, instruction, register, CSR, privilege, trap-cause, store and program-end rows on recorded Spike logs, and [tests/test_comparator_differential.py](tests/test_comparator_differential.py) checks trap cause, tval, epc and tvec.
 
 | | Compared by the verdict | Tracked in |
 |---|---|---|
 | PC of every retired instruction | yes | |
 | Register writes of each instruction: the same registers, the same values (x0 written with zero ignored; x0 written non-zero fails, on either side) | yes | |
 | Program end (both logs reach the terminal self-loop at the same index; or the RTL log declares it stopped on a halt write, ends on a store to that address, and Spike has only the loop left; an early end that is not declared, or that the log does not bear out, fails) | yes | |
-| Instruction word | no | #159 |
-| CSR writes, privilege level, traps | no | #159 |
-| Stores (a field present on one side only is skipped, not reported) | no | #164 |
-| AGENT_H verifiers (they are never handed the commit logs; a skipped report counts as clean) | do not contribute | #161 |
-| The comparator's differential test (it varies a field no parser emits) | does not cover the above | #160 |
+| Instruction word, as a hex number once the PCs agree (a record with no readable word on one side is `incomplete`) | yes | #201 |
+| Explicit CSR writes, by address and value (an unknown CSR name is `incomplete`, never another CSR) | yes, except on a record where either side traps (counted as `csrs_on_trap`, not compared) | #202 |
+| Privilege level | yes | #215 |
+| Traps: a trap on one side only fails; when both trap, cause, tval, epc and tvec must match (a value one side does not give is `incomplete`) | yes | #215 |
+| Stores: address and data, and size when both sides give it (Spike prints none). A store on one side only fails when both logs report stores (under a header, `"mem_writes": null` reads as "no store", #192); `mem_writes` reported by one side only gives `field_not_reported:stores:<side>` and an `incomplete` verdict, no longer a silent pass | yes | #164 |
+| AGENT_H verifiers: they are handed the commit logs; a skipped report is "not observed", not clean, and a run where no gating verifier observed anything is `incomplete` | yes, when they run | #161, #220 |
+| Test coverage of the comparator rows: 25 single-field mutants of recorded Spike logs, all detected by both comparators, no known gaps (tests/test_comparator_mutation_table.py). The differential test's 23 privilege and trap cases hold the two comparators equal, but its original 8 cases still vary only `mem_writes` | yes (mutation table) | #160 |
+| Interrupt timing: the ISS is not interrupt-injected, so nothing after the core's first interrupt record is compared, and the run is `incomplete` (`interrupt_timing_not_modelled`) | no | |
+| Implicit CSR updates: the writes a trap entry performs (`mepc`, `mcause`, `mtval`, `mstatus`) and the `mstatus`/`mstatush` writes of an `mret` | no, by decision: `csrs` holds explicit CSR-instruction writes only, on both sides, and Spike's `mret` `mstatus` writes are dropped (see docs/dut_commit_log.md) | #190 |
+| Loads (`mem_reads`) | no | |
+| Perf counters and `cycle`: ignored by design, and not yet named as not compared in the report | no | #159, #177 |
+| Two headerless logs are compared less: `priv` on one side only stays quiet in the orchestrator, and a record that lacks the `trap` key on either side has no trap compared (named `undeclared (legacy)`), so a core that misses a trap passes the orchestrator with such a log; `csrs` on one side only also stays quiet there | weaker | #214 |
 | ISS log when `AGENT_F/coverage_pipeline.py` is absent (stale fallback parser) | PC only | #167 |
 
 Two limits come from Spike itself and no comparator change removes them: its commit log prints no access size for memory accesses, and it does not log the CSR writes a trap entry performs.
