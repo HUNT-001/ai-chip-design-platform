@@ -319,6 +319,8 @@ def outcome_for(exit_status: Optional[int], semantics: str) -> Optional[str]:
     table = EXIT_OUTCOME.get(semantics)
     if table is not None:
         return table.get(exit_status, "error")
+    if exit_status < 0:
+        return "error"  # killed by a signal (crash, OOM killer, resource limit): no verdict
     return "pass" if exit_status == 0 else "fail"
 
 

@@ -103,7 +103,8 @@ def test_tampered_record_is_not_counted_as_a_verdict(world, tmp_path):
 
     def tamper(task):
         rec, work = inner(task)
-        rec = dict(rec, execution={**rec["execution"], "outcome": "pass"})  # digest no longer matches
+        flipped = "fail" if rec["execution"]["outcome"] == "pass" else "pass"
+        rec = dict(rec, execution={**rec["execution"], "outcome": flipped})  # digest no longer matches
         return rec, work
     st = S.run(cdir, tamper, adaptive=False)
     rows = [r for r in st["results"]["results"] if r["final"]]
@@ -349,7 +350,7 @@ def test_reconcile_finds_and_repairs_gaps_between_records_and_graph(world, tmp_p
     from ava_graph import ops
     root = tmp_path / "campaigns"
     root.mkdir()
-    cdir = S.create(root, _plan(world, ["rtl/csr.sv"]))
+    cdir = S.create(root, _plan(world))
     S.approve(cdir, "Pavan")
     S.run(cdir, _runner(world, tmp_path), adaptive=False)  # records written, graph never told
     g = GraphStore()

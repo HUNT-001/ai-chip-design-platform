@@ -34,6 +34,14 @@ class PlanError(ValueError):
     pass
 
 
+def _seed(v: Any) -> int:
+    """The graph keeps seeds as text; a record needs an integer (ava-evidence validation)."""
+    try:
+        return int(str(v))
+    except (TypeError, ValueError):
+        return 1
+
+
 def _toposort(tests: List[str], requires: Dict[str, List[str]]) -> List[List[str]]:
     left, waves, done = set(tests), [], set()
     while left:
@@ -239,7 +247,7 @@ def plan(g: GraphStore, objective: Dict[str, Any], catalog: Optional[Dict[str, A
             "repeats": repeats.get(t, 1), "requires": [r for r in requires.get(t, []) if r in chosen],
             "resources": cat.get(t, {}).get("resources") or {"cpu": 1},
             "runner": cat.get(t, {}).get("runner", "unspecified"),
-            "config": cfg.get(t), "seed": ((rec or {}).get("suggested_setup") or {}).get("seed") or 1,
+            "config": cfg.get(t), "seed": _seed(((rec or {}).get("suggested_setup") or {}).get("seed")),
             "cost": costs[t], "estimated_s": (None if costs[t]["seconds"] is None else
                                               round(costs[t]["seconds"] * repeats.get(t, 1), 4)),
             "diagnostic_value": (rec or {}).get("diagnostic_value", "low" if t not in prio or prio[t] != "mandatory" else "medium"),
