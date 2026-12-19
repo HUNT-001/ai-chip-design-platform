@@ -19,6 +19,14 @@ available).  Every transition is an entry in ``audit.jsonl``, a hash chain
 COMPLETED means every task reached a verdict or was blocked by a failed
 prerequisite; it says nothing about whether the tests passed.  FAILED means
 some run never reached a verdict after its retries.
+
+Reliability (Day 9): one ``run`` at a time per campaign (``run.lock``, with a
+heartbeat); records are written atomically and their digest is checked before
+an outcome counts; every non-verdict carries a failure class
+(``ava_graph.reliability.CLASSES``); an unexpected error fails the campaign
+with its class instead of leaving it STARTED; ``recover`` takes an interrupted
+campaign (holder gone) to BLOCKED, keeping its records, and a re-approved run
+reuses each verified verdict record instead of running that task again.
 """
 from __future__ import annotations
 
@@ -29,6 +37,9 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from ava_evidence import manifest as M
+
+from .. import reliability as REL
 from ..intel import patch as LOG  # the Day 7 hash-chained audit log
 from . import adaptive as A
 from . import common as C
@@ -39,10 +50,11 @@ TRANSITIONS = {
     ("APPROVED", "queue"): "QUEUED", ("APPROVED", "cancel"): "CANCELLED",
     ("QUEUED", "start"): "STARTED", ("QUEUED", "block"): "BLOCKED", ("QUEUED", "cancel"): "CANCELLED",
     ("STARTED", "complete"): "COMPLETED", ("STARTED", "fail"): "FAILED", ("STARTED", "cancel"): "CANCELLED",
-    ("STARTED", "block"): "BLOCKED",
+    ("STARTED", "block"): "BLOCKED", ("STARTED", "interrupt"): "BLOCKED",
     ("BLOCKED", "approve"): "APPROVED", ("BLOCKED", "cancel"): "CANCELLED",
     ("FAILED", "approve"): "APPROVED",
 }
+STALE_AFTER_S = 300.0  # a run lock whose heartbeat is older than this has lost its holder
 Runner = Callable[[Dict[str, Any]], Tuple[Dict[str, Any], Path]]
 
 
@@ -86,15 +98,50 @@ def state(cdir: Path) -> str:
     return st
 
 
+_APPEND = threading.Lock()
+
+
+class _AuditLock:
+    """Serialise appends to one campaign's audit log, across threads and processes."""
+
+    def __init__(self, cdir: Path, timeout_s: float = 10.0):
+        self.lock = REL.FileLock(Path(cdir) / "audit.lock", stale_after_s=30.0)
+        self.timeout_s = timeout_s
+
+    def __enter__(self):
+        _APPEND.acquire()
+        end = time.monotonic() + self.timeout_s
+        while True:
+            try:
+                self.lock.acquire("audit", break_stale=True)
+                return self
+            except REL.LockHeld:
+                if time.monotonic() > end:
+                    _APPEND.release()
+                    raise CampaignError("the campaign audit log is locked by another writer")
+                time.sleep(0.01)
+
+    def __exit__(self, *exc):
+        self.lock.release()
+        _APPEND.release()
+        return False
+
+
+def _append(cdir: Path, actor: str, action: str, data: Dict[str, Any]) -> Dict[str, Any]:
+    with _AuditLock(cdir):
+        return LOG.append_log(_log(cdir), actor, action, data)
+
+
 def transition(cdir: Path, actor: str, action: str, data: Optional[Dict[str, Any]] = None) -> str:
     load(cdir)
-    cur = state(cdir)
-    nxt = TRANSITIONS.get((cur, action))
-    if nxt is None:
-        raise CampaignError(f"cannot {action} a campaign in state {cur}")
-    if action == "approve" and not (actor and actor.strip() and actor != "ava"):
-        raise CampaignError("approval needs a named engineer")
-    LOG.append_log(_log(cdir), actor, action, {**(data or {}), "from": cur, "state": nxt})
+    with _AuditLock(cdir):  # the state check and the append happen under one lock
+        cur = state(cdir)
+        nxt = TRANSITIONS.get((cur, action))
+        if nxt is None:
+            raise CampaignError(f"cannot {action} a campaign in state {cur}")
+        if action == "approve" and not (actor and actor.strip() and actor != "ava"):
+            raise CampaignError("approval needs a named engineer")
+        LOG.append_log(_log(cdir), actor, action, {**(data or {}), "from": cur, "state": nxt})
     return nxt
 
 
@@ -123,6 +170,97 @@ def status(cdir: Path) -> Dict[str, Any]:
             "results": json.loads(res.read_text(encoding="utf-8")) if res.exists() else None}
 
 
+def _kept_records(cdir: Path, cid: str, test: str, n: int) -> List[Dict[str, Any]]:
+    """Records an earlier run of this campaign left for one task, oldest attempt first.
+
+    Only records whose digest still matches their content count; anything else is
+    left in place for ``recover`` to report, and is never reused."""
+    out = []
+    prefix = _eid(cid, test, n, 0)[:-1]
+    for p in sorted((Path(cdir) / "records").glob(f"{prefix}*.json")):
+        try:
+            rec = json.loads(p.read_bytes())
+            attempt = int(p.stem[len(prefix):])
+        except (ValueError, OSError):
+            continue
+        if rec.get("record_digest") != M.record_digest(rec):
+            continue
+        ex = rec.get("execution") or {}
+        out.append({"attempt": attempt, "execution_id": rec.get("execution_id"), "outcome": ex.get("outcome"),
+                    "duration_s": ex.get("duration_s"), "record_digest": rec.get("record_digest")})
+    return sorted(out, key=lambda k: k["attempt"])
+
+
+def _repair_audit_tail(cdir: Path) -> Optional[str]:
+    """If the last audit entry was cut off by a crash, set it aside (kept, not deleted)."""
+    path = _log(cdir)
+    data = path.read_bytes() if path.exists() else b""
+    if not data or data.endswith(b"\n"):
+        return None
+    cut = data.rfind(b"\n") + 1
+    torn = data[cut:]
+    try:
+        json.loads(torn)
+        return None  # complete entry without a newline: nothing to repair
+    except ValueError:
+        pass
+    aside = Path(cdir) / f"audit.torn.{int(time.time())}"
+    aside.write_bytes(torn)
+    with open(path, "r+b") as fh:
+        fh.truncate(cut)
+    return aside.name
+
+
+def recover(cdir: Path, actor: str, stale_after_s: Optional[float] = None) -> Dict[str, Any]:
+    """Take a campaign whose run was interrupted (its holder is gone) out of QUEUED/STARTED.
+
+    Keeps every record, reports which ones verify, and moves the campaign to BLOCKED,
+    from where an engineer re-approves it; the next run reuses verified verdicts.
+    Refuses while a live run still holds the campaign."""
+    cdir = Path(cdir)
+    torn = _repair_audit_tail(cdir)
+    load(cdir)
+    cur = state(cdir)
+    if cur not in ("QUEUED", "STARTED"):
+        raise CampaignError(f"campaign is {cur}; only an interrupted QUEUED or STARTED campaign is recovered")
+    lk = REL.FileLock(cdir / "run.lock", stale_after_s=STALE_AFTER_S if stale_after_s is None else stale_after_s)
+    holder = lk.holder()
+    if holder is not None and not lk.is_stale(holder):
+        raise CampaignError(f"campaign is still being run by {holder.get('owner')} (pid {holder.get('pid')})")
+    if holder is not None:
+        (cdir / "run.lock").replace(cdir / f"run.lock.stale.{int(time.time())}")
+    good, bad = [], []
+    for p in sorted((cdir / "records").glob("*.json")):
+        try:
+            rec = json.loads(p.read_bytes())
+            ok = rec.get("record_digest") == M.record_digest(rec)
+        except (ValueError, OSError):
+            ok = False
+        (good if ok else bad).append(p.name)
+    data = {"reason": "the run holding this campaign stopped without finishing", "records_kept": len(good),
+            "records_unverified": bad, "previous_holder": holder, "audit_tail_set_aside": torn}
+    nxt = transition(cdir, actor, "interrupt" if cur == "STARTED" else "block", data)
+    REL.event("scheduler", "recover", "ok", campaign_id=load(cdir)["campaign_id"], records_kept=len(good))
+    return {"state": nxt, **data}
+
+
+def stuck(root: Path, stale_after_s: float = STALE_AFTER_S) -> List[Dict[str, Any]]:
+    """Campaigns in QUEUED or STARTED whose run lock is missing or stale (for health checks)."""
+    out = []
+    for cdir in sorted(Path(root).glob("CP-*")):
+        try:
+            cur = state(cdir)
+        except (ValueError, OSError):
+            out.append({"campaign_id": cdir.name, "state": "UNREADABLE"})
+            continue
+        if cur in ("QUEUED", "STARTED"):
+            lk = REL.FileLock(cdir / "run.lock", stale_after_s=stale_after_s)
+            h = lk.holder()
+            if h is None or lk.is_stale(h):
+                out.append({"campaign_id": cdir.name, "state": cur, "holder": h})
+    return out
+
+
 def _eid(cid: str, test: str, n: int, attempt: int) -> str:
     return f"{cid}-{test}-r{n}-a{attempt}".replace("/", "_")
 
@@ -135,6 +273,34 @@ def run(cdir: Path, runner: Runner, *, actor: str = "ava-scheduler", workers: in
     plan = load(cdir)
     if state(cdir) != "APPROVED":
         raise CampaignError(f"campaign is {state(cdir)}; it runs only after an engineer approves it")
+    run_lock = REL.FileLock(cdir / "run.lock", stale_after_s=STALE_AFTER_S)
+    try:
+        run_lock.acquire(actor)
+    except REL.LockHeld as exc:
+        raise CampaignError(f"campaign is already being run: {exc}")
+    box: Dict[str, Any] = {"results": [], "decisions": [], "t0": time.monotonic()}
+    try:
+        return _run_locked(cdir, plan, runner, actor, workers, adaptive, max_rounds, cancel_after,
+                           on_record, run_lock, box)
+    except Exception as exc:  # an unexpected platform error must not leave the campaign STARTED
+        cls = REL.classify(exc, stage="scheduler")
+        if state(cdir) in ("QUEUED", "STARTED"):
+            partial = {"campaign_id": plan["campaign_id"], "interrupted": True, "error_class": cls,
+                       "error": f"{type(exc).__name__}: {exc}", "results": box["results"],
+                       "decisions": box["decisions"],
+                       "note": "partial: the run stopped on an unexpected error; records under records/ are kept"}
+            REL.atomic_write_bytes(cdir / "results.json",
+                                   json.dumps(partial, indent=1, sort_keys=True, default=str).encode("utf-8"))
+            transition(cdir, actor, "fail", {"error_class": cls, "error": f"{type(exc).__name__}: {exc}"[:300]})
+        REL.event("scheduler", "run", "failed", campaign_id=plan["campaign_id"], error_class=cls)
+        raise
+    finally:
+        run_lock.release()
+
+
+def _run_locked(cdir: Path, plan: Dict[str, Any], runner: Runner, actor: str, workers: int, adaptive: bool,
+                max_rounds: int, cancel_after: Optional[int], on_record, run_lock: "REL.FileLock",
+                box: Dict[str, Any]) -> Dict[str, Any]:
     transition(cdir, actor, "queue")
     appr = _approval(cdir)
     pool = dict(plan["resource_requirements"]["pool"])
@@ -148,11 +314,11 @@ def run(cdir: Path, runner: Runner, *, actor: str = "ava-scheduler", workers: in
         return status(cdir)
     transition(cdir, actor, "start", {"workers": workers, "approved_by": appr.get("actor")})
 
-    results: List[Dict[str, Any]] = []
-    decisions: List[Dict[str, Any]] = []
+    results: List[Dict[str, Any]] = box["results"]
+    decisions: List[Dict[str, Any]] = box["decisions"]
     lock = threading.Lock()
     free = dict(pool)
-    t0 = time.monotonic()
+    t0 = box["t0"]
     retries = int(plan["execution_constraints"].get("retries_on_error", 1))
     cancelled = False
     finished = 0
@@ -161,16 +327,35 @@ def run(cdir: Path, runner: Runner, *, actor: str = "ava-scheduler", workers: in
         return [r for r in tasks_spec.get(t, {}).get("requires", []) if r in tasks_spec]
 
     def run_one(task: Dict[str, Any]) -> Dict[str, Any]:
-        for attempt in range(retries + 1):
+        kept = _kept_records(cdir, plan["campaign_id"], task["test"], task["n"])
+        verdict = [k for k in kept if k["outcome"] in ("pass", "fail")]
+        if verdict:  # an earlier, interrupted run already reached a verdict for this task
+            k = verdict[-1]
+            return {"test": task["test"], "repeat": task["n"], "attempt": k["attempt"],
+                    "execution_id": k["execution_id"], "outcome": k["outcome"], "round": task["round"],
+                    "started_s": None, "ended_s": None, "duration_s": k["duration_s"],
+                    "record_digest": k["record_digest"], "error": None, "error_class": None,
+                    "final": True, "reused": True}
+        first = max([k["attempt"] for k in kept] or [-1]) + 1  # never overwrite an earlier record
+        row: Dict[str, Any] = {}
+        for attempt in range(first, first + retries + 1):
             eid = _eid(plan["campaign_id"], task["test"], task["n"], attempt)
             t = {**task, "execution_id": eid, "campaign_id": plan["campaign_id"]}
             started = time.monotonic() - t0
+            cls = None
             try:
                 rec, work = runner(t)
-                oc = (rec.get("execution") or {}).get("outcome")
+                ex = (rec or {}).get("execution") or {}
+                oc = ex.get("outcome")
                 err = None
+                if rec.get("record_digest") != M.record_digest(rec):
+                    oc, err, cls = "error", "the record's digest does not match its content", \
+                        "evidence_validation_failure"
+                else:
+                    cls = REL.classify(outcome=oc, why=ex.get("error"))
             except Exception as exc:  # noqa: BLE001 - an infrastructure error is recorded, then retried
                 rec, work, oc, err = None, None, "error", f"{type(exc).__name__}: {exc}"
+                cls = REL.classify(exc, stage="execution")
             ended = time.monotonic() - t0
             row = {"test": task["test"], "repeat": task["n"], "attempt": attempt, "execution_id": eid,
                    "outcome": oc if oc in ("pass", "fail") else "error", "round": task["round"],
@@ -178,19 +363,20 @@ def run(cdir: Path, runner: Runner, *, actor: str = "ava-scheduler", workers: in
                    "duration_s": (rec or {}).get("execution", {}).get("duration_s"),
                    "record_digest": (rec or {}).get("record_digest"), "error": err or (
                        None if oc in ("pass", "fail") else f"no verdict (outcome {oc})"),
-                   "final": True}
+                   "error_class": None if oc in ("pass", "fail") else cls, "final": True}
             if rec is not None:
-                (cdir / "records" / f"{eid}.json").write_bytes(json.dumps(rec, indent=1, sort_keys=True).encode("utf-8"))
+                REL.atomic_write_bytes(cdir / "records" / f"{eid}.json",
+                                       json.dumps(rec, indent=1, sort_keys=True).encode("utf-8"))
                 row["run_dir"] = str(work)
-                if on_record:
+                if on_record and row["error_class"] != "evidence_validation_failure":
                     on_record(rec, work)
-            if row["outcome"] != "error" or attempt == retries:
+            if row["outcome"] != "error" or attempt == first + retries:
                 return row
             row["final"] = False
             with lock:
                 results.append(row)
-                LOG.append_log(_log(cdir), actor, "retry", {"test": task["test"], "execution": eid,
-                                                            "reason": row["error"]})
+            _append(cdir, actor, "retry", {"test": task["test"], "execution": eid, "reason": row["error"],
+                                           "error_class": row["error_class"]})
         return row  # pragma: no cover
 
     def outcome_of(test: str) -> Optional[str]:
@@ -212,6 +398,7 @@ def run(cdir: Path, runner: Runner, *, actor: str = "ava-scheduler", workers: in
         with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
             running: Dict[Any, Dict[str, Any]] = {}
             while pending or running:
+                run_lock.heartbeat()
                 if (cdir / "CANCEL").exists() or (cancel_after is not None and finished >= cancel_after):
                     cancelled = True
                 launched = False
@@ -260,7 +447,7 @@ def run(cdir: Path, runner: Runner, *, actor: str = "ava-scheduler", workers: in
         add: List[Dict[str, Any]] = []
         for d in new:
             mod = A.apply(plan, d)
-            e = LOG.append_log(_log(cdir), "ava-adaptive", "adapt", {k: d[k] for k in (
+            e = _append(cdir, "ava-adaptive", "adapt", {k: d[k] for k in (
                 "decision_id", "rule", "rule_name", "trigger", "previous_state", "new_information",
                 "modification", "explanation")})
             d["audit_ref"] = {"seq": e["seq"], "hash": e["hash"]}
@@ -298,15 +485,20 @@ def run(cdir: Path, runner: Runner, *, actor: str = "ava-scheduler", workers: in
         "estimated_parallel_s": plan["estimated_duration"]["parallel_s"],
         "parallel_efficiency": round(run_sum / (wall * max(1, workers)), 3) if wall else None,
         "decisions": decisions, "results": results,
+        "reused_records": [r["execution_id"] for r in final if r.get("reused")],
+        "dead_letter": [{k: r.get(k) for k in ("test", "repeat", "execution_id", "error", "error_class", "attempt")}
+                        for r in errors],
         "unmet": sorted({r["test"] for r in final if r["outcome"] in ("blocked", "cancelled", "error")}),
         "note": "wall time includes process start-up and record sealing; run_sum is the sum of the records' "
                 "own measured durations"}
-    (cdir / "results.json").write_bytes(json.dumps(summary, indent=1, sort_keys=True, default=str).encode("utf-8"))
+    REL.atomic_write_bytes(cdir / "results.json",
+                           json.dumps(summary, indent=1, sort_keys=True, default=str).encode("utf-8"))
     if cancelled:
-        LOG.append_log(_log(cdir), actor, "cancel", {"from": "STARTED", "state": "CANCELLED",
-                                                     "reason": "cancel requested", "results": summary["runs"]})
+        _append(cdir, actor, "cancel", {"from": "STARTED", "state": "CANCELLED",
+                                        "reason": "cancel requested", "results": summary["runs"]})
     elif errors:
-        transition(cdir, actor, "fail", {"errors": [r["execution_id"] for r in errors]})
+        transition(cdir, actor, "fail", {"errors": [r["execution_id"] for r in errors],
+                                         "error_classes": sorted({r["error_class"] or "unknown" for r in errors})})
     else:
         transition(cdir, actor, "complete", {"runs": summary["runs"], "failing": summary["failing_tests"],
                                              "blocked": summary["blocked"]})
