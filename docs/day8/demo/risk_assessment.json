@@ -1,0 +1,277 @@
+{
+ "schema": "ava-campaign-risk/1.0",
+ "assessment_id": "RA-6f3754f4621a",
+ "overall": "high",
+ "change": {
+  "files": [
+   "rtl/alu_and.sv",
+   "rtl/shifter.sv"
+  ],
+  "commit": null,
+  "unknown_files": [],
+  "modules": [],
+  "config_changes": {}
+ },
+ "affected_modules": [
+  {
+   "module": "shifter",
+   "level": "high",
+   "score": 6,
+   "relation": "direct",
+   "confidence": "complete"
+  },
+  {
+   "module": "alu_and",
+   "level": "medium",
+   "score": 3,
+   "relation": "direct",
+   "confidence": "complete"
+  },
+  {
+   "module": "core",
+   "level": "medium",
+   "score": 3,
+   "relation": "transitive",
+   "confidence": "insufficient"
+  }
+ ],
+ "relevant_changes": {
+  "files": [
+   "rtl/alu_and.sv",
+   "rtl/shifter.sv"
+  ],
+  "config_changes": [],
+  "commit": null
+ },
+ "modules": [
+  {
+   "module": "shifter",
+   "file": "rtl/shifter.sv",
+   "level": "high",
+   "score": 6,
+   "confidence": "complete",
+   "relation": "direct",
+   "factors": [
+    {
+     "id": "F1",
+     "name": "directly_changed",
+     "kind": "measured",
+     "points": 3,
+     "detail": "rtl/shifter.sv is changed",
+     "evidence": [
+      "rtl/shifter.sv"
+     ]
+    },
+    {
+     "id": "F3",
+     "name": "prior_failures_annotated",
+     "kind": "measured",
+     "points": 1,
+     "detail": "1 recorded failure(s) annotated to shifter",
+     "evidence": [
+      "x-h-shift-t-sll-8"
+     ]
+    },
+    {
+     "id": "F4",
+     "name": "prior_regression_on_file",
+     "kind": "measured",
+     "points": 2,
+     "detail": "1 regression step(s) changed rtl/shifter.sv",
+     "evidence": [
+      "x-h-shift-t-sll-8"
+     ]
+    }
+   ],
+   "measured": [
+    "F1",
+    "F3",
+    "F4"
+   ],
+   "heuristic": [],
+   "missing": [],
+   "impact": {
+    "instantiated_by": [
+     "core"
+    ],
+    "tests_reading": [
+     "t-sll"
+    ],
+    "note": "blast radius only; adds no points"
+   },
+   "coverage": {
+    "t-sll": {
+     "execution": "x-h-lsu-r-t-sll-8",
+     "covered": 6,
+     "total": 8,
+     "metric": "functional_bins"
+    }
+   }
+  },
+  {
+   "module": "alu_and",
+   "file": "rtl/alu_and.sv",
+   "level": "medium",
+   "score": 3,
+   "confidence": "complete",
+   "relation": "direct",
+   "factors": [
+    {
+     "id": "F1",
+     "name": "directly_changed",
+     "kind": "measured",
+     "points": 3,
+     "detail": "rtl/alu_and.sv is changed",
+     "evidence": [
+      "rtl/alu_and.sv"
+     ]
+    }
+   ],
+   "measured": [
+    "F1"
+   ],
+   "heuristic": [],
+   "missing": [],
+   "impact": {
+    "instantiated_by": [
+     "core"
+    ],
+    "tests_reading": [
+     "t-and"
+    ],
+    "note": "blast radius only; adds no points"
+   },
+   "coverage": {
+    "t-and": {
+     "execution": "x-h-lsu-r-t-and-3",
+     "covered": 6,
+     "total": 8,
+     "metric": "functional_bins"
+    }
+   }
+  },
+  {
+   "module": "core",
+   "file": "rtl/core.sv",
+   "level": "medium",
+   "score": 3,
+   "confidence": "insufficient",
+   "relation": "transitive",
+   "factors": [
+    {
+     "id": "F2",
+     "name": "instantiates_changed_module",
+     "kind": "heuristic",
+     "points": 1,
+     "detail": "instantiation path core -> alu_and",
+     "evidence": []
+    },
+    {
+     "id": "F6",
+     "name": "no_reading_test",
+     "kind": "missing",
+     "points": 2,
+     "detail": "no test's latest run read rtl/core.sv",
+     "evidence": []
+    }
+   ],
+   "measured": [],
+   "heuristic": [
+    "F2"
+   ],
+   "missing": [
+    "core: no test reads it, so a fault here would not be detected by the recorded tests"
+   ],
+   "impact": {
+    "instantiated_by": [],
+    "tests_reading": [],
+    "note": "blast radius only; adds no points"
+   },
+   "coverage": {}
+  }
+ ],
+ "supporting_evidence": [
+  "rtl/alu_and.sv",
+  "rtl/shifter.sv",
+  "x-h-shift-t-sll-8"
+ ],
+ "missing_information": [
+  "core: no test reads it, so a fault here would not be detected by the recorded tests"
+ ],
+ "scoring_method": {
+  "factors": {
+   "F1": {
+    "name": "directly_changed",
+    "kind": "measured",
+    "points": 3,
+    "meaning": "a file defining the module is in the change set"
+   },
+   "F2": {
+    "name": "instantiates_changed_module",
+    "kind": "heuristic",
+    "points": 1,
+    "meaning": "the module instantiates a changed module; the change is assumed able to propagate"
+   },
+   "F3": {
+    "name": "prior_failures_annotated",
+    "kind": "measured",
+    "points": 1,
+    "meaning": "1 point per recorded failure annotated to the module, up to 3 (annotation is inferred)"
+   },
+   "F4": {
+    "name": "prior_regression_on_file",
+    "kind": "measured",
+    "points": 2,
+    "meaning": "a recorded pass-to-fail step changed this module's file"
+   },
+   "F5": {
+    "name": "intermittent_reader",
+    "kind": "measured",
+    "points": 1,
+    "meaning": "a test that reads the module has both passed and failed at one setup"
+   },
+   "F6": {
+    "name": "no_reading_test",
+    "kind": "missing",
+    "points": 2,
+    "meaning": "no recorded run of any test read the module's file"
+   },
+   "F7": {
+    "name": "unreliable_latest_run",
+    "kind": "measured",
+    "points": 1,
+    "meaning": "a reading test's latest run is dirty, weak or has no verdict"
+   },
+   "F8": {
+    "name": "configuration_changed",
+    "kind": "measured",
+    "points": 2,
+    "meaning": "a reading test's configuration is in the change set"
+   },
+   "F9": {
+    "name": "coverage_gap",
+    "kind": "measured",
+    "points": 1,
+    "meaning": "a reading test reported functional coverage below 75%"
+   }
+  },
+  "levels": {
+   "high": ">= 5",
+   "medium": ">= 3",
+   "low": "< 3"
+  },
+  "not_scored": [
+   "number of dependents or readers (reported as impact only)",
+   "absence of coverage data (reported as missing, never as low risk)"
+  ],
+  "nature": "fixed policy weights, not a fitted or validated probability"
+ },
+ "interpretation": "overall high: shifter scores 6 (directly_changed, prior_failures_annotated, prior_regression_on_file); 1 high, 2 medium, 0 low of 3 module(s); evidence is incomplete for core",
+ "recommended_actions": [
+  "shifter: run t-sll",
+  "alu_and: run t-and",
+  "core: no test reads it; add a test or record the gap as accepted before sign-off"
+ ],
+ "executed": false,
+ "note": "an assessment reads the graph; it runs nothing"
+}

@@ -119,7 +119,10 @@ def cmd_serve(a) -> int:
     snap = Path(a.graph)
     svc = api.GraphService(GraphStore.load(snap), tokens, audit_log=Path(a.audit_log),
                            snapshot=snap, ingest_root=a.ingest_root, repo=a.repo,
-                           repo_url=pipeline.REPO_URL, rate_per_minute=a.rate, patch_root=a.patch_root)
+                           repo_url=pipeline.REPO_URL, rate_per_minute=a.rate, patch_root=a.patch_root,
+                           campaign_root=a.campaign_root,
+                           campaign_catalog=(json.loads(Path(a.campaign_catalog).read_text(encoding="utf-8"))
+                                             if a.campaign_catalog else None))
     print(f"serving {snap} on http://{a.host}:{a.port}/ (audit log {a.audit_log})", file=sys.stderr)
     make_server(a.host, a.port, api.wsgi_app(svc)).serve_forever()
     return 0
@@ -211,6 +214,45 @@ def _patch(a) -> int:
     return 0
 
 
+def cmd_campaign(a) -> int:
+    from .campaign import planner as P, risk as RK, scheduler as S
+    try:
+        cat = json.loads(Path(a.catalog).read_text(encoding="utf-8")) if a.catalog else None
+        cfg = json.loads(a.config_changes) if a.config_changes else None
+        if a.action == "risk":
+            g = GraphStore.load(Path(a.graph))
+            _emit(RK.assess(g, files=a.files or None, commit=a.commit, modules=a.modules or None, config_changes=cfg))
+        elif a.action == "plan":
+            g = GraphStore.load(Path(a.graph))
+            obj = {"kind": a.kind, "files": a.files or [], "config_changes": cfg or {}}
+            for k in ("commit", "test", "module", "signature"):
+                if getattr(a, k):
+                    obj[k] = getattr(a, k)
+            doc = P.plan(g, obj, catalog=cat, constraints={"budget_s": a.budget, "max_parallel": a.max_parallel},
+                         source_revision=a.commit)
+            if a.out:
+                cdir = S.create(Path(a.out), doc)
+                doc = {"campaign_dir": str(cdir), **doc}
+            _emit(doc)
+        elif a.action == "approve":
+            _emit({"state": S.approve(Path(a.dir), a.engineer or "", allow_external=a.allow_external, note=a.note or "")})
+        elif a.action == "cancel":
+            _emit({"state": S.cancel(Path(a.dir), a.engineer or "", a.note or "")})
+        elif a.action == "status":
+            _emit(S.status(Path(a.dir)))
+        elif a.action == "run":
+            if a.runner != "fixture":
+                print("refused: no runner for a real design is available in this environment; the plan lists the "
+                      "tests and setups to run locally", file=sys.stderr)
+                return 2
+            from .campaign import bench as B
+            _emit(S.run(Path(a.dir), B.make_runner(Path(a.dir) / "runs", Path(a.repo)), workers=a.max_parallel))
+    except (P.PlanError, S.CampaignError) as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m ava_graph", description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -260,6 +302,8 @@ def main(argv=None) -> int:
     p.add_argument("--repo", type=Path, default=None)
     p.add_argument("--rate", type=int, default=120, help="requests per token per minute")
     p.add_argument("--patch-root", type=Path, default=None, help="directory of patch proposals (Day 7)")
+    p.add_argument("--campaign-root", type=Path, default=None, help="directory of campaigns (Day 8)")
+    p.add_argument("--campaign-catalog", default=None, help="test catalog JSON for plan_campaign (Day 8)")
     p.set_defaults(fn=cmd_serve)
 
     p = sub.add_parser("forge-body", help="write the body to POST to Forge's ava-ingest webtrigger")
@@ -305,6 +349,29 @@ def main(argv=None) -> int:
     p.add_argument("--engineer")
     p.add_argument("--note")
     p.set_defaults(fn=cmd_patch)
+
+    p = sub.add_parser("campaign", help="Day 8: assess risk, plan, approve, run (fixture only) or inspect a campaign")
+    p.add_argument("action", choices=["risk", "plan", "approve", "cancel", "status", "run"])
+    p.add_argument("--graph")
+    p.add_argument("--files", nargs="*")
+    p.add_argument("--modules", nargs="*")
+    p.add_argument("--commit")
+    p.add_argument("--config-changes", help="JSON object {test: {key: value}}")
+    p.add_argument("--kind", default="changed_module")
+    p.add_argument("--test")
+    p.add_argument("--module")
+    p.add_argument("--signature")
+    p.add_argument("--catalog", help="test catalog JSON (dependencies, resources, sign-off tests)")
+    p.add_argument("--budget", type=float, default=None, help="time budget in seconds of measured cost")
+    p.add_argument("--max-parallel", type=int, default=1)
+    p.add_argument("--out", help="campaign root: store the plan there as a PLANNED campaign")
+    p.add_argument("--dir", help="campaign directory")
+    p.add_argument("--engineer")
+    p.add_argument("--note")
+    p.add_argument("--allow-external", action="store_true")
+    p.add_argument("--runner", default="none", choices=["none", "fixture"])
+    p.add_argument("--repo", help="tinysoc-c fixture repository (fixture runner only)")
+    p.set_defaults(fn=cmd_campaign)
 
     a = ap.parse_args(argv)
     try:

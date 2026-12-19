@@ -1,0 +1,148 @@
+{
+ "blocked": [],
+ "campaign_id": "CP-ec871cf5aad2",
+ "cancelled": [],
+ "decisions": [
+  {
+   "audit_ref": {
+    "hash": "0987a63956350168977c7e5d1b3d1ef8a0b8a41501a80c2a6e28be11368920e9",
+    "seq": 4
+   },
+   "decision_id": "AD-31a89c1418",
+   "explanation": "a second run at the same setup separates a deterministic failure from a one-off",
+   "key": "t-and",
+   "modification": {
+    "add_runs": {
+     "t-and": 1
+    }
+   },
+   "new_information": "execution CP-ec871cf5aad2-t-and-r1-a0 failed",
+   "previous_state": {
+    "outcomes": [
+     "fail"
+    ],
+    "runs": 1
+   },
+   "rule": "A2",
+   "rule_name": "reproduce_first_failure",
+   "trigger": "t-and failed in its only run"
+  },
+  {
+   "audit_ref": {
+    "hash": "4377ccc43610a198fc04f9f1a432e7f58bbd6712144eaf064ecd4994bbc82c79",
+    "seq": 5
+   },
+   "decision_id": "AD-6e295678f2",
+   "explanation": "a second run at the same setup separates a deterministic failure from a one-off",
+   "key": "t-sll",
+   "modification": {
+    "add_runs": {
+     "t-sll": 1
+    }
+   },
+   "new_information": "execution CP-ec871cf5aad2-t-sll-r1-a0 failed",
+   "previous_state": {
+    "outcomes": [
+     "fail"
+    ],
+    "runs": 1
+   },
+   "rule": "A2",
+   "rule_name": "reproduce_first_failure",
+   "trigger": "t-sll failed in its only run"
+  }
+ ],
+ "errors": 0,
+ "estimated_parallel_s": 0.0763,
+ "estimated_sequential_s": 0.1111,
+ "failed": 4,
+ "failing_tests": [
+  "t-and",
+  "t-sll"
+ ],
+ "measured_run_sum_s": 0.1292,
+ "measured_wall_s": 0.1605,
+ "note": "wall time includes process start-up and record sealing; run_sum is the sum of the records' own measured durations",
+ "parallel_efficiency": 0.402,
+ "passed": 1,
+ "results": [
+  {
+   "attempt": 0,
+   "duration_s": 0.023446,
+   "ended_s": 0.0493,
+   "error": null,
+   "execution_id": "CP-ec871cf5aad2-t-decode-r1-a0",
+   "final": true,
+   "outcome": "pass",
+   "record_digest": "854a77859540a270740c687b2e63d2799c37b41c52107ec6afa19584f3b8e240",
+   "repeat": 1,
+   "round": 0,
+   "run_dir": "/tmp/ava-day8-demo-_8x3y3ho/exec/runs/CP-ec871cf5aad2-t-decode-r1-a0",
+   "started_s": 0.0003,
+   "test": "t-decode"
+  },
+  {
+   "attempt": 0,
+   "duration_s": 0.027036,
+   "ended_s": 0.1056,
+   "error": null,
+   "execution_id": "CP-ec871cf5aad2-t-sll-r1-a0",
+   "final": true,
+   "outcome": "fail",
+   "record_digest": "0c159f502f9274d978885fabb41ef040f046eacc6292f99066e8ed4f2345eca1",
+   "repeat": 1,
+   "round": 0,
+   "run_dir": "/tmp/ava-day8-demo-_8x3y3ho/exec/runs/CP-ec871cf5aad2-t-sll-r1-a0",
+   "started_s": 0.0497,
+   "test": "t-sll"
+  },
+  {
+   "attempt": 0,
+   "duration_s": 0.027572,
+   "ended_s": 0.1064,
+   "error": null,
+   "execution_id": "CP-ec871cf5aad2-t-and-r1-a0",
+   "final": true,
+   "outcome": "fail",
+   "record_digest": "ed9e69b3c389193abaf2d382e26bff3b984e0696ef40c46bc0aa148f15bd0007",
+   "repeat": 1,
+   "round": 0,
+   "run_dir": "/tmp/ava-day8-demo-_8x3y3ho/exec/runs/CP-ec871cf5aad2-t-and-r1-a0",
+   "started_s": 0.0499,
+   "test": "t-and"
+  },
+  {
+   "attempt": 0,
+   "duration_s": 0.025557,
+   "ended_s": 0.1593,
+   "error": null,
+   "execution_id": "CP-ec871cf5aad2-t-and-r2-a0",
+   "final": true,
+   "outcome": "fail",
+   "record_digest": "1324255556e98d45e4a50237d8d17153b1f3151d4883922552341d81ccfb6371",
+   "repeat": 2,
+   "round": 1,
+   "run_dir": "/tmp/ava-day8-demo-_8x3y3ho/exec/runs/CP-ec871cf5aad2-t-and-r2-a0",
+   "started_s": 0.1071,
+   "test": "t-and"
+  },
+  {
+   "attempt": 0,
+   "duration_s": 0.025581,
+   "ended_s": 0.1602,
+   "error": null,
+   "execution_id": "CP-ec871cf5aad2-t-sll-r2-a0",
+   "final": true,
+   "outcome": "fail",
+   "record_digest": "4d27520db41f1c2af38afca95cdbace19c4729eb9ebc06befe35d262222dc148",
+   "repeat": 2,
+   "round": 1,
+   "run_dir": "/tmp/ava-day8-demo-_8x3y3ho/exec/runs/CP-ec871cf5aad2-t-sll-r2-a0",
+   "started_s": 0.1073,
+   "test": "t-sll"
+  }
+ ],
+ "retried": [],
+ "runs": 5,
+ "unmet": []
+}

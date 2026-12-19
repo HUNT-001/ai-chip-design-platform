@@ -350,6 +350,83 @@ def op_patch_decision(svc, a, b):
     return {"patch_id": pdir.name, "state": state, "pushed": False, "merged": False}
 
 
+# ── Day 8: campaigns (planning reads the graph; no op executes a campaign) ──
+CAMPAIGN_ID = r"CP-[0-9a-f]{12}"
+
+
+def op_assess_risk(svc, a, b):
+    from .campaign import risk as RK
+    try:
+        return RK.assess(svc.g, files=_list(a, "files", r"[\w./+-]{1,300}"),
+                         commit=_s(a, "commit", False, r"[0-9a-f]{4,40}"),
+                         modules=_list(a, "modules", r"[\w$]{1,128}"), config_changes=_config(a))
+    except Exception as exc:  # noqa: BLE001 - a bad change is the caller's error
+        raise ApiError("bad_request", str(exc))
+
+
+def _config(a):
+    c = a.get("config_changes")
+    if c is None:
+        return None
+    if not isinstance(c, dict) or not all(isinstance(k, str) and isinstance(v, dict) for k, v in c.items()):
+        raise ApiError("bad_request", "config_changes must map test ids to objects")
+    return c
+
+
+def op_plan_campaign(svc, a, b):
+    from .campaign import planner as P
+    obj = a.get("objective")
+    if not isinstance(obj, dict):
+        raise ApiError("bad_request", "objective must be an object")
+    cons = a.get("constraints") or {}
+    if not isinstance(cons, dict):
+        raise ApiError("bad_request", "constraints must be an object")
+    try:
+        doc = P.plan(svc.g, obj, catalog=svc.campaign_catalog, constraints=cons,
+                     source_revision=_s(a, "source_revision", False, r"[0-9a-f]{4,40}"))
+    except P.PlanError as exc:
+        raise ApiError("bad_request", str(exc))
+    if a.get("panel"):
+        from . import forge
+        doc["forge_panel"] = forge.campaign_panel(doc)
+    return doc
+
+
+def _campaign_dir(svc, a):
+    if svc.campaign_root is None:
+        raise ApiError("forbidden", "this service has no campaign root", 403)
+    cdir = svc.campaign_root / _s(a, "campaign_id", True, CAMPAIGN_ID)
+    if not cdir.is_dir():
+        raise ApiError("not_found", "no such campaign", 404)
+    return cdir
+
+
+def op_campaign_status(svc, a, b):
+    from . import forge
+    from .campaign import scheduler as S
+    cdir = _campaign_dir(svc, a)
+    try:
+        st = S.status(cdir)
+        return {**st, "forge_panel": forge.campaign_panel(S.load(cdir), st)}
+    except S.CampaignError as exc:
+        return {"campaign_id": cdir.name, "state": "UNTRUSTED", "problem": str(exc)}
+
+
+def op_campaign_decision(svc, a, b):
+    from .campaign import scheduler as S
+    cdir = _campaign_dir(svc, a)
+    action = _s(a, "action", True, r"approve|cancel")
+    engineer = _s(a, "engineer", True, r"[\w .@'-]{1,80}")
+    with svc._lock:
+        try:
+            st = (S.approve(cdir, engineer, allow_external=bool(a.get("allow_external")), note=_s(a, "note", False) or "")
+                  if action == "approve" else S.cancel(cdir, engineer, _s(a, "note", False) or ""))
+        except S.CampaignError as exc:
+            raise ApiError("conflict", str(exc), 409)
+    return {"campaign_id": cdir.name, "state": st, "executed": False,
+            "note": "approval records the decision; execution is started outside this service"}
+
+
 OPS: Dict[str, Tuple[str, Op, Optional[str]]] = {
     # name: (role, function, list key that is paginated)
     "stats": ("reader", op_stats, None),
@@ -377,6 +454,10 @@ OPS: Dict[str, Tuple[str, Op, Optional[str]]] = {
     "forge_debug_panel": ("reader", op_forge_debug_panel, None),
     "patch_status": ("reader", op_patch_status, None),
     "patch_decision": ("admin", op_patch_decision, None),
+    "assess_risk": ("reader", op_assess_risk, None),
+    "plan_campaign": ("reader", op_plan_campaign, "selected_tests"),
+    "campaign_status": ("reader", op_campaign_status, None),
+    "campaign_decision": ("admin", op_campaign_decision, None),
     "save": ("admin", op_save, None),
 }
 
@@ -386,7 +467,8 @@ class GraphService:
                  snapshot: Optional[Path] = None, ingest_root: Optional[Path] = None,
                  repo: Optional[Path] = None, repo_url: str = "",
                  rate_per_minute: int = 120, budget: Optional[Dict[str, int]] = None,
-                 patch_root: Optional[Path] = None):
+                 patch_root: Optional[Path] = None, campaign_root: Optional[Path] = None,
+                 campaign_catalog: Optional[Dict[str, Any]] = None):
         """``tokens`` maps the sha256 of a token to a role."""
         bad = [r for r in tokens.values() if r not in ROLES]
         if bad:
@@ -399,6 +481,8 @@ class GraphService:
         self.repo = Path(repo) if repo else None
         self.repo_url = repo_url
         self.patch_root = Path(patch_root).resolve() if patch_root else None
+        self.campaign_root = Path(campaign_root).resolve() if campaign_root else None
+        self.campaign_catalog = campaign_catalog
         self.rate = rate_per_minute
         self.budget = dict(budget or DEFAULT_BUDGET)
         self._lock = threading.RLock()

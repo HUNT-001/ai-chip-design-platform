@@ -1,0 +1,8 @@
+run_all         det=0.88 rec=0.88 sel=11.00 cost=0.473s rec@25%=0.29 rec@50%=0.48
+random          det=0.40 rec=0.26 sel= 2.40 cost=0.108s rec@25%=0.27 rec@50%=0.46
+dependency      det=0.75 rec=0.75 sel= 1.70 cost=0.085s rec@25%=0.78 rec@50%=0.86
+historical      det=0.50 rec=0.35 sel= 4.00 cost=0.266s rec@25%=0.24 rec@50%=0.25
+risk_weighted   det=0.88 rec=0.88 sel= 2.40 cost=0.119s rec@25%=0.78 rec@50%=0.86
+recommendation  det=0.88 rec=0.88 sel= 1.70 cost=0.198s rec@25%=0.78 rec@50%=0.86
+combined        det=1.00 rec=1.00 sel= 2.40 cost=0.215s rec@25%=0.77 rec@50%=0.86
+scheduling: {'campaigns_executed': 30, 'states': ['COMPLETED'], 'mean_parallel_efficiency': 0.29, 'audit_chains_ok': True, 'adaptive_decisions': 51}
