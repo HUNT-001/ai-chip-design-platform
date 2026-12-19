@@ -1,0 +1,8 @@
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_day9.py::test_torn_journal_tail_does_not_stop_the_graph_loading
+FAILED tests/test_day9.py::test_interrupted_ingest_is_completed_on_retry - As...
+FAILED tests/test_day9.py::test_unexpected_error_inside_a_run_fails_the_campaign
+FAILED tests/test_day9.py::test_tampered_record_is_not_counted_as_a_verdict
+FAILED tests/test_day9.py::test_interrupted_campaign_is_recovered_and_resumed
+======================== 5 failed, 1 warning in 11.88s =========================
