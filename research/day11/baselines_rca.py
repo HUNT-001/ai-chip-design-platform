@@ -20,6 +20,9 @@ careful        regression = every new run of the test failed, some base run
                same test: different commit -> that commit; same commit but
                different tool or configuration -> environment; nothing differs
                or no earlier pass -> abstain.
+careful_trust_rtl  (added after the first results, so post hoc) careful_trust,
+               plus: a commit counts as a source change only if it modified an
+               RTL file (.sv/.v/.svh/.vh); a README-only commit does not.
 careful_trust  careful, plus: ignore runs whose recorded trust is not
                FAILED (for failures) or SUPPORTED/VERIFIED (for passes), and
                abstain when the failing run's trust is CONTRADICTORY,
@@ -38,6 +41,25 @@ from ava_graph.store import GraphStore
 
 PASS_OK = {"SUPPORTED", "VERIFIED"}
 FAIL_OK = {"FAILED"}
+
+
+RTL_EXT = (".sv", ".v", ".svh", ".vh")
+
+
+PARENTS: Dict[str, List[str]] = {}
+
+
+def rtl_commits(g: GraphStore) -> set:
+    out = set()
+    PARENTS.clear()
+    for c in g.of_kind("Commit"):
+        p = g.node(c)["props"]
+        PARENTS[p["sha"]] = list(p.get("parents") or [])
+    for c in g.of_kind("Commit"):
+        paths = [g.node(f)["props"].get("path", "") for f in g.out(c, "COMMIT_MODIFIES_FILE")]
+        if any(p.endswith(RTL_EXT) for p in paths):
+            out.add(g.node(c)["props"]["sha"])
+    return out
 
 
 def facts(g: GraphStore) -> Dict[str, Dict[str, Any]]:
@@ -65,7 +87,30 @@ def _env_same(a, b) -> bool:
     return a["tools"] == b["tools"] and a["config"] == b["config"]
 
 
-def compare(F, base: str, new: str, method: str) -> Dict[str, Any]:
+def _path(new: str, old: str, limit: int = 500) -> List[str]:
+    """Commits after ``old`` up to ``new`` (newest first), following first parents."""
+    out, cur = [], new
+    while cur and cur != old and len(out) < limit:
+        out.append(cur)
+        ps = PARENTS.get(cur) or []
+        cur = ps[0] if ps else None
+    return out if cur == old else [new]
+
+
+def _blame(a, b, method: str, rtl: set) -> Optional[str]:
+    """The commit to blame between passing run ``a`` and failing run ``b``, or None."""
+    if a["commit"] == b["commit"]:
+        return None
+    if method != "careful_trust_rtl":
+        return b["commit"]
+    return next((c for c in _path(b["commit"], a["commit"]) if c in rtl), None)
+
+
+def _src_changed(a, b, method: str, rtl: set) -> bool:
+    return _blame(a, b, method, rtl) is not None
+
+
+def compare(F, base: str, new: str, method: str, rtl: set = frozenset()) -> Dict[str, Any]:
     by = collections.defaultdict(lambda: {"b": [], "n": []})
     for f in F.values():
         if f["campaign"] == base:
@@ -75,7 +120,7 @@ def compare(F, base: str, new: str, method: str) -> Dict[str, Any]:
     tests = []
     for test, s in sorted(by.items()):
         b, n = s["b"], s["n"]
-        if method == "careful_trust":
+        if method.startswith("careful_trust"):
             b = [f for f in b if f["outcome"] != "pass" or f["trust"] in PASS_OK]
             n = [f for f in n if f["outcome"] == "pass" or f["trust"] in FAIL_OK]
         bp = [f for f in b if f["outcome"] == "pass"]
@@ -87,7 +132,7 @@ def compare(F, base: str, new: str, method: str) -> Dict[str, Any]:
         else:
             if bp and n and len(nf) == len(n):
                 status = "new_failure"
-                if any(x["commit"] != y["commit"] for x in bp for y in nf) and \
+                if any(_src_changed(x, y, method, rtl) for x in bp for y in nf) and \
                         all(_env_same(bp[-1], y) for y in nf):
                     reg, cause = True, "source_change"
                 else:
@@ -98,7 +143,7 @@ def compare(F, base: str, new: str, method: str) -> Dict[str, Any]:
     return {"base": base, "new": new, "tests": tests}
 
 
-def investigate(F, eid: str, method: str) -> Dict[str, Any]:
+def investigate(F, eid: str, method: str, rtl: set = frozenset()) -> Dict[str, Any]:
     cur = F.get(eid)
     out = {"execution": eid, "tier": "insufficient_evidence", "kind": None, "commit": None,
            "method": method}
@@ -106,17 +151,18 @@ def investigate(F, eid: str, method: str) -> Dict[str, Any]:
         return out
     if method == "naive":
         return {**out, "tier": "strongly_supported", "kind": "commit", "commit": cur["commit"]}
-    if method == "careful_trust" and (cur["trust"] not in FAIL_OK or cur["dirty"] is not False):
+    if method.startswith("careful_trust") and (cur["trust"] not in FAIL_OK or cur["dirty"] is not False):
         return {**out, "gate": f"failing run trust {cur['trust']}, dirty={cur['dirty']}"}
     prev = [f for f in F.values() if f["test"] == cur["test"] and f["outcome"] == "pass"
             and f["started"] < cur["started"]]
-    if method == "careful_trust":
+    if method.startswith("careful_trust"):
         prev = [f for f in prev if f["trust"] in PASS_OK and f["dirty"] is False]
     if not prev:
         return {**out, "gate": "no earlier passing run"}
     base = max(prev, key=lambda f: f["started"])
-    if base["commit"] != cur["commit"]:
-        return {**out, "tier": "strongly_supported", "kind": "commit", "commit": cur["commit"]}
+    blame = _blame(base, cur, method, rtl)
+    if blame:
+        return {**out, "tier": "strongly_supported", "kind": "commit", "commit": blame}
     if not _env_same(base, cur):
         return {**out, "tier": "strongly_supported", "kind": "environment"}
     return {**out, "gate": "nothing differs from the last passing run"}
@@ -127,14 +173,15 @@ def main(argv=None) -> int:
     ap.add_argument("--graph", required=True)
     ap.add_argument("--requests", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--method", choices=["naive", "careful", "careful_trust"], required=True)
+    ap.add_argument("--method", choices=["naive", "careful", "careful_trust", "careful_trust_rtl"], required=True)
     a = ap.parse_args(argv)
     g = GraphStore.load(Path(a.graph))
     req = json.loads(Path(a.requests).read_text(encoding="utf-8"))
     F = facts(g)
+    rtl = rtl_commits(g)
     pred = {"method": a.method,
-            "compare": [compare(F, b, n, a.method) for b, n in req.get("compare", [])],
-            "investigate": [investigate(F, e, a.method) for e in req.get("investigate", [])]}
+            "compare": [compare(F, b, n, a.method, rtl) for b, n in req.get("compare", [])],
+            "investigate": [investigate(F, e, a.method, rtl) for e in req.get("investigate", [])]}
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(pred, indent=1), encoding="utf-8")
     return 0
