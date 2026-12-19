@@ -11,6 +11,9 @@
   bench        graph-vs-SQL benchmark (see docs/graph/GRAPH_VS_SQL_BENCHMARK.md)
   explain      Markdown explanation of one execution or Forge signature (docs/intel/)
   scenario     build the labelled synthetic regression history (needs git) and save it
+  workflow     Day 10: the 16-stage end-to-end workflow on a workspace project
+  workspace    Day 10: the local read-only engineering workspace (web view)
+  demo         Day 10: set up, tour or clean the reproducible demo workspace
 
 Examples:
   python -m ava_graph build --records runs/ --ibex ../ibex --out graph.json
@@ -288,6 +291,71 @@ def cmd_ops(a) -> int:
     return 2
 
 
+def _wf_out(obj: Any) -> None:
+    print(json.dumps(obj, indent=1, sort_keys=True, default=str))
+
+
+def cmd_workflow(a) -> int:
+    from . import workflow as W
+    ws = Path(a.workspace)
+    try:
+        if a.action == "init-demo":
+            _wf_out(W.init_demo(ws, seed=a.seed))
+        elif a.action == "register":
+            _wf_out(W.register(ws, a.project, Path(a.graph), name=a.name or "", data_kind=a.data_kind))
+        elif a.action == "change":
+            _wf_out(W.change(ws, a.project, a.scenario))
+        elif a.action == "start":
+            wf = W.start(ws, a.project, a.objective or "", budget_fraction=a.budget_fraction, inject=a.inject or [])
+            _wf_out({"workflow_id": wf["workflow_id"], "stages": {s["stage"]: s["status"] for s in wf["stages"]}})
+        elif a.action == "approve":
+            W.approve(ws, a.project, a.by or "", what=a.what, note=a.note or "")
+            _wf_out({"approved": a.what, "by": a.by})
+        elif a.action == "run":
+            wf = W.run(ws, a.project, until=a.until)
+            _wf_out({s["stage"]: s["status"] + (f" ({s.get('reason') or (s.get('error') or {}).get('message')})"
+                                                 if s["status"] not in ("completed", "not_started") else "")
+                     for s in wf["stages"]})
+        elif a.action == "reset":
+            W.reset(ws, a.project, a.stage)
+            _wf_out({"reset_from": a.stage})
+        elif a.action == "accept":
+            _wf_out(W.accept(ws, a.project, a.by or ""))
+        elif a.action == "show":
+            wf = W.load(ws, a.project)
+            if a.stage:
+                _wf_out(next(s for s in wf["stages"] if s["stage"] == a.stage))
+            else:
+                _wf_out(wf)
+        elif a.action == "view":
+            _wf_out(W.view_model(ws, a.project))
+        elif a.action == "projects":
+            _wf_out(W.projects(ws))
+        return 0
+    except W.WorkflowError as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return 2
+
+
+def cmd_workspace(a) -> int:
+    from wsgiref.simple_server import make_server
+    from . import workspace as WS
+    if a.host not in ("127.0.0.1", "localhost", "::1") and not a.allow_remote:
+        print("refusing to listen beyond this machine without --allow-remote "
+              "(wsgiref has no TLS; put a TLS proxy in front)", file=sys.stderr)
+        return 1
+    tokens = json.loads(Path(a.tokens).read_text(encoding="utf-8"))
+    wsp = WS.Workspace(Path(a.workspace), tokens, audit_log=Path(a.audit_log) if a.audit_log else None)
+    print(f"workspace {a.workspace} on http://{a.host}:{a.port}/", file=sys.stderr)
+    make_server(a.host, a.port, WS.wsgi_app(wsp)).serve_forever()
+    return 0
+
+
+def cmd_demo(a) -> int:
+    from . import demo10
+    return demo10.main_cli(a)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m ava_graph", description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -421,6 +489,44 @@ def main(argv=None) -> int:
     p.add_argument("--runner", default="none", choices=["none", "fixture"])
     p.add_argument("--repo", help="tinysoc-c fixture repository (fixture runner only)")
     p.set_defaults(fn=cmd_campaign)
+
+    p = sub.add_parser("workflow", help="Day 10: the end-to-end workflow on a workspace project")
+    p.add_argument("action", choices=["init-demo", "register", "change", "start", "approve", "run", "reset",
+                                      "accept", "show", "view", "projects"])
+    p.add_argument("--workspace", required=True)
+    p.add_argument("--project", default="tinysoc-c")
+    p.add_argument("--seed", type=int, default=7)
+    p.add_argument("--graph", help="register: an existing graph snapshot")
+    p.add_argument("--name")
+    p.add_argument("--data-kind", default="project", choices=["project", "synthetic"])
+    p.add_argument("--scenario", help="change: one of the controlled demo changes")
+    p.add_argument("--objective")
+    p.add_argument("--budget-fraction", type=float, default=None)
+    p.add_argument("--inject", nargs="*", help="demo failure injection: tamper_record graph_unavailable "
+                                               "runner_unavailable analysis_error")
+    p.add_argument("--by", help="approve/accept: the engineer's name")
+    p.add_argument("--what", default="campaign", choices=["campaign", "patch"])
+    p.add_argument("--note")
+    p.add_argument("--until")
+    p.add_argument("--stage")
+    p.set_defaults(fn=cmd_workflow)
+
+    p = sub.add_parser("workspace", help="Day 10: the local read-only engineering workspace")
+    p.add_argument("--workspace", required=True)
+    p.add_argument("--tokens", required=True, help="JSON {sha256(token): role}, as for serve")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--audit-log", default=None)
+    p.add_argument("--allow-remote", action="store_true")
+    p.set_defaults(fn=cmd_workspace)
+
+    p = sub.add_parser("demo", help="Day 10: set up, tour or clean the reproducible demo workspace")
+    p.add_argument("action", choices=["setup", "tour", "clean"])
+    p.add_argument("--workspace", required=True)
+    p.add_argument("--seed", type=int, default=7)
+    p.add_argument("--ibex-graph", default=None, help="optional: register the Ibex sample graph as a second project")
+    p.add_argument("--out", default=None, help="tour: write the observed outputs here")
+    p.set_defaults(fn=cmd_demo)
 
     a = ap.parse_args(argv)
     try:

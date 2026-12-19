@@ -116,6 +116,7 @@ UNREACHED = {
 
 #: Never executed (static scan only).  Research track: see #149.
 EXCLUDED = {
+    'ava_graph/bench/perf10.py': 'benchmark tooling, not a product CLI: builds a demo workspace and times the Day 10 workflow and workspace API for a minute or more, then prints one json.dumps summary line, ASCII by default; not driven, but tests/test_day10.py checks the workflow and workspace behaviour it times',
     'ava_graph/bench/perf9.py': 'benchmark tooling, not a product CLI: runs the Day 9 performance measurements for minutes and prints one json.dumps summary line, ASCII by default; not driven, but tests/test_day9.py checks the reliability and security behaviour it times',
     'ava_graph/campaign/demos9.py': 'demo tooling, not a product CLI: writes the Day 9 demo JSON from real fixture runs and prints one json.dumps summary line, ASCII by default; not driven, but tests/test_day9.py drives the same recovery and security paths',
     'ava_graph/campaign/benchmark.py': 'evaluation tooling, not a product CLI: runs the Day 8 campaign benchmark for minutes on the synthetic tinysoc-c fixture; prints ASCII strategy names and numbers; not driven, but tests/test_day8.py runs the dev-seed benchmark directly',

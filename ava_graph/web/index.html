@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVA engineering workspace</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header>
+  <h1>AVA engineering workspace</h1>
+  <form id="signin" autocomplete="off">
+    <label>Token <input id="token" type="password" required minlength="16"></label>
+    <button type="submit">Open</button>
+  </form>
+  <span id="whoami" class="muted"></span>
+</header>
+<main>
+  <aside>
+    <h2>Projects</h2>
+    <div id="projects" class="state">Sign in with a token to list projects.</div>
+    <h2>Health</h2>
+    <div id="health" class="state">Not loaded.</div>
+  </aside>
+  <section>
+    <nav id="tabs">
+      <button data-tab="project" class="on">Project</button>
+      <button data-tab="verification">Verification</button>
+      <button data-tab="evidence">Evidence and trust</button>
+      <button data-tab="failures">Failure intelligence</button>
+      <button data-tab="investigation">Investigation</button>
+      <button data-tab="planning">Campaign planning</button>
+      <button data-tab="audit">Audit and operations</button>
+    </nav>
+    <div id="banner"></div>
+    <div id="panel" class="state">Pick a project.</div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

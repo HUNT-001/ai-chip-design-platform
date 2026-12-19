@@ -5,7 +5,7 @@ PYTHON  ?= python3
 PYTEST  ?= $(PYTHON) -m pytest
 AVA     ?= $(PYTHON) ava_patched.py
 
-.PHONY: help install test test-full lint smoke clean push
+.PHONY: help install test test-full lint smoke clean push demo demo-clean workspace release-check test-platform
 
 help:
 	@echo "AVA Verification Platform"
@@ -17,6 +17,11 @@ help:
 	@echo "  make smoke       Run AVA orchestrator smoke test"
 	@echo "  make clean       Remove generated run dirs and caches"
 	@echo "  make push        Stage all changes and push to GitHub"
+	@echo "  make test-platform  Graph, intelligence, campaign and Day 9/10 tests"
+	@echo "  make release-check  Supported suites with raw output (scripts/release_check.sh)"
+	@echo "  make demo        Fresh demo workspace and the four Day 10 scenarios (DEMO_WS=...)"
+	@echo "  make workspace   Serve the demo workspace on 127.0.0.1:8765"
+	@echo "  make demo-clean  Remove the demo workspace"
 
 install:
 	$(PYTHON) -m pip install -r requirements.txt
@@ -66,3 +71,22 @@ push:
 	git status --short
 	@read -p "Commit message: " msg; \
 	git commit -m "$$msg" && git push origin main
+
+# --- Day 10 ---------------------------------------------------------------------------------
+DEMO_WS ?= /tmp/ava-demo
+
+test-platform:
+	$(PYTEST) tests/test_graph_*.py tests/test_intel.py tests/test_day7.py tests/test_day8.py \
+		tests/test_day9.py tests/test_day10.py -p no:cacheprovider -q
+
+release-check:
+	bash scripts/release_check.sh
+
+demo:
+	bash scripts/demo10.sh $(DEMO_WS)
+
+workspace:
+	$(PYTHON) -m ava_graph workspace --workspace $(DEMO_WS) --tokens $(DEMO_WS)/tokens.json
+
+demo-clean:
+	$(PYTHON) -m ava_graph demo clean --workspace $(DEMO_WS)
