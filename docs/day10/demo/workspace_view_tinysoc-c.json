@@ -1,0 +1,2465 @@
+{
+ "campaign": {
+  "audit": [
+   {
+    "action": "create",
+    "actor": "ava",
+    "at": "2026-12-19T17:44:36Z",
+    "seq": 0
+   }
+  ],
+  "audit_chain": {
+   "entries": 1,
+   "head": "3e97b2601ecc080bb9b3cbbd8f4da237c966f69e3d5a5764b514b57caebdf5cf",
+   "ok": true
+  },
+  "campaign_id": "CP-85ef6d8ba1ec",
+  "panel": {
+   "adaptive_decisions": [],
+   "campaign_id": "CP-85ef6d8ba1ec",
+   "changes": {
+    "config_changes": [],
+    "files": [
+     "rtl/decode.sv"
+    ]
+   },
+   "checkpoints": [
+    "an engineer approves the campaign before any test runs",
+    "external runners need an approval that names them",
+    "nothing is pushed, merged or deployed by AVA"
+   ],
+   "estimated_duration": {
+    "basis": "median of measured run times per test x planned repeats; every selected test has a measured run",
+    "lower_bound": false,
+    "measured_duration_s": null,
+    "note": "measured duration is filled in only after execution",
+    "parallel_s": 0.7226,
+    "sequential_s": 0.8834,
+    "unmeasured_tests": []
+   },
+   "evidence": {
+    "audit_chain": {
+     "entries": 1,
+     "head": "3e97b2601ecc080bb9b3cbbd8f4da237c966f69e3d5a5764b514b57caebdf5cf",
+     "ok": true
+    },
+    "records": []
+   },
+   "excluded_tests": [
+    {
+     "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "test": "t-agu"
+    },
+    {
+     "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "test": "t-csr"
+    },
+    {
+     "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "test": "t-lw"
+    },
+    {
+     "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "test": "t-sw"
+    }
+   ],
+   "modules_at_risk": [
+    {
+     "confidence": "complete",
+     "level": "high",
+     "module": "decode",
+     "relation": "direct",
+     "score": 5
+    },
+    {
+     "confidence": "insufficient",
+     "level": "medium",
+     "module": "core",
+     "relation": "transitive",
+     "score": 3
+    }
+   ],
+   "results": null,
+   "schema": "ava-forge-campaign/1.0",
+   "selected_tests": [
+    {
+     "estimated_s": 0.0267,
+     "priority": "mandatory",
+     "repeats": 1,
+     "stage": 0,
+     "test": "t-decode",
+     "why": [
+      "mandatory: R1 read_changed_file (rtl/decode.sv)"
+     ]
+    },
+    {
+     "estimated_s": 0.0389,
+     "priority": "mandatory",
+     "repeats": 1,
+     "stage": 1,
+     "test": "t-and",
+     "why": [
+      "mandatory: R1 read_changed_file (rtl/decode.sv)"
+     ]
+    },
+    {
+     "estimated_s": 0.0576,
+     "priority": "mandatory",
+     "repeats": 1,
+     "stage": 1,
+     "test": "t-sll",
+     "why": [
+      "mandatory: R1 read_changed_file (rtl/decode.sv)"
+     ]
+    },
+    {
+     "estimated_s": 0.657,
+     "priority": "mandatory",
+     "repeats": 5,
+     "stage": 1,
+     "test": "t-mul",
+     "why": [
+      "mandatory: R1 read_changed_file (rtl/decode.sv)"
+     ]
+    },
+    {
+     "estimated_s": 0.0322,
+     "priority": "mandatory",
+     "repeats": 1,
+     "stage": 1,
+     "test": "t-add",
+     "why": [
+      "mandatory: R1 read_changed_file (rtl/decode.sv)"
+     ]
+    },
+    {
+     "estimated_s": 0.0322,
+     "priority": "mandatory",
+     "repeats": 1,
+     "stage": 1,
+     "test": "t-addi",
+     "why": [
+      "mandatory: R1 read_changed_file (rtl/decode.sv)"
+     ]
+    },
+    {
+     "estimated_s": 0.0388,
+     "priority": "mandatory",
+     "repeats": 1,
+     "stage": 1,
+     "test": "t-sub",
+     "why": [
+      "mandatory: R1 read_changed_file (rtl/decode.sv)"
+     ]
+    }
+   ],
+   "state": "PLANNED",
+   "trade_offs": [
+    "mandatory tests alone need 0.358 s, over the 0.265 s budget; all are kept"
+   ],
+   "unmet_requirements": [
+    "core: no test reads it, so a fault here would not be detected by the recorded tests",
+    "over budget: {'note': \"not applied: leaving a mandatory test unrun is the engineer's decision; a kept test keeps its prerequisites\", 'would_leave_unrun': ['t-mul'], 'would_run': ['t-decode', 't-and', 't-sll', 't-add', 't-addi', 't-sub']}"
+   ],
+   "why": {
+    "assessment": "RA-d5ec0dc6e74e",
+    "objective": {
+     "files": [
+      "rtl/decode.sv"
+     ],
+     "kind": "transitive_dependents",
+     "statement": "Plan verification of the decode change at 30% of its measured cost",
+     "workflow_id": "WF-2c3ff27ef6f64bd0"
+    },
+    "risk": "high"
+   }
+  },
+  "results": null,
+  "state": "PLANNED"
+ },
+ "evidence": null,
+ "generated": "2026-12-19T17:44:39Z",
+ "graph": {
+  "edge_kinds": {
+   "ASSESSMENT_OF_EXECUTION": 94,
+   "BUG_ASSOCIATED_WITH_FAILURE": 6,
+   "CAMPAIGN_CONTAINS_TEST": 90,
+   "COMMIT_CHILD_OF": 7,
+   "COMMIT_IN_REPOSITORY": 8,
+   "COMMIT_MODIFIES_FILE": 18,
+   "COMMIT_PRECEDES_FAILURE": 6,
+   "EVIDENCE_COPY_OF_FILE": 13,
+   "EVIDENCE_SUPPORTS_ASSESSMENT": 899,
+   "EXECUTION_AT_REVISION": 94,
+   "EXECUTION_IN_CAMPAIGN": 94,
+   "EXECUTION_PRODUCES_EVIDENCE": 266,
+   "EXECUTION_READS_EVIDENCE": 727,
+   "EXECUTION_REPORTS_COVERAGE": 78,
+   "EXECUTION_RUNS_TEST": 94,
+   "EXECUTION_USES_CONFIGURATION": 94,
+   "EXECUTION_USES_SEED": 94,
+   "EXECUTION_USES_TOOL": 188,
+   "FAILURE_AFFECTS_MODULE": 6,
+   "FAILURE_OCCURS_IN_EXECUTION": 6,
+   "FAILURE_REPORTED_IN_EVIDENCE": 6,
+   "FILE_CONTAINS_MODULE": 10,
+   "FILE_IN_REPOSITORY": 11,
+   "MODULE_DEPENDS_ON_MODULE": 9,
+   "REVISION_OF_COMMIT": 8
+  },
+  "edges": 2926,
+  "node_kinds": {
+   "Assessment": 94,
+   "Bug": 5,
+   "Campaign": 9,
+   "Commit": 8,
+   "Configuration": 11,
+   "Coverage": 78,
+   "Evidence": 49,
+   "Execution": 94,
+   "Failure": 6,
+   "Module": 10,
+   "Repository": 1,
+   "Revision": 8,
+   "Seed": 1,
+   "SourceFile": 11,
+   "Test": 11,
+   "ToolVersion": 2
+  },
+  "nodes": 398
+ },
+ "investigations": null,
+ "labels_hidden": true,
+ "patch": null,
+ "plan": {
+  "budget": {
+   "budget_s": 0.265,
+   "full_plan": {
+    "cost_s": 0.8834,
+    "tests": [
+     "t-and",
+     "t-sll",
+     "t-mul",
+     "t-decode",
+     "t-add",
+     "t-addi",
+     "t-sub"
+    ]
+   },
+   "if_cut_to_budget": {
+    "note": "not applied: leaving a mandatory test unrun is the engineer's decision; a kept test keeps its prerequisites",
+    "would_leave_unrun": [
+     "t-mul"
+    ],
+    "would_run": [
+     "t-decode",
+     "t-and",
+     "t-sll",
+     "t-add",
+     "t-addi",
+     "t-sub"
+    ]
+   },
+   "over_budget": true,
+   "trade_offs": [
+    "mandatory tests alone need 0.358 s, over the 0.265 s budget; all are kept"
+   ],
+   "within_budget": {
+    "cost_s": 0.8834,
+    "tests": [
+     "t-and",
+     "t-sll",
+     "t-mul",
+     "t-decode",
+     "t-add",
+     "t-addi",
+     "t-sub"
+    ]
+   }
+  },
+  "campaign_id": "CP-85ef6d8ba1ec",
+  "dependencies": [
+   {
+    "requires": [
+     "t-decode"
+    ],
+    "test": "t-and"
+   },
+   {
+    "requires": [
+     "t-decode"
+    ],
+    "test": "t-sll"
+   },
+   {
+    "requires": [
+     "t-decode"
+    ],
+    "test": "t-mul"
+   },
+   {
+    "requires": [
+     "t-decode"
+    ],
+    "test": "t-add"
+   },
+   {
+    "requires": [
+     "t-decode"
+    ],
+    "test": "t-addi"
+   },
+   {
+    "requires": [
+     "t-decode"
+    ],
+    "test": "t-sub"
+   }
+  ],
+  "estimated_duration": {
+   "basis": "median of measured run times per test x planned repeats; every selected test has a measured run",
+   "lower_bound": false,
+   "measured_duration_s": null,
+   "note": "measured duration is filled in only after execution",
+   "parallel_s": 0.7226,
+   "sequential_s": 0.8834,
+   "unmeasured_tests": []
+  },
+  "evidence_requirements": [
+   "one sealed ava-evidence/1.0 record per run, ingested into the graph",
+   "clean source tree (dirty=False) at the source revision",
+   "5 runs for intermittent tests",
+   "a failing run keeps its bug report; a run with no verdict is retried, never counted"
+  ],
+  "excluded_tests": [
+   {
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+    "test": "t-agu"
+   },
+   {
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+    "test": "t-csr"
+   },
+   {
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+    "test": "t-lw"
+   },
+   {
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+    "test": "t-sw"
+   }
+  ],
+  "executed": false,
+  "execution_constraints": {
+   "approval_required": true,
+   "external_execution": "refused without an explicit approval naming it",
+   "max_parallel": 2,
+   "retries_on_error": 1,
+   "retry_policy": "only runs that ended without a verdict are retried; a fail is a result",
+   "runners": [
+    "fixture"
+   ],
+   "timeout_s": 120
+  },
+  "expected_diagnostic_value": {
+   "high": [],
+   "low": [],
+   "meaning": "from the recommendation rules (regressed before here, annotated failures, direct link); not a probability",
+   "medium": [
+    "t-decode",
+    "t-and",
+    "t-sll",
+    "t-mul",
+    "t-add",
+    "t-addi",
+    "t-sub"
+   ]
+  },
+  "module_readers": {
+   "core": [],
+   "decode": [
+    "t-add",
+    "t-addi",
+    "t-and",
+    "t-decode",
+    "t-mul",
+    "t-sll",
+    "t-sub"
+   ]
+  },
+  "note": "a plan is not a campaign result: nothing has run",
+  "objective": {
+   "files": [
+    "rtl/decode.sv"
+   ],
+   "kind": "transitive_dependents",
+   "statement": "Plan verification of the decode change at 30% of its measured cost",
+   "workflow_id": "WF-2c3ff27ef6f64bd0"
+  },
+  "priority": "critical",
+  "resource_requirements": {
+   "peak": {
+    "bigmem": 1,
+    "tinysim": 2
+   },
+   "per_test": {
+    "t-add": {
+     "tinysim": 1
+    },
+    "t-addi": {
+     "tinysim": 1
+    },
+    "t-and": {
+     "tinysim": 1
+    },
+    "t-decode": {
+     "tinysim": 1
+    },
+    "t-mul": {
+     "bigmem": 1,
+     "tinysim": 1
+    },
+    "t-sll": {
+     "tinysim": 1
+    },
+    "t-sub": {
+     "tinysim": 1
+    }
+   },
+   "pool": {
+    "bigmem": 1,
+    "tinysim": 2
+   }
+  },
+  "risk": {
+   "assessment_id": "RA-d5ec0dc6e74e",
+   "missing_information": [
+    "core: no test reads it, so a fault here would not be detected by the recorded tests"
+   ],
+   "modules": [
+    {
+     "confidence": "complete",
+     "level": "high",
+     "module": "decode",
+     "relation": "direct",
+     "score": 5
+    },
+    {
+     "confidence": "insufficient",
+     "level": "medium",
+     "module": "core",
+     "relation": "transitive",
+     "score": 3
+    }
+   ],
+   "overall": "high"
+  },
+  "schema": "ava-campaign-plan/1.0",
+  "selected_tests": [
+   {
+    "config": null,
+    "cost": {
+     "basis": "median of 9 measured run(s)",
+     "max": 0.0298,
+     "min": 0.0251,
+     "runs": 9,
+     "seconds": 0.0267
+    },
+    "coverage": {
+     "covered": 4,
+     "execution": "CP-bc70313d4b86-t-decode-r1-a0",
+     "metric": "functional_bins",
+     "total": 8
+    },
+    "diagnostic_value": "medium",
+    "estimated_s": 0.0267,
+    "history": {
+     "failures": 0,
+     "intermittent": false,
+     "latest": {
+      "execution": "CP-bc70313d4b86-t-decode-r1-a0",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 9
+    },
+    "priority": "mandatory",
+    "reasons": [
+     "mandatory: R1 read_changed_file (rtl/decode.sv)"
+    ],
+    "repeats": 1,
+    "requires": [],
+    "resources": {
+     "tinysim": 1
+    },
+    "risk": {
+     "level": "high",
+     "module": "decode",
+     "score": 5
+    },
+    "runner": "fixture",
+    "seed": 1,
+    "stage": 0,
+    "test": "t-decode"
+   },
+   {
+    "config": null,
+    "cost": {
+     "basis": "median of 10 measured run(s)",
+     "max": 0.0423,
+     "min": 0.0373,
+     "runs": 10,
+     "seconds": 0.0389
+    },
+    "coverage": {
+     "covered": 6,
+     "execution": "CP-bc70313d4b86-t-and-r2-a0",
+     "metric": "functional_bins",
+     "total": 8
+    },
+    "diagnostic_value": "medium",
+    "estimated_s": 0.0389,
+    "history": {
+     "failures": 2,
+     "intermittent": false,
+     "latest": {
+      "execution": "CP-bc70313d4b86-t-and-r2-a0",
+      "outcome": "fail",
+      "trust": "FAILED"
+     },
+     "recorded_runs": 10
+    },
+    "priority": "mandatory",
+    "reasons": [
+     "mandatory: R1 read_changed_file (rtl/decode.sv)"
+    ],
+    "repeats": 1,
+    "requires": [
+     "t-decode"
+    ],
+    "resources": {
+     "tinysim": 1
+    },
+    "risk": {
+     "level": "high",
+     "module": "decode",
+     "score": 5
+    },
+    "runner": "fixture",
+    "seed": 1,
+    "stage": 1,
+    "test": "t-and"
+   },
+   {
+    "config": null,
+    "cost": {
+     "basis": "median of 8 measured run(s)",
+     "max": 0.0605,
+     "min": 0.0569,
+     "runs": 8,
+     "seconds": 0.0576
+    },
+    "coverage": {
+     "covered": 6,
+     "execution": "x-h-lsu-r-t-sll-8",
+     "metric": "functional_bins",
+     "total": 8
+    },
+    "diagnostic_value": "medium",
+    "estimated_s": 0.0576,
+    "history": {
+     "failures": 1,
+     "intermittent": false,
+     "latest": {
+      "execution": "x-h-lsu-r-t-sll-8",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 8
+    },
+    "priority": "mandatory",
+    "reasons": [
+     "mandatory: R1 read_changed_file (rtl/decode.sv)"
+    ],
+    "repeats": 1,
+    "requires": [
+     "t-decode"
+    ],
+    "resources": {
+     "tinysim": 1
+    },
+    "risk": {
+     "level": "high",
+     "module": "decode",
+     "score": 5
+    },
+    "runner": "fixture",
+    "seed": 1,
+    "stage": 1,
+    "test": "t-sll"
+   },
+   {
+    "config": null,
+    "cost": {
+     "basis": "median of 11 measured run(s)",
+     "max": 0.1506,
+     "min": 0.1113,
+     "runs": 11,
+     "seconds": 0.1314
+    },
+    "coverage": {
+     "covered": 5,
+     "execution": "x-h-lsu-r-t-mul-7",
+     "metric": "functional_bins",
+     "total": 8
+    },
+    "diagnostic_value": "medium",
+    "estimated_s": 0.657,
+    "history": {
+     "failures": 1,
+     "intermittent": true,
+     "latest": {
+      "execution": "x-h-lsu-r-t-mul-7",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 11
+    },
+    "priority": "mandatory",
+    "reasons": [
+     "mandatory: R1 read_changed_file (rtl/decode.sv)"
+    ],
+    "repeats": 5,
+    "requires": [
+     "t-decode"
+    ],
+    "resources": {
+     "bigmem": 1,
+     "tinysim": 1
+    },
+    "risk": {
+     "level": "high",
+     "module": "decode",
+     "score": 5
+    },
+    "runner": "fixture",
+    "seed": 1,
+    "stage": 1,
+    "test": "t-mul"
+   },
+   {
+    "config": null,
+    "cost": {
+     "basis": "median of 8 measured run(s)",
+     "max": 0.0359,
+     "min": 0.0312,
+     "runs": 8,
+     "seconds": 0.0322
+    },
+    "coverage": {
+     "covered": 6,
+     "execution": "x-h-lsu-r-t-add-0",
+     "metric": "functional_bins",
+     "total": 8
+    },
+    "diagnostic_value": "medium",
+    "estimated_s": 0.0322,
+    "history": {
+     "failures": 0,
+     "intermittent": false,
+     "latest": {
+      "execution": "x-h-lsu-r-t-add-0",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 8
+    },
+    "priority": "mandatory",
+    "reasons": [
+     "mandatory: R1 read_changed_file (rtl/decode.sv)"
+    ],
+    "repeats": 1,
+    "requires": [
+     "t-decode"
+    ],
+    "resources": {
+     "tinysim": 1
+    },
+    "risk": {
+     "level": "high",
+     "module": "decode",
+     "score": 5
+    },
+    "runner": "fixture",
+    "seed": 1,
+    "stage": 1,
+    "test": "t-add"
+   },
+   {
+    "config": null,
+    "cost": {
+     "basis": "median of 8 measured run(s)",
+     "max": 0.0387,
+     "min": 0.0317,
+     "runs": 8,
+     "seconds": 0.0322
+    },
+    "coverage": {
+     "covered": 6,
+     "execution": "x-h-lsu-r-t-addi-1",
+     "metric": "functional_bins",
+     "total": 8
+    },
+    "diagnostic_value": "medium",
+    "estimated_s": 0.0322,
+    "history": {
+     "failures": 0,
+     "intermittent": false,
+     "latest": {
+      "execution": "x-h-lsu-r-t-addi-1",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 8
+    },
+    "priority": "mandatory",
+    "reasons": [
+     "mandatory: R1 read_changed_file (rtl/decode.sv)"
+    ],
+    "repeats": 1,
+    "requires": [
+     "t-decode"
+    ],
+    "resources": {
+     "tinysim": 1
+    },
+    "risk": {
+     "level": "high",
+     "module": "decode",
+     "score": 5
+    },
+    "runner": "fixture",
+    "seed": 1,
+    "stage": 1,
+    "test": "t-addi"
+   },
+   {
+    "config": null,
+    "cost": {
+     "basis": "median of 8 measured run(s)",
+     "max": 0.0408,
+     "min": 0.0374,
+     "runs": 8,
+     "seconds": 0.0388
+    },
+    "coverage": {
+     "covered": 6,
+     "execution": "x-h-lsu-r-t-sub-9",
+     "metric": "functional_bins",
+     "total": 8
+    },
+    "diagnostic_value": "medium",
+    "estimated_s": 0.0388,
+    "history": {
+     "failures": 0,
+     "intermittent": false,
+     "latest": {
+      "execution": "x-h-lsu-r-t-sub-9",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 8
+    },
+    "priority": "mandatory",
+    "reasons": [
+     "mandatory: R1 read_changed_file (rtl/decode.sv)"
+    ],
+    "repeats": 1,
+    "requires": [
+     "t-decode"
+    ],
+    "resources": {
+     "tinysim": 1
+    },
+    "risk": {
+     "level": "high",
+     "module": "decode",
+     "score": 5
+    },
+    "runner": "fixture",
+    "seed": 1,
+    "stage": 1,
+    "test": "t-sub"
+   }
+  ],
+  "source_revision": "48f1cd03f2971b5f3cc227cfb3becf183f19523e",
+  "state": "PLANNED",
+  "steps": {
+   "1_modules": {
+    "files": [
+     "rtl/decode.sv"
+    ],
+    "modules": [
+     {
+      "confidence": "complete",
+      "level": "high",
+      "module": "decode",
+      "relation": "direct",
+      "score": 5
+     },
+     {
+      "confidence": "insufficient",
+      "level": "medium",
+      "module": "core",
+      "relation": "transitive",
+      "score": 3
+     }
+    ],
+    "unknown_files": []
+   },
+   "2_tests": {
+    "candidates": [
+     "t-add",
+     "t-addi",
+     "t-and",
+     "t-decode",
+     "t-mul",
+     "t-sll",
+     "t-sub"
+    ],
+    "from_recommendation": 7
+   },
+   "3_history": {
+    "t-add": {
+     "failures": 0,
+     "intermittent": false,
+     "latest": {
+      "execution": "x-h-lsu-r-t-add-0",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 8
+    },
+    "t-addi": {
+     "failures": 0,
+     "intermittent": false,
+     "latest": {
+      "execution": "x-h-lsu-r-t-addi-1",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 8
+    },
+    "t-and": {
+     "failures": 2,
+     "intermittent": false,
+     "latest": {
+      "execution": "CP-bc70313d4b86-t-and-r2-a0",
+      "outcome": "fail",
+      "trust": "FAILED"
+     },
+     "recorded_runs": 10
+    },
+    "t-decode": {
+     "failures": 0,
+     "intermittent": false,
+     "latest": {
+      "execution": "CP-bc70313d4b86-t-decode-r1-a0",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 9
+    },
+    "t-mul": {
+     "failures": 1,
+     "intermittent": true,
+     "latest": {
+      "execution": "x-h-lsu-r-t-mul-7",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 11
+    },
+    "t-sll": {
+     "failures": 1,
+     "intermittent": false,
+     "latest": {
+      "execution": "x-h-lsu-r-t-sll-8",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 8
+    },
+    "t-sub": {
+     "failures": 0,
+     "intermittent": false,
+     "latest": {
+      "execution": "x-h-lsu-r-t-sub-9",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 8
+    }
+   },
+   "4_dependencies": {
+    "t-add": [
+     "t-decode"
+    ],
+    "t-addi": [
+     "t-decode"
+    ],
+    "t-and": [
+     "t-decode"
+    ],
+    "t-mul": [
+     "t-decode"
+    ],
+    "t-sll": [
+     "t-decode"
+    ],
+    "t-sub": [
+     "t-decode"
+    ]
+   },
+   "5_coverage_and_risk": {
+    "assessment": "RA-d5ec0dc6e74e",
+    "no_coverage_data": [],
+    "overall_risk": "high"
+   },
+   "6_cost": {
+    "t-add": {
+     "basis": "median of 8 measured run(s)",
+     "max": 0.0359,
+     "min": 0.0312,
+     "runs": 8,
+     "seconds": 0.0322
+    },
+    "t-addi": {
+     "basis": "median of 8 measured run(s)",
+     "max": 0.0387,
+     "min": 0.0317,
+     "runs": 8,
+     "seconds": 0.0322
+    },
+    "t-and": {
+     "basis": "median of 10 measured run(s)",
+     "max": 0.0423,
+     "min": 0.0373,
+     "runs": 10,
+     "seconds": 0.0389
+    },
+    "t-decode": {
+     "basis": "median of 9 measured run(s)",
+     "max": 0.0298,
+     "min": 0.0251,
+     "runs": 9,
+     "seconds": 0.0267
+    },
+    "t-mul": {
+     "basis": "median of 11 measured run(s)",
+     "max": 0.1506,
+     "min": 0.1113,
+     "runs": 11,
+     "seconds": 0.1314
+    },
+    "t-sll": {
+     "basis": "median of 8 measured run(s)",
+     "max": 0.0605,
+     "min": 0.0569,
+     "runs": 8,
+     "seconds": 0.0576
+    },
+    "t-sub": {
+     "basis": "median of 8 measured run(s)",
+     "max": 0.0408,
+     "min": 0.0374,
+     "runs": 8,
+     "seconds": 0.0388
+    }
+   },
+   "7_prioritize": {
+    "ranking": [
+     "t-and",
+     "t-sll",
+     "t-mul",
+     "t-decode",
+     "t-add",
+     "t-addi",
+     "t-sub"
+    ],
+    "strategy": "combined"
+   },
+   "8_order": {
+    "stages": [
+     [
+      "t-decode"
+     ],
+     [
+      "t-add",
+      "t-addi",
+      "t-and",
+      "t-mul",
+      "t-sll",
+      "t-sub"
+     ]
+    ]
+   },
+   "9_explain": {
+    "excluded": 4,
+    "selected": 7
+   }
+  },
+  "target_modules": [
+   "decode",
+   "core"
+  ]
+ },
+ "plan_unbudgeted": {
+  "budget": {
+   "budget_s": null,
+   "full_plan": {
+    "cost_s": 0.8834,
+    "tests": [
+     "t-and",
+     "t-sll",
+     "t-mul",
+     "t-decode",
+     "t-add",
+     "t-addi",
+     "t-sub"
+    ]
+   },
+   "if_cut_to_budget": null,
+   "over_budget": false,
+   "trade_offs": [
+    "everything the strategy ranked fits the budget; nothing is traded off"
+   ],
+   "within_budget": {
+    "cost_s": 0.8834,
+    "tests": [
+     "t-and",
+     "t-sll",
+     "t-mul",
+     "t-decode",
+     "t-add",
+     "t-addi",
+     "t-sub"
+    ]
+   }
+  },
+  "campaign_id": "CP-2724c063b351",
+  "dependencies": [
+   {
+    "requires": [
+     "t-decode"
+    ],
+    "test": "t-and"
+   },
+   {
+    "requires": [
+     "t-decode"
+    ],
+    "test": "t-sll"
+   },
+   {
+    "requires": [
+     "t-decode"
+    ],
+    "test": "t-mul"
+   },
+   {
+    "requires": [
+     "t-decode"
+    ],
+    "test": "t-add"
+   },
+   {
+    "requires": [
+     "t-decode"
+    ],
+    "test": "t-addi"
+   },
+   {
+    "requires": [
+     "t-decode"
+    ],
+    "test": "t-sub"
+   }
+  ],
+  "estimated_duration": {
+   "basis": "median of measured run times per test x planned repeats; every selected test has a measured run",
+   "lower_bound": false,
+   "measured_duration_s": null,
+   "note": "measured duration is filled in only after execution",
+   "parallel_s": 0.7226,
+   "sequential_s": 0.8834,
+   "unmeasured_tests": []
+  },
+  "evidence_requirements": [
+   "one sealed ava-evidence/1.0 record per run, ingested into the graph",
+   "clean source tree (dirty=False) at the source revision",
+   "5 runs for intermittent tests",
+   "a failing run keeps its bug report; a run with no verdict is retried, never counted"
+  ],
+  "excluded_tests": [
+   {
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+    "test": "t-agu"
+   },
+   {
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+    "test": "t-csr"
+   },
+   {
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+    "test": "t-lw"
+   },
+   {
+    "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+    "test": "t-sw"
+   }
+  ],
+  "executed": false,
+  "execution_constraints": {
+   "approval_required": true,
+   "external_execution": "refused without an explicit approval naming it",
+   "max_parallel": 2,
+   "retries_on_error": 1,
+   "retry_policy": "only runs that ended without a verdict are retried; a fail is a result",
+   "runners": [
+    "fixture"
+   ],
+   "timeout_s": 120
+  },
+  "expected_diagnostic_value": {
+   "high": [],
+   "low": [],
+   "meaning": "from the recommendation rules (regressed before here, annotated failures, direct link); not a probability",
+   "medium": [
+    "t-decode",
+    "t-and",
+    "t-sll",
+    "t-mul",
+    "t-add",
+    "t-addi",
+    "t-sub"
+   ]
+  },
+  "module_readers": {
+   "core": [],
+   "decode": [
+    "t-add",
+    "t-addi",
+    "t-and",
+    "t-decode",
+    "t-mul",
+    "t-sll",
+    "t-sub"
+   ]
+  },
+  "note": "a plan is not a campaign result: nothing has run",
+  "objective": {
+   "files": [
+    "rtl/decode.sv"
+   ],
+   "kind": "transitive_dependents",
+   "statement": "Plan verification of the decode change at 30% of its measured cost",
+   "workflow_id": "WF-2c3ff27ef6f64bd0"
+  },
+  "priority": "critical",
+  "resource_requirements": {
+   "peak": {
+    "bigmem": 1,
+    "tinysim": 2
+   },
+   "per_test": {
+    "t-add": {
+     "tinysim": 1
+    },
+    "t-addi": {
+     "tinysim": 1
+    },
+    "t-and": {
+     "tinysim": 1
+    },
+    "t-decode": {
+     "tinysim": 1
+    },
+    "t-mul": {
+     "bigmem": 1,
+     "tinysim": 1
+    },
+    "t-sll": {
+     "tinysim": 1
+    },
+    "t-sub": {
+     "tinysim": 1
+    }
+   },
+   "pool": {
+    "bigmem": 1,
+    "tinysim": 2
+   }
+  },
+  "risk": {
+   "assessment_id": "RA-d5ec0dc6e74e",
+   "missing_information": [
+    "core: no test reads it, so a fault here would not be detected by the recorded tests"
+   ],
+   "modules": [
+    {
+     "confidence": "complete",
+     "level": "high",
+     "module": "decode",
+     "relation": "direct",
+     "score": 5
+    },
+    {
+     "confidence": "insufficient",
+     "level": "medium",
+     "module": "core",
+     "relation": "transitive",
+     "score": 3
+    }
+   ],
+   "overall": "high"
+  },
+  "schema": "ava-campaign-plan/1.0",
+  "selected_tests": [
+   {
+    "config": null,
+    "cost": {
+     "basis": "median of 9 measured run(s)",
+     "max": 0.0298,
+     "min": 0.0251,
+     "runs": 9,
+     "seconds": 0.0267
+    },
+    "coverage": {
+     "covered": 4,
+     "execution": "CP-bc70313d4b86-t-decode-r1-a0",
+     "metric": "functional_bins",
+     "total": 8
+    },
+    "diagnostic_value": "medium",
+    "estimated_s": 0.0267,
+    "history": {
+     "failures": 0,
+     "intermittent": false,
+     "latest": {
+      "execution": "CP-bc70313d4b86-t-decode-r1-a0",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 9
+    },
+    "priority": "mandatory",
+    "reasons": [
+     "mandatory: R1 read_changed_file (rtl/decode.sv)"
+    ],
+    "repeats": 1,
+    "requires": [],
+    "resources": {
+     "tinysim": 1
+    },
+    "risk": {
+     "level": "high",
+     "module": "decode",
+     "score": 5
+    },
+    "runner": "fixture",
+    "seed": 1,
+    "stage": 0,
+    "test": "t-decode"
+   },
+   {
+    "config": null,
+    "cost": {
+     "basis": "median of 10 measured run(s)",
+     "max": 0.0423,
+     "min": 0.0373,
+     "runs": 10,
+     "seconds": 0.0389
+    },
+    "coverage": {
+     "covered": 6,
+     "execution": "CP-bc70313d4b86-t-and-r2-a0",
+     "metric": "functional_bins",
+     "total": 8
+    },
+    "diagnostic_value": "medium",
+    "estimated_s": 0.0389,
+    "history": {
+     "failures": 2,
+     "intermittent": false,
+     "latest": {
+      "execution": "CP-bc70313d4b86-t-and-r2-a0",
+      "outcome": "fail",
+      "trust": "FAILED"
+     },
+     "recorded_runs": 10
+    },
+    "priority": "mandatory",
+    "reasons": [
+     "mandatory: R1 read_changed_file (rtl/decode.sv)"
+    ],
+    "repeats": 1,
+    "requires": [
+     "t-decode"
+    ],
+    "resources": {
+     "tinysim": 1
+    },
+    "risk": {
+     "level": "high",
+     "module": "decode",
+     "score": 5
+    },
+    "runner": "fixture",
+    "seed": 1,
+    "stage": 1,
+    "test": "t-and"
+   },
+   {
+    "config": null,
+    "cost": {
+     "basis": "median of 8 measured run(s)",
+     "max": 0.0605,
+     "min": 0.0569,
+     "runs": 8,
+     "seconds": 0.0576
+    },
+    "coverage": {
+     "covered": 6,
+     "execution": "x-h-lsu-r-t-sll-8",
+     "metric": "functional_bins",
+     "total": 8
+    },
+    "diagnostic_value": "medium",
+    "estimated_s": 0.0576,
+    "history": {
+     "failures": 1,
+     "intermittent": false,
+     "latest": {
+      "execution": "x-h-lsu-r-t-sll-8",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 8
+    },
+    "priority": "mandatory",
+    "reasons": [
+     "mandatory: R1 read_changed_file (rtl/decode.sv)"
+    ],
+    "repeats": 1,
+    "requires": [
+     "t-decode"
+    ],
+    "resources": {
+     "tinysim": 1
+    },
+    "risk": {
+     "level": "high",
+     "module": "decode",
+     "score": 5
+    },
+    "runner": "fixture",
+    "seed": 1,
+    "stage": 1,
+    "test": "t-sll"
+   },
+   {
+    "config": null,
+    "cost": {
+     "basis": "median of 11 measured run(s)",
+     "max": 0.1506,
+     "min": 0.1113,
+     "runs": 11,
+     "seconds": 0.1314
+    },
+    "coverage": {
+     "covered": 5,
+     "execution": "x-h-lsu-r-t-mul-7",
+     "metric": "functional_bins",
+     "total": 8
+    },
+    "diagnostic_value": "medium",
+    "estimated_s": 0.657,
+    "history": {
+     "failures": 1,
+     "intermittent": true,
+     "latest": {
+      "execution": "x-h-lsu-r-t-mul-7",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 11
+    },
+    "priority": "mandatory",
+    "reasons": [
+     "mandatory: R1 read_changed_file (rtl/decode.sv)"
+    ],
+    "repeats": 5,
+    "requires": [
+     "t-decode"
+    ],
+    "resources": {
+     "bigmem": 1,
+     "tinysim": 1
+    },
+    "risk": {
+     "level": "high",
+     "module": "decode",
+     "score": 5
+    },
+    "runner": "fixture",
+    "seed": 1,
+    "stage": 1,
+    "test": "t-mul"
+   },
+   {
+    "config": null,
+    "cost": {
+     "basis": "median of 8 measured run(s)",
+     "max": 0.0359,
+     "min": 0.0312,
+     "runs": 8,
+     "seconds": 0.0322
+    },
+    "coverage": {
+     "covered": 6,
+     "execution": "x-h-lsu-r-t-add-0",
+     "metric": "functional_bins",
+     "total": 8
+    },
+    "diagnostic_value": "medium",
+    "estimated_s": 0.0322,
+    "history": {
+     "failures": 0,
+     "intermittent": false,
+     "latest": {
+      "execution": "x-h-lsu-r-t-add-0",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 8
+    },
+    "priority": "mandatory",
+    "reasons": [
+     "mandatory: R1 read_changed_file (rtl/decode.sv)"
+    ],
+    "repeats": 1,
+    "requires": [
+     "t-decode"
+    ],
+    "resources": {
+     "tinysim": 1
+    },
+    "risk": {
+     "level": "high",
+     "module": "decode",
+     "score": 5
+    },
+    "runner": "fixture",
+    "seed": 1,
+    "stage": 1,
+    "test": "t-add"
+   },
+   {
+    "config": null,
+    "cost": {
+     "basis": "median of 8 measured run(s)",
+     "max": 0.0387,
+     "min": 0.0317,
+     "runs": 8,
+     "seconds": 0.0322
+    },
+    "coverage": {
+     "covered": 6,
+     "execution": "x-h-lsu-r-t-addi-1",
+     "metric": "functional_bins",
+     "total": 8
+    },
+    "diagnostic_value": "medium",
+    "estimated_s": 0.0322,
+    "history": {
+     "failures": 0,
+     "intermittent": false,
+     "latest": {
+      "execution": "x-h-lsu-r-t-addi-1",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 8
+    },
+    "priority": "mandatory",
+    "reasons": [
+     "mandatory: R1 read_changed_file (rtl/decode.sv)"
+    ],
+    "repeats": 1,
+    "requires": [
+     "t-decode"
+    ],
+    "resources": {
+     "tinysim": 1
+    },
+    "risk": {
+     "level": "high",
+     "module": "decode",
+     "score": 5
+    },
+    "runner": "fixture",
+    "seed": 1,
+    "stage": 1,
+    "test": "t-addi"
+   },
+   {
+    "config": null,
+    "cost": {
+     "basis": "median of 8 measured run(s)",
+     "max": 0.0408,
+     "min": 0.0374,
+     "runs": 8,
+     "seconds": 0.0388
+    },
+    "coverage": {
+     "covered": 6,
+     "execution": "x-h-lsu-r-t-sub-9",
+     "metric": "functional_bins",
+     "total": 8
+    },
+    "diagnostic_value": "medium",
+    "estimated_s": 0.0388,
+    "history": {
+     "failures": 0,
+     "intermittent": false,
+     "latest": {
+      "execution": "x-h-lsu-r-t-sub-9",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 8
+    },
+    "priority": "mandatory",
+    "reasons": [
+     "mandatory: R1 read_changed_file (rtl/decode.sv)"
+    ],
+    "repeats": 1,
+    "requires": [
+     "t-decode"
+    ],
+    "resources": {
+     "tinysim": 1
+    },
+    "risk": {
+     "level": "high",
+     "module": "decode",
+     "score": 5
+    },
+    "runner": "fixture",
+    "seed": 1,
+    "stage": 1,
+    "test": "t-sub"
+   }
+  ],
+  "source_revision": "48f1cd03f2971b5f3cc227cfb3becf183f19523e",
+  "state": "PLANNED",
+  "steps": {
+   "1_modules": {
+    "files": [
+     "rtl/decode.sv"
+    ],
+    "modules": [
+     {
+      "confidence": "complete",
+      "level": "high",
+      "module": "decode",
+      "relation": "direct",
+      "score": 5
+     },
+     {
+      "confidence": "insufficient",
+      "level": "medium",
+      "module": "core",
+      "relation": "transitive",
+      "score": 3
+     }
+    ],
+    "unknown_files": []
+   },
+   "2_tests": {
+    "candidates": [
+     "t-add",
+     "t-addi",
+     "t-and",
+     "t-decode",
+     "t-mul",
+     "t-sll",
+     "t-sub"
+    ],
+    "from_recommendation": 7
+   },
+   "3_history": {
+    "t-add": {
+     "failures": 0,
+     "intermittent": false,
+     "latest": {
+      "execution": "x-h-lsu-r-t-add-0",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 8
+    },
+    "t-addi": {
+     "failures": 0,
+     "intermittent": false,
+     "latest": {
+      "execution": "x-h-lsu-r-t-addi-1",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 8
+    },
+    "t-and": {
+     "failures": 2,
+     "intermittent": false,
+     "latest": {
+      "execution": "CP-bc70313d4b86-t-and-r2-a0",
+      "outcome": "fail",
+      "trust": "FAILED"
+     },
+     "recorded_runs": 10
+    },
+    "t-decode": {
+     "failures": 0,
+     "intermittent": false,
+     "latest": {
+      "execution": "CP-bc70313d4b86-t-decode-r1-a0",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 9
+    },
+    "t-mul": {
+     "failures": 1,
+     "intermittent": true,
+     "latest": {
+      "execution": "x-h-lsu-r-t-mul-7",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 11
+    },
+    "t-sll": {
+     "failures": 1,
+     "intermittent": false,
+     "latest": {
+      "execution": "x-h-lsu-r-t-sll-8",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 8
+    },
+    "t-sub": {
+     "failures": 0,
+     "intermittent": false,
+     "latest": {
+      "execution": "x-h-lsu-r-t-sub-9",
+      "outcome": "pass",
+      "trust": "SUPPORTED"
+     },
+     "recorded_runs": 8
+    }
+   },
+   "4_dependencies": {
+    "t-add": [
+     "t-decode"
+    ],
+    "t-addi": [
+     "t-decode"
+    ],
+    "t-and": [
+     "t-decode"
+    ],
+    "t-mul": [
+     "t-decode"
+    ],
+    "t-sll": [
+     "t-decode"
+    ],
+    "t-sub": [
+     "t-decode"
+    ]
+   },
+   "5_coverage_and_risk": {
+    "assessment": "RA-d5ec0dc6e74e",
+    "no_coverage_data": [],
+    "overall_risk": "high"
+   },
+   "6_cost": {
+    "t-add": {
+     "basis": "median of 8 measured run(s)",
+     "max": 0.0359,
+     "min": 0.0312,
+     "runs": 8,
+     "seconds": 0.0322
+    },
+    "t-addi": {
+     "basis": "median of 8 measured run(s)",
+     "max": 0.0387,
+     "min": 0.0317,
+     "runs": 8,
+     "seconds": 0.0322
+    },
+    "t-and": {
+     "basis": "median of 10 measured run(s)",
+     "max": 0.0423,
+     "min": 0.0373,
+     "runs": 10,
+     "seconds": 0.0389
+    },
+    "t-decode": {
+     "basis": "median of 9 measured run(s)",
+     "max": 0.0298,
+     "min": 0.0251,
+     "runs": 9,
+     "seconds": 0.0267
+    },
+    "t-mul": {
+     "basis": "median of 11 measured run(s)",
+     "max": 0.1506,
+     "min": 0.1113,
+     "runs": 11,
+     "seconds": 0.1314
+    },
+    "t-sll": {
+     "basis": "median of 8 measured run(s)",
+     "max": 0.0605,
+     "min": 0.0569,
+     "runs": 8,
+     "seconds": 0.0576
+    },
+    "t-sub": {
+     "basis": "median of 8 measured run(s)",
+     "max": 0.0408,
+     "min": 0.0374,
+     "runs": 8,
+     "seconds": 0.0388
+    }
+   },
+   "7_prioritize": {
+    "ranking": [
+     "t-and",
+     "t-sll",
+     "t-mul",
+     "t-decode",
+     "t-add",
+     "t-addi",
+     "t-sub"
+    ],
+    "strategy": "combined"
+   },
+   "8_order": {
+    "stages": [
+     [
+      "t-decode"
+     ],
+     [
+      "t-add",
+      "t-addi",
+      "t-and",
+      "t-mul",
+      "t-sll",
+      "t-sub"
+     ]
+    ]
+   },
+   "9_explain": {
+    "excluded": 4,
+    "selected": 7
+   }
+  },
+  "target_modules": [
+   "decode",
+   "core"
+  ]
+ },
+ "project": {
+  "accepted": [
+   {
+    "by": "engineer:demo-tour",
+    "revision": "2fc729903a82402e90bc9e8a63f1b1770044bc51",
+    "time": "2026-12-19T17:44:35Z",
+    "workflow": "WF-2c22ab0e47ee4e53"
+   }
+  ],
+  "baseline_revision": "bdb986db97f9189b578b0b6c3975f81b119fad40",
+  "created": "2026-12-19T17:44:20Z",
+  "data_kind": "synthetic",
+  "design": "fixture/tinysoc-c@1",
+  "history": {
+   "campaigns": 8,
+   "commits": 7,
+   "executions": 91
+  },
+  "name": "tinysoc-c (synthetic demo design)",
+  "notes": [
+   "synthetic design and Python reference simulator",
+   "records are real ava-evidence/1.0 records of real processes",
+   "no Verilator, Spike, Vivado or hardware is used"
+  ],
+  "project_id": "tinysoc-c",
+  "repo_path": "<workspace>/projects/tinysoc-c/work/repo",
+  "repo_url": "test://tinysoc-c",
+  "runner": "fixture",
+  "schema": "ava-workflow/1.0",
+  "seed": 7,
+  "verified_revision": "2fc729903a82402e90bc9e8a63f1b1770044bc51"
+ },
+ "provenance": null,
+ "recommendations": null,
+ "regressions": null,
+ "revisions": [
+  {
+   "commit": "48f1cd03f2971b5f3cc227cfb3becf183f19523e",
+   "subject": "demo change: decode",
+   "time": "2026-11-01T09:00:00+00:00"
+  },
+  {
+   "commit": "2fc729903a82402e90bc9e8a63f1b1770044bc51",
+   "subject": "demo change: alu_and",
+   "time": "2026-11-01T08:00:00+00:00"
+  },
+  {
+   "commit": "bdb986db97f9189b578b0b6c3975f81b119fad40",
+   "subject": "update",
+   "time": "2026-11-01T08:00:00+00:00"
+  },
+  {
+   "commit": "bb066e6d42b45640bc5a691ef882d4fad37d5915",
+   "subject": "update",
+   "time": "2026-11-01T07:00:00+00:00"
+  },
+  {
+   "commit": "479967363ce6bcdb2f7f4f715ff25f8f04e00659",
+   "subject": "update",
+   "time": "2026-11-01T06:00:00+00:00"
+  },
+  {
+   "commit": "785a5412f3d826b0f219566bf12a387b264b7c1c",
+   "subject": "update",
+   "time": "2026-11-01T05:00:00+00:00"
+  },
+  {
+   "commit": "c01bc2314046263e15c50153538911fe1ab0f104",
+   "subject": "update",
+   "time": "2026-11-01T04:00:00+00:00"
+  },
+  {
+   "commit": "670b2c58f6478ae0c69681f3a6089f3e9b908607",
+   "subject": "update",
+   "time": "2026-11-01T03:00:00+00:00"
+  }
+ ],
+ "risk": {
+  "affected_modules": [
+   {
+    "confidence": "complete",
+    "level": "high",
+    "module": "decode",
+    "relation": "direct",
+    "score": 5
+   },
+   {
+    "confidence": "insufficient",
+    "level": "medium",
+    "module": "core",
+    "relation": "transitive",
+    "score": 3
+   }
+  ],
+  "assessment_id": "RA-d5ec0dc6e74e",
+  "change": {
+   "commit": null,
+   "config_changes": {},
+   "files": [
+    "rtl/decode.sv"
+   ],
+   "modules": [],
+   "unknown_files": []
+  },
+  "executed": false,
+  "interpretation": "overall high: decode scores 5 (directly_changed, intermittent_reader, coverage_gap); 1 high, 1 medium, 0 low of 2 module(s); evidence is incomplete for core",
+  "missing_information": [
+   "core: no test reads it, so a fault here would not be detected by the recorded tests"
+  ],
+  "modules": [
+   {
+    "confidence": "complete",
+    "coverage": {
+     "t-add": {
+      "covered": 6,
+      "execution": "x-h-lsu-r-t-add-0",
+      "metric": "functional_bins",
+      "total": 8
+     },
+     "t-addi": {
+      "covered": 6,
+      "execution": "x-h-lsu-r-t-addi-1",
+      "metric": "functional_bins",
+      "total": 8
+     },
+     "t-and": {
+      "covered": 6,
+      "execution": "CP-bc70313d4b86-t-and-r2-a0",
+      "metric": "functional_bins",
+      "total": 8
+     },
+     "t-decode": {
+      "covered": 4,
+      "execution": "CP-bc70313d4b86-t-decode-r1-a0",
+      "metric": "functional_bins",
+      "total": 8
+     },
+     "t-mul": {
+      "covered": 5,
+      "execution": "x-h-lsu-r-t-mul-7",
+      "metric": "functional_bins",
+      "total": 8
+     },
+     "t-sll": {
+      "covered": 6,
+      "execution": "x-h-lsu-r-t-sll-8",
+      "metric": "functional_bins",
+      "total": 8
+     },
+     "t-sub": {
+      "covered": 6,
+      "execution": "x-h-lsu-r-t-sub-9",
+      "metric": "functional_bins",
+      "total": 8
+     }
+    },
+    "factors": [
+     {
+      "detail": "rtl/decode.sv is changed",
+      "evidence": [
+       "rtl/decode.sv"
+      ],
+      "id": "F1",
+      "kind": "measured",
+      "name": "directly_changed",
+      "points": 3
+     },
+     {
+      "detail": "intermittent: t-mul",
+      "evidence": [
+       "t-mul"
+      ],
+      "id": "F5",
+      "kind": "measured",
+      "name": "intermittent_reader",
+      "points": 1
+     },
+     {
+      "detail": "t-decode 4/8 bins; t-mul 5/8 bins",
+      "evidence": [
+       "CP-bc70313d4b86-t-decode-r1-a0",
+       "x-h-lsu-r-t-mul-7"
+      ],
+      "id": "F9",
+      "kind": "measured",
+      "name": "coverage_gap",
+      "points": 1
+     }
+    ],
+    "file": "rtl/decode.sv",
+    "heuristic": [],
+    "impact": {
+     "instantiated_by": [
+      "core"
+     ],
+     "note": "blast radius only; adds no points",
+     "tests_reading": [
+      "t-add",
+      "t-addi",
+      "t-and",
+      "t-decode",
+      "t-mul",
+      "t-sll",
+      "t-sub"
+     ]
+    },
+    "level": "high",
+    "measured": [
+     "F1",
+     "F5",
+     "F9"
+    ],
+    "missing": [],
+    "module": "decode",
+    "relation": "direct",
+    "score": 5
+   },
+   {
+    "confidence": "insufficient",
+    "coverage": {},
+    "factors": [
+     {
+      "detail": "instantiation path core -> decode",
+      "evidence": [],
+      "id": "F2",
+      "kind": "heuristic",
+      "name": "instantiates_changed_module",
+      "points": 1
+     },
+     {
+      "detail": "no test's latest run read rtl/core.sv",
+      "evidence": [],
+      "id": "F6",
+      "kind": "missing",
+      "name": "no_reading_test",
+      "points": 2
+     }
+    ],
+    "file": "rtl/core.sv",
+    "heuristic": [
+     "F2"
+    ],
+    "impact": {
+     "instantiated_by": [],
+     "note": "blast radius only; adds no points",
+     "tests_reading": []
+    },
+    "level": "medium",
+    "measured": [],
+    "missing": [
+     "core: no test reads it, so a fault here would not be detected by the recorded tests"
+    ],
+    "module": "core",
+    "relation": "transitive",
+    "score": 3
+   }
+  ],
+  "note": "an assessment reads the graph; it runs nothing",
+  "overall": "high",
+  "recommended_actions": [
+   "decode: run t-add, t-addi, t-and, t-decode, t-mul, t-sll, t-sub; repeat t-mul (intermittent)",
+   "core: no test reads it; add a test or record the gap as accepted before sign-off"
+  ],
+  "relevant_changes": {
+   "commit": null,
+   "config_changes": [],
+   "files": [
+    "rtl/decode.sv"
+   ]
+  },
+  "schema": "ava-campaign-risk/1.0",
+  "scoring_method": {
+   "factors": {
+    "F1": {
+     "kind": "measured",
+     "meaning": "a file defining the module is in the change set",
+     "name": "directly_changed",
+     "points": 3
+    },
+    "F2": {
+     "kind": "heuristic",
+     "meaning": "the module instantiates a changed module; the change is assumed able to propagate",
+     "name": "instantiates_changed_module",
+     "points": 1
+    },
+    "F3": {
+     "kind": "measured",
+     "meaning": "1 point per recorded failure annotated to the module, up to 3 (annotation is inferred)",
+     "name": "prior_failures_annotated",
+     "points": 1
+    },
+    "F4": {
+     "kind": "measured",
+     "meaning": "a recorded pass-to-fail step changed this module's file",
+     "name": "prior_regression_on_file",
+     "points": 2
+    },
+    "F5": {
+     "kind": "measured",
+     "meaning": "a test that reads the module has both passed and failed at one setup",
+     "name": "intermittent_reader",
+     "points": 1
+    },
+    "F6": {
+     "kind": "missing",
+     "meaning": "no recorded run of any test read the module's file",
+     "name": "no_reading_test",
+     "points": 2
+    },
+    "F7": {
+     "kind": "measured",
+     "meaning": "a reading test's latest run is dirty, weak or has no verdict",
+     "name": "unreliable_latest_run",
+     "points": 1
+    },
+    "F8": {
+     "kind": "measured",
+     "meaning": "a reading test's configuration is in the change set",
+     "name": "configuration_changed",
+     "points": 2
+    },
+    "F9": {
+     "kind": "measured",
+     "meaning": "a reading test reported functional coverage below 75%",
+     "name": "coverage_gap",
+     "points": 1
+    }
+   },
+   "levels": {
+    "high": ">= 5",
+    "low": "< 3",
+    "medium": ">= 3"
+   },
+   "nature": "fixed policy weights, not a fitted or validated probability",
+   "not_scored": [
+    "number of dependents or readers (reported as impact only)",
+    "absence of coverage data (reported as missing, never as low risk)"
+   ]
+  },
+  "supporting_evidence": [
+   "CP-bc70313d4b86-t-decode-r1-a0",
+   "rtl/decode.sv",
+   "t-mul",
+   "x-h-lsu-r-t-mul-7"
+  ]
+ },
+ "schema": "ava-workspace-view/1.0",
+ "workflow": {
+  "approvals": {},
+  "budget_fraction": 0.3,
+  "created": "2026-12-19T17:44:35Z",
+  "data": {
+   "base": "2fc729903a82402e90bc9e8a63f1b1770044bc51",
+   "campaign_dir": "campaigns/CP-85ef6d8ba1ec",
+   "changed_files": [
+    "rtl/decode.sv"
+   ],
+   "head": "48f1cd03f2971b5f3cc227cfb3becf183f19523e",
+   "risk_id": "RA-d5ec0dc6e74e"
+  },
+  "inject": [],
+  "objective": "Plan verification of the decode change at 30% of its measured cost",
+  "project_id": "tinysoc-c",
+  "schema": "ava-workflow/1.0",
+  "stages": [
+   {
+    "duration_s": 0.003,
+    "finished": "2026-12-19T17:44:35Z",
+    "stage": "project",
+    "started": "2026-12-19T17:44:35Z",
+    "status": "completed",
+    "summary": {
+     "data_kind": "synthetic",
+     "name": "tinysoc-c (synthetic demo design)",
+     "project_id": "tinysoc-c",
+     "repo_url": "test://tinysoc-c",
+     "runner": "fixture"
+    },
+    "title": "Register or select the project"
+   },
+   {
+    "duration_s": 0.08,
+    "finished": "2026-12-19T17:44:36Z",
+    "stage": "revision",
+    "started": "2026-12-19T17:44:35Z",
+    "status": "completed",
+    "summary": {
+     "changed_files": [
+      "rtl/decode.sv"
+     ],
+     "dirty": false,
+     "head": "48f1cd03f2971b5f3cc227cfb3becf183f19523e",
+     "verified_revision": "2fc729903a82402e90bc9e8a63f1b1770044bc51"
+    },
+    "title": "Identify the repository and RTL revision"
+   },
+   {
+    "duration_s": 0.003,
+    "finished": "2026-12-19T17:44:36Z",
+    "stage": "objective",
+    "started": "2026-12-19T17:44:36Z",
+    "status": "completed",
+    "summary": {
+     "budget_fraction": 0.3,
+     "objective": "Plan verification of the decode change at 30% of its measured cost"
+    },
+    "title": "Record the verification objective"
+   },
+   {
+    "duration_s": 0.035,
+    "finished": "2026-12-19T17:44:36Z",
+    "stage": "risk",
+    "started": "2026-12-19T17:44:36Z",
+    "status": "completed",
+    "summary": {
+     "affected_modules": [
+      {
+       "confidence": "complete",
+       "level": "high",
+       "module": "decode",
+       "relation": "direct",
+       "score": 5
+      },
+      {
+       "confidence": "insufficient",
+       "level": "medium",
+       "module": "core",
+       "relation": "transitive",
+       "score": 3
+      }
+     ],
+     "assessment_id": "RA-d5ec0dc6e74e",
+     "interpretation": "overall high: decode scores 5 (directly_changed, intermittent_reader, coverage_gap); 1 high, 1 medium, 0 low of 2 module(s); evidence is incomplete for core",
+     "missing_information": [
+      "core: no test reads it, so a fault here would not be detected by the recorded tests"
+     ],
+     "overall": "high"
+    },
+    "title": "Risk analysis of the change"
+   },
+   {
+    "duration_s": 0.026,
+    "finished": "2026-12-19T17:44:36Z",
+    "stage": "plan",
+    "started": "2026-12-19T17:44:36Z",
+    "status": "completed",
+    "summary": {
+     "budget": {
+      "budget_s": 0.265,
+      "full_plan": {
+       "cost_s": 0.8834,
+       "tests": [
+        "t-and",
+        "t-sll",
+        "t-mul",
+        "t-decode",
+        "t-add",
+        "t-addi",
+        "t-sub"
+       ]
+      },
+      "if_cut_to_budget": {
+       "note": "not applied: leaving a mandatory test unrun is the engineer's decision; a kept test keeps its prerequisites",
+       "would_leave_unrun": [
+        "t-mul"
+       ],
+       "would_run": [
+        "t-decode",
+        "t-and",
+        "t-sll",
+        "t-add",
+        "t-addi",
+        "t-sub"
+       ]
+      },
+      "over_budget": true,
+      "trade_offs": [
+       "mandatory tests alone need 0.358 s, over the 0.265 s budget; all are kept"
+      ],
+      "within_budget": {
+       "cost_s": 0.8834,
+       "tests": [
+        "t-and",
+        "t-sll",
+        "t-mul",
+        "t-decode",
+        "t-add",
+        "t-addi",
+        "t-sub"
+       ]
+      }
+     },
+     "campaign_id": "CP-85ef6d8ba1ec",
+     "estimated_duration": {
+      "basis": "median of measured run times per test x planned repeats; every selected test has a measured run",
+      "lower_bound": false,
+      "measured_duration_s": null,
+      "note": "measured duration is filled in only after execution",
+      "parallel_s": 0.7226,
+      "sequential_s": 0.8834,
+      "unmeasured_tests": []
+     },
+     "excluded": [
+      {
+       "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+       "test": "t-agu"
+      },
+      {
+       "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+       "test": "t-csr"
+      },
+      {
+       "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+       "test": "t-lw"
+      },
+      {
+       "reason": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+       "test": "t-sw"
+      }
+     ],
+     "selected": [
+      {
+       "estimated_s": 0.0267,
+       "priority": "mandatory",
+       "stage": 0,
+       "test": "t-decode",
+       "why": [
+        "mandatory: R1 read_changed_file (rtl/decode.sv)"
+       ]
+      },
+      {
+       "estimated_s": 0.0389,
+       "priority": "mandatory",
+       "stage": 1,
+       "test": "t-and",
+       "why": [
+        "mandatory: R1 read_changed_file (rtl/decode.sv)"
+       ]
+      },
+      {
+       "estimated_s": 0.0576,
+       "priority": "mandatory",
+       "stage": 1,
+       "test": "t-sll",
+       "why": [
+        "mandatory: R1 read_changed_file (rtl/decode.sv)"
+       ]
+      },
+      {
+       "estimated_s": 0.657,
+       "priority": "mandatory",
+       "stage": 1,
+       "test": "t-mul",
+       "why": [
+        "mandatory: R1 read_changed_file (rtl/decode.sv)"
+       ]
+      },
+      {
+       "estimated_s": 0.0322,
+       "priority": "mandatory",
+       "stage": 1,
+       "test": "t-add",
+       "why": [
+        "mandatory: R1 read_changed_file (rtl/decode.sv)"
+       ]
+      },
+      {
+       "estimated_s": 0.0322,
+       "priority": "mandatory",
+       "stage": 1,
+       "test": "t-addi",
+       "why": [
+        "mandatory: R1 read_changed_file (rtl/decode.sv)"
+       ]
+      },
+      {
+       "estimated_s": 0.0388,
+       "priority": "mandatory",
+       "stage": 1,
+       "test": "t-sub",
+       "why": [
+        "mandatory: R1 read_changed_file (rtl/decode.sv)"
+       ]
+      }
+     ],
+     "unbudgeted_selected": 7
+    },
+    "title": "Plan and prioritize the campaign"
+   },
+   {
+    "stage": "approval",
+    "status": "not_started",
+    "title": "Engineer reviews and approves the campaign"
+   },
+   {
+    "stage": "execute",
+    "status": "not_started",
+    "title": "AVA scheduler runs the supported tests"
+   },
+   {
+    "stage": "provenance",
+    "status": "not_started",
+    "title": "Collect provenance for every run"
+   },
+   {
+    "stage": "evidence",
+    "status": "not_started",
+    "title": "VOE validates the evidence"
+   },
+   {
+    "stage": "graph",
+    "status": "not_started",
+    "title": "Ingest runs and evidence into the verification graph"
+   },
+   {
+    "stage": "regression",
+    "status": "not_started",
+    "title": "Regression intelligence on the results"
+   },
+   {
+    "stage": "root_cause",
+    "status": "not_started",
+    "title": "Root-cause investigation of failures"
+   },
+   {
+    "stage": "recommend",
+    "status": "not_started",
+    "title": "Recommend further diagnostic tests"
+   },
+   {
+    "stage": "patch_propose",
+    "status": "not_started",
+    "title": "Propose a patch in isolation"
+   },
+   {
+    "stage": "patch_validate",
+    "status": "not_started",
+    "title": "Validate the patch in isolated worktrees"
+   },
+   {
+    "stage": "workspace",
+    "status": "not_started",
+    "title": "Publish the results to the engineering workspace"
+   }
+  ],
+  "workflow_id": "WF-2c3ff27ef6f64bd0"
+ },
+ "workflows": [
+  {
+   "created": "2026-12-19T17:44:31Z",
+   "inject": [],
+   "objective": "Verify the alu_and change before merge",
+   "status_counts": {
+    "completed": 16
+   },
+   "workflow_id": "WF-2c22ab0e47ee4e53"
+  },
+  {
+   "created": "2026-12-19T17:44:35Z",
+   "inject": [],
+   "objective": "Plan verification of the decode change at 30% of its measured cost",
+   "status_counts": {
+    "completed": 5,
+    "not_started": 11
+   },
+   "workflow_id": "WF-2c3ff27ef6f64bd0"
+  },
+  {
+   "created": "2026-12-19T17:44:35Z",
+   "inject": [],
+   "objective": "Plan verification of the decode change",
+   "status_counts": {
+    "completed": 5,
+    "not_started": 11
+   },
+   "workflow_id": "WF-b1439ec0b4184238"
+  }
+ ]
+}

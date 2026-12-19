@@ -134,3 +134,15 @@ Contributions are especially welcome in areas such as:
 - architecture clarity
 - better examples and quickstart flows
 - robustness improvements in verification workflows
+
+---
+
+## Working on the platform layers (`ava_graph`, `ava_evidence`)
+
+- Setup and commands: [`DEVELOPMENT_SETUP.md`](DEVELOPMENT_SETUP.md). Tests: [`TESTING_GUIDE.md`](TESTING_GUIDE.md).
+- Fix a bug with a failing test first, then the smallest change that makes it pass.
+- Keep the standard library as the only dependency of these packages.
+- Never let an analysis module read generator labels (`ava_graph/intel/validation.engine_imports` checks imports).
+- Label synthetic results as synthetic in code, reports and commit messages. The Day 10 workflow and workspace have run only on the synthetic tinysoc-c design and the Ibex sample: a demonstration, not validation. Untrusted RTL runs with no sandbox and there is no project isolation.
+- Before opening a pull request: `make test-platform`, then `bash scripts/release_check.sh`.
+

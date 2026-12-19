@@ -1,0 +1,120 @@
+{
+ "A_B_D": {
+  "approval": "completed",
+  "evidence": "completed",
+  "execute": "completed",
+  "graph": "completed",
+  "objective": "completed",
+  "patch_propose": "completed",
+  "patch_validate": "completed",
+  "plan": "completed",
+  "project": "completed",
+  "provenance": "completed",
+  "recommend": "completed",
+  "regression": "completed",
+  "revision": "completed",
+  "risk": "completed",
+  "root_cause": "completed",
+  "workspace": "completed"
+ },
+ "C_full_selected": [
+  "t-decode:mandatory",
+  "t-and:mandatory",
+  "t-sll:mandatory",
+  "t-mul:mandatory",
+  "t-add:mandatory",
+  "t-addi:mandatory",
+  "t-sub:mandatory"
+ ],
+ "C_limited_budget": {
+  "budget_s": 0.265,
+  "full_plan": {
+   "cost_s": 0.8834,
+   "tests": [
+    "t-and",
+    "t-sll",
+    "t-mul",
+    "t-decode",
+    "t-add",
+    "t-addi",
+    "t-sub"
+   ]
+  },
+  "if_cut_to_budget": {
+   "note": "not applied: leaving a mandatory test unrun is the engineer's decision; a kept test keeps its prerequisites",
+   "would_leave_unrun": [
+    "t-mul"
+   ],
+   "would_run": [
+    "t-decode",
+    "t-and",
+    "t-sll",
+    "t-add",
+    "t-addi",
+    "t-sub"
+   ]
+  },
+  "over_budget": true,
+  "trade_offs": [
+   "mandatory tests alone need 0.358 s, over the 0.265 s budget; all are kept"
+  ],
+  "within_budget": {
+   "cost_s": 0.8834,
+   "tests": [
+    "t-and",
+    "t-sll",
+    "t-mul",
+    "t-decode",
+    "t-add",
+    "t-addi",
+    "t-sub"
+   ]
+  }
+ },
+ "failure_handling": {
+  "analysis_error": {
+   "patch_propose": "blocked",
+   "patch_validate": "blocked",
+   "regression": "failed",
+   "root_cause": "blocked"
+  },
+  "graph_unavailable": {
+   "approval": "blocked",
+   "evidence": "blocked",
+   "execute": "blocked",
+   "graph": "blocked",
+   "patch_propose": "blocked",
+   "patch_validate": "blocked",
+   "plan": "blocked",
+   "provenance": "blocked",
+   "recommend": "blocked",
+   "regression": "blocked",
+   "risk": "failed",
+   "root_cause": "blocked"
+  },
+  "runner_unavailable": {
+   "evidence": "blocked",
+   "execute": "unavailable",
+   "graph": "blocked",
+   "patch_propose": "blocked",
+   "patch_validate": "blocked",
+   "provenance": "blocked",
+   "recommend": "blocked",
+   "regression": "blocked",
+   "root_cause": "blocked"
+  },
+  "tamper_record": {
+   "evidence": "partial",
+   "patch_validate": "awaiting_approval"
+  }
+ },
+ "ibex_sample": {
+  "executions": 480,
+  "note": "no execution in this sample passes, so no regression can be claimed; the workflow stops at revision because the sample has no repository here",
+  "outcomes": {
+   "fail": 402,
+   "incomplete": 78
+  },
+  "regression_events": 0
+ }
+}

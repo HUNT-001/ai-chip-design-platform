@@ -1,0 +1,254 @@
+{
+ "data": "synthetic tinysoc-c (seed 7); Ibex sample graph (real records, injected trace faults)",
+ "latency": {
+  "graph.cluster_failures ibex-sample": {
+   "cold_ms": 9.102,
+   "max_ms": 8.446,
+   "median_ms": 7.79,
+   "min_ms": 7.632,
+   "n": 21,
+   "p95_ms": 8.027
+  },
+  "graph.recommend_tests tinysoc-c": {
+   "cold_ms": 4.461,
+   "max_ms": 4.305,
+   "median_ms": 4.236,
+   "min_ms": 4.203,
+   "n": 21,
+   "p95_ms": 4.27
+  },
+  "graph.regression_events ibex-sample": {
+   "cold_ms": 17.326,
+   "max_ms": 15.099,
+   "median_ms": 12.688,
+   "min_ms": 12.51,
+   "n": 21,
+   "p95_ms": 13.559
+  },
+  "graph.regression_events tinysoc-c": {
+   "cold_ms": 5.06,
+   "max_ms": 4.631,
+   "median_ms": 3.644,
+   "min_ms": 3.029,
+   "n": 21,
+   "p95_ms": 3.987
+  },
+  "graph.stats ibex-sample": {
+   "cold_ms": 4.475,
+   "max_ms": 4.648,
+   "median_ms": 4.502,
+   "min_ms": 4.373,
+   "n": 21,
+   "p95_ms": 4.623
+  },
+  "graph.stats tinysoc-c": {
+   "cold_ms": 1.273,
+   "max_ms": 0.876,
+   "median_ms": 0.657,
+   "min_ms": 0.546,
+   "n": 21,
+   "p95_ms": 0.872
+  },
+  "workspace.health": {
+   "cold_ms": 669.89,
+   "max_ms": 12.1,
+   "median_ms": 9.655,
+   "min_ms": 8.894,
+   "n": 21,
+   "p95_ms": 11.927
+  },
+  "workspace.projects": {
+   "cold_ms": 0.304,
+   "max_ms": 0.219,
+   "median_ms": 0.158,
+   "min_ms": 0.147,
+   "n": 21,
+   "p95_ms": 0.19
+  },
+  "workspace.view ibex-sample": {
+   "cold_ms": 9.831,
+   "max_ms": 9.756,
+   "median_ms": 4.765,
+   "min_ms": 4.554,
+   "n": 21,
+   "p95_ms": 8.299
+  },
+  "workspace.view tinysoc-c": {
+   "cold_ms": 42.071,
+   "max_ms": 39.477,
+   "median_ms": 38.362,
+   "min_ms": 36.175,
+   "n": 21,
+   "p95_ms": 39.358
+  }
+ },
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "cpus": 4,
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "python": "3.13.18"
+ },
+ "note": "in-process WSGI calls, no network; medians of `reps` warm calls after one cold call",
+ "reps": 21,
+ "schema": "ava-perf10/1.0",
+ "setup": {
+  "projects": [
+   {
+    "data_kind": "synthetic",
+    "history": {
+     "campaigns": 8,
+     "commits": 7,
+     "executions": 91
+    },
+    "project_id": "tinysoc-c",
+    "setup_s": 10.8
+   },
+   {
+    "data_kind": "synthetic",
+    "history": {
+     "campaigns": 8,
+     "commits": 7,
+     "executions": 91
+    },
+    "project_id": "tinysoc-c-faults",
+    "setup_s": 10.84
+   },
+   {
+    "data_kind": "project",
+    "graph_stats": {
+     "edge_kinds": {
+      "ASSESSMENT_OF_EXECUTION": 480,
+      "BUG_ASSOCIATED_WITH_FAILURE": 646,
+      "CAMPAIGN_CONTAINS_TEST": 80,
+      "COMMIT_CHILD_OF": 978,
+      "COMMIT_IN_REPOSITORY": 862,
+      "COMMIT_MODIFIES_FILE": 19321,
+      "COMMIT_PRECEDES_FAILURE": 646,
+      "EVIDENCE_COPY_OF_FILE": 6,
+      "EVIDENCE_SUPPORTS_ASSESSMENT": 2512,
+      "EXECUTION_AT_REVISION": 480,
+      "EXECUTION_IN_CAMPAIGN": 480,
+      "EXECUTION_PRODUCES_EVIDENCE": 1072,
+      "EXECUTION_READS_EVIDENCE": 1440,
+      "EXECUTION_RUNS_TEST": 480,
+      "EXECUTION_USES_CONFIGURATION": 480,
+      "EXECUTION_USES_TOOL": 480,
+      "FAILURE_AFFECTS_MODULE": 292,
+      "FAILURE_OCCURS_IN_EXECUTION": 646,
+      "FAILURE_REPORTED_IN_EVIDENCE": 646,
+      "FILE_CONTAINS_MODULE": 302,
+      "FILE_IN_REPOSITORY": 10731,
+      "KNOWN_DEFECT_IN_FILE": 7,
+      "KNOWN_DEFECT_TARGETS_TEST": 7,
+      "MODULE_DEPENDS_ON_MODULE": 292,
+      "REVISION_OF_COMMIT": 6
+     },
+     "edges": 43372,
+     "node_kinds": {
+      "Assessment": 480,
+      "Bug": 27,
+      "Campaign": 1,
+      "Commit": 862,
+      "Configuration": 80,
+      "Evidence": 579,
+      "Execution": 480,
+      "Failure": 646,
+      "KnownDefect": 7,
+      "Module": 302,
+      "Repository": 2,
+      "Revision": 6,
+      "SourceFile": 10731,
+      "Test": 85,
+      "ToolVersion": 1
+     },
+     "nodes": 14289
+    },
+    "project_id": "ibex-sample"
+   }
+  ],
+  "wall_s": 22.484
+ },
+ "storage": {
+  "ibex-sample": {
+   "graph_json_bytes": 15631967,
+   "project_dir_bytes": 15633607
+  },
+  "tinysoc-c": {
+   "graph_json_bytes": 1048202,
+   "project_dir_bytes": 2612470
+  },
+  "tinysoc-c-faults": {
+   "graph_json_bytes": 1009607,
+   "project_dir_bytes": 2028380
+  }
+ },
+ "workflow": {
+  "stages": {
+   "approval": {
+    "duration_s": 0.003,
+    "status": "completed"
+   },
+   "evidence": {
+    "duration_s": 0.007,
+    "status": "completed"
+   },
+   "execute": {
+    "duration_s": 0.263,
+    "status": "completed"
+   },
+   "graph": {
+    "duration_s": 0.135,
+    "status": "completed"
+   },
+   "objective": {
+    "duration_s": 0.003,
+    "status": "completed"
+   },
+   "patch_propose": {
+    "duration_s": 0.12,
+    "status": "completed"
+   },
+   "patch_validate": {
+    "duration_s": 3.089,
+    "status": "completed"
+   },
+   "plan": {
+    "duration_s": 0.013,
+    "status": "completed"
+   },
+   "project": {
+    "duration_s": 0.003,
+    "status": "completed"
+   },
+   "provenance": {
+    "duration_s": 0.004,
+    "status": "completed"
+   },
+   "recommend": {
+    "duration_s": 0.014,
+    "status": "completed"
+   },
+   "regression": {
+    "duration_s": 0.01,
+    "status": "completed"
+   },
+   "revision": {
+    "duration_s": 0.081,
+    "status": "completed"
+   },
+   "risk": {
+    "duration_s": 0.028,
+    "status": "completed"
+   },
+   "root_cause": {
+    "duration_s": 0.021,
+    "status": "completed"
+   },
+   "workspace": {
+    "duration_s": 0.089,
+    "status": "completed"
+   }
+  },
+  "wall_s_including_two_approval_pauses": 3.953
+ }
+}

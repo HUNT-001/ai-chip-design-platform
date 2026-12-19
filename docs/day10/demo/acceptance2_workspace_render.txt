@@ -1,0 +1,33 @@
+$ python3 -m ava_graph workspace --workspace <workspace> --tokens <workspace>/tokens.json --port 8799
+
+$ curl -s -o /dev/null -w "%{http_code} %{content_type}" http://127.0.0.1:8799/
+200 text/html; charset=utf-8
+$ curl -sI http://127.0.0.1:8799/app.js | grep -i security-policy
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'
+$ curl -s -X POST http://127.0.0.1:8799/api/workspace -d {"op":"projects"}   # no token
+{"error": {"code": "unauthorized", "error_class": null, "message": "a valid token is required"}, "ok": false, "op": "-", "request_id": "req-0087c61d94c443a5", "status": 401}
+
+# the page script (ava_graph/web/app.js) run against the live API in a DOM stub; first 110 characters of each panel
+projects: ibex-sample (project)tinysoc-c (synthetic)tinysoc-c-faults (synthetic)
+health: okgraphsokrunnerfixture runner only (synthetic tinysoc-c); no HDL simulator hereworkspace_dirok
+tinysoc-c project 2299 Projectidtinysoc-crepositorytest://tinysoc-cdesignfixture/tinysoc-c@1verified revision2fc729903a82402e90bc9e8a
+tinysoc-c verification 971 completed AVA scheduler runs the supported testsCampaign CP-bc70313d4b86 COMPLETEDobjectiveVerify the alu_and 
+tinysoc-c evidence 722 completed VOE validates the evidenceexecutionoutcomevalidationintegritytrustrulewhyCP-bc70313d4b86-t-and-r1-a0
+tinysoc-c failures 1365 completed Regression intelligence on the resultsRegressions (pass → fail against a recorded passing baseline)t
+tinysoc-c investigation 1374 Recommended diagnostic testscompleted Recommend further diagnostic teststestpriorityaddresseswhyt-andmandatory
+tinysoc-c planning 2401 completed Risk analysis of the changeoverall riskmediuminterpretationoverall medium: alu_and scores 3 (directl
+tinysoc-c audit 543 Campaign audit logtimeactoraction2026-12-19T17:44:32Zavacreate2026-12-19T17:44:32Zengineer:demo-tourapprove202
+tinysoc-c-faults project 2795 Projectidtinysoc-c-faultsrepositorytest://tinysoc-cdesignfixture/tinysoc-c@1verified revisionbdb986db97f9189b5
+tinysoc-c-faults verification 84 blocked AVA scheduler runs the supported tests — approval is blockedNo campaign yet.
+tinysoc-c-faults evidence 379 blocked VOE validates the evidence — execute is blockedNot produced yet.Trust states come from ava_evidence.tr
+tinysoc-c-faults failures 232 blocked Regression intelligence on the results — graph is blockedRegressions (pass → fail against a recorded p
+tinysoc-c-faults investigation 198 Recommended diagnostic testsblocked Recommend further diagnostic tests — graph is blockedNot produced yet.Prop
+tinysoc-c-faults planning 201 failed Risk analysis of the change — component_unavailable: ComponentUnavailable: graph snapshot unreadable (i
+tinysoc-c-faults audit 819 Campaign audit logNot produced yet.Stage failures and blockersstagestatuserror classdetailriskfailedcomponent_
+ibex-sample project 2089 Projectidibex-samplerepositorynot recordeddesignnot recordedverified revisionnot recordedgraph{"edge_kinds":{"
+ibex-sample verification 84 blocked AVA scheduler runs the supported tests — approval is blockedNo campaign yet.
+ibex-sample evidence 379 blocked VOE validates the evidence — execute is blockedNot produced yet.Trust states come from ava_evidence.tr
+ibex-sample failures 232 blocked Regression intelligence on the results — graph is blockedRegressions (pass → fail against a recorded p
+ibex-sample investigation 198 Recommended diagnostic testsblocked Recommend further diagnostic tests — graph is blockedNot produced yet.Prop
+ibex-sample planning 128 blocked Risk analysis of the change — revision is blockedCampaign planblocked Plan and prioritize the campaign
+ibex-sample audit 856 Campaign audit logNot produced yet.Stage failures and blockersstagestatuserror classdetailrevisionblockednot r
