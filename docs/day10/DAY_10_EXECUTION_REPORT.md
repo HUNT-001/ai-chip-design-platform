@@ -2,7 +2,7 @@
 
 > **Scope.** Everything shown here ran on the synthetic tinysoc-c design or the existing Ibex sample, so it is a demonstration, not validation. Untrusted RTL runs with no sandbox, and there is no project isolation. No real RTL bug has been caught yet, and no count of RTL bugs is claimed.
 
-Branch `feat/day10-release-candidate` from `main` `0f6d226b`. Two local commits as HUNT-001: `2956429b` (code, tests, scripts) and a documentation commit. Not pushed.
+Branch `feat/day10-release-candidate` from `main` `0f6d226b`, four commits as HUNT-001 (table at the end).
 
 The Atlassian Forge app (`ava-triage-forge`) was not changed by Day 10.
 
@@ -19,7 +19,7 @@ The Atlassian Forge app (`ava-triage-forge`) was not changed by Day 10.
 | Workflow and workspace measurements | `ava_graph/bench/perf10.py` | |
 | CLI: `workflow`, `workspace`, `demo` | `ava_graph/__main__.py` | +106 |
 | Makefile: `demo`, `workspace`, `demo-clean`, `release-check`, `test-platform` | `Makefile` | |
-| Tests | `tests/test_day10.py` | 22 tests |
+| Tests | `tests/test_day10.py` | 25 tests (3 drive the `workflow`, `workspace` and `demo` subcommands through the CLI) |
 
 Changed existing code: the engine import guard lists the workflow as orchestration (`intel/validation.py`); the CLI guard lists `perf10.py` (`tests/test_cli_encoding_invariant.py`). No working module was rewritten.
 
@@ -31,8 +31,8 @@ Risk (`campaign/risk`), planner, scheduler (with approval and adaptive rules), `
 
 | | |
 |---|---|
-| Full supported suite at `2956429b` | on my machine (a cloud container): 3,309 passed, 0 failed, 11 skipped, 8 xfailed of 3,328 collected, 2 files not run (pytest-asyncio, httpx), 8 min 15 s (`raw/release_check/`); CI's count is the one to quote once it runs |
-| Day 10 tests | 22 passed |
+| Full supported suite at `5766333a` | on my machine (a cloud container): 3,312 passed, 0 failed, 11 skipped, 8 xfailed of 3,331 collected, 2 files not run (pytest-asyncio, httpx), 8 min 12 s (`raw/release_check/`); CI's count is the one to quote once it runs |
+| Day 10 tests | 25 passed |
 | Acceptance demos | 1 fresh setup ✓; 2 workspace ✓ (render check, no browser screenshot); 3 investigation and isolated patch ✓; 4 planning from an RTL change ✓; 5 test summary and readiness ✓ |
 | Determinism | three fresh setups identical in statuses and counts |
 | Performance | whole workflow 3.95 s on the small project; workspace view 38 ms (small) / 4.8 ms (Ibex); one fix after measuring (health 567 → 9.7 ms) |
@@ -62,7 +62,9 @@ Risk (`campaign/risk`), planner, scheduler (with approval and adaptive rules), `
 | Commit | Content |
 |---|---|
 | `2956429b` | workflow, workspace, demo, scripts, perf10, tests, Makefile, guard entries |
-| next commit | docs: `docs/day10/` (20 reports, demo outputs, raw data) and root guides (README Part III, CONTRIBUTING, DEVELOPMENT_SETUP, ARCHITECTURE, API_DOCUMENTATION, TESTING_GUIDE, SECURITY, TROUBLESHOOTING, KNOWN_LIMITATIONS, CHANGELOG) |
+| `a8734395` | docs: `docs/day10/` (20 reports, demo outputs, raw data) and root guides (README Part III, DEVELOPMENT_SETUP, ARCHITECTURE, API_DOCUMENTATION, TESTING_GUIDE, SECURITY, TROUBLESHOOTING, KNOWN_LIMITATIONS, CHANGELOG) |
+| `5766333a` | CLI tests for the `workflow`, `workspace` and `demo` subcommands |
+| last commit | docs: CONTRIBUTING.md back to `main` (its new section lived in the setup guide already), test counts and the release check at `5766333a` |
 
 ## Needs your laptop
 

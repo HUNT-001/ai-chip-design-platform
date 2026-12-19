@@ -3,7 +3,7 @@ platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
 rootdir: <checkout>
 configfile: pyproject.toml
 plugins: anyio-4.15.1
-collected 3328 items
+collected 3331 items
 
 tests/test_acceptance_env.py ...                                         [  0%]
 tests/test_agent_a_schema_examples.py .........                          [  0%]
@@ -50,11 +50,11 @@ tests/test_compliance_empty_run_status.py .                              [ 31%]
 tests/test_confidence_verdict.py ......................                  [ 32%]
 tests/test_console_output_cp1252.py .....                                [ 32%]
 tests/test_contract_dsl_patterns.py .....                                [ 32%]
-tests/test_coverage_backend_import.py ...                                [ 33%]
+tests/test_coverage_backend_import.py ...                                [ 32%]
 tests/test_coverage_pipeline.py ......                                   [ 33%]
 tests/test_csr_writes_compared.py ...................................... [ 34%]
 ........                                                                 [ 34%]
-tests/test_day10.py ......................                               [ 35%]
+tests/test_day10.py .........................                            [ 35%]
 tests/test_day7.py ..................                                    [ 35%]
 tests/test_day8.py ............................                          [ 36%]
 tests/test_day9.py ......................                                [ 37%]
@@ -62,7 +62,7 @@ tests/test_docs_run_path.py ..                                           [ 37%]
 tests/test_dut_nonzero_exit.py ...                                       [ 37%]
 tests/test_economics_ledger.py .........                                 [ 37%]
 tests/test_economics_ledger_concurrency.py ....                          [ 37%]
-tests/test_evidence_provenance.py ...................................... [ 38%]
+tests/test_evidence_provenance.py ...................................... [ 39%]
 .                                                                        [ 39%]
 tests/test_evidence_validation.py .......................                [ 39%]
 tests/test_except_audit_leftovers.py .......................             [ 40%]
@@ -105,7 +105,7 @@ tests/test_manifest_contract_rename.py ...                               [ 65%]
 tests/test_manifest_contract_write_enum.py ..                            [ 65%]
 tests/test_missing_tools_verdict.py ...                                  [ 65%]
 tests/test_one_sided_stores.py ........                                  [ 66%]
-tests/test_orchestrator_fields_reported.py ............................. [ 66%]
+tests/test_orchestrator_fields_reported.py ............................. [ 67%]
 .................................                                        [ 67%]
 tests/test_phase_status_schema.py .........                              [ 68%]
 tests/test_pipeline_verdict.py .....                                     [ 68%]
@@ -199,5 +199,5 @@ XFAIL tests/test_ibex_comparator_validation.py::test_b_a_field_the_trace_cannot_
 XFAIL tests/test_ibex_comparator_validation.py::test_b_a_field_the_trace_cannot_report_is_named[loadstore-agent_d-perf_counters] - #177: ignored by design, but never named as not compared
 XFAIL tests/test_ibex_comparator_validation.py::test_b_a_field_the_trace_cannot_report_is_named[csr-orchestrator-perf_counters] - #159: the orchestrator never looks at perf counters, and says so nowhere
 XFAIL tests/test_ibex_comparator_validation.py::test_b_a_field_the_trace_cannot_report_is_named[csr-agent_d-perf_counters] - #177: ignored by design, but never named as not compared
-===== 3309 passed, 11 skipped, 8 xfailed, 13 warnings in 494.94s (0:08:14) =====
+===== 3312 passed, 11 skipped, 8 xfailed, 13 warnings in 491.88s (0:08:11) =====
 exit=0

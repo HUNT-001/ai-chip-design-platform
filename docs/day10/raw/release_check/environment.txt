@@ -1,5 +1,5 @@
-date_utc=2026-12-19T17:46:47Z
-git_head=2956429b9c3b539766683b22f28e171308628958
+date_utc=2026-12-19T18:37:41Z
+git_head=5766333af8b98e6f056b7f654e152817fa34f4ec
 git_dirty=no
 python=3.13.18
 pytest=pytest 9.1.1

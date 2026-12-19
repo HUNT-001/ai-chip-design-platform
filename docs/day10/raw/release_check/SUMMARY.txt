@@ -1,4 +1,4 @@
-summary: ===== 3309 passed, 11 skipped, 8 xfailed, 13 warnings in 494.94s (0:08:14) =====
+summary: ===== 3312 passed, 11 skipped, 8 xfailed, 13 warnings in 491.88s (0:08:11) =====
 exit: 0
 not run: tests/test_agents.py (pytest-asyncio not installed);tests/test_llm_handler_narrow.py (httpx not installed)
 hardware-dependent (never run here): Verilator/Spike tandem runs, run_rtl_bugs.sh, Vivado, FPGA

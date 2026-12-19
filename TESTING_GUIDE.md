@@ -26,6 +26,7 @@
 | Campaign planning | separate campaigns per workflow; over-budget flagged, nothing mandatory dropped |
 | Data separation | ground-truth labels are never read |
 | API contract | workspace auth, authentication before anything else, request ids, refusal of write ops, project id validation |
+| CLI | `workflow` (projects, change, start, run, approve, show, refusals), `workspace` (refuses a non-local host without `--allow-remote`), `demo` (setup, clean, refusal) |
 | Security | CSP and framing headers, no HTML writes in the UI, token stored as a hash, `clean` refuses non-workspace directories |
 
 Unit, integration, graph integrity, root-cause, patch validation and performance smoke tests for the earlier layers are in `test_graph_*`, `test_intel.py`, `test_day7.py`, `test_day8.py`, `test_day9.py` and `test_evidence_*`.
