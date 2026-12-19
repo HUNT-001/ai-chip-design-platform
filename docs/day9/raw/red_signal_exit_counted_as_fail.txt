@@ -1,0 +1,6 @@
+E   AssertionError: assert ('fail' == 'error'
+E     
+E     - error
+E     + fail)
+FAILED tests/test_day9.py::test_cpu_exhaustion_is_stopped_by_the_limit_and_recorded
+================= 1 failed, 19 deselected, 1 warning in 1.08s ==================

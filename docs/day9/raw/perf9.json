@@ -1,0 +1,529 @@
+{
+ "audit_log": {
+  "rows": [
+   {
+    "append": {
+     "max_ms": 0.292,
+     "median_ms": 0.226,
+     "min_ms": 0.217,
+     "n": 10,
+     "p95_ms": null,
+     "p95_note": "fewer than 20 samples; p95 not reported"
+    },
+    "entries": 100,
+    "log_bytes": 32620,
+    "state_read": {
+     "max_ms": 0.265,
+     "median_ms": 0.227,
+     "min_ms": 0.221,
+     "n": 10,
+     "p95_ms": null,
+     "p95_note": "fewer than 20 samples; p95 not reported"
+    }
+   },
+   {
+    "append": {
+     "max_ms": 2.182,
+     "median_ms": 2.139,
+     "min_ms": 2.091,
+     "n": 10,
+     "p95_ms": null,
+     "p95_note": "fewer than 20 samples; p95 not reported"
+    },
+    "entries": 1000,
+    "log_bytes": 305330,
+    "state_read": {
+     "max_ms": 2.293,
+     "median_ms": 2.128,
+     "min_ms": 2.092,
+     "n": 10,
+     "p95_ms": null,
+     "p95_note": "fewer than 20 samples; p95 not reported"
+    }
+   },
+   {
+    "append": {
+     "max_ms": 9.759,
+     "median_ms": 6.708,
+     "min_ms": 6.498,
+     "n": 10,
+     "p95_ms": null,
+     "p95_note": "fewer than 20 samples; p95 not reported"
+    },
+    "entries": 3000,
+    "log_bytes": 915330,
+    "state_read": {
+     "max_ms": 7.654,
+     "median_ms": 6.852,
+     "min_ms": 6.769,
+     "n": 10,
+     "p95_ms": null,
+     "p95_note": "fewer than 20 samples; p95 not reported"
+    }
+   }
+  ]
+ },
+ "command": "python -m ava_graph.bench.perf9 --out docs/day9/raw/perf9.json --sizes 500 2000 8000 --reps 21 --records 200 --tasks 100 500 --audit 100 1000 3000",
+ "graph": {
+  "dataset": "bench.generator synthetic graphs (seed 4), marked synthetic",
+  "rows": [
+   {
+    "build_s": 0.412,
+    "concurrency": {
+     "recommend_tests@1": {
+      "requests": 10,
+      "throughput_rps": 15.8,
+      "wall_s": 0.6344
+     },
+     "recommend_tests@4": {
+      "requests": 40,
+      "throughput_rps": 16.6,
+      "wall_s": 2.4047
+     },
+     "recommend_tests@8": {
+      "requests": 80,
+      "throughput_rps": 15.3,
+      "wall_s": 5.2234
+     },
+     "stats@1": {
+      "requests": 10,
+      "throughput_rps": 546.9,
+      "wall_s": 0.0183
+     },
+     "stats@4": {
+      "requests": 40,
+      "throughput_rps": 806.0,
+      "wall_s": 0.0496
+     },
+     "stats@8": {
+      "requests": 80,
+      "throughput_rps": 1143.9,
+      "wall_s": 0.0699
+     }
+    },
+    "edges": 7929,
+    "executions": 500,
+    "load_s": 0.0938,
+    "nodes": 2435,
+    "ops": {
+     "assess_risk": {
+      "max_ms": 85.064,
+      "median_ms": 79.804,
+      "min_ms": 73.812,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 83.24,
+      "visited": 0
+     },
+     "change_impact": {
+      "max_ms": 31.067,
+      "median_ms": 29.277,
+      "min_ms": 27.742,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 30.621,
+      "visited": 0
+     },
+     "cluster_failures": {
+      "max_ms": 4.347,
+      "median_ms": 3.228,
+      "min_ms": 3.143,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 3.782,
+      "visited": 0
+     },
+     "failures": {
+      "max_ms": 0.101,
+      "median_ms": 0.068,
+      "min_ms": 0.065,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 0.099,
+      "visited": 14
+     },
+     "health": {
+      "max_ms": 0.052,
+      "median_ms": 0.017,
+      "min_ms": 0.015,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 0.032,
+      "visited": 0
+     },
+     "plan_campaign": {
+      "max_ms": 204.938,
+      "median_ms": 185.193,
+      "min_ms": 176.035,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 203.763,
+      "visited": 0
+     },
+     "recommend_tests": {
+      "max_ms": 76.99,
+      "median_ms": 63.631,
+      "min_ms": 60.11,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 69.515,
+      "visited": 0
+     },
+     "regression_events": {
+      "max_ms": 31.777,
+      "median_ms": 27.02,
+      "min_ms": 24.182,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 31.724,
+      "visited": 0
+     },
+     "stats": {
+      "max_ms": 1.772,
+      "median_ms": 0.874,
+      "min_ms": 0.776,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 1.348,
+      "visited": 0
+     }
+    },
+    "python_peak_mb": 13.6,
+    "rss_kb_after": 59692,
+    "save_s": 0.0421,
+    "snapshot_bytes": 2791927
+   },
+   {
+    "build_s": 1.6706,
+    "concurrency": {
+     "recommend_tests@1": {
+      "requests": 10,
+      "throughput_rps": 3.3,
+      "wall_s": 3.0077
+     },
+     "recommend_tests@4": {
+      "requests": 40,
+      "throughput_rps": 3.0,
+      "wall_s": 13.1287
+     },
+     "recommend_tests@8": {
+      "requests": 80,
+      "throughput_rps": 3.1,
+      "wall_s": 26.1655
+     },
+     "stats@1": {
+      "requests": 10,
+      "throughput_rps": 115.9,
+      "wall_s": 0.0863
+     },
+     "stats@4": {
+      "requests": 40,
+      "throughput_rps": 147.0,
+      "wall_s": 0.272
+     },
+     "stats@8": {
+      "requests": 80,
+      "throughput_rps": 130.3,
+      "wall_s": 0.614
+     }
+    },
+    "edges": 31528,
+    "executions": 2000,
+    "load_s": 0.429,
+    "nodes": 9576,
+    "ops": {
+     "assess_risk": {
+      "max_ms": 492.435,
+      "median_ms": 427.077,
+      "min_ms": 417.648,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 478.635,
+      "visited": 0
+     },
+     "change_impact": {
+      "max_ms": 185.383,
+      "median_ms": 145.469,
+      "min_ms": 138.502,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 149.113,
+      "visited": 0
+     },
+     "cluster_failures": {
+      "max_ms": 22.438,
+      "median_ms": 20.088,
+      "min_ms": 18.639,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 22.178,
+      "visited": 0
+     },
+     "failures": {
+      "max_ms": 0.131,
+      "median_ms": 0.074,
+      "min_ms": 0.069,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 0.107,
+      "visited": 15
+     },
+     "health": {
+      "max_ms": 0.047,
+      "median_ms": 0.016,
+      "min_ms": 0.014,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 0.023,
+      "visited": 0
+     },
+     "plan_campaign": {
+      "max_ms": 1023.78,
+      "median_ms": 969.889,
+      "min_ms": 894.232,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 1020.067,
+      "visited": 0
+     },
+     "recommend_tests": {
+      "max_ms": 334.615,
+      "median_ms": 284.268,
+      "min_ms": 271.973,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 332.929,
+      "visited": 0
+     },
+     "regression_events": {
+      "max_ms": 203.415,
+      "median_ms": 135.852,
+      "min_ms": 130.452,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 171.487,
+      "visited": 0
+     },
+     "stats": {
+      "max_ms": 6.252,
+      "median_ms": 2.927,
+      "min_ms": 2.743,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 5.948,
+      "visited": 0
+     }
+    },
+    "python_peak_mb": 54.4,
+    "rss_kb_after": 151532,
+    "save_s": 0.1972,
+    "snapshot_bytes": 11101667
+   },
+   {
+    "build_s": 7.3539,
+    "concurrency": {
+     "recommend_tests@1": {
+      "requests": 10,
+      "throughput_rps": 0.6,
+      "wall_s": 17.2493
+     },
+     "recommend_tests@4": {
+      "requests": 40,
+      "throughput_rps": 0.6,
+      "wall_s": 68.2801
+     },
+     "recommend_tests@8": {
+      "requests": 80,
+      "throughput_rps": 0.6,
+      "wall_s": 132.6842
+     },
+     "stats@1": {
+      "requests": 10,
+      "throughput_rps": 34.8,
+      "wall_s": 0.2873
+     },
+     "stats@4": {
+      "requests": 40,
+      "throughput_rps": 31.2,
+      "wall_s": 1.2823
+     },
+     "stats@8": {
+      "requests": 80,
+      "throughput_rps": 33.1,
+      "wall_s": 2.4192
+     }
+    },
+    "edges": 126506,
+    "executions": 8000,
+    "load_s": 3.351,
+    "nodes": 38411,
+    "ops": {
+     "assess_risk": {
+      "max_ms": 2721.762,
+      "median_ms": 2458.455,
+      "min_ms": 2115.856,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 2629.55,
+      "visited": 0
+     },
+     "change_impact": {
+      "max_ms": 1031.673,
+      "median_ms": 722.451,
+      "min_ms": 674.831,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 949.747,
+      "visited": 0
+     },
+     "cluster_failures": {
+      "max_ms": 331.09,
+      "median_ms": 136.057,
+      "min_ms": 124.254,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 158.394,
+      "visited": 0
+     },
+     "failures": {
+      "max_ms": 0.258,
+      "median_ms": 0.069,
+      "min_ms": 0.059,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 0.097,
+      "visited": 12
+     },
+     "health": {
+      "max_ms": 0.054,
+      "median_ms": 0.016,
+      "min_ms": 0.014,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 0.024,
+      "visited": 0
+     },
+     "plan_campaign": {
+      "max_ms": 5634.198,
+      "median_ms": 5277.914,
+      "min_ms": 4808.29,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 5618.865,
+      "visited": 0
+     },
+     "recommend_tests": {
+      "max_ms": 1691.452,
+      "median_ms": 1601.494,
+      "min_ms": 1340.695,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 1674.336,
+      "visited": 0
+     },
+     "regression_events": {
+      "max_ms": 930.413,
+      "median_ms": 698.107,
+      "min_ms": 663.761,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 912.67,
+      "visited": 0
+     },
+     "stats": {
+      "max_ms": 29.475,
+      "median_ms": 28.652,
+      "min_ms": 25.284,
+      "n": 21,
+      "ok": true,
+      "p95_ms": 29.246,
+      "visited": 0
+     }
+    },
+    "python_peak_mb": 228.5,
+    "rss_kb_after": 458440,
+    "save_s": 1.2475,
+    "snapshot_bytes": 44563986
+   }
+  ]
+ },
+ "ingest": {
+  "empty_graph": {
+   "duplicate_ms_per_record": 0.735,
+   "ingest_wall_s": 0.364,
+   "ms_per_record": 1.82,
+   "records_per_s": 549.4
+  },
+  "graph_with_2000_synthetic_executions": {
+   "duplicate_ms_per_record": 0.733,
+   "ingest_wall_s": 0.2941,
+   "ms_per_record": 1.47,
+   "records_per_s": 680.1
+  },
+  "records": 200,
+  "validate_one_record": {
+   "max_ms": 1.384,
+   "median_ms": 0.731,
+   "min_ms": 0.692,
+   "n": 30,
+   "p95_ms": 0.82
+  }
+ },
+ "machine": {
+  "cpu_count": 4,
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "mem_total_kb": 16473128,
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "python": "3.13.18"
+ },
+ "note": "synthetic datasets; real timings of this code on the machine above; no simulator, Verilator, Spike or hardware measured",
+ "process_cpu_s": 597.9,
+ "scheduler": {
+  "rows": [
+   {
+    "audit_entries": 5,
+    "last_task_start_s": 0.0708,
+    "ms_per_task": 0.746,
+    "records_bytes": 376749,
+    "state": "COMPLETED",
+    "tasks": 99,
+    "wall_s": 0.0738,
+    "workers": 1
+   },
+   {
+    "audit_entries": 5,
+    "last_task_start_s": 0.1195,
+    "ms_per_task": 1.239,
+    "records_bytes": 376749,
+    "state": "COMPLETED",
+    "tasks": 99,
+    "wall_s": 0.1226,
+    "workers": 4
+   },
+   {
+    "audit_entries": 5,
+    "last_task_start_s": 0.4453,
+    "ms_per_task": 0.91,
+    "records_bytes": 1884141,
+    "state": "COMPLETED",
+    "tasks": 495,
+    "wall_s": 0.4507,
+    "workers": 1
+   },
+   {
+    "audit_entries": 5,
+    "last_task_start_s": 1.5983,
+    "ms_per_task": 3.242,
+    "records_bytes": 1884141,
+    "state": "COMPLETED",
+    "tasks": 495,
+    "wall_s": 1.6046,
+    "workers": 4
+   }
+  ],
+  "runner": "instant (returns a re-sealed fixture record): scheduler overhead only"
+ },
+ "schema": "ava-perf9/1.0",
+ "started_at": "2026-12-19T13:33:50Z",
+ "wall_s": 618.63
+}

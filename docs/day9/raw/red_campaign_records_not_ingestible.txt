@@ -1,0 +1,9 @@
+E   assert ([])
+E   AssertionError: record is not usable as a record: invalid:seed
+E   assert 'quarantined' == 'ingested'
+E     
+E     - ingested
+E     + quarantined
+FAILED tests/test_day9.py::test_reconcile_finds_and_repairs_gaps_between_records_and_graph
+FAILED tests/test_day9.py::test_campaign_records_are_ingestible - AssertionEr...
+================= 2 failed, 19 deselected, 1 warning in 13.25s =================

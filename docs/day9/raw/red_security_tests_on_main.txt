@@ -1,0 +1,7 @@
+E   TypeError: run_and_record() got an unexpected keyword argument 'isolation'
+E   RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string
+E   TypeError: GraphService.handle() got an unexpected keyword argument 'client'
+FAILED tests/test_day9.py::test_isolated_run_does_not_pass_host_secrets_and_records_the_limits
+FAILED tests/test_day9.py::test_deeply_nested_request_is_rejected_not_crashing
+FAILED tests/test_day9.py::test_repeated_bad_tokens_from_one_client_are_rate_limited
+================= 3 failed, 5 deselected, 1 warning in 12.14s ==================
