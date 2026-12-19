@@ -38,8 +38,11 @@ from __future__ import annotations
 
 import json
 import re
+import os
 import shutil
+import stat
 import subprocess
+import sys
 import time
 import traceback
 from datetime import datetime, timezone
@@ -832,5 +835,16 @@ def clean(ws: Path) -> Dict[str, Any]:
     extra = [p.name for p in ws.iterdir() if p.name not in ("projects", "tokens.json", "audit.txt", "README.txt")]
     if extra:
         raise WorkflowError(f"refusing to delete {ws}: it holds other files {extra[:5]}")
-    shutil.rmtree(ws)
+    _rmtree(ws)
     return {"removed": str(ws)}
+
+
+def _rmtree(path: Path) -> None:
+    """rmtree that also removes read-only files (git objects), which Windows refuses to delete."""
+    def retry(func, p, _exc):
+        os.chmod(p, stat.S_IWRITE)
+        func(p)
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=retry)
+    else:
+        shutil.rmtree(path, onerror=retry)
