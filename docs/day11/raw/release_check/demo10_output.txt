@@ -1,0 +1,144 @@
+{
+ "workspace": "/tmp/rc11-demo",
+ "projects": [
+  {
+   "project_id": "tinysoc-c",
+   "data_kind": "synthetic",
+   "history": {
+    "executions": 91,
+    "campaigns": 8,
+    "commits": 7
+   },
+   "setup_s": 11.47
+  },
+  {
+   "project_id": "tinysoc-c-faults",
+   "data_kind": "synthetic",
+   "history": {
+    "executions": 91,
+    "campaigns": 8,
+    "commits": 7
+   },
+   "setup_s": 10.89
+  },
+  {
+   "project_id": "ibex-sample",
+   "data_kind": "project",
+   "graph_stats": {
+    "nodes": 14289,
+    "edges": 43372,
+    "node_kinds": {
+     "Assessment": 480,
+     "Bug": 27,
+     "Campaign": 1,
+     "Commit": 862,
+     "Configuration": 80,
+     "Evidence": 579,
+     "Execution": 480,
+     "Failure": 646,
+     "KnownDefect": 7,
+     "Module": 302,
+     "Repository": 2,
+     "Revision": 6,
+     "SourceFile": 10731,
+     "Test": 85,
+     "ToolVersion": 1
+    },
+    "edge_kinds": {
+     "ASSESSMENT_OF_EXECUTION": 480,
+     "BUG_ASSOCIATED_WITH_FAILURE": 646,
+     "CAMPAIGN_CONTAINS_TEST": 80,
+     "COMMIT_CHILD_OF": 978,
+     "COMMIT_IN_REPOSITORY": 862,
+     "COMMIT_MODIFIES_FILE": 19321,
+     "COMMIT_PRECEDES_FAILURE": 646,
+     "EVIDENCE_COPY_OF_FILE": 6,
+     "EVIDENCE_SUPPORTS_ASSESSMENT": 2512,
+     "EXECUTION_AT_REVISION": 480,
+     "EXECUTION_IN_CAMPAIGN": 480,
+     "EXECUTION_PRODUCES_EVIDENCE": 1072,
+     "EXECUTION_READS_EVIDENCE": 1440,
+     "EXECUTION_RUNS_TEST": 480,
+     "EXECUTION_USES_CONFIGURATION": 480,
+     "EXECUTION_USES_TOOL": 480,
+     "FAILURE_AFFECTS_MODULE": 292,
+     "FAILURE_OCCURS_IN_EXECUTION": 646,
+     "FAILURE_REPORTED_IN_EVIDENCE": 646,
+     "FILE_CONTAINS_MODULE": 302,
+     "FILE_IN_REPOSITORY": 10731,
+     "KNOWN_DEFECT_IN_FILE": 7,
+     "KNOWN_DEFECT_TARGETS_TEST": 7,
+     "MODULE_DEPENDS_ON_MODULE": 292,
+     "REVISION_OF_COMMIT": 6
+    }
+   }
+  }
+ ],
+ "setup_s": 23.27
+}
+{
+ "A_B_D": {
+  "project": "completed",
+  "revision": "completed",
+  "objective": "completed",
+  "risk": "completed",
+  "plan": "completed",
+  "approval": "completed",
+  "execute": "completed",
+  "provenance": "completed",
+  "evidence": "completed",
+  "graph": "completed",
+  "regression": "completed",
+  "root_cause": "completed",
+  "recommend": "completed",
+  "patch_propose": "completed",
+  "patch_validate": "completed",
+  "workspace": "completed"
+ },
+ "C_selected_full": 7,
+ "C_selected_half": 7,
+ "failure_handling": {
+  "tamper_record": {
+   "evidence": "partial",
+   "patch_validate": "awaiting_approval"
+  },
+  "runner_unavailable": {
+   "execute": "unavailable",
+   "provenance": "blocked",
+   "evidence": "blocked",
+   "graph": "blocked",
+   "regression": "blocked",
+   "root_cause": "blocked",
+   "recommend": "blocked",
+   "patch_propose": "blocked",
+   "patch_validate": "blocked"
+  },
+  "analysis_error": {
+   "regression": "failed",
+   "root_cause": "blocked",
+   "patch_propose": "blocked",
+   "patch_validate": "blocked"
+  },
+  "graph_unavailable": {
+   "risk": "failed",
+   "plan": "blocked",
+   "approval": "blocked",
+   "execute": "blocked",
+   "provenance": "blocked",
+   "evidence": "blocked",
+   "graph": "blocked",
+   "regression": "blocked",
+   "root_cause": "blocked",
+   "recommend": "blocked",
+   "patch_propose": "blocked",
+   "patch_validate": "blocked"
+  }
+ },
+ "tour_s": 7.76
+}
+
+Remove it:  python3 -m ava_graph demo clean --workspace /tmp/rc11-demo
+
+real	0m31.257s
+user	0m25.983s
+sys	0m5.536s

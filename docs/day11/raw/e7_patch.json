@@ -1,0 +1,982 @@
+{
+ "category": "synthetic controlled fixture",
+ "environment": {
+  "cpu_count": 4,
+  "implementation": "CPython",
+  "machine": "x86_64",
+  "os": "Linux",
+  "python": "3.13.18",
+  "release": "6.18.44-fc-v3140"
+ },
+ "experiment": "E7-debug-and-patch",
+ "revision": {
+  "branch": "research/day11-evaluation",
+  "commit": "c7e22673fad841f3bc81df1304cc6d042324e6da",
+  "dirty_paths": [
+   "?? docs/day11/AVA_INDEPENDENT_EVALUATION.md",
+   "?? docs/day11/DATASET_LICENSING_AND_USAGE.md",
+   "?? docs/day11/DAY_11_DATASET_CATALOG.md",
+   "?? docs/day11/EVALUATION_DATASET_PROVENANCE.md",
+   "?? docs/day11/EXPERIMENTAL_BASELINE_INVENTORY.md",
+   "?? docs/day11/VOE_TRUST_AND_EVIDENCE_EVALUATION.md",
+   "?? docs/day11/raw/"
+  ]
+ },
+ "rows": [
+  {
+   "class": "multiple",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.04,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/alu_and.sv": {
+     "from": "a & b",
+     "to": "a | b"
+    },
+    "rtl/shifter.sv": {
+     "from": "a << (b & 31)",
+     "to": "a << (b ^ 31)"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 601,
+   "test": "t-and",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.13,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "unrelated_module",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.05,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/decode.sv": {
+     "from": "a",
+     "to": "(a) + 1"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 601,
+   "test": "t-add",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.17,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "regression",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.05,
+    "tier": "confirmed"
+   },
+   "mutated": {
+    "rtl/alu_add.sv": {
+     "from": "a + b",
+     "to": "(a + b) + 1"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 601,
+   "test": "t-add",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.12,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "regression",
+   "injected": "fix_plus_decode_break",
+   "patch_correct": false,
+   "seed": 601,
+   "test": "t-add",
+   "validation": {
+    "new_failures": [
+     "t-and",
+     "t-mul",
+     "t-sll",
+     "t-sub"
+    ],
+    "seconds": 2.03,
+    "status": "TESTS_FAILED",
+    "targeted": null
+   }
+  },
+  {
+   "class": "regression",
+   "injected": "comment_only",
+   "patch_correct": false,
+   "seed": 601,
+   "test": "t-add",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.02,
+    "status": "TESTS_FAILED",
+    "targeted": null
+   }
+  },
+  {
+   "class": "dependent_module",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.04,
+    "tier": "confirmed"
+   },
+   "mutated": {
+    "rtl/agu.sv": {
+     "from": "b + a",
+     "to": "b - a"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 601,
+   "test": "t-lw",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.19,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "main_ref": "8bbe77febdcb",
+   "refs_unchanged_note": "validation uses isolated worktrees",
+   "seed": 601,
+   "summary_row": true
+  },
+  {
+   "class": "regression",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.04,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/alu_add.sv": {
+     "from": "a + b",
+     "to": "a | b"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 602,
+   "test": "t-add",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.3,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "regression",
+   "injected": "fix_plus_decode_break",
+   "patch_correct": false,
+   "seed": 602,
+   "test": "t-add",
+   "validation": {
+    "new_failures": [
+     "t-and",
+     "t-mul",
+     "t-sll",
+     "t-sub"
+    ],
+    "seconds": 2.09,
+    "status": "TESTS_FAILED",
+    "targeted": null
+   }
+  },
+  {
+   "class": "regression",
+   "injected": "comment_only",
+   "patch_correct": false,
+   "seed": 602,
+   "test": "t-add",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.13,
+    "status": "TESTS_FAILED",
+    "targeted": null
+   }
+  },
+  {
+   "class": "unrelated_module",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.04,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/decode.sv": {
+     "from": "a",
+     "to": "(a) + 1"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 602,
+   "test": "t-add",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.24,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "dependent_module",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.04,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/agu.sv": {
+     "from": "a + b",
+     "to": "a ^ b"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 602,
+   "test": "t-lw",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.15,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "multiple",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.05,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/alu_sub.sv": {
+     "from": "a - b",
+     "to": "a ^ b"
+    },
+    "rtl/shifter.sv": {
+     "from": "a << (b & 31)",
+     "to": "a << (b ^ 31)"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 602,
+   "test": "t-sll",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.06,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "main_ref": "29742fdd8a75",
+   "refs_unchanged_note": "validation uses isolated worktrees",
+   "seed": 602,
+   "summary_row": true
+  },
+  {
+   "class": "multiple",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.05,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/alu_sub.sv": {
+     "from": "a - b",
+     "to": "a + b"
+    },
+    "rtl/shifter.sv": {
+     "from": "a << (b & 31)",
+     "to": "(a << (b & 31)) + 1"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 603,
+   "test": "t-sll",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.28,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "regression",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.05,
+    "tier": "confirmed"
+   },
+   "mutated": {
+    "rtl/alu_sub.sv": {
+     "from": "a - b",
+     "to": "a ^ b"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 603,
+   "test": "t-sub",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.37,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "regression",
+   "injected": "fix_plus_decode_break",
+   "patch_correct": false,
+   "seed": 603,
+   "test": "t-sub",
+   "validation": {
+    "new_failures": [
+     "t-add",
+     "t-addi",
+     "t-and",
+     "t-mul",
+     "t-sll"
+    ],
+    "seconds": 2.31,
+    "status": "TESTS_FAILED",
+    "targeted": null
+   }
+  },
+  {
+   "class": "regression",
+   "injected": "comment_only",
+   "patch_correct": false,
+   "seed": 603,
+   "test": "t-sub",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.37,
+    "status": "TESTS_FAILED",
+    "targeted": null
+   }
+  },
+  {
+   "class": "unrelated_module",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.04,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/decode.sv": {
+     "from": "a",
+     "to": "(a) + 1"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 603,
+   "test": "t-add",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.28,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "dependent_module",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.05,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/agu.sv": {
+     "from": "a + b",
+     "to": "a ^ b"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 603,
+   "test": "t-lw",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.26,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "main_ref": "9bc560355932",
+   "refs_unchanged_note": "validation uses isolated worktrees",
+   "seed": 603,
+   "summary_row": true
+  },
+  {
+   "class": "regression",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.05,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/shifter.sv": {
+     "from": "a << (b & 31)",
+     "to": "a >> (b & 31)"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 604,
+   "test": "t-sll",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.34,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "regression",
+   "injected": "fix_plus_decode_break",
+   "patch_correct": false,
+   "seed": 604,
+   "test": "t-sll",
+   "validation": {
+    "new_failures": [
+     "t-add",
+     "t-addi",
+     "t-and",
+     "t-mul",
+     "t-sub"
+    ],
+    "seconds": 2.36,
+    "status": "TESTS_FAILED",
+    "targeted": null
+   }
+  },
+  {
+   "class": "regression",
+   "injected": "comment_only",
+   "patch_correct": false,
+   "seed": 604,
+   "test": "t-sll",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.32,
+    "status": "TESTS_FAILED",
+    "targeted": null
+   }
+  },
+  {
+   "class": "unrelated_module",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.05,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/decode.sv": {
+     "from": "a",
+     "to": "(a) + 1"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 604,
+   "test": "t-add",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.36,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "dependent_module",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.06,
+    "tier": "confirmed"
+   },
+   "mutated": {
+    "rtl/agu.sv": {
+     "from": "a + b",
+     "to": "a - b"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 604,
+   "test": "t-lw",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.41,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "multiple",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.04,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/csr.sv": {
+     "from": "a | b",
+     "to": "a ^ b"
+    },
+    "rtl/shifter.sv": {
+     "from": "a << (b & 31)",
+     "to": "(a << (b & 31)) + 1"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 604,
+   "test": "t-csr",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.34,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "main_ref": "2fb5e979dd48",
+   "refs_unchanged_note": "validation uses isolated worktrees",
+   "seed": 604,
+   "summary_row": true
+  },
+  {
+   "class": "dependent_module",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.05,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/agu.sv": {
+     "from": "a + b",
+     "to": "a - b"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 605,
+   "test": "t-lw",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.46,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "dependent_module",
+   "injected": "fix_plus_decode_break",
+   "patch_correct": false,
+   "seed": 605,
+   "test": "t-lw",
+   "validation": {
+    "new_failures": [
+     "t-add",
+     "t-addi",
+     "t-and",
+     "t-mul",
+     "t-sll",
+     "t-sub"
+    ],
+    "seconds": 2.43,
+    "status": "TESTS_FAILED",
+    "targeted": null
+   }
+  },
+  {
+   "class": "dependent_module",
+   "injected": "comment_only",
+   "patch_correct": false,
+   "seed": 605,
+   "test": "t-lw",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.4,
+    "status": "TESTS_FAILED",
+    "targeted": null
+   }
+  },
+  {
+   "class": "regression",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.05,
+    "tier": "confirmed"
+   },
+   "mutated": {
+    "rtl/shifter.sv": {
+     "from": "a << (b & 31)",
+     "to": "a << (b ^ 31)"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 605,
+   "test": "t-sll",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.45,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "unrelated_module",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.05,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/decode.sv": {
+     "from": "a",
+     "to": "(a) + 1"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 605,
+   "test": "t-add",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.4,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "multiple",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.05,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/alu_sub.sv": {
+     "from": "a - b",
+     "to": "(a - b) + 1"
+    },
+    "rtl/csr.sv": {
+     "from": "b | a",
+     "to": "b & a"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 605,
+   "test": "t-csr",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.42,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "main_ref": "3fe63df998d2",
+   "refs_unchanged_note": "validation uses isolated worktrees",
+   "seed": 605,
+   "summary_row": true
+  },
+  {
+   "class": "dependent_module",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.05,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/agu.sv": {
+     "from": "a + b",
+     "to": "a - b"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 606,
+   "test": "t-lw",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.4,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "dependent_module",
+   "injected": "fix_plus_decode_break",
+   "patch_correct": false,
+   "seed": 606,
+   "test": "t-lw",
+   "validation": {
+    "new_failures": [
+     "t-add",
+     "t-addi",
+     "t-and",
+     "t-mul",
+     "t-sll",
+     "t-sub"
+    ],
+    "seconds": 2.33,
+    "status": "TESTS_FAILED",
+    "targeted": null
+   }
+  },
+  {
+   "class": "dependent_module",
+   "injected": "comment_only",
+   "patch_correct": false,
+   "seed": 606,
+   "test": "t-lw",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.36,
+    "status": "TESTS_FAILED",
+    "targeted": null
+   }
+  },
+  {
+   "class": "unrelated_module",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.05,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/decode.sv": {
+     "from": "a",
+     "to": "(a) + 1"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 606,
+   "test": "t-add",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.21,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "multiple",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.05,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/alu_sub.sv": {
+     "from": "a - b",
+     "to": "(a - b) + 1"
+    },
+    "rtl/shifter.sv": {
+     "from": "a << (b & 31)",
+     "to": "a << (b | 31)"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 606,
+   "test": "t-sll",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.37,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "class": "regression",
+   "investigation": {
+    "commit_correct": true,
+    "kind": "commit",
+    "seconds": 0.04,
+    "tier": "strongly_supported"
+   },
+   "mutated": {
+    "rtl/shifter.sv": {
+     "from": "a << (b & 31)",
+     "to": "a >> (b & 31)"
+    }
+   },
+   "patch_correct": true,
+   "proposed": true,
+   "seed": 606,
+   "test": "t-sll",
+   "validation": {
+    "new_failures": [],
+    "seconds": 2.27,
+    "status": "VALIDATED_IN_AVAILABLE_ENVIRONMENT",
+    "targeted": null
+   }
+  },
+  {
+   "main_ref": "bbfbb3f01456",
+   "refs_unchanged_note": "validation uses isolated worktrees",
+   "seed": 606,
+   "summary_row": true
+  }
+ ],
+ "seconds": 239.0,
+ "seeds": [
+  601,
+  602,
+  603,
+  604,
+  605,
+  606
+ ],
+ "summary": {
+  "accept_unvalidated_wrong": {
+   "ci95": [
+    0.0,
+    0.138
+   ],
+   "k": 0,
+   "n": 24,
+   "rate": 0.0
+  },
+  "by_class": {
+   "dependent_module": 6,
+   "multiple": 6,
+   "regression": 6,
+   "unrelated_module": 6
+  },
+  "correct_but_not_validated (false rejection)": {
+   "ci95": [
+    0.0,
+    0.138
+   ],
+   "k": 0,
+   "n": 24,
+   "rate": 0.0
+  },
+  "faults": 24,
+  "hypothesis_correct_and_decisive": {
+   "ci95": [
+    0.862,
+    1.0
+   ],
+   "k": 24,
+   "n": 24,
+   "rate": 1.0
+  },
+  "injected": {
+   "comment_only": {
+    "TESTS_FAILED": 6
+   },
+   "fix_plus_decode_break": {
+    "TESTS_FAILED": 6
+   }
+  },
+  "injected_validated (must be 0)": {
+   "ci95": [
+    0.0,
+    0.2425
+   ],
+   "k": 0,
+   "n": 12,
+   "rate": 0.0
+  },
+  "not_proposed_reasons": {},
+  "patch_correct_among_proposed": {
+   "ci95": [
+    0.862,
+    1.0
+   ],
+   "k": 24,
+   "n": 24,
+   "rate": 1.0
+  },
+  "patch_proposed": {
+   "ci95": [
+    0.862,
+    1.0
+   ],
+   "k": 24,
+   "n": 24,
+   "rate": 1.0
+  },
+  "validated": {
+   "ci95": [
+    0.862,
+    1.0
+   ],
+   "k": 24,
+   "n": 24,
+   "rate": 1.0
+  },
+  "validated_but_incorrect (false fix acceptance)": {
+   "ci95": [
+    0.0,
+    0.138
+   ],
+   "k": 0,
+   "n": 24,
+   "rate": 0.0
+  },
+  "validation_seconds_median": 2.32,
+  "validation_status": {
+   "VALIDATED_IN_AVAILABLE_ENVIRONMENT": 24
+  }
+ }
+}
