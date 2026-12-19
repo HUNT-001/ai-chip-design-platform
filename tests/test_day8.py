@@ -261,6 +261,20 @@ def test_cancellation_stops_launching(world, changed, tmp_path):
     assert S.cancel(c2, "Pavan", "not needed") == "CANCELLED"
 
 
+def test_refused_cancel_leaves_no_marker(world, tmp_path):
+    def broken(task):
+        raise OSError("no simulator")
+    cdir = S.create(tmp_path / "c", _plan(world))
+    S.approve(cdir, "Pavan")
+    assert S.run(cdir, broken, adaptive=False)["state"] == "FAILED"
+    with pytest.raises(S.CampaignError):
+        S.cancel(cdir, "Pavan", "too late")
+    assert not (cdir / "CANCEL").exists()
+    S.approve(cdir, "Pavan")
+    st = S.run(cdir, B.make_runner(tmp_path / "rd", world["repo"]), adaptive=False)
+    assert st["state"] == "COMPLETED" and st["results"]["runs"] >= 1
+
+
 def test_resources_limit_parallelism(world, changed, tmp_path):
     cat = json.loads(json.dumps(B.CATALOG))
     cat["resources"] = {"tinysim": 1, "bigmem": 1}
