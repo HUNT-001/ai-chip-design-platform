@@ -46,4 +46,4 @@ At 50k executions (239k nodes, 788k edges), the graph store takes 16.4 s to load
 - Concurrent campaigns sharing one host's workers. The scheduler runs one campaign per call, and no multi-campaign test exists.
 - Queue wait time. There is no queue; the scheduler is called directly.
 - CPU time per op. perf9 records only total process CPU (in the raw file), not per op.
-- Anything on Pavan's laptop.
+- Anything on my laptop.

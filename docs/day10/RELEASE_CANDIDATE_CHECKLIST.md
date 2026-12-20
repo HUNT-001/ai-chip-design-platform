@@ -21,7 +21,7 @@ Checked on the Day 10 branch. ✓ done and shown, ✗ not done, ~ done with a st
 | 11 | Component-level status | ✓ | `FINAL_PLATFORM_STATUS_MATRIX.md` |
 | 12 | No fabricated execution, validation or benchmark claim | ✓ | every number links to raw output; synthetic data labelled; hardware never claimed |
 
-## Before any release (all need Pavan)
+## Before any release (all need me)
 
 | Item | State |
 |---|---|

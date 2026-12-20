@@ -1,6 +1,6 @@
 # Reproduction package manifest
 
-> Scope: packages a synthetic evaluation plus an Ibex sample with no passing runs. Demo, not validation. There is no sandbox and no project isolation. Nothing is published; release needs Pavan's approval.
+> Scope: packages a synthetic evaluation plus an Ibex sample with no passing runs. Demo, not validation. There is no sandbox and no project isolation. Nothing is published; release needs my approval.
 
 ## In the repository (research branch `research/day11-evaluation`)
 
