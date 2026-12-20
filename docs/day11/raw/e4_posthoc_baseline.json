@@ -1,0 +1,932 @@
+{
+ "experiment": "E4-posthoc-baseline",
+ "method": "careful_trust_rtl",
+ "post_hoc": true,
+ "revision": {
+  "branch": "research/day11-evaluation",
+  "commit": "c7e22673fad841f3bc81df1304cc6d042324e6da",
+  "dirty_paths": [
+   "M research/day11/baselines_rca.py",
+   "?? docs/day11/AUTONOMOUS_DEBUGGING_EVALUATION.md",
+   "?? docs/day11/AVA_INDEPENDENT_EVALUATION.md",
+   "?? docs/day11/CAMPAIGN_OPTIMIZATION_EVALUATION.md",
+   "?? docs/day11/DATASET_LICENSING_AND_USAGE.md",
+   "?? docs/day11/DAY_11_DATASET_CATALOG.md",
+   "?? docs/day11/EVALUATION_DATASET_PROVENANCE.md",
+   "?? docs/day11/EXPERIMENTAL_BASELINE_INVENTORY.md",
+   "?? docs/day11/EXPERIMENT_MANIFEST_SPEC.md",
+   "?? docs/day11/GRAPH_VS_SQL_INDEPENDENT_EVALUATION.md",
+   "?? docs/day11/PATCH_VALIDATION_EXPERIMENTS.md",
+   "?? docs/day11/QUERY_BENCHMARK_DATASET_SPEC.md",
+   "?? docs/day11/RESEARCH_REPRODUCIBILITY_GUIDE.md",
+   "?? docs/day11/TEST_SELECTION_EVALUATION.md",
+   "?? docs/day11/THREATS_TO_VALIDITY.md",
+   "?? docs/day11/VOE_TRUST_AND_EVIDENCE_EVALUATION.md",
+   "?? docs/day11/raw/",
+   "?? research/day11/exp_rca_posthoc.py"
+  ]
+ },
+ "splits": {
+  "fresh": {
+   "errors": {
+    "seed_dependent:fn": 15
+   },
+   "per_seed": [
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 186,
+      "tp": 12
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 16
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 301
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 185,
+      "tp": 13
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 15
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 302
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 186,
+      "tp": 12
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 17
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 303
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 187,
+      "tp": 11
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 3,
+      "tp": 14
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 304
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 186,
+      "tp": 12
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 16
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 305
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 186,
+      "tp": 12
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 14
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 306
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 187,
+      "tp": 11
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 15
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 307
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 186,
+      "tp": 12
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 17
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 308
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 185,
+      "tp": 13
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 3,
+      "tp": 17
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 309
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 187,
+      "tp": 11
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 16
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 310
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 187,
+      "tp": 11
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 3,
+      "tp": 14
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 311
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 187,
+      "tp": 11
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 15
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 312
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 186,
+      "tp": 12
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 17
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 313
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 186,
+      "tp": 12
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 15
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 314
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 186,
+      "tp": 12
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 15
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 315
+    }
+   ],
+   "summary": {
+    "regression": {
+     "cells": {
+      "tn": 2793,
+      "tp": 177
+     },
+     "engine_minus_baseline_f1": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0,
+      "n": 15
+     },
+     "f1_pooled": 1.0,
+     "precision": {
+      "ci95": [
+       0.9788,
+       1.0
+      ],
+      "k": 177,
+      "n": 177,
+      "rate": 1.0
+     },
+     "recall": {
+      "ci95": [
+       0.9788,
+       1.0
+      ],
+      "k": 177,
+      "n": 177,
+      "rate": 1.0
+     },
+     "sign_test": {
+      "neg": 0,
+      "p_two_sided": null,
+      "pos": 0,
+      "ties": 15
+     }
+    },
+    "root_cause": {
+     "cells": {
+      "fn": 15,
+      "tn": 33,
+      "tp": 233
+     },
+     "engine_minus_baseline_f1": {
+      "ci95": [
+       0.0303,
+       0.0324
+      ],
+      "mean": 0.0313,
+      "n": 15
+     },
+     "f1_pooled": 0.9688149688149689,
+     "precision": {
+      "ci95": [
+       0.9838,
+       1.0
+      ],
+      "k": 233,
+      "n": 233,
+      "rate": 1.0
+     },
+     "recall": {
+      "ci95": [
+       0.9026,
+       0.963
+      ],
+      "k": 233,
+      "n": 248,
+      "rate": 0.9395
+     },
+     "sign_test": {
+      "neg": 0,
+      "p_two_sided": 0.0001,
+      "pos": 15,
+      "ties": 0
+     }
+    }
+   }
+  },
+  "ood": {
+   "errors": {
+    "seed_dependent:fn": 10
+   },
+   "per_seed": [
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 188,
+      "tp": 10
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 15
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 401
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 187,
+      "tp": 11
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 14
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 402
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 187,
+      "tp": 11
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 3,
+      "tp": 14
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 403
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 187,
+      "tp": 11
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 14
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 404
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 187,
+      "tp": 11
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 14
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 405
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 186,
+      "tp": 12
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 18
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 406
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 187,
+      "tp": 11
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 15
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 407
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 188,
+      "tp": 10
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 14
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 408
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 187,
+      "tp": 11
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 16
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 409
+    },
+    {
+     "engine_f1": {
+      "regression": 1.0,
+      "root_cause": 1.0
+     },
+     "regression": {
+      "tn": 187,
+      "tp": 11
+     },
+     "regression_errors": [],
+     "root_cause": {
+      "fn": 1,
+      "tn": 2,
+      "tp": 14
+     },
+     "root_cause_errors": [
+      {
+       "cell": "fn",
+       "class": "seed_dependent",
+       "expected": "environment",
+       "gate": "nothing differs from the last passing run",
+       "hypotheses": [],
+       "kind": null,
+       "test": "t-mul",
+       "tier": "insufficient_evidence"
+      }
+     ],
+     "seed": 410
+    }
+   ],
+   "summary": {
+    "regression": {
+     "cells": {
+      "tn": 1871,
+      "tp": 109
+     },
+     "engine_minus_baseline_f1": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "mean": 0.0,
+      "n": 10
+     },
+     "f1_pooled": 1.0,
+     "precision": {
+      "ci95": [
+       0.966,
+       1.0
+      ],
+      "k": 109,
+      "n": 109,
+      "rate": 1.0
+     },
+     "recall": {
+      "ci95": [
+       0.966,
+       1.0
+      ],
+      "k": 109,
+      "n": 109,
+      "rate": 1.0
+     },
+     "sign_test": {
+      "neg": 0,
+      "p_two_sided": null,
+      "pos": 0,
+      "ties": 10
+     }
+    },
+    "root_cause": {
+     "cells": {
+      "fn": 10,
+      "tn": 21,
+      "tp": 148
+     },
+     "engine_minus_baseline_f1": {
+      "ci95": [
+       0.0312,
+       0.0343
+      ],
+      "mean": 0.0329,
+      "n": 10
+     },
+     "f1_pooled": 0.9673202614379084,
+     "precision": {
+      "ci95": [
+       0.9747,
+       1.0
+      ],
+      "k": 148,
+      "n": 148,
+      "rate": 1.0
+     },
+     "recall": {
+      "ci95": [
+       0.8874,
+       0.9653
+      ],
+      "k": 148,
+      "n": 158,
+      "rate": 0.9367
+     },
+     "sign_test": {
+      "neg": 0,
+      "p_two_sided": 0.002,
+      "pos": 10,
+      "ties": 0
+     }
+    }
+   }
+  }
+ }
+}

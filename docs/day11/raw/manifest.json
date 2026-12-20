@@ -1,0 +1,109 @@
+{
+ "edits_after_run": [
+  {
+   "change": "absolute output path in perf9's command string made repository-relative",
+   "file": "e9_perf.json",
+   "sha256_before": "fc09a9c5af6b782e6ee39c12d5fc14ccd7c6ea34013047a3e3caef5998bb6dc5"
+  }
+ ],
+ "environment": {
+  "cpu_count": 4,
+  "implementation": "CPython",
+  "machine": "x86_64",
+  "os": "Linux",
+  "python": "3.13.18",
+  "release": "6.18.44-fc-v3140"
+ },
+ "finished_utc": "2026-12-19T22:11:04Z",
+ "quick": false,
+ "result_sha256": {
+  "e1_trust.json": "4c04cfdc35d9db8c0040620db5e46f0db64e54405edbda447b96c1f7b81764ec",
+  "e2_ava.json": "8b821492ea136fa039d45c67d5a2e2c38268777694574b59b254b8624e0c87e4",
+  "e3_graphsql.json": "968d96bdba8e96f96237a05b96c485e2885486df085ce9fae36c6d6cdde8a504",
+  "e4_rca.json": "2f1e8b2e6c84234b030f1e073b35d78c1a22157cc78c4696fe2c5a8e72b64576",
+  "e6_selection.json": "5d37722037310f12f66f3302b030d2242c07a136d14ae64cf0bf991030770c64",
+  "e7_patch.json": "ed42a8d11c70b4fb2c41c8c5095824823ffd749955e6441409b6118e68406c79",
+  "e9_perf.json": "26e064dcb0478b50df2cbe1a230be96d3e4191ef0b89232e93974866e08ecf50"
+ },
+ "revision": {
+  "branch": "research/day11-evaluation",
+  "commit": "c7e22673fad841f3bc81df1304cc6d042324e6da",
+  "dirty_paths": [
+   "M research/day11/baselines_rca.py",
+   "?? docs/day11/AUTONOMOUS_DEBUGGING_EVALUATION.md",
+   "?? docs/day11/AVA_INDEPENDENT_EVALUATION.md",
+   "?? docs/day11/CAMPAIGN_OPTIMIZATION_EVALUATION.md",
+   "?? docs/day11/DATASET_LICENSING_AND_USAGE.md",
+   "?? docs/day11/DAY_11_DATASET_CATALOG.md",
+   "?? docs/day11/EVALUATION_DATASET_PROVENANCE.md",
+   "?? docs/day11/EXPERIMENTAL_BASELINE_INVENTORY.md",
+   "?? docs/day11/EXPERIMENT_MANIFEST_SPEC.md",
+   "?? docs/day11/GRAPH_VS_SQL_INDEPENDENT_EVALUATION.md",
+   "?? docs/day11/PATCH_VALIDATION_EXPERIMENTS.md",
+   "?? docs/day11/QUERY_BENCHMARK_DATASET_SPEC.md",
+   "?? docs/day11/RESEARCH_REPRODUCIBILITY_GUIDE.md",
+   "?? docs/day11/TEST_SELECTION_EVALUATION.md",
+   "?? docs/day11/THREATS_TO_VALIDITY.md",
+   "?? docs/day11/VOE_TRUST_AND_EVIDENCE_EVALUATION.md",
+   "?? docs/day11/raw/",
+   "?? research/day11/exp_rca_posthoc.py"
+  ]
+ },
+ "runs": [
+  {
+   "command": "-m research.day11.exp_trust --out docs/day11/raw --chains 10 --seed0 1101",
+   "exit_code": 0,
+   "id": "E1",
+   "log": "logs/E1.log",
+   "seconds": 11.7
+  },
+  {
+   "command": "-m research.day11.exp_ava --out docs/day11/raw --reps 5 --seed 701",
+   "exit_code": 0,
+   "id": "E2",
+   "log": "logs/E2.log",
+   "seconds": 31.9
+  },
+  {
+   "command": "-m research.day11.exp_rca --out docs/day11/raw --fresh 301-315 --ood 401-410",
+   "exit_code": 0,
+   "id": "E4",
+   "log": "logs/E4.log",
+   "seconds": 647.9
+  },
+  {
+   "command": "-m research.day11.exp_selection --out docs/day11/raw --seeds 501-510",
+   "exit_code": 0,
+   "id": "E6",
+   "log": "logs/E6.log",
+   "seconds": 388.8
+  },
+  {
+   "command": "-m research.day11.exp_patch --out docs/day11/raw --seeds 601-606",
+   "exit_code": 0,
+   "id": "E7",
+   "log": "logs/E7.log",
+   "seconds": 239.0
+  },
+  {
+   "command": "-m research.day11.exp_graphsql --out docs/day11/raw --sizes 1000 5000 20000 50000 --gen-seeds 11 12 --param-seed 1111 --reps 15 --sample /mnt/project-files/ai-chip-design-platform/day4/sample_graph.json.gz",
+   "exit_code": 0,
+   "id": "E3",
+   "log": "logs/E3.log",
+   "seconds": 1623.2
+  },
+  {
+   "command": "-m research.day11.exp_perf --out docs/day11/raw --sample /mnt/project-files/ai-chip-design-platform/day4/sample_graph.json.gz",
+   "exit_code": 0,
+   "id": "E9",
+   "log": "logs/E9.log",
+   "seconds": 1334.6
+  }
+ ],
+ "sample": {
+  "path": "/mnt/project-files/ai-chip-design-platform/day4/sample_graph.json.gz",
+  "sha256": "1c389cd49548705962a8627ac08c3390929329121aaa5d80a3af27240177ec74"
+ },
+ "started_utc": "2026-12-19T21:10:59Z",
+ "suite": "day11-evaluation/1"
+}

@@ -1,0 +1,951 @@
+{
+ "baselines": {
+  "day10": "docs/day10/raw/perf10.json",
+  "day9": "docs/day9/raw/perf9_after_memo.json"
+ },
+ "category": "synthetic controlled fixture (timings are real)",
+ "environment": {
+  "cpu_count": 4,
+  "implementation": "CPython",
+  "machine": "x86_64",
+  "os": "Linux",
+  "python": "3.13.18",
+  "release": "6.18.44-fc-v3140"
+ },
+ "experiment": "E9-performance",
+ "perf10": {
+  "data": "synthetic tinysoc-c (seed 7); Ibex sample graph (real records, injected trace faults)",
+  "latency": {
+   "graph.cluster_failures ibex-sample": {
+    "cold_ms": 13.11,
+    "max_ms": 11.994,
+    "median_ms": 11.342,
+    "min_ms": 11.176,
+    "n": 21,
+    "p95_ms": 11.931
+   },
+   "graph.recommend_tests tinysoc-c": {
+    "cold_ms": 5.657,
+    "max_ms": 5.936,
+    "median_ms": 5.406,
+    "min_ms": 5.346,
+    "n": 21,
+    "p95_ms": 5.541
+   },
+   "graph.regression_events ibex-sample": {
+    "cold_ms": 22.886,
+    "max_ms": 22.414,
+    "median_ms": 18.501,
+    "min_ms": 18.165,
+    "n": 21,
+    "p95_ms": 22.125
+   },
+   "graph.regression_events tinysoc-c": {
+    "cold_ms": 5.187,
+    "max_ms": 4.438,
+    "median_ms": 4.129,
+    "min_ms": 4.003,
+    "n": 21,
+    "p95_ms": 4.284
+   },
+   "graph.stats ibex-sample": {
+    "cold_ms": 7.741,
+    "max_ms": 9.08,
+    "median_ms": 7.463,
+    "min_ms": 7.135,
+    "n": 21,
+    "p95_ms": 8.955
+   },
+   "graph.stats tinysoc-c": {
+    "cold_ms": 1.34,
+    "max_ms": 1.086,
+    "median_ms": 0.949,
+    "min_ms": 0.659,
+    "n": 21,
+    "p95_ms": 1.032
+   },
+   "workspace.health": {
+    "cold_ms": 650.429,
+    "max_ms": 11.688,
+    "median_ms": 9.764,
+    "min_ms": 9.36,
+    "n": 21,
+    "p95_ms": 11.473
+   },
+   "workspace.projects": {
+    "cold_ms": 0.269,
+    "max_ms": 0.264,
+    "median_ms": 0.157,
+    "min_ms": 0.148,
+    "n": 21,
+    "p95_ms": 0.193
+   },
+   "workspace.view ibex-sample": {
+    "cold_ms": 12.633,
+    "max_ms": 12.143,
+    "median_ms": 8.329,
+    "min_ms": 7.638,
+    "n": 21,
+    "p95_ms": 11.262
+   },
+   "workspace.view tinysoc-c": {
+    "cold_ms": 43.322,
+    "max_ms": 41.902,
+    "median_ms": 39.687,
+    "min_ms": 38.673,
+    "n": 21,
+    "p95_ms": 40.344
+   }
+  },
+  "machine": {
+   "cpu": "Intel(R) Xeon(R) Processor",
+   "cpus": 4,
+   "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+   "python": "3.13.18"
+  },
+  "note": "in-process WSGI calls, no network; medians of `reps` warm calls after one cold call",
+  "reps": 21,
+  "schema": "ava-perf10/1.0",
+  "setup": {
+   "projects": [
+    {
+     "data_kind": "synthetic",
+     "history": {
+      "campaigns": 8,
+      "commits": 7,
+      "executions": 91
+     },
+     "project_id": "tinysoc-c",
+     "setup_s": 11.21
+    },
+    {
+     "data_kind": "synthetic",
+     "history": {
+      "campaigns": 8,
+      "commits": 7,
+      "executions": 91
+     },
+     "project_id": "tinysoc-c-faults",
+     "setup_s": 11.85
+    },
+    {
+     "data_kind": "project",
+     "graph_stats": {
+      "edge_kinds": {
+       "ASSESSMENT_OF_EXECUTION": 480,
+       "BUG_ASSOCIATED_WITH_FAILURE": 646,
+       "CAMPAIGN_CONTAINS_TEST": 80,
+       "COMMIT_CHILD_OF": 978,
+       "COMMIT_IN_REPOSITORY": 862,
+       "COMMIT_MODIFIES_FILE": 19321,
+       "COMMIT_PRECEDES_FAILURE": 646,
+       "EVIDENCE_COPY_OF_FILE": 6,
+       "EVIDENCE_SUPPORTS_ASSESSMENT": 2512,
+       "EXECUTION_AT_REVISION": 480,
+       "EXECUTION_IN_CAMPAIGN": 480,
+       "EXECUTION_PRODUCES_EVIDENCE": 1072,
+       "EXECUTION_READS_EVIDENCE": 1440,
+       "EXECUTION_RUNS_TEST": 480,
+       "EXECUTION_USES_CONFIGURATION": 480,
+       "EXECUTION_USES_TOOL": 480,
+       "FAILURE_AFFECTS_MODULE": 292,
+       "FAILURE_OCCURS_IN_EXECUTION": 646,
+       "FAILURE_REPORTED_IN_EVIDENCE": 646,
+       "FILE_CONTAINS_MODULE": 302,
+       "FILE_IN_REPOSITORY": 10731,
+       "KNOWN_DEFECT_IN_FILE": 7,
+       "KNOWN_DEFECT_TARGETS_TEST": 7,
+       "MODULE_DEPENDS_ON_MODULE": 292,
+       "REVISION_OF_COMMIT": 6
+      },
+      "edges": 43372,
+      "node_kinds": {
+       "Assessment": 480,
+       "Bug": 27,
+       "Campaign": 1,
+       "Commit": 862,
+       "Configuration": 80,
+       "Evidence": 579,
+       "Execution": 480,
+       "Failure": 646,
+       "KnownDefect": 7,
+       "Module": 302,
+       "Repository": 2,
+       "Revision": 6,
+       "SourceFile": 10731,
+       "Test": 85,
+       "ToolVersion": 1
+      },
+      "nodes": 14289
+     },
+     "project_id": "ibex-sample"
+    }
+   ],
+   "wall_s": 24.039
+  },
+  "storage": {
+   "ibex-sample": {
+    "graph_json_bytes": 15631967,
+    "project_dir_bytes": 15633607
+   },
+   "tinysoc-c": {
+    "graph_json_bytes": 1048202,
+    "project_dir_bytes": 2612612
+   },
+   "tinysoc-c-faults": {
+    "graph_json_bytes": 1009607,
+    "project_dir_bytes": 2028395
+   }
+  },
+  "workflow": {
+   "stages": {
+    "approval": {
+     "duration_s": 0.004,
+     "status": "completed"
+    },
+    "evidence": {
+     "duration_s": 0.007,
+     "status": "completed"
+    },
+    "execute": {
+     "duration_s": 0.295,
+     "status": "completed"
+    },
+    "graph": {
+     "duration_s": 0.153,
+     "status": "completed"
+    },
+    "objective": {
+     "duration_s": 0.003,
+     "status": "completed"
+    },
+    "patch_propose": {
+     "duration_s": 0.143,
+     "status": "completed"
+    },
+    "patch_validate": {
+     "duration_s": 3.305,
+     "status": "completed"
+    },
+    "plan": {
+     "duration_s": 0.014,
+     "status": "completed"
+    },
+    "project": {
+     "duration_s": 0.003,
+     "status": "completed"
+    },
+    "provenance": {
+     "duration_s": 0.004,
+     "status": "completed"
+    },
+    "recommend": {
+     "duration_s": 0.017,
+     "status": "completed"
+    },
+    "regression": {
+     "duration_s": 0.012,
+     "status": "completed"
+    },
+    "revision": {
+     "duration_s": 0.095,
+     "status": "completed"
+    },
+    "risk": {
+     "duration_s": 0.031,
+     "status": "completed"
+    },
+    "root_cause": {
+     "duration_s": 0.024,
+     "status": "completed"
+    },
+    "workspace": {
+     "duration_s": 0.088,
+     "status": "completed"
+    }
+   },
+   "wall_s_including_two_approval_pauses": 4.277
+  }
+ },
+ "perf9": {
+  "audit_log": {
+   "rows": [
+    {
+     "append": {
+      "max_ms": 0.415,
+      "median_ms": 0.232,
+      "min_ms": 0.217,
+      "n": 10,
+      "p95_ms": null,
+      "p95_note": "fewer than 20 samples; p95 not reported"
+     },
+     "entries": 100,
+     "log_bytes": 32620,
+     "state_read": {
+      "max_ms": 0.256,
+      "median_ms": 0.243,
+      "min_ms": 0.22,
+      "n": 10,
+      "p95_ms": null,
+      "p95_note": "fewer than 20 samples; p95 not reported"
+     }
+    },
+    {
+     "append": {
+      "max_ms": 2.271,
+      "median_ms": 2.251,
+      "min_ms": 2.237,
+      "n": 10,
+      "p95_ms": null,
+      "p95_note": "fewer than 20 samples; p95 not reported"
+     },
+     "entries": 1000,
+     "log_bytes": 305330,
+     "state_read": {
+      "max_ms": 2.327,
+      "median_ms": 2.264,
+      "min_ms": 2.221,
+      "n": 10,
+      "p95_ms": null,
+      "p95_note": "fewer than 20 samples; p95 not reported"
+     }
+    },
+    {
+     "append": {
+      "max_ms": 11.954,
+      "median_ms": 11.862,
+      "min_ms": 11.69,
+      "n": 10,
+      "p95_ms": null,
+      "p95_note": "fewer than 20 samples; p95 not reported"
+     },
+     "entries": 5000,
+     "log_bytes": 1525330,
+     "state_read": {
+      "max_ms": 12.571,
+      "median_ms": 12.376,
+      "min_ms": 12.126,
+      "n": 10,
+      "p95_ms": null,
+      "p95_note": "fewer than 20 samples; p95 not reported"
+     }
+    }
+   ]
+  },
+  "command": "python -m ava_graph.bench.perf9 --out docs/day11/raw/e9_perf9.json --sizes 500 2000 8000 32000 --reps 21",
+  "graph": {
+   "dataset": "bench.generator synthetic graphs (seed 4), marked synthetic",
+   "rows": [
+    {
+     "build_s": 0.3735,
+     "concurrency": {
+      "recommend_tests@1": {
+       "requests": 10,
+       "throughput_rps": 48.6,
+       "wall_s": 0.206
+      },
+      "recommend_tests@4": {
+       "requests": 40,
+       "throughput_rps": 51.3,
+       "wall_s": 0.7798
+      },
+      "recommend_tests@8": {
+       "requests": 80,
+       "throughput_rps": 49.8,
+       "wall_s": 1.6074
+      },
+      "stats@1": {
+       "requests": 10,
+       "throughput_rps": 1102.3,
+       "wall_s": 0.0091
+      },
+      "stats@4": {
+       "requests": 40,
+       "throughput_rps": 1187.0,
+       "wall_s": 0.0337
+      },
+      "stats@8": {
+       "requests": 80,
+       "throughput_rps": 1174.1,
+       "wall_s": 0.0681
+      }
+     },
+     "edges": 7929,
+     "executions": 500,
+     "load_s": 0.0746,
+     "nodes": 2435,
+     "ops": {
+      "assess_risk": {
+       "max_ms": 36.181,
+       "median_ms": 25.93,
+       "min_ms": 25.732,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 26.18,
+       "visited": 0
+      },
+      "change_impact": {
+       "max_ms": 14.164,
+       "median_ms": 13.975,
+       "min_ms": 13.833,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 14.129,
+       "visited": 0
+      },
+      "cluster_failures": {
+       "max_ms": 3.076,
+       "median_ms": 2.908,
+       "min_ms": 2.812,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 2.952,
+       "visited": 0
+      },
+      "failures": {
+       "max_ms": 0.153,
+       "median_ms": 0.073,
+       "min_ms": 0.068,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 0.096,
+       "visited": 14
+      },
+      "health": {
+       "max_ms": 0.034,
+       "median_ms": 0.017,
+       "min_ms": 0.016,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 0.026,
+       "visited": 0
+      },
+      "plan_campaign": {
+       "max_ms": 44.848,
+       "median_ms": 44.16,
+       "min_ms": 43.887,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 44.805,
+       "visited": 0
+      },
+      "recommend_tests": {
+       "max_ms": 29.109,
+       "median_ms": 18.985,
+       "min_ms": 18.738,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 23.248,
+       "visited": 0
+      },
+      "regression_events": {
+       "max_ms": 13.595,
+       "median_ms": 12.928,
+       "min_ms": 12.755,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 13.499,
+       "visited": 0
+      },
+      "stats": {
+       "max_ms": 0.996,
+       "median_ms": 0.782,
+       "min_ms": 0.68,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 0.926,
+       "visited": 0
+      }
+     },
+     "python_peak_mb": 13.6,
+     "rss_kb_after": 59596,
+     "save_s": 0.0325,
+     "snapshot_bytes": 2791927
+    },
+    {
+     "build_s": 1.6056,
+     "concurrency": {
+      "recommend_tests@1": {
+       "requests": 10,
+       "throughput_rps": 9.7,
+       "wall_s": 1.0295
+      },
+      "recommend_tests@4": {
+       "requests": 40,
+       "throughput_rps": 9.9,
+       "wall_s": 4.0242
+      },
+      "recommend_tests@8": {
+       "requests": 80,
+       "throughput_rps": 9.8,
+       "wall_s": 8.1389
+      },
+      "stats@1": {
+       "requests": 10,
+       "throughput_rps": 275.3,
+       "wall_s": 0.0363
+      },
+      "stats@4": {
+       "requests": 40,
+       "throughput_rps": 295.7,
+       "wall_s": 0.1353
+      },
+      "stats@8": {
+       "requests": 80,
+       "throughput_rps": 310.3,
+       "wall_s": 0.2578
+      }
+     },
+     "edges": 31528,
+     "executions": 2000,
+     "load_s": 0.4055,
+     "nodes": 9576,
+     "ops": {
+      "assess_risk": {
+       "max_ms": 177.641,
+       "median_ms": 138.454,
+       "min_ms": 119.442,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 176.234,
+       "visited": 0
+      },
+      "change_impact": {
+       "max_ms": 91.564,
+       "median_ms": 73.411,
+       "min_ms": 64.125,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 81.606,
+       "visited": 0
+      },
+      "cluster_failures": {
+       "max_ms": 14.17,
+       "median_ms": 13.544,
+       "min_ms": 13.432,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 13.673,
+       "visited": 0
+      },
+      "failures": {
+       "max_ms": 0.109,
+       "median_ms": 0.075,
+       "min_ms": 0.072,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 0.104,
+       "visited": 15
+      },
+      "health": {
+       "max_ms": 0.024,
+       "median_ms": 0.018,
+       "min_ms": 0.016,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 0.024,
+       "visited": 0
+      },
+      "plan_campaign": {
+       "max_ms": 267.56,
+       "median_ms": 218.701,
+       "min_ms": 195.508,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 241.45,
+       "visited": 0
+      },
+      "recommend_tests": {
+       "max_ms": 128.873,
+       "median_ms": 89.463,
+       "min_ms": 84.254,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 111.789,
+       "visited": 0
+      },
+      "regression_events": {
+       "max_ms": 108.28,
+       "median_ms": 75.695,
+       "min_ms": 69.114,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 103.554,
+       "visited": 0
+      },
+      "stats": {
+       "max_ms": 6.405,
+       "median_ms": 2.842,
+       "min_ms": 2.738,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 3.665,
+       "visited": 0
+      }
+     },
+     "python_peak_mb": 54.4,
+     "rss_kb_after": 152552,
+     "save_s": 0.1579,
+     "snapshot_bytes": 11101667
+    },
+    {
+     "build_s": 7.0525,
+     "concurrency": {
+      "recommend_tests@1": {
+       "requests": 10,
+       "throughput_rps": 1.6,
+       "wall_s": 6.061
+      },
+      "recommend_tests@4": {
+       "requests": 40,
+       "throughput_rps": 1.4,
+       "wall_s": 29.6245
+      },
+      "recommend_tests@8": {
+       "requests": 80,
+       "throughput_rps": 1.5,
+       "wall_s": 54.6767
+      },
+      "stats@1": {
+       "requests": 10,
+       "throughput_rps": 39.0,
+       "wall_s": 0.2566
+      },
+      "stats@4": {
+       "requests": 40,
+       "throughput_rps": 36.9,
+       "wall_s": 1.0842
+      },
+      "stats@8": {
+       "requests": 80,
+       "throughput_rps": 38.3,
+       "wall_s": 2.0882
+      }
+     },
+     "edges": 126506,
+     "executions": 8000,
+     "load_s": 2.5335,
+     "nodes": 38411,
+     "ops": {
+      "assess_risk": {
+       "max_ms": 1107.426,
+       "median_ms": 789.848,
+       "min_ms": 640.019,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 905.771,
+       "visited": 0
+      },
+      "change_impact": {
+       "max_ms": 559.529,
+       "median_ms": 397.385,
+       "min_ms": 355.767,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 556.84,
+       "visited": 0
+      },
+      "cluster_failures": {
+       "max_ms": 224.903,
+       "median_ms": 82.982,
+       "min_ms": 70.606,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 90.271,
+       "visited": 0
+      },
+      "failures": {
+       "max_ms": 0.258,
+       "median_ms": 0.069,
+       "min_ms": 0.066,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 0.135,
+       "visited": 12
+      },
+      "health": {
+       "max_ms": 0.025,
+       "median_ms": 0.017,
+       "min_ms": 0.016,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 0.022,
+       "visited": 0
+      },
+      "plan_campaign": {
+       "max_ms": 2004.985,
+       "median_ms": 1604.731,
+       "min_ms": 1177.634,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 1819.53,
+       "visited": 0
+      },
+      "recommend_tests": {
+       "max_ms": 768.354,
+       "median_ms": 638.835,
+       "min_ms": 492.457,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 758.165,
+       "visited": 0
+      },
+      "regression_events": {
+       "max_ms": 551.985,
+       "median_ms": 394.068,
+       "min_ms": 367.268,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 549.521,
+       "visited": 0
+      },
+      "stats": {
+       "max_ms": 23.458,
+       "median_ms": 12.962,
+       "min_ms": 11.772,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 21.443,
+       "visited": 0
+      }
+     },
+     "python_peak_mb": 228.5,
+     "rss_kb_after": 464456,
+     "save_s": 0.9513,
+     "snapshot_bytes": 44563986
+    },
+    {
+     "build_s": 32.0115,
+     "concurrency": {
+      "recommend_tests@1": {
+       "requests": 10,
+       "throughput_rps": 0.3,
+       "wall_s": 31.8538
+      },
+      "recommend_tests@4": {
+       "requests": 40,
+       "throughput_rps": 0.3,
+       "wall_s": 138.5161
+      },
+      "recommend_tests@8": {
+       "requests": 80,
+       "throughput_rps": 0.3,
+       "wall_s": 251.1847
+      },
+      "stats@1": {
+       "requests": 10,
+       "throughput_rps": 10.5,
+       "wall_s": 0.9544
+      },
+      "stats@4": {
+       "requests": 40,
+       "throughput_rps": 10.0,
+       "wall_s": 4.0148
+      },
+      "stats@8": {
+       "requests": 80,
+       "throughput_rps": 8.6,
+       "wall_s": 9.3281
+      }
+     },
+     "edges": 503570,
+     "executions": 32000,
+     "load_s": 14.0731,
+     "nodes": 152944,
+     "ops": {
+      "assess_risk": {
+       "max_ms": 7134.968,
+       "median_ms": 6225.82,
+       "min_ms": 5403.658,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 6994.862,
+       "visited": 0
+      },
+      "change_impact": {
+       "max_ms": 3462.331,
+       "median_ms": 2723.375,
+       "min_ms": 2190.406,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 3417.583,
+       "visited": 0
+      },
+      "cluster_failures": {
+       "max_ms": 1252.371,
+       "median_ms": 550.023,
+       "min_ms": 508.699,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 1213.537,
+       "visited": 0
+      },
+      "failures": {
+       "max_ms": 0.368,
+       "median_ms": 0.057,
+       "min_ms": 0.053,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 0.088,
+       "visited": 9
+      },
+      "health": {
+       "max_ms": 0.051,
+       "median_ms": 0.021,
+       "min_ms": 0.018,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 0.039,
+       "visited": 0
+      },
+      "plan_campaign": {
+       "max_ms": 9879.639,
+       "median_ms": 8557.562,
+       "min_ms": 7661.659,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 9760.309,
+       "visited": 0
+      },
+      "recommend_tests": {
+       "max_ms": 3646.379,
+       "median_ms": 3279.514,
+       "min_ms": 2471.282,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 3639.352,
+       "visited": 0
+      },
+      "regression_events": {
+       "max_ms": 3314.014,
+       "median_ms": 2421.734,
+       "min_ms": 1828.802,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 3251.746,
+       "visited": 0
+      },
+      "stats": {
+       "max_ms": 125.184,
+       "median_ms": 108.967,
+       "min_ms": 105.45,
+       "n": 21,
+       "ok": true,
+       "p95_ms": 119.676,
+       "visited": 0
+      }
+     },
+     "python_peak_mb": 1058.0,
+     "rss_kb_after": 1853252,
+     "save_s": 5.3128,
+     "snapshot_bytes": 177540941
+    }
+   ]
+  },
+  "ingest": {
+   "empty_graph": {
+    "duplicate_ms_per_record": 0.744,
+    "ingest_wall_s": 0.2924,
+    "ms_per_record": 1.462,
+    "records_per_s": 684.0
+   },
+   "graph_with_2000_synthetic_executions": {
+    "duplicate_ms_per_record": 0.749,
+    "ingest_wall_s": 0.298,
+    "ms_per_record": 1.49,
+    "records_per_s": 671.2
+   },
+   "records": 200,
+   "validate_one_record": {
+    "max_ms": 1.424,
+    "median_ms": 0.756,
+    "min_ms": 0.698,
+    "n": 30,
+    "p95_ms": 0.805
+   }
+  },
+  "machine": {
+   "cpu_count": 4,
+   "cpu_model": "Intel(R) Xeon(R) Processor",
+   "mem_total_kb": 16473128,
+   "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+   "python": "3.13.18"
+  },
+  "note": "synthetic datasets; real timings of this code on the machine above; no simulator, Verilator, Spike or hardware measured",
+  "process_cpu_s": 1279.97,
+  "scheduler": {
+   "rows": [
+    {
+     "audit_entries": 5,
+     "last_task_start_s": 0.0661,
+     "ms_per_task": 0.697,
+     "records_bytes": 376740,
+     "state": "COMPLETED",
+     "tasks": 99,
+     "wall_s": 0.069,
+     "workers": 1
+    },
+    {
+     "audit_entries": 5,
+     "last_task_start_s": 0.1106,
+     "ms_per_task": 1.15,
+     "records_bytes": 376740,
+     "state": "COMPLETED",
+     "tasks": 99,
+     "wall_s": 0.1139,
+     "workers": 4
+    },
+    {
+     "audit_entries": 5,
+     "last_task_start_s": 0.4271,
+     "ms_per_task": 0.873,
+     "records_bytes": 1884096,
+     "state": "COMPLETED",
+     "tasks": 495,
+     "wall_s": 0.4322,
+     "workers": 1
+    },
+    {
+     "audit_entries": 5,
+     "last_task_start_s": 1.6706,
+     "ms_per_task": 3.387,
+     "records_bytes": 1884096,
+     "state": "COMPLETED",
+     "tasks": 495,
+     "wall_s": 1.6766,
+     "workers": 4
+    }
+   ],
+   "runner": "instant (returns a re-sealed fixture record): scheduler overhead only"
+  },
+  "schema": "ava-perf9/1.0",
+  "started_at": "2026-12-19T21:48:50Z",
+  "wall_s": 1301.87
+ },
+ "quick": false,
+ "revision": {
+  "branch": "research/day11-evaluation",
+  "commit": "c7e22673fad841f3bc81df1304cc6d042324e6da",
+  "dirty_paths": [
+   "M research/day11/baselines_rca.py",
+   "?? docs/day11/AUTONOMOUS_DEBUGGING_EVALUATION.md",
+   "?? docs/day11/AVA_INDEPENDENT_EVALUATION.md",
+   "?? docs/day11/CAMPAIGN_OPTIMIZATION_EVALUATION.md",
+   "?? docs/day11/DATASET_LICENSING_AND_USAGE.md",
+   "?? docs/day11/DAY_11_DATASET_CATALOG.md",
+   "?? docs/day11/EVALUATION_DATASET_PROVENANCE.md",
+   "?? docs/day11/EXPERIMENTAL_BASELINE_INVENTORY.md",
+   "?? docs/day11/EXPERIMENT_MANIFEST_SPEC.md",
+   "?? docs/day11/GRAPH_VS_SQL_INDEPENDENT_EVALUATION.md",
+   "?? docs/day11/PATCH_VALIDATION_EXPERIMENTS.md",
+   "?? docs/day11/QUERY_BENCHMARK_DATASET_SPEC.md",
+   "?? docs/day11/RESEARCH_REPRODUCIBILITY_GUIDE.md",
+   "?? docs/day11/TEST_SELECTION_EVALUATION.md",
+   "?? docs/day11/THREATS_TO_VALIDITY.md",
+   "?? docs/day11/VOE_TRUST_AND_EVIDENCE_EVALUATION.md",
+   "?? docs/day11/raw/",
+   "?? research/day11/exp_rca_posthoc.py"
+  ]
+ },
+ "seconds": 1334.6
+}

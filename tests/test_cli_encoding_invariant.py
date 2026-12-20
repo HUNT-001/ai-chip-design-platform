@@ -116,6 +116,16 @@ UNREACHED = {
 
 #: Never executed (static scan only).  Research track: see #149.
 EXCLUDED = {
+    'research/day11/baselines_rca.py': 'Day 11 research harness, not a product CLI: runs an evaluation experiment for seconds to minutes and writes JSON results; not driven here, see docs/day11/RESEARCH_REPRODUCIBILITY_GUIDE.md',
+    'research/day11/exp_ava.py': 'Day 11 research harness, not a product CLI: runs an evaluation experiment for seconds to minutes and writes JSON results; not driven here, see docs/day11/RESEARCH_REPRODUCIBILITY_GUIDE.md',
+    'research/day11/exp_graphsql.py': 'Day 11 research harness, not a product CLI: runs an evaluation experiment for seconds to minutes and writes JSON results; not driven here, see docs/day11/RESEARCH_REPRODUCIBILITY_GUIDE.md',
+    'research/day11/exp_patch.py': 'Day 11 research harness, not a product CLI: runs an evaluation experiment for seconds to minutes and writes JSON results; not driven here, see docs/day11/RESEARCH_REPRODUCIBILITY_GUIDE.md',
+    'research/day11/exp_perf.py': 'Day 11 research harness, not a product CLI: runs an evaluation experiment for seconds to minutes and writes JSON results; not driven here, see docs/day11/RESEARCH_REPRODUCIBILITY_GUIDE.md',
+    'research/day11/exp_rca.py': 'Day 11 research harness, not a product CLI: runs an evaluation experiment for seconds to minutes and writes JSON results; not driven here, see docs/day11/RESEARCH_REPRODUCIBILITY_GUIDE.md',
+    'research/day11/exp_rca_posthoc.py': 'Day 11 research harness, not a product CLI: runs an evaluation experiment for seconds to minutes and writes JSON results; not driven here, see docs/day11/RESEARCH_REPRODUCIBILITY_GUIDE.md',
+    'research/day11/exp_selection.py': 'Day 11 research harness, not a product CLI: runs an evaluation experiment for seconds to minutes and writes JSON results; not driven here, see docs/day11/RESEARCH_REPRODUCIBILITY_GUIDE.md',
+    'research/day11/exp_trust.py': 'Day 11 research harness, not a product CLI: runs an evaluation experiment for seconds to minutes and writes JSON results; not driven here, see docs/day11/RESEARCH_REPRODUCIBILITY_GUIDE.md',
+    'research/day11/run_all.py': 'Day 11 research harness, not a product CLI: runs an evaluation experiment for seconds to minutes and writes JSON results; not driven here, see docs/day11/RESEARCH_REPRODUCIBILITY_GUIDE.md',
     'ava_graph/bench/perf10.py': 'benchmark tooling, not a product CLI: builds a demo workspace and times the Day 10 workflow and workspace API for a minute or more, then prints one json.dumps summary line, ASCII by default; not driven, but tests/test_day10.py checks the workflow and workspace behaviour it times',
     'ava_graph/bench/perf9.py': 'benchmark tooling, not a product CLI: runs the Day 9 performance measurements for minutes and prints one json.dumps summary line, ASCII by default; not driven, but tests/test_day9.py checks the reliability and security behaviour it times',
     'ava_graph/campaign/demos9.py': 'demo tooling, not a product CLI: writes the Day 9 demo JSON from real fixture runs and prints one json.dumps summary line, ASCII by default; not driven, but tests/test_day9.py drives the same recovery and security paths',
