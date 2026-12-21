@@ -1,0 +1,17 @@
+{
+ "schema": "ava-vcampaign/1.0",
+ "name": "ALU through FuseSoC: the core file configures the Verilator build",
+ "design": {"name": "alu", "sources": []},
+ "objectives": [
+  {"id": "alu.equivalence.simulated", "required": true, "needs": "any_strength",
+   "claim": "the ALU result matches the SV golden model on random vectors under Verilator"}
+ ],
+ "stages": [
+  {"id": "vl-build", "kind": "verilator_build", "args": {}, "timeout_s": 600,
+   "why": "top, sources and defines come from fusesoc run --setup (ava_graph/eda/fusesoc.py)"},
+  {"id": "vl-sim", "kind": "verilator_run", "requires": ["vl-build"], "seed": 1,
+   "check": "alu.golden_equivalence", "objectives": ["alu.equivalence.simulated"], "timeout_s": 300,
+   "why": "20000 random vectors against the SV golden in tb_alu.sv"}
+ ],
+ "limits": {"workers": 1, "cpu": 1, "retries_on_error": 0}
+}
