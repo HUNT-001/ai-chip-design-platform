@@ -39,9 +39,11 @@ named because it came before the failure.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import threading
+import weakref
 from contextlib import contextmanager
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
@@ -77,37 +79,84 @@ def repo_paths(g: GraphStore, xid: str) -> Dict[str, str]:
     return out
 
 
-_MEMO = threading.local()
+# ── derived history, computed once per graph revision ─────────────────────────
+#
+# Day 9 memoised facts inside one request.  Day 11 (E9) showed that is not
+# enough: every request still recomputed every execution's facts, the
+# intermittency map and every regression event, so a warm recommend_tests took
+# 639 ms at 8k executions and 3.3 s at 32k.  Since Day 12 these are kept per
+# graph and dropped as soon as the graph changes.  The key is the store's
+# revision (bumped by every write through its API) plus its node and edge
+# counts; the store is the only writer of nodes and edges.  Cached values are
+# copied on the way out, so a caller can't alter the next caller's answer.
+
+_LOCK = threading.RLock()
+_DERIVED: "weakref.WeakKeyDictionary[GraphStore, Tuple[Tuple[int, int, int], Dict[str, Any]]]" = \
+    weakref.WeakKeyDictionary()
+
+
+def _stamp(g: GraphStore) -> Tuple[int, int, int]:
+    return (g.revision, len(g.nodes), len(g.edges))
+
+
+def derived(g: GraphStore) -> Dict[str, Any]:
+    """This graph's cache of derived history, emptied whenever the graph changed."""
+    stamp = _stamp(g)
+    with _LOCK:
+        hit = _DERIVED.get(g)
+        if hit is None or hit[0] != stamp:
+            hit = (stamp, {"facts": {}})
+            _DERIVED[g] = hit
+        return hit[1]
+
+
+def _clone(x: Any) -> Any:
+    """A deep copy of JSON-like data (dicts, lists, tuples, sets, scalars).
+    About three times faster than copy.deepcopy, which keeps a memo we don't need."""
+    t = type(x)
+    if t is dict:
+        return {k: _clone(v) for k, v in x.items()}
+    if t is list:
+        return [_clone(v) for v in x]
+    if t is tuple:
+        return tuple(_clone(v) for v in x)
+    if t is set:
+        return {_clone(v) for v in x}
+    if t in (str, int, float, bool) or x is None:
+        return x
+    return copy.deepcopy(x)
+
+
+def invalidate(g: GraphStore) -> None:
+    """Drop this graph's derived history.  Only needed after editing node or edge
+    dicts in place, which bypasses the store's revision; nothing in the platform
+    does that, and writes through GraphStore's API are seen without it."""
+    with _LOCK:
+        _DERIVED.pop(g, None)
+
+
+def cached(g: GraphStore, name: str, compute):
+    """``compute()`` once per graph revision; every caller gets its own copy."""
+    d = derived(g)
+    if name not in d:
+        d[name] = compute()
+    return _clone(d[name])
 
 
 @contextmanager
 def memoized(g: GraphStore):
-    """Within the block, each execution's facts are computed once per graph revision.
-
-    Day 9 profiling showed one risk assessment computing every execution's facts
-    about six times.  The cache lives only for the block, so a later change to the
-    graph, even one made outside the store's API, is never hidden by it."""
-    outer = getattr(_MEMO, "cache", None)
-    if outer is not None and outer[0] is g:
-        yield
-        return
-    _MEMO.cache = (g, {})
-    try:
-        yield
-    finally:
-        _MEMO.cache = outer
+    """Kept for callers written for Day 9's per-request memo.  Facts are now
+    cached per graph revision everywhere, so the block adds nothing."""
+    yield
 
 
 def facts(g: GraphStore, xid: str) -> Dict[str, Any]:
     """What the graph holds about one execution, flattened for comparison."""
-    cache = getattr(_MEMO, "cache", None)
-    if cache is None or cache[0] is not g:
-        return _facts(g, xid)
-    key = (g.revision, xid)
-    hit = cache[1].get(key)
+    cache = derived(g)["facts"]
+    hit = cache.get(xid)
     if hit is None:
-        hit = cache[1][key] = _facts(g, xid)
-    return dict(hit)
+        hit = cache[xid] = _facts(g, xid)
+    return dict(hit)    # a shallow copy, as Day 9's memo returned
 
 
 def _facts(g: GraphStore, xid: str) -> Dict[str, Any]:
@@ -165,6 +214,15 @@ def _order(f: Dict[str, Any]) -> Tuple[str, str]:
 def executions_of(g: GraphStore, test: Optional[str] = None, campaign: Optional[str] = None
                   ) -> List[Dict[str, Any]]:
     """Facts of the executions of a test and/or campaign, oldest first."""
+    d = derived(g)
+    key = ("executions_of", test, campaign)
+    hit = d.get(key)
+    if hit is None:
+        hit = d[key] = _executions_of(g, test, campaign)
+    return [dict(f) for f in hit]
+
+
+def _executions_of(g: GraphStore, test: Optional[str], campaign: Optional[str]) -> List[Dict[str, Any]]:
     if campaign is not None:
         cid = g.find("Campaign", id=campaign)
         if not cid:
@@ -185,9 +243,17 @@ def executions_of(g: GraphStore, test: Optional[str] = None, campaign: Optional[
 
 def intermittency(g: GraphStore, tests: Optional[Iterable[str]] = None) -> Dict[str, List[Dict[str, Any]]]:
     """test -> setups at which it has both passed and failed (recorded outcomes only)."""
+    full = cached(g, "intermittency", lambda: _intermittency(g))
+    if tests is None:
+        return full
+    keep = set(tests)
+    return {t: v for t, v in full.items() if t in keep}
+
+
+def _intermittency(g: GraphStore) -> Dict[str, List[Dict[str, Any]]]:
     by: Dict[Tuple[str, str], Dict[str, List[str]]] = {}
     for f in executions_of(g):
-        if f["outcome"] not in VERDICT or (tests is not None and f["test"] not in tests):
+        if f["outcome"] not in VERDICT:
             continue
         by.setdefault((f["test"], setup_key(f)), {}).setdefault(f["outcome"], []).append(f["execution"])
     out: Dict[str, List[Dict[str, Any]]] = {}
@@ -448,6 +514,10 @@ def regression_events(g: GraphStore) -> List[Dict[str, Any]]:
     """Every pass-to-fail step in each test's own history, classified.  Consecutive
     executions with a verdict are compared; a dirty or contradictory run is kept
     and classified as such, never dropped."""
+    return cached(g, "regression_events", lambda: _regression_events(g))
+
+
+def _regression_events(g: GraphStore) -> List[Dict[str, Any]]:
     flaky = intermittency(g)
     out = []
     tests = sorted({_p(g, t)["id"] for t in g.of_kind("Test")})

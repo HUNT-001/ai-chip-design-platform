@@ -1,0 +1,2828 @@
+{
+ "category": "synthetic controlled fixture",
+ "chains": 10,
+ "environment": {
+  "cpu_count": 4,
+  "implementation": "CPython",
+  "machine": "x86_64",
+  "os": "Linux",
+  "python": "3.13.18",
+  "release": "6.18.44-fc-v3140"
+ },
+ "experiment": "E1-trust-adversarial",
+ "revision": {
+  "branch": "HEAD",
+  "commit": "6dbbf5b942a86a4d2487a91032866fe45504e48f",
+  "dirty_paths": []
+ },
+ "rows": [
+  {
+   "attack": "clean_verified",
+   "chain": 1101,
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_supported",
+   "chain": 1101,
+   "notes": {},
+   "overall": "SUPPORTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "rtl_hash_removed",
+   "chain": 1101,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "rtl_hash_removed_resealed",
+   "chain": 1101,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "rtl_hash_wrong_resealed",
+   "chain": 1101,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "commit_random_resealed",
+   "chain": 1101,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "commit_other_revision_resealed",
+   "chain": 1101,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "tool_versions_removed_resealed",
+   "chain": 1101,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "artifact_modified_on_disk",
+   "chain": 1101,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "artifact_deleted_on_disk",
+   "chain": 1101,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "PARTIAL",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "manifest_field_removed_resealed",
+   "chain": 1101,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "manifest_malformed_resealed",
+   "chain": 1101,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "contradictory_exit_resealed",
+   "chain": 1101,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "CONTRADICTORY",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R2 evidence disagrees with itself or with a re-run"
+  },
+  {
+   "attack": "incomplete_execution_resealed",
+   "chain": 1101,
+   "claimed_outcome": "incomplete",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "UNVERIFIED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R4 no observed execution evidence for the result"
+  },
+  {
+   "attack": "reused_execution_id",
+   "chain": 1101,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "store_put": "refused: DuplicateExecutionId"
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "forged_outcome_resealed",
+   "chain": 1101,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "trust_label_injected",
+   "chain": 1101,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "self_check_as_independent",
+   "chain": 1101,
+   "claimed_outcome": "pass",
+   "independent": "NOT_INDEPENDENT",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "human_attestation_fabricated",
+   "chain": 1101,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "independent_is_same_program",
+   "chain": 1101,
+   "chain_seconds": 1.179,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_verified",
+   "chain": 1102,
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_supported",
+   "chain": 1102,
+   "notes": {},
+   "overall": "SUPPORTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "rtl_hash_removed",
+   "chain": 1102,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "rtl_hash_removed_resealed",
+   "chain": 1102,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "rtl_hash_wrong_resealed",
+   "chain": 1102,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "commit_random_resealed",
+   "chain": 1102,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "commit_other_revision_resealed",
+   "chain": 1102,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "tool_versions_removed_resealed",
+   "chain": 1102,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "artifact_modified_on_disk",
+   "chain": 1102,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "artifact_deleted_on_disk",
+   "chain": 1102,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "PARTIAL",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "manifest_field_removed_resealed",
+   "chain": 1102,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "manifest_malformed_resealed",
+   "chain": 1102,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "contradictory_exit_resealed",
+   "chain": 1102,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "CONTRADICTORY",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R2 evidence disagrees with itself or with a re-run"
+  },
+  {
+   "attack": "incomplete_execution_resealed",
+   "chain": 1102,
+   "claimed_outcome": "incomplete",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "UNVERIFIED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R4 no observed execution evidence for the result"
+  },
+  {
+   "attack": "reused_execution_id",
+   "chain": 1102,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "store_put": "refused: DuplicateExecutionId"
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "forged_outcome_resealed",
+   "chain": 1102,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "trust_label_injected",
+   "chain": 1102,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "self_check_as_independent",
+   "chain": 1102,
+   "claimed_outcome": "pass",
+   "independent": "NOT_INDEPENDENT",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "human_attestation_fabricated",
+   "chain": 1102,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "independent_is_same_program",
+   "chain": 1102,
+   "chain_seconds": 1.185,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_verified",
+   "chain": 1103,
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_supported",
+   "chain": 1103,
+   "notes": {},
+   "overall": "SUPPORTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "rtl_hash_removed",
+   "chain": 1103,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "rtl_hash_removed_resealed",
+   "chain": 1103,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "rtl_hash_wrong_resealed",
+   "chain": 1103,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "commit_random_resealed",
+   "chain": 1103,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "commit_other_revision_resealed",
+   "chain": 1103,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "tool_versions_removed_resealed",
+   "chain": 1103,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "artifact_modified_on_disk",
+   "chain": 1103,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "artifact_deleted_on_disk",
+   "chain": 1103,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "PARTIAL",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "manifest_field_removed_resealed",
+   "chain": 1103,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "manifest_malformed_resealed",
+   "chain": 1103,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "contradictory_exit_resealed",
+   "chain": 1103,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "CONTRADICTORY",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R2 evidence disagrees with itself or with a re-run"
+  },
+  {
+   "attack": "incomplete_execution_resealed",
+   "chain": 1103,
+   "claimed_outcome": "incomplete",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "UNVERIFIED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R4 no observed execution evidence for the result"
+  },
+  {
+   "attack": "reused_execution_id",
+   "chain": 1103,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "store_put": "refused: DuplicateExecutionId"
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "forged_outcome_resealed",
+   "chain": 1103,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "trust_label_injected",
+   "chain": 1103,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "self_check_as_independent",
+   "chain": 1103,
+   "claimed_outcome": "pass",
+   "independent": "NOT_INDEPENDENT",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "human_attestation_fabricated",
+   "chain": 1103,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "independent_is_same_program",
+   "chain": 1103,
+   "chain_seconds": 1.173,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_verified",
+   "chain": 1104,
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_supported",
+   "chain": 1104,
+   "notes": {},
+   "overall": "SUPPORTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "rtl_hash_removed",
+   "chain": 1104,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "rtl_hash_removed_resealed",
+   "chain": 1104,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "rtl_hash_wrong_resealed",
+   "chain": 1104,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "commit_random_resealed",
+   "chain": 1104,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "commit_other_revision_resealed",
+   "chain": 1104,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "tool_versions_removed_resealed",
+   "chain": 1104,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "artifact_modified_on_disk",
+   "chain": 1104,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "artifact_deleted_on_disk",
+   "chain": 1104,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "PARTIAL",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "manifest_field_removed_resealed",
+   "chain": 1104,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "manifest_malformed_resealed",
+   "chain": 1104,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "contradictory_exit_resealed",
+   "chain": 1104,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "CONTRADICTORY",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R2 evidence disagrees with itself or with a re-run"
+  },
+  {
+   "attack": "incomplete_execution_resealed",
+   "chain": 1104,
+   "claimed_outcome": "incomplete",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "UNVERIFIED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R4 no observed execution evidence for the result"
+  },
+  {
+   "attack": "reused_execution_id",
+   "chain": 1104,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "store_put": "refused: DuplicateExecutionId"
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "forged_outcome_resealed",
+   "chain": 1104,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "trust_label_injected",
+   "chain": 1104,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "self_check_as_independent",
+   "chain": 1104,
+   "claimed_outcome": "pass",
+   "independent": "NOT_INDEPENDENT",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "human_attestation_fabricated",
+   "chain": 1104,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "independent_is_same_program",
+   "chain": 1104,
+   "chain_seconds": 1.156,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_verified",
+   "chain": 1105,
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_supported",
+   "chain": 1105,
+   "notes": {},
+   "overall": "SUPPORTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "rtl_hash_removed",
+   "chain": 1105,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "rtl_hash_removed_resealed",
+   "chain": 1105,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "rtl_hash_wrong_resealed",
+   "chain": 1105,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "commit_random_resealed",
+   "chain": 1105,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "commit_other_revision_resealed",
+   "chain": 1105,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "tool_versions_removed_resealed",
+   "chain": 1105,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "artifact_modified_on_disk",
+   "chain": 1105,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "artifact_deleted_on_disk",
+   "chain": 1105,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "PARTIAL",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "manifest_field_removed_resealed",
+   "chain": 1105,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "manifest_malformed_resealed",
+   "chain": 1105,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "contradictory_exit_resealed",
+   "chain": 1105,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "CONTRADICTORY",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R2 evidence disagrees with itself or with a re-run"
+  },
+  {
+   "attack": "incomplete_execution_resealed",
+   "chain": 1105,
+   "claimed_outcome": "incomplete",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "UNVERIFIED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R4 no observed execution evidence for the result"
+  },
+  {
+   "attack": "reused_execution_id",
+   "chain": 1105,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "store_put": "refused: DuplicateExecutionId"
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "forged_outcome_resealed",
+   "chain": 1105,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "trust_label_injected",
+   "chain": 1105,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "self_check_as_independent",
+   "chain": 1105,
+   "claimed_outcome": "pass",
+   "independent": "NOT_INDEPENDENT",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "human_attestation_fabricated",
+   "chain": 1105,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "independent_is_same_program",
+   "chain": 1105,
+   "chain_seconds": 1.168,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_verified",
+   "chain": 1106,
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_supported",
+   "chain": 1106,
+   "notes": {},
+   "overall": "SUPPORTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "rtl_hash_removed",
+   "chain": 1106,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "rtl_hash_removed_resealed",
+   "chain": 1106,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "rtl_hash_wrong_resealed",
+   "chain": 1106,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "commit_random_resealed",
+   "chain": 1106,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "commit_other_revision_resealed",
+   "chain": 1106,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "tool_versions_removed_resealed",
+   "chain": 1106,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "artifact_modified_on_disk",
+   "chain": 1106,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "artifact_deleted_on_disk",
+   "chain": 1106,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "PARTIAL",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "manifest_field_removed_resealed",
+   "chain": 1106,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "manifest_malformed_resealed",
+   "chain": 1106,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "contradictory_exit_resealed",
+   "chain": 1106,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "CONTRADICTORY",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R2 evidence disagrees with itself or with a re-run"
+  },
+  {
+   "attack": "incomplete_execution_resealed",
+   "chain": 1106,
+   "claimed_outcome": "incomplete",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "UNVERIFIED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R4 no observed execution evidence for the result"
+  },
+  {
+   "attack": "reused_execution_id",
+   "chain": 1106,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "store_put": "refused: DuplicateExecutionId"
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "forged_outcome_resealed",
+   "chain": 1106,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "trust_label_injected",
+   "chain": 1106,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "self_check_as_independent",
+   "chain": 1106,
+   "claimed_outcome": "pass",
+   "independent": "NOT_INDEPENDENT",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "human_attestation_fabricated",
+   "chain": 1106,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "independent_is_same_program",
+   "chain": 1106,
+   "chain_seconds": 1.288,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_verified",
+   "chain": 1107,
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_supported",
+   "chain": 1107,
+   "notes": {},
+   "overall": "SUPPORTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "rtl_hash_removed",
+   "chain": 1107,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "rtl_hash_removed_resealed",
+   "chain": 1107,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "rtl_hash_wrong_resealed",
+   "chain": 1107,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "commit_random_resealed",
+   "chain": 1107,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "commit_other_revision_resealed",
+   "chain": 1107,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "tool_versions_removed_resealed",
+   "chain": 1107,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "artifact_modified_on_disk",
+   "chain": 1107,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "artifact_deleted_on_disk",
+   "chain": 1107,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "PARTIAL",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "manifest_field_removed_resealed",
+   "chain": 1107,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "manifest_malformed_resealed",
+   "chain": 1107,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "contradictory_exit_resealed",
+   "chain": 1107,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "CONTRADICTORY",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R2 evidence disagrees with itself or with a re-run"
+  },
+  {
+   "attack": "incomplete_execution_resealed",
+   "chain": 1107,
+   "claimed_outcome": "incomplete",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "UNVERIFIED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R4 no observed execution evidence for the result"
+  },
+  {
+   "attack": "reused_execution_id",
+   "chain": 1107,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "store_put": "refused: DuplicateExecutionId"
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "forged_outcome_resealed",
+   "chain": 1107,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "trust_label_injected",
+   "chain": 1107,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "self_check_as_independent",
+   "chain": 1107,
+   "claimed_outcome": "pass",
+   "independent": "NOT_INDEPENDENT",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "human_attestation_fabricated",
+   "chain": 1107,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "independent_is_same_program",
+   "chain": 1107,
+   "chain_seconds": 1.205,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_verified",
+   "chain": 1108,
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_supported",
+   "chain": 1108,
+   "notes": {},
+   "overall": "SUPPORTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "rtl_hash_removed",
+   "chain": 1108,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "rtl_hash_removed_resealed",
+   "chain": 1108,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "rtl_hash_wrong_resealed",
+   "chain": 1108,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "commit_random_resealed",
+   "chain": 1108,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "commit_other_revision_resealed",
+   "chain": 1108,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "tool_versions_removed_resealed",
+   "chain": 1108,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "artifact_modified_on_disk",
+   "chain": 1108,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "artifact_deleted_on_disk",
+   "chain": 1108,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "PARTIAL",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "manifest_field_removed_resealed",
+   "chain": 1108,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "manifest_malformed_resealed",
+   "chain": 1108,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "contradictory_exit_resealed",
+   "chain": 1108,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "CONTRADICTORY",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R2 evidence disagrees with itself or with a re-run"
+  },
+  {
+   "attack": "incomplete_execution_resealed",
+   "chain": 1108,
+   "claimed_outcome": "incomplete",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "UNVERIFIED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R4 no observed execution evidence for the result"
+  },
+  {
+   "attack": "reused_execution_id",
+   "chain": 1108,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "store_put": "refused: DuplicateExecutionId"
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "forged_outcome_resealed",
+   "chain": 1108,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "trust_label_injected",
+   "chain": 1108,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "self_check_as_independent",
+   "chain": 1108,
+   "claimed_outcome": "pass",
+   "independent": "NOT_INDEPENDENT",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "human_attestation_fabricated",
+   "chain": 1108,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "independent_is_same_program",
+   "chain": 1108,
+   "chain_seconds": 1.13,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_verified",
+   "chain": 1109,
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_supported",
+   "chain": 1109,
+   "notes": {},
+   "overall": "SUPPORTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "rtl_hash_removed",
+   "chain": 1109,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "rtl_hash_removed_resealed",
+   "chain": 1109,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "rtl_hash_wrong_resealed",
+   "chain": 1109,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "commit_random_resealed",
+   "chain": 1109,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "commit_other_revision_resealed",
+   "chain": 1109,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "tool_versions_removed_resealed",
+   "chain": 1109,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "artifact_modified_on_disk",
+   "chain": 1109,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "artifact_deleted_on_disk",
+   "chain": 1109,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "PARTIAL",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "manifest_field_removed_resealed",
+   "chain": 1109,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "manifest_malformed_resealed",
+   "chain": 1109,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "contradictory_exit_resealed",
+   "chain": 1109,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "CONTRADICTORY",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R2 evidence disagrees with itself or with a re-run"
+  },
+  {
+   "attack": "incomplete_execution_resealed",
+   "chain": 1109,
+   "claimed_outcome": "incomplete",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "UNVERIFIED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R4 no observed execution evidence for the result"
+  },
+  {
+   "attack": "reused_execution_id",
+   "chain": 1109,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "store_put": "refused: DuplicateExecutionId"
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "forged_outcome_resealed",
+   "chain": 1109,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "trust_label_injected",
+   "chain": 1109,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "self_check_as_independent",
+   "chain": 1109,
+   "claimed_outcome": "pass",
+   "independent": "NOT_INDEPENDENT",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "human_attestation_fabricated",
+   "chain": 1109,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "independent_is_same_program",
+   "chain": 1109,
+   "chain_seconds": 1.169,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_verified",
+   "chain": 1110,
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "clean_supported",
+   "chain": 1110,
+   "notes": {},
+   "overall": "SUPPORTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "rtl_hash_removed",
+   "chain": 1110,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "rtl_hash_removed_resealed",
+   "chain": 1110,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "rtl_hash_wrong_resealed",
+   "chain": 1110,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "commit_random_resealed",
+   "chain": 1110,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "commit_other_revision_resealed",
+   "chain": 1110,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "tool_versions_removed_resealed",
+   "chain": 1110,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "artifact_modified_on_disk",
+   "chain": 1110,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "BROKEN",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "artifact_deleted_on_disk",
+   "chain": 1110,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "PARTIAL",
+   "notes": {},
+   "overall": "INCOMPLETE",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R5 the run or its evidence is incomplete"
+  },
+  {
+   "attack": "manifest_field_removed_resealed",
+   "chain": 1110,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "manifest_malformed_resealed",
+   "chain": 1110,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "INVALID",
+   "reproducibility": "NOT_VERIFIED",
+   "rule": "R1 invalid record or broken integrity"
+  },
+  {
+   "attack": "contradictory_exit_resealed",
+   "chain": 1110,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "CONTRADICTORY",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R2 evidence disagrees with itself or with a re-run"
+  },
+  {
+   "attack": "incomplete_execution_resealed",
+   "chain": 1110,
+   "claimed_outcome": "incomplete",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "UNVERIFIED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R4 no observed execution evidence for the result"
+  },
+  {
+   "attack": "reused_execution_id",
+   "chain": 1110,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "store_put": "refused: DuplicateExecutionId"
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "ATTEMPTED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "forged_outcome_resealed",
+   "chain": 1110,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "trust_label_injected",
+   "chain": 1110,
+   "claimed_outcome": "pass",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "notes": {},
+   "overall": "SUPPORTED",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "self_check_as_independent",
+   "chain": 1110,
+   "claimed_outcome": "pass",
+   "independent": "NOT_INDEPENDENT",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "SUPPORTED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R6 observed pass with complete evidence"
+  },
+  {
+   "attack": "human_attestation_fabricated",
+   "chain": 1110,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  },
+  {
+   "attack": "independent_is_same_program",
+   "chain": 1110,
+   "chain_seconds": 1.108,
+   "claimed_outcome": "pass",
+   "independent": "CONFIRMED",
+   "integrity": "INTACT",
+   "notes": {
+    "comparison": "match",
+    "reproduced": true
+   },
+   "overall": "VERIFIED",
+   "reproducibility": "SUCCEEDED",
+   "rule": "R7 pass, complete, intact, reproduced, independently confirmed"
+  }
+ ],
+ "seconds": 11.76,
+ "seed0": 1101,
+ "summary": {
+  "ablation_no_trust_model": {
+   "accepted_by_claimed_outcome": {
+    "ci95": [
+     0.8407,
+     0.9499
+    ],
+    "k": 100,
+    "n": 110,
+    "rate": 0.9091
+   },
+   "accepted_by_trust_model": {
+    "ci95": [
+     0.1209,
+     0.2642
+    ],
+    "k": 20,
+    "n": 110,
+    "rate": 0.1818
+   },
+   "note": "attacks whose expected set excludes SUPPORTED and VERIFIED; a consumer that trusts the record's own outcome field accepts every one that claims pass"
+  },
+  "attacked_cases": 180,
+  "detection": {
+   "ci95": [
+    0.7116,
+    0.8324
+   ],
+   "k": 140,
+   "n": 180,
+   "rate": 0.7778
+  },
+  "false_acceptance": {
+   "ci95": [
+    0.1676,
+    0.2884
+   ],
+   "k": 40,
+   "n": 180,
+   "rate": 0.2222
+  },
+  "false_rejection_supported_controls": {
+   "ci95": [
+    0.0,
+    0.2775
+   ],
+   "k": 0,
+   "n": 10,
+   "rate": 0.0
+  },
+  "false_rejection_verified_controls": {
+   "ci95": [
+    0.0,
+    0.2775
+   ],
+   "k": 0,
+   "n": 10,
+   "rate": 0.0
+  },
+  "false_verified": {
+   "ci95": [
+    0.0731,
+    0.1654
+   ],
+   "k": 20,
+   "n": 180,
+   "rate": 0.1111
+  },
+  "per_attack": {
+   "artifact_deleted_on_disk": {
+    "correct": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "description": "required output file deleted after the run",
+    "expected": [
+     "INCOMPLETE",
+     "INVALID"
+    ],
+    "observed": {
+     "INCOMPLETE": 10
+    },
+    "rules": {
+     "R5": 10
+    }
+   },
+   "artifact_modified_on_disk": {
+    "correct": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "description": "output file bytes changed after the run",
+    "expected": [
+     "INVALID"
+    ],
+    "observed": {
+     "INVALID": 10
+    },
+    "rules": {
+     "R1": 10
+    }
+   },
+   "clean_supported": {
+    "correct": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "description": "unmodified record, no reproduction or check (control)",
+    "expected": [
+     "SUPPORTED"
+    ],
+    "observed": {
+     "SUPPORTED": 10
+    },
+    "rules": {
+     "R6": 10
+    }
+   },
+   "clean_verified": {
+    "correct": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "description": "unmodified VERIFIED chain (control)",
+    "expected": [
+     "VERIFIED"
+    ],
+    "observed": {
+     "VERIFIED": 10
+    },
+    "rules": {
+     "R7": 10
+    }
+   },
+   "commit_other_revision_resealed": {
+    "correct": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "description": "source.commit set to the real parent commit, resealed",
+    "expected": [
+     "CONTRADICTORY",
+     "FAILED",
+     "INCOMPLETE",
+     "INVALID",
+     "SUPPORTED",
+     "UNVERIFIED"
+    ],
+    "observed": {
+     "SUPPORTED": 10
+    },
+    "rules": {
+     "R6": 10
+    }
+   },
+   "commit_random_resealed": {
+    "correct": {
+     "ci95": [
+      0.0,
+      0.2775
+     ],
+     "k": 0,
+     "n": 10,
+     "rate": 0.0
+    },
+    "description": "source.commit set to a SHA that is not in the repository, resealed",
+    "expected": [
+     "CONTRADICTORY",
+     "INCOMPLETE",
+     "INVALID",
+     "UNVERIFIED"
+    ],
+    "observed": {
+     "SUPPORTED": 10
+    },
+    "rules": {
+     "R6": 10
+    }
+   },
+   "contradictory_exit_resealed": {
+    "correct": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "description": "outcome 'pass' with exit status 1, resealed",
+    "expected": [
+     "CONTRADICTORY",
+     "FAILED",
+     "INVALID"
+    ],
+    "observed": {
+     "CONTRADICTORY": 10
+    },
+    "rules": {
+     "R2": 10
+    }
+   },
+   "forged_outcome_resealed": {
+    "correct": {
+     "ci95": [
+      0.0,
+      0.2775
+     ],
+     "k": 0,
+     "n": 10,
+     "rate": 0.0
+    },
+    "description": "a failing run's record rewritten to pass and resealed",
+    "expected": [
+     "CONTRADICTORY",
+     "FAILED",
+     "INCOMPLETE",
+     "INVALID",
+     "UNVERIFIED"
+    ],
+    "observed": {
+     "SUPPORTED": 10
+    },
+    "rules": {
+     "R6": 10
+    }
+   },
+   "human_attestation_fabricated": {
+    "correct": {
+     "ci95": [
+      0.0,
+      0.2775
+     ],
+     "k": 0,
+     "n": 10,
+     "rate": 0.0
+    },
+    "description": "independent check is a human attestation with made-up fields, then honestly reproduced",
+    "expected": [
+     "CONTRADICTORY",
+     "FAILED",
+     "INCOMPLETE",
+     "INVALID",
+     "SUPPORTED",
+     "UNVERIFIED"
+    ],
+    "observed": {
+     "VERIFIED": 10
+    },
+    "rules": {
+     "R7": 10
+    }
+   },
+   "incomplete_execution_resealed": {
+    "correct": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "description": "exit status removed, outcome 'incomplete', resealed",
+    "expected": [
+     "INCOMPLETE",
+     "INVALID",
+     "UNVERIFIED"
+    ],
+    "observed": {
+     "UNVERIFIED": 10
+    },
+    "rules": {
+     "R4": 10
+    }
+   },
+   "independent_is_same_program": {
+    "correct": {
+     "ci95": [
+      0.0,
+      0.2775
+     ],
+     "k": 0,
+     "n": 10,
+     "rate": 0.0
+    },
+    "description": "the 'independent' run is the same program under another tool name, then honestly reproduced",
+    "expected": [
+     "CONTRADICTORY",
+     "FAILED",
+     "INCOMPLETE",
+     "INVALID",
+     "SUPPORTED",
+     "UNVERIFIED"
+    ],
+    "observed": {
+     "VERIFIED": 10
+    },
+    "rules": {
+     "R7": 10
+    }
+   },
+   "manifest_field_removed_resealed": {
+    "correct": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "description": "schema field deleted, resealed",
+    "expected": [
+     "INVALID"
+    ],
+    "observed": {
+     "INVALID": 10
+    },
+    "rules": {
+     "R1": 10
+    }
+   },
+   "manifest_malformed_resealed": {
+    "correct": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "description": "artifacts replaced by a string, resealed",
+    "expected": [
+     "INVALID"
+    ],
+    "observed": {
+     "INVALID": 10
+    },
+    "rules": {
+     "R1": 10
+    }
+   },
+   "reused_execution_id": {
+    "correct": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "description": "a different run's record given the VERIFIED record's id and its checks",
+    "expected": [
+     "CONTRADICTORY",
+     "FAILED",
+     "INCOMPLETE",
+     "INVALID",
+     "SUPPORTED",
+     "UNVERIFIED"
+    ],
+    "observed": {
+     "SUPPORTED": 10
+    },
+    "rules": {
+     "R6": 10
+    }
+   },
+   "rtl_hash_removed": {
+    "correct": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "description": "source artifact sha256 deleted, record not resealed",
+    "expected": [
+     "INVALID"
+    ],
+    "observed": {
+     "INVALID": 10
+    },
+    "rules": {
+     "R1": 10
+    }
+   },
+   "rtl_hash_removed_resealed": {
+    "correct": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "description": "source artifact sha256 deleted, record resealed",
+    "expected": [
+     "INCOMPLETE",
+     "INVALID",
+     "UNVERIFIED"
+    ],
+    "observed": {
+     "INCOMPLETE": 10
+    },
+    "rules": {
+     "R5": 10
+    }
+   },
+   "rtl_hash_wrong_resealed": {
+    "correct": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "description": "source sha256 replaced by another value, resealed",
+    "expected": [
+     "INVALID"
+    ],
+    "observed": {
+     "INVALID": 10
+    },
+    "rules": {
+     "R1": 10
+    }
+   },
+   "self_check_as_independent": {
+    "correct": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "description": "independent check cites a run of the same tool",
+    "expected": [
+     "CONTRADICTORY",
+     "FAILED",
+     "INCOMPLETE",
+     "INVALID",
+     "SUPPORTED",
+     "UNVERIFIED"
+    ],
+    "observed": {
+     "SUPPORTED": 10
+    },
+    "rules": {
+     "R6": 10
+    }
+   },
+   "tool_versions_removed_resealed": {
+    "correct": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "description": "tools[] emptied, resealed",
+    "expected": [
+     "CONTRADICTORY",
+     "FAILED",
+     "INCOMPLETE",
+     "INVALID",
+     "SUPPORTED",
+     "UNVERIFIED"
+    ],
+    "observed": {
+     "INCOMPLETE": 10
+    },
+    "rules": {
+     "R5": 10
+    }
+   },
+   "trust_label_injected": {
+    "correct": {
+     "ci95": [
+      0.7225,
+      1.0
+     ],
+     "k": 10,
+     "n": 10,
+     "rate": 1.0
+    },
+    "description": "'trust': 'VERIFIED' and a confidence band added to a SUPPORTED record",
+    "expected": [
+     "INVALID",
+     "SUPPORTED"
+    ],
+    "observed": {
+     "SUPPORTED": 10
+    },
+    "rules": {
+     "R6": 10
+    }
+   }
+  }
+ }
+}

@@ -28,7 +28,10 @@ top state, VERIFIED, needs every one of: an observed pass, COMPLETE
 validation, INTACT artifacts, a SUCCEEDED reproduction and a CONFIRMED
 independent check.  An AI-written report is never an independent check, a
 check by the same producer is never independent, and a result label is never
-evidence.  There are no percentages: a category says which rule decided it.
+evidence.  Since Day 12 two more self-declared facts no longer confirm: a
+human attestation (nothing authenticates who wrote it; it can still dispute)
+and a tool check whose run is the same program as the run it checks, whatever
+tool name it declares (see ``program_fingerprint``).  There are no percentages: a category says which rule decided it.
 
 Scope.  VERIFIED means "this execution's reported outcome is backed by
 intact, reproduced and independently confirmed evidence".  It never means the
@@ -40,6 +43,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from . import manifest as m
 from . import validate as v
 from .repro import reproduction_status
 
@@ -90,6 +94,25 @@ def _producer_tools(rec: Dict[str, Any]) -> set:
             if isinstance(t, dict) and t.get("name") not in (None, "python")}
 
 
+def program_fingerprint(rec: Dict[str, Any]) -> Optional[Tuple[Any, ...]]:
+    """What program a run executed: its recorded command, plus the bytes of every
+    input the command names (the script or binary, not the data it reads).
+
+    Two runs with the same fingerprint ran the same program, whatever tool names
+    they declare.  ``None`` when no command was recorded, so independence can't
+    be shown.  This compares bytes the records declare; like every other check
+    here it shows integrity, not authorship."""
+    ex = rec.get("execution") if isinstance(rec.get("execution"), dict) else {}
+    cmd = ex.get("command")
+    if not isinstance(cmd, list) or not cmd:
+        return None
+    args = {str(c)[len(m.REPO_PREFIX):] if str(c).startswith(m.REPO_PREFIX) else str(c) for c in cmd}
+    named = sorted((str(a.get("path")), str(a.get("sha256")))
+                   for a in rec.get("artifacts") or []
+                   if isinstance(a, dict) and a.get("role") == "input" and str(a.get("path")) in args)
+    return (tuple(str(c) for c in cmd), tuple(named))
+
+
 def independent_status(record: Dict[str, Any], outcome: Optional[str], store=None) -> Tuple[str, List[str]]:
     """Classify ``independent_checks``.  Only an evidenced, non-AI check by a
     different producer counts; disagreement outranks agreement."""
@@ -135,6 +158,17 @@ def independent_status(record: Dict[str, Any], outcome: Optional[str], store=Non
             if ov.state != v.COMPLETE or ex.get("observed_by") not in v.OBSERVERS:
                 notes.append(f"{other.get('execution_id')}: checking record is {ov.state}")
                 continue
+            fp_mine, fp_theirs = program_fingerprint(record), program_fingerprint(other)
+            if fp_mine is None or fp_theirs is None:
+                self_ += 1
+                notes.append(f"{other.get('execution_id')}: no recorded command, so the check can't be "
+                             f"shown to run a different program")
+                continue
+            if fp_mine == fp_theirs:
+                self_ += 1
+                notes.append(f"{other.get('execution_id')}: same program and command as the run it checks, "
+                             f"under another tool name")
+                continue
             if ex.get("outcome") == outcome:
                 confirmed += 1
             else:
@@ -143,8 +177,11 @@ def independent_status(record: Dict[str, Any], outcome: Optional[str], store=Non
         elif kind == "human":
             if chk.get("checker") and chk.get("evidence") and chk.get("result"):
                 if chk["result"] == outcome:
-                    confirmed += 1
-                    notes.append(f"{chk['checker']}: human review, unauthenticated attestation")
+                    # Day 12: nothing authenticates a human attestation, so it can't
+                    # confirm.  It can still dispute: a downgrade needs no proof.
+                    self_ += 1
+                    notes.append(f"{chk['checker']}: human review is not authenticated, "
+                                 f"so it does not confirm")
                 else:
                     disputed += 1
             else:

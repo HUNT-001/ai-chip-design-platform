@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from evidence_helpers import make_repo, make_run, reseal  # noqa: E402
+from evidence_helpers import make_ref_run, make_repo, make_run, reseal  # noqa: E402
 
 from ava_evidence import manifest as m  # noqa: E402
 from ava_evidence import repro  # noqa: E402
@@ -40,7 +40,8 @@ def _reproduced(tmp, repo, store, rec, work):
 
 
 def _independent(tmp, repo, store, outcome_code=0):
-    other, _ = make_run(tmp, repo=repo, producer_tool=SPIKE, exit_code=outcome_code)
+    # a different program (Day 12: the same program under another tool name is not independent)
+    other, _ = make_ref_run(tmp, repo=repo, producer_tool=SPIKE, exit_code=outcome_code)
     store.put(other)
     return {"kind": "tool", "checker": "spike", "execution_id": other["execution_id"]}
 

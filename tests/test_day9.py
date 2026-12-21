@@ -416,5 +416,9 @@ def test_execution_facts_memo_is_scoped_and_follows_writes(world):
         assert H.facts(g, x)["outcome"] == rec["execution"]["outcome"]  # callers get copies
         g.upsert_node("Execution", {"id": rec["execution_id"]}, {"trust": "CHANGED"})
         assert H.facts(g, x)["trust"] == "CHANGED"  # a write changes the revision, so no stale hit
-    g.nodes[x]["props"]["trust"] = "EDITED IN PLACE"  # outside the block nothing is cached
+    # Day 12: facts are cached per graph revision, inside or outside the block.  An
+    # edit made in place, bypassing the store, is not seen until invalidate().
+    g.nodes[x]["props"]["trust"] = "EDITED IN PLACE"
+    assert H.facts(g, x)["trust"] == "CHANGED"
+    H.invalidate(g)
     assert H.facts(g, x)["trust"] == "EDITED IN PLACE"

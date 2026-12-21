@@ -67,5 +67,29 @@ def make_run(tmp: Path, *, exit_code: int = 0, seed: int = 7, repo: Path = None,
     return rec, work
 
 
+# A different program that writes the same out.txt as GEN.  An independent check
+# must run a different program (Day 12), so honest checks in the tests use this.
+REF = ("import sys\n"
+       "seed = int(sys.argv[1])\n"
+       "text = open('in.txt', encoding='utf-8').read()\n"
+       "with open('out.txt', 'w', encoding='utf-8', newline='\\n') as f:\n"
+       "    f.write(text.upper() + 'seed=' + str(seed) + '\\n')\n")
+
+
+def make_ref_run(tmp: Path, *, seed: int = 7, repo: Path = None, producer_tool: dict = None,
+                 test_id: str = "t-upper", exit_code: int = 0):
+    """Run REF once, as a second program checking the stand-in tool's result."""
+    work = tmp / f"ref-{m.new_execution_id()}"
+    work.mkdir(parents=True)
+    (work / "in.txt").write_text("hello\n", encoding="utf-8")
+    (work / "core.sv").write_text("module core; endmodule\n", encoding="utf-8")
+    (work / "ref.py").write_text(REF + f"sys.exit({int(exit_code)})\n", encoding="utf-8")
+    rec = m.new_record(activity="simulation", test_id=test_id, seed=seed, test_config={"isa": "rv32imc"})
+    rec = m.run_and_record(rec, ["{python}", "ref.py", str(seed)], work, inputs=["in.txt", "ref.py"],
+                           sources=["core.sv"], outputs=["out.txt"], repo=repo,
+                           tools=[producer_tool] if producer_tool else [])
+    return rec, work
+
+
 def reseal(rec: dict) -> dict:
     return m.seal(rec)

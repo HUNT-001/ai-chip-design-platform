@@ -1,0 +1,1105 @@
+{
+ "category": "synthetic controlled fixture",
+ "environment": {
+  "cpu_count": 4,
+  "implementation": "CPython",
+  "machine": "x86_64",
+  "os": "Linux",
+  "python": "3.13.18",
+  "release": "6.18.44-fc-v3140"
+ },
+ "experiment": "E2-ava-lifecycle",
+ "plan_tests": [
+  [
+   "t-agu",
+   1,
+   "mandatory"
+  ],
+  [
+   "t-decode",
+   1,
+   "mandatory"
+  ],
+  [
+   "t-lw",
+   1,
+   "mandatory"
+  ],
+  [
+   "t-sw",
+   1,
+   "mandatory"
+  ],
+  [
+   "t-sll",
+   1,
+   "mandatory"
+  ],
+  [
+   "t-addi",
+   1,
+   "mandatory"
+  ],
+  [
+   "t-add",
+   1,
+   "mandatory"
+  ]
+ ],
+ "reps": 5,
+ "revision": {
+  "branch": "HEAD",
+  "commit": "6dbbf5b942a86a4d2487a91032866fe45504e48f",
+  "dirty_paths": []
+ },
+ "rows": [
+  {
+   "audit_chain_ok": true,
+   "case": "normal_w1",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 7,
+   "rep": 0,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.4648,
+    "measured_wall_s": 0.9433,
+    "parallel_efficiency": 0.493,
+    "runs": 7
+   },
+   "runner_calls": 7,
+   "runner_sum_s": 0.9269,
+   "state": "COMPLETED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 0.9472
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "normal_w2",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 7,
+   "rep": 0,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.4439,
+    "measured_wall_s": 0.5405,
+    "parallel_efficiency": 0.411,
+    "runs": 7
+   },
+   "runner_calls": 7,
+   "runner_sum_s": 0.9877,
+   "state": "COMPLETED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 0.5457
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "runner_exception",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 4,
+   "rep": 0,
+   "results": {
+    "blocked": [
+     "t-lw",
+     "t-sw"
+    ],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.2017,
+    "measured_wall_s": 0.4562,
+    "parallel_efficiency": 0.442,
+    "runs": 5
+   },
+   "runner_calls": 6,
+   "runner_sum_s": 0.4451,
+   "state": "FAILED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "error",
+    "error"
+   ],
+   "wall_s": 0.4609
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "no_verdict_record",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 6,
+   "rep": 0,
+   "results": {
+    "blocked": [
+     "t-lw",
+     "t-sw"
+    ],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.277,
+    "measured_wall_s": 0.7075,
+    "parallel_efficiency": 0.392,
+    "runs": 5
+   },
+   "runner_calls": 6,
+   "runner_sum_s": 0.6942,
+   "state": "FAILED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "error",
+    "error"
+   ],
+   "wall_s": 0.7113
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "tampered_record",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 6,
+   "rep": 0,
+   "results": {
+    "blocked": [
+     "t-lw",
+     "t-sw"
+    ],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.3079,
+    "measured_wall_s": 0.7637,
+    "parallel_efficiency": 0.403,
+    "runs": 5
+   },
+   "runner_calls": 6,
+   "runner_sum_s": 0.7517,
+   "state": "FAILED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "error",
+    "error"
+   ],
+   "wall_s": 0.7681
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "concurrent_run",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 7,
+   "rep": 0,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.4473,
+    "measured_wall_s": 1.2046,
+    "parallel_efficiency": 0.371,
+    "runs": 7
+   },
+   "runner_calls": 7,
+   "runner_sum_s": 0.8947,
+   "second_run": "refused: campaign is STARTED; it runs only after an engineer approves it",
+   "state": "COMPLETED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 1.2087
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "interrupt_resume",
+   "duplicate_execution_ids": 0,
+   "first_run_error": "SystemExit",
+   "planned_runs": 7,
+   "records": 7,
+   "records_before_resume": 3,
+   "recover": "BLOCKED",
+   "rep": 0,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.4738,
+    "measured_wall_s": 0.5752,
+    "parallel_efficiency": 0.824,
+    "runs": 7
+   },
+   "runner_calls": 8,
+   "runner_calls_on_resume": 4,
+   "runner_sum_s": 0.9567,
+   "state": "COMPLETED",
+   "state_after_kill": "STARTED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 0.9826
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "normal_w1",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 7,
+   "rep": 1,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.4578,
+    "measured_wall_s": 0.923,
+    "parallel_efficiency": 0.496,
+    "runs": 7
+   },
+   "runner_calls": 7,
+   "runner_sum_s": 0.9104,
+   "state": "COMPLETED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 0.9265
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "normal_w2",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 7,
+   "rep": 1,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.4082,
+    "measured_wall_s": 0.4999,
+    "parallel_efficiency": 0.408,
+    "runs": 7
+   },
+   "runner_calls": 7,
+   "runner_sum_s": 0.9281,
+   "state": "COMPLETED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 0.5061
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "runner_exception",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 4,
+   "rep": 1,
+   "results": {
+    "blocked": [
+     "t-lw",
+     "t-sw"
+    ],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.1998,
+    "measured_wall_s": 0.4738,
+    "parallel_efficiency": 0.422,
+    "runs": 5
+   },
+   "runner_calls": 6,
+   "runner_sum_s": 0.4629,
+   "state": "FAILED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "error",
+    "error"
+   ],
+   "wall_s": 0.4767
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "no_verdict_record",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 6,
+   "rep": 1,
+   "results": {
+    "blocked": [
+     "t-lw",
+     "t-sw"
+    ],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.3556,
+    "measured_wall_s": 0.8253,
+    "parallel_efficiency": 0.431,
+    "runs": 5
+   },
+   "runner_calls": 6,
+   "runner_sum_s": 0.8101,
+   "state": "FAILED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "error",
+    "error"
+   ],
+   "wall_s": 0.8302
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "tampered_record",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 6,
+   "rep": 1,
+   "results": {
+    "blocked": [
+     "t-lw",
+     "t-sw"
+    ],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.2277,
+    "measured_wall_s": 0.6712,
+    "parallel_efficiency": 0.339,
+    "runs": 5
+   },
+   "runner_calls": 6,
+   "runner_sum_s": 0.6561,
+   "state": "FAILED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "error",
+    "error"
+   ],
+   "wall_s": 0.6744
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "concurrent_run",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 7,
+   "rep": 1,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.37,
+    "measured_wall_s": 1.0853,
+    "parallel_efficiency": 0.341,
+    "runs": 7
+   },
+   "runner_calls": 7,
+   "runner_sum_s": 0.776,
+   "second_run": "refused: campaign is STARTED; it runs only after an engineer approves it",
+   "state": "COMPLETED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 1.0893
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "interrupt_resume",
+   "duplicate_execution_ids": 0,
+   "first_run_error": "SystemExit",
+   "planned_runs": 7,
+   "records": 7,
+   "records_before_resume": 3,
+   "recover": "BLOCKED",
+   "rep": 1,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.4191,
+    "measured_wall_s": 0.489,
+    "parallel_efficiency": 0.857,
+    "runs": 7
+   },
+   "runner_calls": 8,
+   "runner_calls_on_resume": 4,
+   "runner_sum_s": 0.8607,
+   "state": "COMPLETED",
+   "state_after_kill": "STARTED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 0.8844
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "normal_w1",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 7,
+   "rep": 2,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.4116,
+    "measured_wall_s": 0.864,
+    "parallel_efficiency": 0.476,
+    "runs": 7
+   },
+   "runner_calls": 7,
+   "runner_sum_s": 0.8526,
+   "state": "COMPLETED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 0.8672
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "normal_w2",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 7,
+   "rep": 2,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.4646,
+    "measured_wall_s": 0.575,
+    "parallel_efficiency": 0.404,
+    "runs": 7
+   },
+   "runner_calls": 7,
+   "runner_sum_s": 1.0093,
+   "state": "COMPLETED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 0.5784
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "runner_exception",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 4,
+   "rep": 2,
+   "results": {
+    "blocked": [
+     "t-lw",
+     "t-sw"
+    ],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.1877,
+    "measured_wall_s": 0.4238,
+    "parallel_efficiency": 0.443,
+    "runs": 5
+   },
+   "runner_calls": 6,
+   "runner_sum_s": 0.4147,
+   "state": "FAILED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "error",
+    "error"
+   ],
+   "wall_s": 0.4284
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "no_verdict_record",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 6,
+   "rep": 2,
+   "results": {
+    "blocked": [
+     "t-lw",
+     "t-sw"
+    ],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.2149,
+    "measured_wall_s": 0.5864,
+    "parallel_efficiency": 0.366,
+    "runs": 5
+   },
+   "runner_calls": 6,
+   "runner_sum_s": 0.5766,
+   "state": "FAILED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "error",
+    "error"
+   ],
+   "wall_s": 0.5892
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "tampered_record",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 6,
+   "rep": 2,
+   "results": {
+    "blocked": [
+     "t-lw",
+     "t-sw"
+    ],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.2108,
+    "measured_wall_s": 0.5322,
+    "parallel_efficiency": 0.396,
+    "runs": 5
+   },
+   "runner_calls": 6,
+   "runner_sum_s": 0.522,
+   "state": "FAILED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "error",
+    "error"
+   ],
+   "wall_s": 0.535
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "concurrent_run",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 7,
+   "rep": 2,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.3768,
+    "measured_wall_s": 1.125,
+    "parallel_efficiency": 0.335,
+    "runs": 7
+   },
+   "runner_calls": 7,
+   "runner_sum_s": 0.8143,
+   "second_run": "refused: campaign is STARTED; it runs only after an engineer approves it",
+   "state": "COMPLETED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 1.1294
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "interrupt_resume",
+   "duplicate_execution_ids": 0,
+   "first_run_error": "SystemExit",
+   "planned_runs": 7,
+   "records": 7,
+   "records_before_resume": 3,
+   "recover": "BLOCKED",
+   "rep": 2,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.335,
+    "measured_wall_s": 0.4446,
+    "parallel_efficiency": 0.753,
+    "runs": 7
+   },
+   "runner_calls": 8,
+   "runner_calls_on_resume": 4,
+   "runner_sum_s": 0.7417,
+   "state": "COMPLETED",
+   "state_after_kill": "STARTED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 0.7679
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "normal_w1",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 7,
+   "rep": 3,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.357,
+    "measured_wall_s": 0.7682,
+    "parallel_efficiency": 0.465,
+    "runs": 7
+   },
+   "runner_calls": 7,
+   "runner_sum_s": 0.7574,
+   "state": "COMPLETED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 0.7708
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "normal_w2",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 7,
+   "rep": 3,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.3521,
+    "measured_wall_s": 0.4671,
+    "parallel_efficiency": 0.377,
+    "runs": 7
+   },
+   "runner_calls": 7,
+   "runner_sum_s": 0.8344,
+   "state": "COMPLETED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 0.4699
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "runner_exception",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 4,
+   "rep": 3,
+   "results": {
+    "blocked": [
+     "t-lw",
+     "t-sw"
+    ],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.1852,
+    "measured_wall_s": 0.4196,
+    "parallel_efficiency": 0.441,
+    "runs": 5
+   },
+   "runner_calls": 6,
+   "runner_sum_s": 0.4091,
+   "state": "FAILED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "error",
+    "error"
+   ],
+   "wall_s": 0.4224
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "no_verdict_record",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 6,
+   "rep": 3,
+   "results": {
+    "blocked": [
+     "t-lw",
+     "t-sw"
+    ],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.2551,
+    "measured_wall_s": 0.658,
+    "parallel_efficiency": 0.388,
+    "runs": 5
+   },
+   "runner_calls": 6,
+   "runner_sum_s": 0.6422,
+   "state": "FAILED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "error",
+    "error"
+   ],
+   "wall_s": 0.6608
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "tampered_record",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 6,
+   "rep": 3,
+   "results": {
+    "blocked": [
+     "t-lw",
+     "t-sw"
+    ],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.2422,
+    "measured_wall_s": 0.6347,
+    "parallel_efficiency": 0.382,
+    "runs": 5
+   },
+   "runner_calls": 6,
+   "runner_sum_s": 0.6238,
+   "state": "FAILED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "error",
+    "error"
+   ],
+   "wall_s": 0.6376
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "concurrent_run",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 7,
+   "rep": 3,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.393,
+    "measured_wall_s": 1.1139,
+    "parallel_efficiency": 0.353,
+    "runs": 7
+   },
+   "runner_calls": 7,
+   "runner_sum_s": 0.8049,
+   "second_run": "refused: campaign is STARTED; it runs only after an engineer approves it",
+   "state": "COMPLETED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 1.1192
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "interrupt_resume",
+   "duplicate_execution_ids": 0,
+   "first_run_error": "SystemExit",
+   "planned_runs": 7,
+   "records": 7,
+   "records_before_resume": 3,
+   "recover": "BLOCKED",
+   "rep": 3,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.3663,
+    "measured_wall_s": 0.4575,
+    "parallel_efficiency": 0.801,
+    "runs": 7
+   },
+   "runner_calls": 8,
+   "runner_calls_on_resume": 4,
+   "runner_sum_s": 0.7742,
+   "state": "COMPLETED",
+   "state_after_kill": "STARTED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 0.7956
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "normal_w1",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 7,
+   "rep": 4,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.3479,
+    "measured_wall_s": 0.7328,
+    "parallel_efficiency": 0.475,
+    "runs": 7
+   },
+   "runner_calls": 7,
+   "runner_sum_s": 0.7237,
+   "state": "COMPLETED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 0.7361
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "normal_w2",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 7,
+   "rep": 4,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.3166,
+    "measured_wall_s": 0.4113,
+    "parallel_efficiency": 0.385,
+    "runs": 7
+   },
+   "runner_calls": 7,
+   "runner_sum_s": 0.7309,
+   "state": "COMPLETED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 0.4143
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "runner_exception",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 4,
+   "rep": 4,
+   "results": {
+    "blocked": [
+     "t-lw",
+     "t-sw"
+    ],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.185,
+    "measured_wall_s": 0.4007,
+    "parallel_efficiency": 0.462,
+    "runs": 5
+   },
+   "runner_calls": 6,
+   "runner_sum_s": 0.3919,
+   "state": "FAILED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "error",
+    "error"
+   ],
+   "wall_s": 0.4033
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "no_verdict_record",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 6,
+   "rep": 4,
+   "results": {
+    "blocked": [
+     "t-lw",
+     "t-sw"
+    ],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.2652,
+    "measured_wall_s": 0.6903,
+    "parallel_efficiency": 0.384,
+    "runs": 5
+   },
+   "runner_calls": 6,
+   "runner_sum_s": 0.6772,
+   "state": "FAILED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "error",
+    "error"
+   ],
+   "wall_s": 0.6934
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "tampered_record",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 6,
+   "rep": 4,
+   "results": {
+    "blocked": [
+     "t-lw",
+     "t-sw"
+    ],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.2742,
+    "measured_wall_s": 0.7406,
+    "parallel_efficiency": 0.37,
+    "runs": 5
+   },
+   "runner_calls": 6,
+   "runner_sum_s": 0.7286,
+   "state": "FAILED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "error",
+    "error"
+   ],
+   "wall_s": 0.7441
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "concurrent_run",
+   "duplicate_execution_ids": 0,
+   "planned_runs": 7,
+   "records": 7,
+   "rep": 4,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.3518,
+    "measured_wall_s": 1.0442,
+    "parallel_efficiency": 0.337,
+    "runs": 7
+   },
+   "runner_calls": 7,
+   "runner_sum_s": 0.734,
+   "second_run": "refused: campaign is STARTED; it runs only after an engineer approves it",
+   "state": "COMPLETED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 1.048
+  },
+  {
+   "audit_chain_ok": true,
+   "case": "interrupt_resume",
+   "duplicate_execution_ids": 0,
+   "first_run_error": "SystemExit",
+   "planned_runs": 7,
+   "records": 7,
+   "records_before_resume": 3,
+   "recover": "BLOCKED",
+   "rep": 4,
+   "results": {
+    "blocked": [],
+    "failing_tests": [],
+    "measured_run_sum_s": 0.3054,
+    "measured_wall_s": 0.4264,
+    "parallel_efficiency": 0.716,
+    "runs": 7
+   },
+   "runner_calls": 8,
+   "runner_calls_on_resume": 4,
+   "runner_sum_s": 0.7033,
+   "state": "COMPLETED",
+   "state_after_kill": "STARTED",
+   "target": "t-agu",
+   "target_outcomes": [
+    "pass"
+   ],
+   "wall_s": 0.724
+  }
+ ],
+ "seconds": 41.1,
+ "seed": 701,
+ "summary": {
+  "concurrent_run": {
+   "correct": {
+    "ci95": [
+     0.5655,
+     1.0
+    ],
+    "k": 5,
+    "n": 5,
+    "rate": 1.0
+   },
+   "states": {
+    "COMPLETED": 5
+   }
+  },
+  "interrupt_resume": {
+   "correct": {
+    "ci95": [
+     0.5655,
+     1.0
+    ],
+    "k": 5,
+    "n": 5,
+    "rate": 1.0
+   },
+   "states": {
+    "COMPLETED": 5
+   }
+  },
+  "no_verdict_record": {
+   "correct": {
+    "ci95": [
+     0.5655,
+     1.0
+    ],
+    "k": 5,
+    "n": 5,
+    "rate": 1.0
+   },
+   "states": {
+    "FAILED": 5
+   }
+  },
+  "normal_w1": {
+   "correct": {
+    "ci95": [
+     0.5655,
+     1.0
+    ],
+    "k": 5,
+    "n": 5,
+    "rate": 1.0
+   },
+   "states": {
+    "COMPLETED": 5
+   }
+  },
+  "normal_w2": {
+   "correct": {
+    "ci95": [
+     0.5655,
+     1.0
+    ],
+    "k": 5,
+    "n": 5,
+    "rate": 1.0
+   },
+   "states": {
+    "COMPLETED": 5
+   }
+  },
+  "overhead_per_run_s_w1": {
+   "ci95": [
+    0.0019,
+    0.0026
+   ],
+   "mean": 0.0022,
+   "n": 5
+  },
+  "runner_exception": {
+   "correct": {
+    "ci95": [
+     0.5655,
+     1.0
+    ],
+    "k": 5,
+    "n": 5,
+    "rate": 1.0
+   },
+   "states": {
+    "FAILED": 5
+   }
+  },
+  "runner_share_of_wall_w1": {
+   "ci95": [
+    0.9803,
+    0.9831
+   ],
+   "mean": 0.982,
+   "n": 5
+  },
+  "tampered_record": {
+   "correct": {
+    "ci95": [
+     0.5655,
+     1.0
+    ],
+    "k": 5,
+    "n": 5,
+    "rate": 1.0
+   },
+   "states": {
+    "FAILED": 5
+   }
+  }
+ }
+}

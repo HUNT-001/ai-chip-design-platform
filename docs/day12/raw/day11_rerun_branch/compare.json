@@ -1,0 +1,69 @@
+{
+ "e2_ava.json": {
+  "differences": [],
+  "verdict": "identical"
+ },
+ "e4_rca.json": {
+  "differences": [],
+  "verdict": "identical"
+ },
+ "e6_selection.json": {
+  "differences": [
+   "/by_budget/25%/combined/recall_mean: 0.772 != 0.767",
+   "/by_budget/25%/historical/recall_mean: 0.237 != 0.238",
+   "/by_budget/25%/random/recall_mean: 0.248 != 0.227",
+   "/by_budget/25%/risk_weighted/detected/ci95[0]: 0.785 != 0.7416",
+   "/by_budget/25%/risk_weighted/detected/ci95[1]: 0.9307 != 0.9025",
+   "/by_budget/25%/risk_weighted/detected/k: 70 != 67",
+   "/by_budget/25%/risk_weighted/detected/rate: 0.875 != 0.8375",
+   "/by_budget/25%/risk_weighted/recall_mean: 0.772 != 0.735",
+   "/by_budget/25%/run_all/detected/ci95[0]: 0.3692 != 0.3341",
+   "/by_budget/25%/run_all/detected/ci95[1]: 0.583 != 0.5466",
+   "/by_budget/25%/run_all/detected/k: 38 != 35",
+   "/by_budget/25%/run_all/detected/rate: 0.475 != 0.4375",
+   "/by_budget/25%/run_all/recall_mean: 0.296 != 0.256",
+   "/by_budget/50%/combined/recall_mean: 0.857 != 0.855",
+   "/by_budget/50%/dependency/recall_mean: 0.857 != 0.852",
+   "/by_budget/50%/historical/detected/ci95[0]: 0.393 != 0.417",
+   "/by_budget/50%/historical/detected/ci95[1]: 0.607 != 0.6308",
+   "/by_budget/50%/historical/detected/k: 40 != 42",
+   "/by_budget/50%/historical/detected/rate: 0.5 != 0.525",
+   "/by_budget/50%/historical/recall_mean: 0.254 != 0.296",
+   "/by_budget/50%/random/recall_mean: 0.453 != 0.445",
+   "/by_budget/50%/recommendation/recall_mean: 0.857 != 0.855",
+   "/by_budget/50%/risk_weighted/recall_mean: 0.857 != 0.855",
+   "/paired/25%:combined-dependency/recall_diff/ci95[0]: 0.0 != -0.0116",
+   "/paired/25%:combined-dependency/recall_diff/mean: 0.0 != -0.0049",
+   "/paired/25%:combined-dependency/sign_test_seeds/neg: 0 != 2",
+   "/paired/25%:combined-dependency/sign_test_seeds/p_two_sided: None != 0.5",
+   "/paired/25%:combined-dependency/sign_test_seeds/ties: 10 != 8",
+   "/paired/25%:combined-historical/recall_diff/ci95[0]: 0.5357 != 0.5219",
+   "/paired/25%:combined-historical/recall_diff/mean: 0.5357 != 0.529",
+   "/paired/25%:combined-random/recall_diff/ci95[0]: 0.5139 != 0.5304",
+   "/paired/25%:combined-random/recall_diff/ci95[1]: 0.5356 != 0.5482",
+   "/paired/25%:combined-random/recall_diff/mean: 0.5245 != 0.5403",
+   "/paired/25%:combined-recommendation/recall_diff/ci95[0]: 0.0 != -0.0116",
+   "/paired/25%:combined-recommendation/recall_diff/mean: 0.0 != -0.0049",
+   "/paired/25%:combined-recommendation/sign_test_seeds/neg: 0 != 2",
+   "/paired/25%:combined-recommendation/sign_test_seeds/p_two_sided: None != 0.5",
+   "/paired/25%:combined-recommendation/sign_test_seeds/ties: 10 != 8",
+   "/paired/25%:combined-risk_weighted/recall_diff/ci95[1]: 0.0 != 0.0665",
+   "/paired/25%:combined-risk_weighted/recall_diff/mean: 0.0 != 0.0326",
+   "/paired/25%:combined-risk_weighted/sign_test_seeds/p_two_sided: None != 0.25",
+   "/paired/25%:combined-risk_weighted/sign_test_seeds/pos: 0 != 3",
+   "/paired/25%:combined-risk_weighted/sign_test_seeds/ties: 10 != 7",
+   "/paired/25%:combined-run_all/recall_diff/ci95[0]: 0.4554 != 0.4768",
+   "/paired/25%:combined-run_all/recall_diff/ci95[1]: 0.5089 != 0.5455",
+   "/paired/25%:combined-run_all/recall_diff/mean: 0.4768 != 0.5112",
+   "/paired/50%:combined-dependency/recall_diff/ci95[1]: 0.0 != 0.0089",
+   "/paired/50%:combined-dependency/recall_diff/mean: 0.0 != 0.0036",
+   "/paired/50%:combined-dependency/sign_test_seeds/p_two_sided: None != 0.5",
+   "/paired/50%:combined-dependency/sign_test_seeds/pos: 0 != 2"
+  ],
+  "verdict": "83 differences"
+ },
+ "e7_patch.json": {
+  "differences": [],
+  "verdict": "identical"
+ }
+}

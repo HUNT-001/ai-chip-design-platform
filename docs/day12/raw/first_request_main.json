@@ -1,0 +1,187 @@
+{
+ "commit": "6dbbf5b942a86a4d2487a91032866fe45504e48f",
+ "cpus": 4,
+ "data": "bench.generator synthetic graphs (seed 4)",
+ "experiment": "Day 12 first-request and after-write latency",
+ "label": "main",
+ "python": "3.13.18",
+ "rows": [
+  {
+   "executions": 500,
+   "ops": {
+    "assess_risk": {
+     "after_write_ms": 33.25,
+     "first_ms": 33.32,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 35.54,
+     "warm_median_ms": 33.74,
+     "warm_min_ms": 33.05
+    },
+    "change_impact": {
+     "after_write_ms": 18.53,
+     "first_ms": 19.5,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 33.69,
+     "warm_median_ms": 19.05,
+     "warm_min_ms": 17.78
+    },
+    "cluster_failures": {
+     "after_write_ms": 3.4,
+     "first_ms": 5.02,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 4.15,
+     "warm_median_ms": 3.38,
+     "warm_min_ms": 3.28
+    },
+    "plan_campaign": {
+     "after_write_ms": 56.7,
+     "first_ms": 68.5,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 71.59,
+     "warm_median_ms": 55.99,
+     "warm_min_ms": 54.57
+    },
+    "recommend_tests": {
+     "after_write_ms": 25.57,
+     "first_ms": 24.65,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 27.8,
+     "warm_median_ms": 24.66,
+     "warm_min_ms": 23.36
+    },
+    "regression_events": {
+     "after_write_ms": 18.59,
+     "first_ms": 18.72,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 22.35,
+     "warm_median_ms": 18.6,
+     "warm_min_ms": 18.24
+    }
+   }
+  },
+  {
+   "executions": 2000,
+   "ops": {
+    "assess_risk": {
+     "after_write_ms": 259.82,
+     "first_ms": 218.96,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 256.77,
+     "warm_median_ms": 181.84,
+     "warm_min_ms": 173.85
+    },
+    "change_impact": {
+     "after_write_ms": 100.81,
+     "first_ms": 140.26,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 217.82,
+     "warm_median_ms": 103.41,
+     "warm_min_ms": 93.48
+    },
+    "cluster_failures": {
+     "after_write_ms": 28.54,
+     "first_ms": 34.52,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 32.17,
+     "warm_median_ms": 23.76,
+     "warm_min_ms": 21.88
+    },
+    "plan_campaign": {
+     "after_write_ms": 390.73,
+     "first_ms": 364.24,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 472.87,
+     "warm_median_ms": 346.71,
+     "warm_min_ms": 298.55
+    },
+    "recommend_tests": {
+     "after_write_ms": 189.63,
+     "first_ms": 141.62,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 196.85,
+     "warm_median_ms": 145.69,
+     "warm_min_ms": 138.24
+    },
+    "regression_events": {
+     "after_write_ms": 138.55,
+     "first_ms": 140.85,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 255.91,
+     "warm_median_ms": 136.25,
+     "warm_min_ms": 109.37
+    }
+   }
+  },
+  {
+   "executions": 8000,
+   "ops": {
+    "assess_risk": {
+     "after_write_ms": 1310.55,
+     "first_ms": 1079.91,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 1739.25,
+     "warm_median_ms": 1441.13,
+     "warm_min_ms": 1050.04
+    },
+    "change_impact": {
+     "after_write_ms": 926.13,
+     "first_ms": 617.6,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 1132.05,
+     "warm_median_ms": 700.82,
+     "warm_min_ms": 533.19
+    },
+    "cluster_failures": {
+     "after_write_ms": 180.39,
+     "first_ms": 161.65,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 387.81,
+     "warm_median_ms": 172.35,
+     "warm_min_ms": 149.14
+    },
+    "plan_campaign": {
+     "after_write_ms": 1859.81,
+     "first_ms": 2335.95,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 2580.3,
+     "warm_median_ms": 1968.83,
+     "warm_min_ms": 1635.02
+    },
+    "recommend_tests": {
+     "after_write_ms": 1079.35,
+     "first_ms": 1141.06,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 1423.51,
+     "warm_median_ms": 948.26,
+     "warm_min_ms": 663.78
+    },
+    "regression_events": {
+     "after_write_ms": 561.36,
+     "first_ms": 772.73,
+     "ok": true,
+     "reps": 21,
+     "warm_max_ms": 869.09,
+     "warm_median_ms": 591.85,
+     "warm_min_ms": 470.69
+    }
+   }
+  }
+ ]
+}
