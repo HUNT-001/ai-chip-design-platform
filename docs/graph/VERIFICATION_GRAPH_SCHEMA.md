@@ -87,6 +87,10 @@ Schema `ava-graph/1.0`. Strengths: `recorded`, `derived`, `inferred`.
 | `Bug` | signature | A bug identity: sha256("type|field|mnemonic")[:12], the formula Forge and ava-relate-graph use, so the id matches the Jira issue's ava-sig label. |
 | `KnownDefect` | id | A defect whose location is recorded, such as an injected RTL bug patch. |
 | `Coverage` | execution, metric | A coverage figure one execution reported. |
+| `Objective` | campaign, id | A verification objective a campaign was planned to settle, from its spec. |
+| `Result` | id | One normalized result of one execution (a build, a testbench verdict, a cocotb testcase, a formal check), with its classification and strength. |
+| `Conflict` | id | An unresolved disagreement between results, or between a tool and its evidence. |
+| `CampaignAssessment` | campaign, digest | The campaign-level assessment (ava_graph.vcampaign.assess), by its content digest. |
 
 ## Edge kinds
 
@@ -122,3 +126,15 @@ Schema `ava-graph/1.0`. Strengths: `recorded`, `derived`, `inferred`.
 | `KNOWN_DEFECT_IN_FILE` | KnownDefect | SourceFile | recorded | The defect's patch edits this file. |
 | `KNOWN_DEFECT_TARGETS_TEST` | KnownDefect | Test | recorded | The defect table names this test as one meant to expose it. |
 | `EXECUTION_REPORTS_COVERAGE` | Execution | Coverage | recorded | The execution's own output reported the coverage figure. |
+| `CAMPAIGN_TARGETS_REVISION` | Campaign | Revision | recorded | A stage record of the campaign ran against this source state. |
+| `CAMPAIGN_HAS_OBJECTIVE` | Campaign | Objective | recorded | The campaign's spec lists the objective. |
+| `EXECUTION_DEPENDS_ON_EXECUTION` | Execution | Execution | recorded | The record's lineage names the destination as the prerequisite whose output it used. |
+| `EXECUTION_HAS_RESULT` | Execution | Result | derived | The result was read from this execution's own output files (hash-checked). |
+| `RESULT_ADDRESSES_OBJECTIVE` | Result | Objective | recorded | The spec says the result's stage addresses the objective. |
+| `RESULT_CORRELATES_WITH_RESULT` | Result | Result | inferred | A correlation rule links the two results: derived when computed exactly (agreement on one check), inferred when heuristic (a shared failing input, a regression candidate). |
+| `RESULT_CONTRADICTS_RESULT` | Result | Result | derived | The source PASSes and the destination FAILs the same check on the same design. |
+| `CONFLICT_INVOLVES_RESULT` | Conflict | Result | derived | The result is one side of the conflict. |
+| `CONFLICT_IN_CAMPAIGN` | Conflict | Campaign | derived | The conflict was found when the campaign was analysed. |
+| `RESULT_SUPPORTS_ASSESSMENT` | Result | CampaignAssessment | derived | The campaign assessment counted this result toward an objective. |
+| `CAMPAIGN_HAS_ASSESSMENT` | Campaign | CampaignAssessment | derived | The assessment of the campaign's analysed results. |
+| `RESULT_AFFECTS_MODULE` | Result | Module | inferred | A failing result of a check on a design whose top module is the destination.  It locates the failure no finer than the design under test. |

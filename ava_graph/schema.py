@@ -88,6 +88,16 @@ NODE_KINDS: Dict[str, NodeKind] = {k.name: k for k in (
     NodeKind("KnownDefect", ("id",),
              "A defect whose location is recorded, such as an injected RTL bug patch."),
     NodeKind("Coverage", ("execution", "metric"), "A coverage figure one execution reported."),
+    # Day 14: verification campaigns over real tools (ava_graph.vcampaign)
+    NodeKind("Objective", ("campaign", "id"),
+             "A verification objective a campaign was planned to settle, from its spec."),
+    NodeKind("Result", ("id",),
+             "One normalized result of one execution (a build, a testbench verdict, a cocotb "
+             "testcase, a formal check), with its classification and strength."),
+    NodeKind("Conflict", ("id",),
+             "An unresolved disagreement between results, or between a tool and its evidence."),
+    NodeKind("CampaignAssessment", ("campaign", "digest"),
+             "The campaign-level assessment (ava_graph.vcampaign.assess), by its content digest."),
 )}
 
 EDGE_KINDS: Dict[str, EdgeKind] = {k.name: k for k in (
@@ -154,10 +164,38 @@ EDGE_KINDS: Dict[str, EdgeKind] = {k.name: k for k in (
              "The defect table names this test as one meant to expose it."),
     EdgeKind("EXECUTION_REPORTS_COVERAGE", "Execution", "Coverage", RECORDED,
              "The execution's own output reported the coverage figure."),
+    # Day 14: verification campaigns
+    EdgeKind("CAMPAIGN_TARGETS_REVISION", "Campaign", "Revision", RECORDED,
+             "A stage record of the campaign ran against this source state."),
+    EdgeKind("CAMPAIGN_HAS_OBJECTIVE", "Campaign", "Objective", RECORDED,
+             "The campaign's spec lists the objective."),
+    EdgeKind("EXECUTION_DEPENDS_ON_EXECUTION", "Execution", "Execution", RECORDED,
+             "The record's lineage names the destination as the prerequisite whose output it used."),
+    EdgeKind("EXECUTION_HAS_RESULT", "Execution", "Result", DERIVED,
+             "The result was read from this execution's own output files (hash-checked)."),
+    EdgeKind("RESULT_ADDRESSES_OBJECTIVE", "Result", "Objective", RECORDED,
+             "The spec says the result's stage addresses the objective."),
+    EdgeKind("RESULT_CORRELATES_WITH_RESULT", "Result", "Result", INFERRED,
+             "A correlation rule links the two results: derived when computed exactly "
+             "(agreement on one check), inferred when heuristic (a shared failing input, "
+             "a regression candidate)."),
+    EdgeKind("RESULT_CONTRADICTS_RESULT", "Result", "Result", DERIVED,
+             "The source PASSes and the destination FAILs the same check on the same design."),
+    EdgeKind("CONFLICT_INVOLVES_RESULT", "Conflict", "Result", DERIVED,
+             "The result is one side of the conflict."),
+    EdgeKind("CONFLICT_IN_CAMPAIGN", "Conflict", "Campaign", DERIVED,
+             "The conflict was found when the campaign was analysed."),
+    EdgeKind("RESULT_SUPPORTS_ASSESSMENT", "Result", "CampaignAssessment", DERIVED,
+             "The campaign assessment counted this result toward an objective."),
+    EdgeKind("CAMPAIGN_HAS_ASSESSMENT", "Campaign", "CampaignAssessment", DERIVED,
+             "The assessment of the campaign's analysed results."),
+    EdgeKind("RESULT_AFFECTS_MODULE", "Result", "Module", INFERRED,
+             "A failing result of a check on a design whose top module is the destination.  "
+             "It locates the failure no finer than the design under test."),
 )}
 
 # Edge kinds whose strength depends on the instance (see MODULE_DEPENDS_ON_MODULE).
-VARIABLE_STRENGTH = {"MODULE_DEPENDS_ON_MODULE"}
+VARIABLE_STRENGTH = {"MODULE_DEPENDS_ON_MODULE", "RESULT_CORRELATES_WITH_RESULT"}
 
 PROVENANCE_RE = re.compile(r"^(record|git|file|annotation|report|derived|import):\S{1,400}$")
 ID_RE = re.compile(r"^[A-Za-z]+:[0-9a-f]{20}$")
