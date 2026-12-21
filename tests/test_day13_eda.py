@@ -252,7 +252,7 @@ def _alive(pid):
     except ProcessLookupError:
         return False
     try:
-        return Path(f"/proc/{pid}/stat").read_text().split()[2] != "Z"
+        return Path(f"/proc/{pid}/stat").read_text(encoding="ascii").split()[2] != "Z"
     except OSError:
         return True
 
@@ -265,7 +265,7 @@ def test_timeout_kills_the_whole_process_group(tmp_path):
     rec, work = stand_in(tmp_path, extra=extra, timeout=2)
     assert time.monotonic() - t0 < 20
     assert rec["execution"]["error"] == "timeout"
-    pid = int((work / "child.pid").read_text())
+    pid = int((work / "child.pid").read_text(encoding="ascii"))
     time.sleep(0.5)
     assert not _alive(pid), "the grandchild outlived the timeout"
     assert CL.classify(rec, work, "verilator_run")[0] == "TIMEOUT"
