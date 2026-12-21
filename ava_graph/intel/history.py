@@ -127,6 +127,14 @@ def _clone(x: Any) -> Any:
     return copy.deepcopy(x)
 
 
+def invalidate(g: GraphStore) -> None:
+    """Drop this graph's derived history.  Only needed after editing node or edge
+    dicts in place, which bypasses the store's revision; nothing in the platform
+    does that, and writes through GraphStore's API are seen without it."""
+    with _LOCK:
+        _DERIVED.pop(g, None)
+
+
 def cached(g: GraphStore, name: str, compute):
     """``compute()`` once per graph revision; every caller gets its own copy."""
     d = derived(g)
