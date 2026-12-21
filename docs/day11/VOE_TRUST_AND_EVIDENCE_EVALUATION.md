@@ -54,4 +54,4 @@ The rules are deterministic. Every attack gave the same state on all 10 chains, 
 2. Require an independent tool check to differ in tool **and** in program bytes (input or command hashes), not only in the declared name.
 3. When a repository is available, check that `source.commit` exists and mark the record INCOMPLETE when it doesn't.
 
-These touch `ava_evidence/trust.py` and `validate.py`, which are not frozen paths, but they change behaviour that `voe/evidence_intake.py` relies on. They need Pavan's go-ahead.
+These touch `ava_evidence/trust.py` and `validate.py`, which are not frozen paths, but they change behaviour that `voe/evidence_intake.py` relies on. They need my go-ahead.

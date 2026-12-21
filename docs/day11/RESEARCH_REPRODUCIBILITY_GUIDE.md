@@ -42,7 +42,7 @@ Requirements: Python 3.10 or later and git. No other package is needed beyond wh
 
 ## Laptop experiments (need Verilator and Spike in WSL; not run by Day 11)
 
-These are the experiments that would turn the synthetic results into real-data results. They are listed in order. None of them touches the frozen round-3 setup until Pavan files and starts round 3.
+These are the experiments that would turn the synthetic results into real-data results. They are listed in order. None of them touches the frozen round-3 setup until I file and start round 3.
 
 1. **Round 3, first passing Ibex baseline.** Follow `round3-preregistration.md` exactly. It pins Ibex to `041098fe2380124dea536a0985cb85469fb206c4` and Spike to sha256 `e2c2f472…`. Commands: `bash validation/ibex/build_ibex.sh`, `bash validation/ibex/rvfi/build_rvfi.sh`, `bash validation/ibex/build_programs.sh`, `bash validation/ibex/run_spike_rvfi.sh`, then the round's own runs.
 2. **#217 RTL-bug round** (pre-registered, after round 3): `bash validation/ibex/run_rtl_bugs.sh`. It builds Ibex once per bug in `validation/ibex/rtl_bugs/` (7 patches) plus a control, at about one full Verilator build each. `JOBS` defaults to the core count, capped at one job per 2 GB of free RAM.

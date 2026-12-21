@@ -31,7 +31,7 @@
 | The OOD split changes only the mutation operator. The engine reasons about commits, tools, configuration and trust, not about expressions, so this split was never likely to move its scores. | High: the OOD result says less than its name suggests |
 | The Ibex sample has 0 passing runs, so it supports no regression, root-cause or patch claim | High |
 | Python stand-in simulator; no Verilator, Spike, Icarus or Vivado | High |
-| 4-CPU cloud container; latencies on Pavan's laptop will differ | Medium |
+| 4-CPU cloud container; latencies on my laptop will differ | Medium |
 
 ## Conclusion validity (statistics)
 
