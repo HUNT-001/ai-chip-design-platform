@@ -77,6 +77,10 @@ def _assess(g: GraphStore, files: Optional[Iterable[str]] = None, commit: Option
     annotated = C.failures_annotated(g)
     flaky = H.intermittency(g)
     regs = H.regression_events(g)
+    regs_by_file: Dict[Any, List[Dict[str, Any]]] = {}     # file -> its regression steps, in order
+    for e in regs:
+        for f in dict.fromkeys(e["repo_files_changed"]):
+            regs_by_file.setdefault(f, []).append(e)
     direct = {r["module"] for r in imp["modules"]["direct"]}
     trans = {r["module"]: r for r in imp["modules"]["transitive"]}
     cfg_mods = {m for t in config_changes for m, ts in rd.items() if t in ts}
@@ -100,7 +104,7 @@ def _assess(g: GraphStore, files: Optional[Iterable[str]] = None, commit: Option
         if ann:
             fs.append(_f("F3", f"{len(ann)} recorded failure(s) annotated to {mod}",
                          [a["execution"] for a in ann if a["execution"]], points=min(3, len(ann))))
-        rg = [e for e in regs if mfile.get(mod) in e["repo_files_changed"]]
+        rg = regs_by_file.get(mfile.get(mod), [])
         if rg:
             fs.append(_f("F4", f"{len(rg)} regression step(s) changed {mfile.get(mod)}",
                          [e["failing"] for e in rg]))
