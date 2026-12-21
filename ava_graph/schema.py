@@ -192,6 +192,8 @@ EDGE_KINDS: Dict[str, EdgeKind] = {k.name: k for k in (
     EdgeKind("RESULT_AFFECTS_MODULE", "Result", "Module", INFERRED,
              "A failing result of a check on a design whose top module is the destination.  "
              "It locates the failure no finer than the design under test."),
+    EdgeKind("RESULT_HAS_COUNTEREXAMPLE", "Result", "Evidence", DERIVED,
+             "A failing formal result and the counterexample trace its own execution wrote (hash-checked)."),
 )}
 
 # Edge kinds whose strength depends on the instance (see MODULE_DEPENDS_ON_MODULE).

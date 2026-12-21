@@ -138,3 +138,4 @@ Schema `ava-graph/1.0`. Strengths: `recorded`, `derived`, `inferred`.
 | `RESULT_SUPPORTS_ASSESSMENT` | Result | CampaignAssessment | derived | The campaign assessment counted this result toward an objective. |
 | `CAMPAIGN_HAS_ASSESSMENT` | Campaign | CampaignAssessment | derived | The assessment of the campaign's analysed results. |
 | `RESULT_AFFECTS_MODULE` | Result | Module | inferred | A failing result of a check on a design whose top module is the destination.  It locates the failure no finer than the design under test. |
+| `RESULT_HAS_COUNTEREXAMPLE` | Result | Evidence | derived | A failing formal result and the counterexample trace its own execution wrote (hash-checked). |
