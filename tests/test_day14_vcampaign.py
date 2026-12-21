@@ -257,6 +257,14 @@ def test_s06_missing_provenance_blocks_objectives_met(tmp_path, repo, fixture):
     assert a["assessment"]["overall"] != "OBJECTIVES_MET"
 
 
+def test_s06b_dirty_tree_blocks_objectives_met(tmp_path, repo, fixture):
+    (repo / "phase3" / "rtl" / "alu.sv").write_text((repo / "phase3" / "rtl" / "alu.sv").read_text() + "\n")
+    _, a = run(tmp_path, repo, load_spec(), fixture=fixture)
+    assert all(t["overall"] == "SUPPORTED" for t in a["voe"].values())
+    assert a["assessment"]["dimensions"]["provenance_integrity"] == "PARTIAL"
+    assert a["assessment"]["overall"] == "INCOMPLETE" and "not fully identified" in a["assessment"]["rule"]
+
+
 def test_s07_changed_artifact_is_caught_on_reanalysis(tmp_path, repo, fixture):
     cdir, a = run(tmp_path, repo, load_spec(), fixture=fixture)
     assert a["assessment"]["overall"] == "OBJECTIVES_MET"
