@@ -2,7 +2,7 @@
 
 > Scope: the priorities below come from a demo evaluation on synthetic fixtures, not validation. There is no sandbox and no project isolation.
 
-Each item follows Pavan's rules: one issue per PR, red test first, "Refs #N" only, nothing in frozen paths before round 3 (comparators, converters, schema, `validation/ibex/`, `ava_shared/`, the runner, scripts). Every PR needs his go-ahead.
+Each item follows my rules: one issue per PR, red test first, "Refs #N" only, nothing in frozen paths before round 3 (comparators, converters, schema, `validation/ibex/`, `ava_shared/`, the runner, scripts). Every PR needs my go-ahead.
 
 ## Must do (Day 11 found a defect)
 
@@ -25,7 +25,7 @@ Items 1–3 change what `voe/evidence_intake.py` passes on. Check the VOE tests 
 | 8 | An overfitting-patch case for E7: a patch that passes every known test but is wrong | The failure mode Day 9B says matters most; untested |
 | 9 | Remove `make push` (F9) | Still open from Day 10 |
 
-## Laptop (Pavan, WSL)
+## Laptop (mine, WSL)
 
 | # | Item | Notes |
 |---|---|---|
@@ -41,4 +41,4 @@ Items 1–3 change what `voe/evidence_intake.py` passes on. Check the VOE tests 
 
 ## Ordering note
 
-Nothing here removes a component. You've said you want the platform built up, not cut down, and Day 11's "unproven" verdicts mean "not yet tested where it could matter". The reason to put real-data runs ahead of new analysis features is that the engines already sit at a ceiling on the fixture, so a new feature can't show its value until real histories exist.
+Nothing here removes a component. I want the platform built up, not cut down, and Day 11's "unproven" verdicts mean "not yet tested where it could matter". The reason to put real-data runs ahead of new analysis features is that the engines already sit at a ceiling on the fixture, so a new feature can't show its value until real histories exist.

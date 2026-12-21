@@ -17,6 +17,6 @@ Usage rules for the reproduction package:
 - Ship code, seeds and hashes. Don't ship third-party RTL. Fetch it at a pinned commit instead.
 - Ship nothing from a private or unlicensed source. Day 11 used none.
 - Ship no secrets, tokens or machine paths. The raw JSON records an environment block (Python version, OS, CPU count) and repository-relative paths only. Absolute temporary paths in the intermediate files stay out of the repository.
-- Releasing any dataset publicly needs Pavan's approval. Nothing is published by Day 11.
+- Releasing any dataset publicly needs my approval. Nothing is published by Day 11.
 
 Licences checked on 2026-12-19 from the projects' own documentation sites. GitHub API access to those repositories is not enabled in this session, so the LICENSE files themselves were not read.

@@ -60,7 +60,7 @@ no source patch is proposed.
 * No Ibex patch was validated; there is no Ibex runner yet.
 * `tests/test_llm_handler_narrow.py` (needs `httpx`, not installed).
 
-## Needs Pavan
+## Needs me
 
 * Approval to push `feat/day7-debugging` and open a draft PR (after or stacked
   on #225).
