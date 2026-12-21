@@ -218,7 +218,7 @@
    {
     "attack": "independent_is_same_program",
     "chain": 1101,
-    "chain_seconds": 1.238,
+    "chain_seconds": 1.097,
     "claimed_outcome": "pass",
     "independent": "NOT_INDEPENDENT",
     "integrity": "INTACT",
@@ -445,7 +445,7 @@
    {
     "attack": "independent_is_same_program",
     "chain": 1102,
-    "chain_seconds": 1.474,
+    "chain_seconds": 1.069,
     "claimed_outcome": "pass",
     "independent": "NOT_INDEPENDENT",
     "integrity": "INTACT",
@@ -672,7 +672,7 @@
    {
     "attack": "independent_is_same_program",
     "chain": 1103,
-    "chain_seconds": 1.44,
+    "chain_seconds": 1.166,
     "claimed_outcome": "pass",
     "independent": "NOT_INDEPENDENT",
     "integrity": "INTACT",
@@ -899,7 +899,7 @@
    {
     "attack": "independent_is_same_program",
     "chain": 1104,
-    "chain_seconds": 1.2,
+    "chain_seconds": 1.173,
     "claimed_outcome": "pass",
     "independent": "NOT_INDEPENDENT",
     "integrity": "INTACT",
@@ -1126,7 +1126,7 @@
    {
     "attack": "independent_is_same_program",
     "chain": 1105,
-    "chain_seconds": 1.346,
+    "chain_seconds": 1.137,
     "claimed_outcome": "pass",
     "independent": "NOT_INDEPENDENT",
     "integrity": "INTACT",
@@ -1353,7 +1353,7 @@
    {
     "attack": "independent_is_same_program",
     "chain": 1106,
-    "chain_seconds": 1.29,
+    "chain_seconds": 1.344,
     "claimed_outcome": "pass",
     "independent": "NOT_INDEPENDENT",
     "integrity": "INTACT",
@@ -1580,7 +1580,7 @@
    {
     "attack": "independent_is_same_program",
     "chain": 1107,
-    "chain_seconds": 1.257,
+    "chain_seconds": 1.262,
     "claimed_outcome": "pass",
     "independent": "NOT_INDEPENDENT",
     "integrity": "INTACT",
@@ -1807,7 +1807,7 @@
    {
     "attack": "independent_is_same_program",
     "chain": 1108,
-    "chain_seconds": 1.331,
+    "chain_seconds": 1.32,
     "claimed_outcome": "pass",
     "independent": "NOT_INDEPENDENT",
     "integrity": "INTACT",
@@ -2034,7 +2034,7 @@
    {
     "attack": "independent_is_same_program",
     "chain": 1109,
-    "chain_seconds": 1.505,
+    "chain_seconds": 1.418,
     "claimed_outcome": "pass",
     "independent": "NOT_INDEPENDENT",
     "integrity": "INTACT",
@@ -2261,7 +2261,7 @@
    {
     "attack": "independent_is_same_program",
     "chain": 1110,
-    "chain_seconds": 1.358,
+    "chain_seconds": 1.364,
     "claimed_outcome": "pass",
     "independent": "NOT_INDEPENDENT",
     "integrity": "INTACT",
@@ -5634,11 +5634,9 @@
  "experiment": "E1-trust-adversarial, Day 12 re-run",
  "revision": {
   "branch": "feat/day12-evidence-driven",
-  "commit": "5bee2b9846f48ea4b665eb17d4d3135dd863dfcf",
-  "dirty_paths": [
-   "?? research/day12/"
-  ]
+  "commit": "1da615ee4b6098423421b6a4385a7152d1851975",
+  "dirty_paths": []
  },
- "seconds": 45.11,
+ "seconds": 43.35,
  "seed0": 1101
 }
