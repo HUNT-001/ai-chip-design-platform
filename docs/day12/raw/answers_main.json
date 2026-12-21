@@ -1,0 +1,60 @@
+{
+"assess_risk@2000": [
+"dfd715fd7f1d78e7",
+true
+],
+"assess_risk@300": [
+"39f33bcf7695ab10",
+true
+],
+"change_impact@2000": [
+"20ae6e6f48015357",
+true
+],
+"change_impact@300": [
+"4952fad6d1f7446d",
+true
+],
+"cluster_failures@2000": [
+"4ef130983dde80ef",
+true
+],
+"cluster_failures@300": [
+"7bb4d4238e277eda",
+true
+],
+"plan_campaign@2000": [
+"01bdbb02c84f52ce",
+true
+],
+"plan_campaign@300": [
+"ca1415f884fe4ca0",
+true
+],
+"recommend_tests@2000": [
+"4d394765cd735c81",
+true
+],
+"recommend_tests@300": [
+"4c05f67462bf2d60",
+true
+],
+"regression_events@2000": [
+"10828bab03a9f9bb",
+true
+],
+"regression_events@300": [
+"83bd7b55919fdd8f",
+true
+],
+"risk_all_modules@2000": "d73390304a89700b",
+"risk_all_modules@300": "eb4ea4ff2277865a",
+"stats@2000": [
+"065019b4fa83365e",
+true
+],
+"stats@300": [
+"2ad1366a503a2152",
+true
+]
+}
