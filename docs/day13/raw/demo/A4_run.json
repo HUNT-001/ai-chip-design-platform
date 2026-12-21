@@ -1,0 +1,16 @@
+{
+ "campaign_id": "CP-3d6361618934",
+ "conflicts": [],
+ "correlations": [],
+ "design_correctness": "NOT_CLAIMED",
+ "objectives": {
+  "alu.equivalence.simulated": "MET"
+ },
+ "overall": "OBJECTIVES_MET",
+ "results": {
+  "CP-3d6361618934-vl-build-r1-a0#build": "PASS",
+  "CP-3d6361618934-vl-sim-r1-a0#testbench": "PASS"
+ },
+ "rule": "A5 every required objective is MET",
+ "vstate": "COMPLETED"
+}

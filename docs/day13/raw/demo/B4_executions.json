@@ -1,0 +1,21 @@
+{
+ "accepted": 2,
+ "campaign_id": "CP-f7456467f3c1",
+ "executions": [
+  {
+   "error_class": "NONE",
+   "execution_id": "CP-f7456467f3c1-cc-build-r1-a0",
+   "lifecycle": "COMPLETED",
+   "result": "NONE",
+   "stage": "cc-build"
+  },
+  {
+   "error_class": "TEST_FAILURE",
+   "execution_id": "CP-f7456467f3c1-cc-test-r1-a0",
+   "lifecycle": "COMPLETED",
+   "result": "FAIL",
+   "stage": "cc-test"
+  }
+ ],
+ "refused": []
+}

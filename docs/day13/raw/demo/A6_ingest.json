@@ -1,0 +1,15 @@
+{
+ "assessment": "CampaignAssessment:8b4782a4990e37c06793",
+ "campaign": "Campaign:eacbed9f6431de062f70",
+ "conflicts": 0,
+ "eda": {
+  "counterexamples": 0,
+  "executions": 2
+ },
+ "records": {
+  "CP-3d6361618934-vl-build-r1-a0": "ingested",
+  "CP-3d6361618934-vl-sim-r1-a0": "ingested"
+ },
+ "refused": 0,
+ "results": 2
+}

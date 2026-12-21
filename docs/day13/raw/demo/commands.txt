@@ -1,0 +1,35 @@
+# repo a2e11b3b9b677c974b235eeedd84198f4f0eef77 dirty=no
+$ python3 -m ava_graph.eda tools
+  exit 0
+$ python3 -m ava_graph.eda fusesoc-spec --repo /home/claude/t13 --core-root phase3 --vlnv ava:phase3:alu_tb:1.0.0 --target sim --tool verilator --work /tmp/demo13w/fz --template phase3/campaigns/day13_fusesoc_template.json --out /tmp/demo13w/a_spec.json
+  exit 0
+$ python3 -m ava_graph.vcampaign plan /tmp/demo13w/a_spec.json --root /tmp/demo13w/root
+  exit 0
+$ python3 -m ava_graph.vcampaign approve /tmp/demo13w/root/CP-3d6361618934 --engineer Pavan (demo)
+  exit 0
+$ python3 -m ava_graph.vcampaign run /tmp/demo13w/root/CP-3d6361618934 --repo /home/claude/t13
+  exit 0
+$ python3 -m ava_graph.eda executions /tmp/demo13w/root/CP-3d6361618934 --repo /home/claude/t13
+  exit 0
+$ python3 -m ava_graph.eda ingest /tmp/demo13w/root/CP-3d6361618934 --repo /home/claude/t13 --graph /tmp/demo13w/graph.json
+  exit 0
+$ python3 -m ava_graph.eda trace --graph /tmp/demo13w/graph.json --execution CP-3d6361618934-vl-sim-r1-a0
+  exit 0
+$ python3 -m ava_graph.vcampaign status /tmp/demo13w/root/CP-3d6361618934
+  exit 0
+$ python3 -m ava_graph.vcampaign reproduce /tmp/demo13w/root/CP-3d6361618934 CP-3d6361618934-vl-sim-r1-a0 --repo /home/claude/t13 --out /tmp/demo13w/repro_a --confirm
+  exit 0
+$ python3 -m ava_graph.vcampaign plan phase3/campaigns/day13_cocotb_buggy.json --root /tmp/demo13w/root
+  exit 0
+$ python3 -m ava_graph.vcampaign approve /tmp/demo13w/root/CP-f7456467f3c1 --engineer Pavan (demo)
+  exit 0
+$ python3 -m ava_graph.vcampaign run /tmp/demo13w/root/CP-f7456467f3c1 --repo /home/claude/t13
+  exit 1
+$ python3 -m ava_graph.eda executions /tmp/demo13w/root/CP-f7456467f3c1 --repo /home/claude/t13
+  exit 0
+$ python3 -m ava_graph.eda ingest /tmp/demo13w/root/CP-f7456467f3c1 --repo /home/claude/t13 --graph /tmp/demo13w/graph.json
+  exit 0
+$ python3 -m ava_graph.eda trace --graph /tmp/demo13w/graph.json --result CP-f7456467f3c1-cc-test-r1-a0#test:corner_vectors
+  exit 0
+$ python3 -m ava_graph.vcampaign reproduce /tmp/demo13w/root/CP-f7456467f3c1 CP-f7456467f3c1-cc-test-r1-a0 --repo /home/claude/t13 --out /tmp/demo13w/repro_b --confirm
+  exit 0

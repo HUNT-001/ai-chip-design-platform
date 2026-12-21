@@ -1,0 +1,199 @@
+{
+ "checks_all_empty": true,
+ "env": {
+  "cpus": 4,
+  "max_rss_children_mib": 252.5,
+  "max_rss_mib": 21.7,
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "repeats": 5,
+  "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+ },
+ "lifecycles": [
+  "COMPLETED/NONE",
+  "COMPLETED/PASS"
+ ],
+ "refusals": {
+  "missing_source": {
+   "error_class": "MISSING_SOURCE",
+   "lifecycle": "FAILED",
+   "ran": false,
+   "s": 0.05470991399988634
+  },
+  "missing_tool": {
+   "error_class": "TOOL_NOT_FOUND",
+   "lifecycle": "FAILED",
+   "ran": false,
+   "s": 0.00023987300028238678
+  }
+ },
+ "rows": {
+  "ava": [
+   {
+    "vl-build_s": 5.847325184000056,
+    "vl-build_tool_s": 5.739391,
+    "vl-sim_s": 0.15848355499974787,
+    "vl-sim_tool_s": 0.034459
+   },
+   {
+    "vl-build_s": 5.599157089000073,
+    "vl-build_tool_s": 5.491295,
+    "vl-sim_s": 0.1694791200002328,
+    "vl-sim_tool_s": 0.034685
+   },
+   {
+    "vl-build_s": 6.187128196000231,
+    "vl-build_tool_s": 6.04358,
+    "vl-sim_s": 0.22743015099968034,
+    "vl-sim_tool_s": 0.067653
+   },
+   {
+    "vl-build_s": 6.116274136999891,
+    "vl-build_tool_s": 5.994106,
+    "vl-sim_s": 0.14866618999985803,
+    "vl-sim_tool_s": 0.034329
+   },
+   {
+    "vl-build_s": 5.914619480000056,
+    "vl-build_tool_s": 5.792611,
+    "vl-sim_s": 0.15315903800001252,
+    "vl-sim_tool_s": 0.034276
+   }
+  ],
+  "ava+voe": [
+   {
+    "artifacts_hashed": 11,
+    "checks": [
+     [],
+     []
+    ],
+    "evidence_peak_kib": 1253.2216796875,
+    "graph_ingest_s": 0.12210442900004637,
+    "lifecycles": [
+     "COMPLETED/NONE",
+     "COMPLETED/PASS"
+    ],
+    "normalize_voe_s": 0.12373074099969017,
+    "vl-build_s": 5.97335824799984,
+    "vl-build_tool_s": 5.843328,
+    "vl-sim_s": 0.14774990199975946,
+    "vl-sim_tool_s": 0.034211
+   },
+   {
+    "artifacts_hashed": 11,
+    "checks": [
+     [],
+     []
+    ],
+    "evidence_peak_kib": 1253.3193359375,
+    "graph_ingest_s": 0.11959638000007544,
+    "lifecycles": [
+     "COMPLETED/NONE",
+     "COMPLETED/PASS"
+    ],
+    "normalize_voe_s": 0.11594128000024284,
+    "vl-build_s": 5.4121661819999645,
+    "vl-build_tool_s": 5.288747,
+    "vl-sim_s": 0.18680778100042517,
+    "vl-sim_tool_s": 0.06592
+   },
+   {
+    "artifacts_hashed": 11,
+    "checks": [
+     [],
+     []
+    ],
+    "evidence_peak_kib": 1253.26171875,
+    "graph_ingest_s": 0.14762256899985005,
+    "lifecycles": [
+     "COMPLETED/NONE",
+     "COMPLETED/PASS"
+    ],
+    "normalize_voe_s": 0.12268249899989314,
+    "vl-build_s": 6.274784210999769,
+    "vl-build_tool_s": 6.147487,
+    "vl-sim_s": 0.17825175899997703,
+    "vl-sim_tool_s": 0.035079
+   },
+   {
+    "artifacts_hashed": 11,
+    "checks": [
+     [],
+     []
+    ],
+    "evidence_peak_kib": 1253.146484375,
+    "graph_ingest_s": 0.12534560299991426,
+    "lifecycles": [
+     "COMPLETED/NONE",
+     "COMPLETED/PASS"
+    ],
+    "normalize_voe_s": 0.1299088710002252,
+    "vl-build_s": 6.152278439999918,
+    "vl-build_tool_s": 6.042913,
+    "vl-sim_s": 0.14741146400001526,
+    "vl-sim_tool_s": 0.03638
+   },
+   {
+    "artifacts_hashed": 11,
+    "checks": [
+     [],
+     []
+    ],
+    "evidence_peak_kib": 1253.03125,
+    "graph_ingest_s": 0.1431171480003286,
+    "lifecycles": [
+     "COMPLETED/NONE",
+     "COMPLETED/PASS"
+    ],
+    "normalize_voe_s": 0.1295982719998392,
+    "vl-build_s": 6.262679099999787,
+    "vl-build_tool_s": 6.143812,
+    "vl-sim_s": 0.18802427599985094,
+    "vl-sim_tool_s": 0.066941
+   }
+  ],
+  "direct": [
+   {
+    "build_s": 5.616086475999964,
+    "run_s": 0.004971458999989409
+   },
+   {
+    "build_s": 5.7524434299998575,
+    "run_s": 0.006091276999995898
+   },
+   {
+    "build_s": 6.702528565000193,
+    "run_s": 0.01031871700024567
+   },
+   {
+    "build_s": 5.903981613000269,
+    "run_s": 0.004727036000076623
+   },
+   {
+    "build_s": 5.121303764999993,
+    "run_s": 0.006325945000298816
+   }
+  ]
+ },
+ "summary": {
+  "added_pct": 14.3,
+  "artifacts_hashed": 11,
+  "ava_added_build_s": 0.1622,
+  "ava_added_run_s": 0.1524,
+  "ava_build_s": 5.9146,
+  "ava_build_tool_s": 5.7926,
+  "ava_run_s": 0.1585,
+  "ava_run_tool_s": 0.0345,
+  "direct_build_s": 5.7524,
+  "direct_run_s": 0.0061,
+  "evidence_peak_kib": 1253.2217,
+  "graph_ingest_s": 0.1253,
+  "normalize_voe_s": 0.1237,
+  "runner_overhead_build_s": 0.122,
+  "runner_overhead_run_s": 0.124,
+  "total_ava_voe_s": 6.5796,
+  "total_direct_s": 5.7585,
+  "voe_build_s": 6.1523,
+  "voe_run_s": 0.1783
+ }
+}

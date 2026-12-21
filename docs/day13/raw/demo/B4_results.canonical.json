@@ -1,0 +1,18 @@
+{
+ "tests": [
+  {
+   "classname": "cocotb_alu",
+   "message": null,
+   "name": "random_vectors",
+   "sim_time_ns": "5000.001",
+   "status": "pass"
+  },
+  {
+   "classname": "cocotb_alu",
+   "message": "Test failed with RANDOM_SEED=7",
+   "name": "corner_vectors",
+   "sim_time_ns": "648.0010000000002",
+   "status": "fail"
+  }
+ ]
+}
