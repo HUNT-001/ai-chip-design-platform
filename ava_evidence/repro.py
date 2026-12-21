@@ -180,6 +180,7 @@ def build_package(record: Dict[str, Any], base_dir: m.Bases, out_dir: Path) -> D
         dst = m.resolve_inside(out_dir / "inputs", rel)
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dst)
+        shutil.copymode(src, dst)  # keep the execute bit of a built binary
         copied.append(rel)
     gaps += missing
     ex = record.get("execution") or {}
@@ -217,6 +218,21 @@ def build_package(record: Dict[str, Any], base_dir: m.Bases, out_dir: Path) -> D
     (out_dir / "reproduce.sh").chmod(0o755)
     (out_dir / "reproduce.ps1").write_text(_PS1.format(**fmt), encoding="utf-8", newline="\r\n")
     return pkg
+
+
+def recorded_isolation(record: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """The isolation the original run had, so the attempt sees the same environment names and limits.
+
+    Without it an attempt inherits the caller's whole environment, which can change what a tool
+    does (cocotb refuses to run when PYTEST_CURRENT_TEST is set, for one)."""
+    iso = (record.get("execution") or {}).get("isolation")
+    if not isinstance(iso, dict):
+        return None
+    out: Dict[str, Any] = {"env_allow": [n for n in iso.get("env_names") or [] if isinstance(n, str)]}
+    for k, v in (iso.get("limits_requested") or iso.get("limits") or {}).items():
+        if k in ("cpu_s", "memory_mb", "file_mb") and isinstance(v, int) and not isinstance(v, bool):
+            out[k] = v
+    return out
 
 
 def reproduce(package_dir: Path, workdir: Path, repo: Optional[Path] = None,
@@ -262,6 +278,7 @@ def reproduce(package_dir: Path, workdir: Path, repo: Optional[Path] = None,
         dst = m.resolve_inside(workdir, rel)
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dst)
+        shutil.copymode(src, dst)  # keep the execute bit of a built binary
     roles = {a.get("path"): a.get("role") for a in original.get("artifacts") or []
              if a.get("base", "run") == "run"}
     repo_roles = {a.get("path"): a.get("role") for a in original.get("artifacts") or []
@@ -284,7 +301,8 @@ def reproduce(package_dir: Path, workdir: Path, repo: Optional[Path] = None,
         outputs=[p for p, r in roles.items() if r == "output"],
         repo=repo, repo_sources=repo_sources, repo_inputs=repo_inputs,
         tools=tools, timeout=timeout,
-        exit_semantics=pkg.get("exit_semantics", "posix"))
+        exit_semantics=pkg.get("exit_semantics", "posix"),
+        isolation=recorded_isolation(original))
     attempt["reproduction"] = {"of": original["execution_id"],
                                "of_digest": original["record_digest"]}
     if repo is None:

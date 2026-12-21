@@ -28,6 +28,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 from ava_evidence import manifest as M
 
 from . import tools as T
+from ..eda import config as CFG
 
 DRIVERS = "ava_graph/vcampaign/drivers"
 ISOLATION = {"cpu_s": 900, "memory_mb": 4096, "file_mb": 512}
@@ -96,7 +97,7 @@ def command_for(stage: Dict[str, Any]) -> Dict[str, Any]:
         cmd = [py, f"{M.REPO_PREFIX}{DRIVERS}/cocotb_drive.py", "build", "verilator", a["top"], "params.json",
                "sim_build", *_repo(a["sources"])]
         return {"command": cmd, "repo_sources": [*a["sources"], f"{DRIVERS}/cocotb_drive.py"],
-                "inputs": ["params.json"], "outputs": [f"sim_build/{a['top']}"],
+                "inputs": ["params.json"], "outputs": [f"sim_build/{a['top']}"], "output_dirs": ["sim_build"],
                 "write": {"params.json": a.get("params") or {}}}
     if kind == "cocotb_test":
         seed = int(stage["seed"])
@@ -106,6 +107,7 @@ def command_for(stage: Dict[str, Any]) -> Dict[str, Any]:
         return {"command": cmd,
                 "repo_sources": [f"{a['test_dir']}/{a['test_module']}.py", f"{DRIVERS}/cocotb_drive.py"],
                 "inputs": [f"sim_build/{a['top']}"], "outputs": ["results.xml"],
+                "optional_outputs": ["results.canonical.json"],
                 "copy": {"cocotb_build": {"sim_build": "sim_build"}}}
     if kind == "formal":
         cmd = [py, f"{M.REPO_PREFIX}{DRIVERS}/formal_drive.py", a["mode"], str(int(a["depth"])),
@@ -154,8 +156,23 @@ def _copy_verified(rec: Dict[str, Any], work_up: Path, src_rel: str, dst: Path) 
         shutil.copy2(src, dst)
 
 
+def invalid_record(task: Dict[str, Any], stage: Dict[str, Any], problems: List[str],
+                   probes: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
+    """A record of a stage that was not run because its configuration was refused."""
+    rec = unavailable_record(task, stage, [], probes, sealed=False)
+    rec["execution"]["error"] = "invalid configuration: " + "; ".join(problems)
+    return M.seal(rec)
+
+
+def _files_under(work: Path, rel: str) -> List[str]:
+    d = Path(work) / rel
+    if not d.is_dir():
+        return [rel]
+    return sorted(p.relative_to(work).as_posix() for p in d.rglob("*") if p.is_file() and not p.is_symlink())
+
+
 def unavailable_record(task: Dict[str, Any], stage: Dict[str, Any], missing: List[str],
-                       probes: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
+                       probes: Dict[str, Dict[str, Any]], sealed: bool = True) -> Dict[str, Any]:
     """A record of a stage that was not run because a tool it needs is missing."""
     rec = M.new_record(activity=KINDS[stage["kind"]]["activity"], test_id=task["test"],
                        execution_id=task["execution_id"], campaign_id=task["campaign_id"],
@@ -165,7 +182,7 @@ def unavailable_record(task: Dict[str, Any], stage: Dict[str, Any], missing: Lis
                         "duration_s": 0.0, "exit_status": None, "exit_semantics": KINDS[stage["kind"]]["exit"],
                         "outcome": "error", "observed_by": "engine_error",
                         "error": "tool unavailable: " + ", ".join(missing)}
-    return M.seal(rec)
+    return M.seal(rec) if sealed else rec
 
 
 # Stages without a seed: a build has no stimulus; Icarus's $urandom with no seed argument
@@ -180,6 +197,8 @@ def stage_config(stage: Dict[str, Any]) -> Dict[str, Any]:
     cfg = {"stage": stage["id"], "kind": stage["kind"], "check": stage.get("check"),
            "args": stage.get("args") or {}, "adapter": T.ADAPTER_VERSION,
            "objectives": list(stage.get("objectives") or [])}
+    if stage["kind"] == "cocotb_test":  # wall-clock times and paths; results.canonical.json is compared instead
+        cfg["nondeterministic_outputs"] = ["results.xml"]
     if stage["kind"] in UNSEEDED and stage.get("seed") is None:
         cfg["directed"] = True
         cfg["seed_not_applicable"] = UNSEEDED[stage["kind"]]
@@ -204,6 +223,9 @@ def make_runner(spec: Dict[str, Any], repo: Path, run_root: Path, cdir: Path,
         missing = [n for n, p in probes.items() if p.get("version") is None]
         if missing:
             return unavailable_record(task, stage, missing, probes), work
+        problems = CFG.check_stage(stage, repo)
+        if problems:
+            return invalid_record(task, stage, problems, probes), work
         c = command_for(stage)
         for name, obj in (c.get("write") or {}).items():
             (work / name).write_text(json.dumps(obj, sort_keys=True), encoding="utf-8")
@@ -214,6 +236,9 @@ def make_runner(spec: Dict[str, Any], repo: Path, run_root: Path, cdir: Path,
             up_rec, up_work = _upstream(cdir, run_root, ups[0])
             for src_rel, dst_rel in files.items():
                 _copy_verified(up_rec, up_work, src_rel, work / dst_rel)
+                if (work / dst_rel).is_dir():  # record every copied file, so the stage can be reproduced
+                    c["inputs"] = sorted({*[i for i in c["inputs"] if not i.startswith(dst_rel.rstrip("/") + "/")],
+                                          *_files_under(work, dst_rel)})
         rec = M.new_record(activity=kind["activity"], test_id=task["test"], execution_id=task["execution_id"],
                            campaign_id=task["campaign_id"], seed=stage.get("seed"),
                            test_config=stage_config(stage), producer="ava-vcampaign")
@@ -231,6 +256,10 @@ def make_runner(spec: Dict[str, Any], repo: Path, run_root: Path, cdir: Path,
                                isolation=iso)
         extra = [M.artifact(work, p, "output", required=False) for p in c.get("optional_outputs") or []
                  if (work / p).is_file()]
+        have = {a.get("path") for a in rec.get("artifacts") or []}
+        for d in c.get("output_dirs") or []:
+            extra += [M.artifact(work, p, "output", required=False) for p in _files_under(work, d)
+                      if p not in have and (work / p).is_file()]
         if extra:
             rec = dict(rec)
             rec["artifacts"] = [*rec["artifacts"], *extra]

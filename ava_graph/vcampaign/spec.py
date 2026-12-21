@@ -31,6 +31,7 @@ import re
 from typing import Any, Dict, List, Optional
 
 from . import stages as ST
+from ..eda import config as CFG
 
 SCHEMA = "ava-vcampaign/1.0"
 STAGE_ID = re.compile(r"^[a-z][a-z0-9-]{1,39}$")
@@ -114,6 +115,7 @@ def validate(spec: Any) -> List[str]:
             errs.append(f"stage {sid}: unknown kind {s.get('kind')!r}")
             continue
         a = s.get("args") or {}
+        errs.extend(f"stage {sid}: {e}" for e in CFG.check_args(s["kind"], a))
         for k in ST.REQUIRED_ARGS[s["kind"]]:
             if k not in a:
                 errs.append(f"stage {sid}: args.{k} is required for {s['kind']}")
