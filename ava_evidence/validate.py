@@ -24,6 +24,7 @@ Validation never trusts a result label.  It reads the outcome only from
 from __future__ import annotations
 
 import re
+import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
@@ -85,6 +86,36 @@ class ValidationResult:
 
 
 RecordLookup = Callable[[str], Optional[Dict[str, Any]]]
+
+
+def commit_in_repository(repo: Path, commit: str) -> Optional[bool]:
+    """True or False when ``repo`` is the top of a full git checkout; ``None`` when
+    it can't say (not a git checkout, a shallow clone that may lack the commit,
+    or git missing).  Only False is evidence that the commit doesn't exist."""
+    def git(*a: str) -> Optional[subprocess.CompletedProcess]:
+        try:
+            return subprocess.run(["git", *a], cwd=repo, capture_output=True, text=True, timeout=20)
+        except (OSError, subprocess.SubprocessError):
+            return None
+    if not Path(repo).is_dir():
+        return None
+    top = git("rev-parse", "--show-toplevel")
+    if top is None or top.returncode != 0:
+        return None
+    try:
+        if Path(top.stdout.strip()).resolve() != Path(repo).resolve():
+            return None   # repo is a folder inside some other checkout
+    except OSError:
+        return None
+    found = git("cat-file", "-e", f"{commit}^{{commit}}")
+    if found is None:
+        return None
+    if found.returncode == 0:
+        return True
+    shallow = git("rev-parse", "--is-shallow-repository")
+    if shallow is None or shallow.stdout.strip() != "false":
+        return None
+    return False
 
 
 def _is_int(v: Any) -> bool:
@@ -158,6 +189,16 @@ def validate(record: Any, base_dir: m.Bases = None,
         add("missing:source.commit", "missing", src.get("unavailable", ""))
     elif not isinstance(commit, str) or not re.match(r"^[0-9a-f]{40}([0-9a-f]{24})?$", commit):
         add("invalid:source.commit", "invalid", repr(commit))
+    if isinstance(commit, str) and re.match(r"^[0-9a-f]{40}([0-9a-f]{24})?$", commit):
+        repo_dir = m.base_dirs(base_dir).get("repo")
+        if repo_dir is not None:
+            known = commit_in_repository(Path(repo_dir), commit)
+            if known is False:
+                add("missing:source.commit_in_repository", "missing",
+                    f"{commit[:12]} is not a commit in {repo_dir}")
+            elif known is None:
+                add("unchecked:source.commit_in_repository", "info",
+                    "the repository base is not a full git checkout, so the commit was not looked up")
     if src.get("dirty") is True:
         add("weak:source.dirty", "warning",
             "working tree had uncommitted changes; the commit alone does not identify the source")

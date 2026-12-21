@@ -16,7 +16,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from evidence_helpers import make_repo, make_run, reseal  # noqa: E402
+from evidence_helpers import make_ref_run, make_repo, make_run, reseal  # noqa: E402
 
 from ava_evidence import manifest as m  # noqa: E402
 from ava_evidence import repro  # noqa: E402
@@ -27,15 +27,6 @@ from ava_evidence.store import EvidenceStore  # noqa: E402
 pytestmark = pytest.mark.skipif(shutil.which("git") is None, reason="git not installed")
 SPIKE = {"name": "spike", "version": "1.1.1-dev"}
 VERILATOR = m.tool_version("git")
-
-# A second program that computes the same output as the stand-in tool, so a
-# check by it is a genuinely different program (the honest control).
-REF = ("import sys\n"
-       "seed = int(sys.argv[1])\n"
-       "text = open('in.txt', encoding='utf-8').read()\n"
-       "with open('out.txt', 'w', encoding='utf-8', newline='\\n') as f:\n"
-       "    f.write(text.upper() + 'seed=' + str(seed) + '\\n')\n")
-
 
 @pytest.fixture
 def env(tmp_path):
@@ -51,18 +42,6 @@ def _reproduce(tmp, repo, store, rec, work):
     res = repro.reproduce(pkg, tmp / f"att-{rec['execution_id']}", repo=repo, store=store, confirm=True)
     assert res["ran"], res
     return res
-
-
-def _ref_run(tmp, repo, seed=7, tool=SPIKE):
-    work = tmp / f"ref-{m.new_execution_id()}"
-    work.mkdir(parents=True)
-    (work / "in.txt").write_text("hello\n", encoding="utf-8")
-    (work / "core.sv").write_text("module core; endmodule\n", encoding="utf-8")
-    (work / "ref.py").write_text(REF, encoding="utf-8")
-    rec = m.new_record(activity="simulation", test_id="t-upper", seed=seed, test_config={"isa": "rv32imc"})
-    rec = m.run_and_record(rec, ["{python}", "ref.py", str(seed)], work, inputs=["in.txt", "ref.py"],
-                           sources=["core.sv"], outputs=["out.txt"], repo=repo, tools=[tool])
-    return rec
 
 
 def _with_check(tmp, repo, store, check):
@@ -111,7 +90,7 @@ def test_independent_is_same_program_is_not_verified(env):
 def test_independent_check_by_a_different_program_still_verifies(env):
     # the honest control: without it, fix 2 could pass by refusing every check
     tmp, repo, store = env
-    other = _ref_run(tmp, repo)
+    other, _ = make_ref_run(tmp, repo=repo, producer_tool=SPIKE)
     store.put(other)
     rec, work = _with_check(tmp, repo, store, {"kind": "tool", "checker": "spike",
                                                "execution_id": other["execution_id"]})
@@ -122,7 +101,7 @@ def test_independent_check_by_a_different_program_still_verifies(env):
 
 def test_independent_check_without_a_recorded_command_does_not_confirm(env):
     tmp, repo, store = env
-    other = _ref_run(tmp, repo)
+    other, _ = make_ref_run(tmp, repo=repo, producer_tool=SPIKE)
     other = reseal({**other, "execution": {**other["execution"], "command": None}})
     store.put(other)
     rec, work = _with_check(tmp, repo, store, {"kind": "tool", "checker": "spike",
