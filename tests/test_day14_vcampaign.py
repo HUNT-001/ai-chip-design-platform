@@ -66,7 +66,7 @@ def repo(tmp_path):
 
 
 def load_spec(bug=0):
-    return json.loads((ROOT / "phase3" / "campaigns" / ("alu_buggy.json" if bug else "alu_good.json")).read_text())
+    return json.loads((ROOT / "phase3" / "campaigns" / ("alu_buggy.json" if bug else "alu_good.json")).read_text(encoding="utf-8"))
 
 
 # ── fixture tool commands ────────────────────────────────────────────────────
@@ -258,7 +258,8 @@ def test_s06_missing_provenance_blocks_objectives_met(tmp_path, repo, fixture):
 
 
 def test_s06b_dirty_tree_blocks_objectives_met(tmp_path, repo, fixture):
-    (repo / "phase3" / "rtl" / "alu.sv").write_text((repo / "phase3" / "rtl" / "alu.sv").read_text() + "\n")
+    alu = repo / "phase3" / "rtl" / "alu.sv"
+    alu.write_text(alu.read_text(encoding="utf-8") + "\n", encoding="utf-8")
     _, a = run(tmp_path, repo, load_spec(), fixture=fixture)
     assert all(t["overall"] == "SUPPORTED" for t in a["voe"].values())
     assert a["assessment"]["dimensions"]["provenance_integrity"] == "PARTIAL"
@@ -269,7 +270,7 @@ def test_s07_changed_artifact_is_caught_on_reanalysis(tmp_path, repo, fixture):
     cdir, a = run(tmp_path, repo, load_spec(), fixture=fixture)
     assert a["assessment"]["overall"] == "OBJECTIVES_MET"
     eid = next(r["execution_id"] for r in a["results"] if r["stage"] == "vl-sim")
-    (O.run_root(cdir) / eid / "sim.log").write_text("SIM_RESULT PASS n=1 fails=0\n")
+    (O.run_root(cdir) / eid / "sim.log").write_text("SIM_RESULT PASS n=1 fails=0\n", encoding="utf-8")
     b = O.analyze(cdir, repo)
     assert b["voe"][eid]["integrity"] == "BROKEN" and b["assessment"]["overall"] == "INVALID"
     assert cls(b, "vl-sim") == ["INCOMPLETE"] and b["vstate"] == "INVALID"
@@ -374,7 +375,7 @@ def test_s15_interrupted_campaign_resumes_and_reuses_verdicts(tmp_path, repo, fi
     assert S.state(cdir) == "FAILED"
     O.approve(cdir, "Pavan (resume)")
     b = O.run(cdir, repo, probe=fake_probe(), isolation={}, workers=1)
-    reused = json.loads((cdir / "results.json").read_text())["reused_records"]
+    reused = json.loads((cdir / "results.json").read_text(encoding="utf-8"))["reused_records"]
     assert len(reused) == 2 and b["assessment"]["overall"] == "OBJECTIVES_MET" and b["vstate"] == "COMPLETED"
     assert len(spec["stages"]) == len({r["stage"] for r in b["results"]})
 
@@ -383,10 +384,11 @@ def test_s15_interrupted_campaign_resumes_and_reuses_verdicts(tmp_path, repo, fi
 
 def test_tampered_analysis_and_spec_are_refused(tmp_path, repo, fixture):
     cdir, _ = run(tmp_path, repo, load_spec(), fixture=fixture)
-    (cdir / "analysis.json").write_text((cdir / "analysis.json").read_text().replace("OBJECTIVES_MET", "X"))
+    text = (cdir / "analysis.json").read_text(encoding="utf-8")
+    (cdir / "analysis.json").write_text(text.replace("OBJECTIVES_MET", "X"), encoding="utf-8")
     with pytest.raises(O.CampaignError):
         O.load_analysis(cdir)
-    (cdir / "vspec.json").write_text("{}")
+    (cdir / "vspec.json").write_text("{}", encoding="utf-8")
     with pytest.raises(O.CampaignError):
         O.load_spec(cdir)
 

@@ -58,7 +58,7 @@ def run_campaign(root, name, workers):
     g = GraphStore()
     O.ingest(g, cdir, REPO)
     t3 = time.monotonic()
-    res = json.loads((cdir / "results.json").read_text())
+    res = json.loads((cdir / "results.json").read_text(encoding="utf-8"))
     return cdir, a, g, {"plan_s": round(t1 - t0, 3), "run_and_analyze_s": round(t2 - t1, 3),
                         "ingest_s": round(t3 - t2, 3), "scheduler_wall_s": res["measured_wall_s"],
                         "stage_run_sum_s": res["measured_run_sum_s"]}
@@ -77,7 +77,7 @@ def direct(name, work):
             d.mkdir(parents=True)
             dirs[sid] = d
             for n, obj in (c.get("write") or {}).items():
-                (d / n).write_text(json.dumps(obj, sort_keys=True))
+                (d / n).write_text(json.dumps(obj, sort_keys=True), encoding="utf-8")
             for up_kind, files in (c.get("copy") or {}).items():
                 up = next(r for r in st["requires"] if next(x for x in s["stages"] if x["id"] == r)["kind"] == up_kind)
                 for src, dst in files.items():
@@ -95,14 +95,14 @@ def normalization_check(cdir, a):
             continue
         w = O.run_root(cdir) / r["execution_id"]
         if r["kind"] in ("verilator_run", "icarus_run"):
-            line = [x for x in (w / "sim.log").read_text().splitlines() if x.startswith("SIM_RESULT")]
+            line = [x for x in (w / "sim.log").read_text(encoding="utf-8").splitlines() if x.startswith("SIM_RESULT")]
             raw = "PASS" if line and line[0].split()[1] == "PASS" else "FAIL"
         elif r["kind"] == "cocotb_test":
             name = r["item"].split(":", 1)[1]
             case = [c for c in ET.parse(w / "results.xml").getroot().iter("testcase") if c.get("name") == name][0]
             raw = "FAIL" if case.find("failure") is not None else "PASS"
         else:
-            st = json.loads((w / "formal_result.json").read_text())["status"]
+            st = json.loads((w / "formal_result.json").read_text(encoding="utf-8"))["status"]
             raw = {"PROVEN": "PASS", "PASS": "PASS", "FAIL": "FAIL"}.get(st, st)
         rows.append({"result": r["result_id"], "normalized": r["classification"], "raw": raw,
                      "match": raw == r["classification"]})
@@ -123,7 +123,7 @@ def keep_evidence(cdir, out):
                 (dst / "outputs" / w.name).mkdir(parents=True, exist_ok=True)
                 shutil.copy2(w / n, dst / "outputs" / w.name / n)
                 hashes[f"outputs/{w.name}/{n}"] = M.sha256_file(w / n)
-    (dst / "OUTPUT_HASHES.json").write_text(json.dumps(hashes, indent=1, sort_keys=True))
+    (dst / "OUTPUT_HASHES.json").write_text(json.dumps(hashes, indent=1, sort_keys=True), encoding="utf-8")
     return dst
 
 
@@ -235,7 +235,7 @@ def main():
     doc["icarus_sim_log_hashes"] = {"runs": len(icarus), "distinct_good_and_buggy": len(set(icarus))}
     doc["scenarios"] = scenarios()
     doc["ended"] = M.utc_now()
-    (out / "bench14.json").write_text(json.dumps(doc, indent=1, sort_keys=True))
+    (out / "bench14.json").write_text(json.dumps(doc, indent=1, sort_keys=True), encoding="utf-8")
     print(json.dumps({"good": camp["good"]["summary"]["overall"], "buggy": camp["buggy"]["summary"]["overall"],
                       "scenarios_correct": sum(r["correct"] for r in doc["scenarios"]),
                       "scenarios": len(doc["scenarios"])}))
