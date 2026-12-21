@@ -21,4 +21,4 @@
 
 ## Overall (first rule that applies)
 
-A1 INVALID, A2 VIOLATED, A3 CONFLICTED, A4 INCOMPLETE, A5 OBJECTIVES_MET. There is no VERIFIED state at campaign level, so a campaign can never be read as "the design is verified". Every fixture test asserts the overall is never VERIFIED and design correctness is NOT_CLAIMED.
+A1 INVALID, A2 VIOLATED, A3 CONFLICTED, A4 INCOMPLETE (an objective not MET, or provenance not INTACT: unknown commit, dirty tree or unknown tool version), A5 OBJECTIVES_MET. There is no VERIFIED state at campaign level, so a campaign can never be read as "the design is verified". Every fixture test asserts the overall is never VERIFIED and design correctness is NOT_CLAIMED.

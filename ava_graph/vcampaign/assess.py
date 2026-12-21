@@ -22,8 +22,9 @@ Five claims are kept apart, because they are different claims:
     A1 INVALID           an execution record or its evidence is broken
     A2 VIOLATED          a required objective has a backed FAIL
     A3 CONFLICTED        an unresolved conflict and no violated objective
-    A4 INCOMPLETE        a required objective is not MET for lack of evidence
-    A5 OBJECTIVES_MET    every required objective is MET
+    A4 INCOMPLETE        a required objective is not MET for lack of evidence, or what
+                         ran is not fully identified (provenance not INTACT)
+    A5 OBJECTIVES_MET    every required objective is MET and provenance is INTACT
 
 There is deliberately no VERIFIED state at campaign level.
 """
@@ -147,6 +148,9 @@ def assess(spec: Dict[str, Any], results: List[Dict[str, Any]], trust: Dict[str,
         overall, rule = "CONFLICTED", "A3 an unresolved conflict and no violated objective"
     elif any(o["status"] != "MET" for o in required):
         overall, rule = "INCOMPLETE", "A4 a required objective is not MET for lack of evidence"
+    elif provenance != "INTACT":
+        overall, rule = "INCOMPLETE", "A4 the objectives passed, but what ran is not fully identified " \
+                                      "(unknown commit, dirty tree or unknown tool version)"
     else:
         overall, rule = "OBJECTIVES_MET", "A5 every required objective is MET"
 
