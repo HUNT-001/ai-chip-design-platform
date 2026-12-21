@@ -6,4 +6,4 @@
 
 **What didn't change, and why.** E4 found 0 regression-detection errors for the engine on 25 histories, and a 190-line script given the same trust labels ties it. There is nothing measured to improve in the classification itself until a harder or real history exists.
 
-**Measured effect.** `regression_events` went from 723 ms to about 7 ms per warm request at 8k executions on this machine, and E4's regression counts are identical before and after (`DAY_12_BEFORE_AFTER_BENCHMARKS.md`, `DAY_12_REGRESSION_TEST_REPORT.md`).
+**Measured effect.** A warm `regression_events` request went from 716 ms to 5.2 ms at 8k executions on this machine (perf9), and E4's regression counts are identical before and after. The request right after a write is not faster: it pays for deriving the history once (`DAY_12_BEFORE_AFTER_BENCHMARKS.md`, `DAY_12_REGRESSION_TEST_REPORT.md`).

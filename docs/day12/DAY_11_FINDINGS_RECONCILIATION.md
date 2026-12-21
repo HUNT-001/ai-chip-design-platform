@@ -7,7 +7,7 @@
 1. **Raw files are the ones the run wrote.** All seven `docs/day11/raw/*.json` match the sha256 values in `raw/manifest.json`. The one recorded edit after the run (a path in `e9_perf.json`) is listed in the manifest.
 2. **Scripts exist and run.** Every command in the manifest maps to a module in `research/day11/`.
 3. **Re-runs on main (`6dbbf5b`).** E1 re-run with the manifest command: the summary is identical to the committed raw file. Timings of the analysis ops at 8k executions were re-measured on this machine (`DAY_12_BEFORE_AFTER_BENCHMARKS.md`).
-4. **Re-runs on the Day 12 branch.** E1, E2, E4, E6 and E7 were re-run with the manifest commands to check that answers did not change (`DAY_12_REGRESSION_TEST_REPORT.md`).
+4. **Re-runs on main and the Day 12 branch.** E1, E2 and E6 were re-run on main; E2, E4, E6 and E7 on the branch, with the manifest commands, to check reproducibility and that answers did not change (`DAY_12_REGRESSION_TEST_REPORT.md`).
 5. **Not re-run.** E3 (graph vs SQLite, 27 min) and the Ibex part of E9 need `sample_graph.json.gz`, which is not in this environment. Day 12 changes neither the graph store nor the SQL baseline.
 
 ## Classification
@@ -26,7 +26,7 @@
 | 10 | Reproductions change confidence, not answers | Experimentally supported | `engine_no_repro`: same TP/TN, the confirmed tier drops 45 → 0. |
 | 11 | The engine beats a trust-aware script by little (F1 1.00 vs 0.97) | Supported with limitations | The 0.97 baseline was added after the run and is labelled post hoc. |
 | 12 | 12/12 bad patches rejected against an unpatched control | Supported with limitations | Patches are reverts by construction; no overfitting patch exists in the set. |
-| 13 | Structure-aware selection: recall 0.77 at 25% of run-all's cost | Supported with limitations | Synthetic histories. Re-run on the branch: identical. |
+| 13 | Structure-aware selection: recall 0.77 at 25% of run-all's cost | Supported with limitations | Synthetic histories. E6 is not exactly reproducible: costs come from measured durations, so a main re-run gives 0.771 and run_all 0.275 (Day 11: 0.772, 0.296). |
 | 14 | The combined planner and risk weighting add nothing at a fixed budget | Experimentally supported | A tie with dependency-only selection on 10/10 seeds. |
 | 15 | The campaign lifecycle handled 35/35 fault cases | Supported with limitations | Instant stand-in runner; no real simulator. Re-run on the branch: identical. |
 | 16 | Analysis doesn't scale: `plan_campaign` 8.6 s at 32k executions | Experimentally supported | Re-measured at 8k on this machine: 2.1 s median before Day 12. |
@@ -35,3 +35,5 @@
 | 19 | Anything about real RTL bugs | Not experimentally evaluated | Needs Verilator and Spike on my laptop (round 3, #217 round). |
 
 No Day 11 conclusion was contradicted outright. Two corrections change how Day 11 reads: the VERIFIED control was not independent (row 6), and a fourth accepted forgery (row 7) belongs next to the three holes.
+
+**Also found while re-running.** Two Day 11 experiments are not exactly reproducible: E6's budgets come from measured durations, and E2's plans list equal-priority mandatory tests in a different order from run to run. Neither changes a Day 11 conclusion, but both weaken "re-running reproduces every count exactly" in the Day 11 execution report, which holds for E1, E4 and E7 only. Day 13 items 2 and 5.

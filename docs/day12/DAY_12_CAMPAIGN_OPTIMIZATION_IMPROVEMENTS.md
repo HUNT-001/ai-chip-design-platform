@@ -6,6 +6,6 @@
 
 **What did change.** `plan_campaign` and `assess_risk` no longer rescan the whole history on each request (ADR-012-1), and `assess_risk` looks regression steps up by file. Mandatory and sign-off tests are still enforced the same way, and explanations of inclusion and exclusion are unchanged.
 
-**Re-evaluation.** E6 re-run on the branch with the manifest command: recall and cost at every budget are identical to Day 11 (`DAY_12_REGRESSION_TEST_REPORT.md`). Warm `plan_campaign` time at 8k and 32k executions is in `DAY_12_BEFORE_AFTER_BENCHMARKS.md`.
+**Re-evaluation.** E6 can't show this on its own: its budgets come from measured run durations, so recall moves between runs even on main (combined 0.772 on Day 11, 0.771 on a main re-run, 0.767 on the branch, at 25%). A direct comparison does: every analysis op, `assess_risk` for 40 modules and `plan_campaign` give byte-identical answers on main and the branch for the same graphs (`DAY_12_REGRESSION_TEST_REPORT.md`). Warm `plan_campaign` time at 8k and 32k executions is in `DAY_12_BEFORE_AFTER_BENCHMARKS.md`.
 
 **Recommendation.** Make dependency-only the documented default and keep the combined planner as an option, until a real history shows the extra signals help. Day 13 needs a holdout with dependency edges and multi-module commits before that comparison means anything.
