@@ -1,0 +1,163 @@
+{
+ "activity": "simulation",
+ "artifacts": [
+  {
+   "path": "build.json",
+   "required": true,
+   "role": "input",
+   "sha256": "1329cd2ed9e47e126df5422feb3516c8d2b41e9ca017f0e8575ba57bc650d938",
+   "size": 120
+  },
+  {
+   "path": ".evidence_logs/CP-799bdf994acb-vl-build-r1-a0/stderr.txt",
+   "required": false,
+   "role": "log",
+   "sha256": "0d3b182cd92dd3085af265efa0caa5997f224c899134173181612ca7cf4b5503",
+   "size": 567
+  },
+  {
+   "path": ".evidence_logs/CP-799bdf994acb-vl-build-r1-a0/stdout.txt",
+   "required": false,
+   "role": "log",
+   "sha256": "ff775e37851a292e8f8101b35331d8172a9f62d4e4d6c00cf28b036f79350694",
+   "size": 2784
+  },
+  {
+   "path": "obj/Vtb",
+   "required": true,
+   "role": "output",
+   "sha256": "8e11e4c566d7a647802573f486c821cc605675d7ccdfe2a07745a537e3d76f65",
+   "size": 175104
+  },
+  {
+   "base": "repo",
+   "path": "phase3/rtl/alu.sv",
+   "required": true,
+   "role": "source",
+   "sha256": "274212b6744718bea73c58d32c21789a817ccfcceac1293e60bf238b07705497",
+   "size": 1541
+  },
+  {
+   "base": "repo",
+   "path": "phase3/sim/tb_alu.sv",
+   "required": true,
+   "role": "source",
+   "sha256": "b6dcf4d6a343fe9ac9afdcac9a8fde117a91a2799ee4442029c8f27dbcaba9f7",
+   "size": 1969
+  }
+ ],
+ "campaign_id": "CP-799bdf994acb",
+ "claims": [],
+ "environment": {
+  "machine": "x86_64",
+  "os": "Linux",
+  "os_release": "6.18.44-fc-v3140",
+  "python": "3.13.18"
+ },
+ "evidence_refs": [],
+ "execution": {
+  "command": [
+   "verilator",
+   "--binary",
+   "--timing",
+   "-Wno-fatal",
+   "--top-module",
+   "tb_alu",
+   "-Mdir",
+   "obj",
+   "-DINJECT_BUG=0",
+   "-DNVEC=20000",
+   "{repo}/phase3/rtl/alu.sv",
+   "{repo}/phase3/sim/tb_alu.sv",
+   "-o",
+   "Vtb"
+  ],
+  "duration_s": 7.198909,
+  "ended_at": "2026-12-21T12:23:50.356403Z",
+  "exit_semantics": "posix",
+  "exit_status": 0,
+  "isolation": {
+   "env": "allow-list",
+   "env_names": [
+    "LC_CTYPE",
+    "PATH",
+    "TEMP",
+    "TMP",
+    "TMPDIR"
+   ],
+   "filesystem": "not restricted",
+   "limits": {
+    "cpu_s": 900,
+    "file_mb": 512,
+    "memory_mb": 4096
+   },
+   "limits_requested": {
+    "cpu_s": 900,
+    "file_mb": 512,
+    "memory_mb": 4096
+   },
+   "network": "not restricted",
+   "sandbox": false
+  },
+  "observed_by": "process_exit",
+  "outcome": "pass",
+  "started_at": "2026-12-21T12:23:43.159587Z"
+ },
+ "execution_id": "CP-799bdf994acb-vl-build-r1-a0",
+ "independent_checks": [],
+ "lineage": {
+  "upstream": []
+ },
+ "producer": "ava-vcampaign",
+ "record_digest": "7250fd3b9d0655d0947ffe3b3e9c900cb79a06e9f637d2a75ff26c8ce47f5ab5",
+ "reproduction": {
+  "attempts": [],
+  "of": null
+ },
+ "schema": "ava-evidence/1.0",
+ "seed": null,
+ "source": {
+  "commit": "878a30911615fdd6e25c763b3c07e75ae4b52dd1",
+  "dirty": false,
+  "dirty_paths": [],
+  "repo": "https://github.com/HUNT-001/ai-chip-design-platform"
+ },
+ "test": {
+  "config": {
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "args": {
+    "defines": {
+     "INJECT_BUG": 0,
+     "NVEC": 20000
+    },
+    "sources": [
+     "phase3/rtl/alu.sv",
+     "phase3/sim/tb_alu.sv"
+    ],
+    "top": "tb_alu"
+   },
+   "check": null,
+   "directed": true,
+   "kind": "verilator_build",
+   "objectives": [],
+   "seed_not_applicable": "a build has no stimulus",
+   "stage": "vl-build"
+  },
+  "config_sha256": "5e687e2846e3cdd33b0f533a774952436681db1c27526999c70e6df05413cce9",
+  "id": "vl-build"
+ },
+ "tools": [
+  {
+   "implementation": "CPython",
+   "name": "python",
+   "version": "3.13.18"
+  },
+  {
+   "name": "verilator",
+   "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "version_args": [
+    "--version"
+   ]
+  }
+ ]
+}

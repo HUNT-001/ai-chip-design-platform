@@ -1,0 +1,312 @@
+{
+ "campaign_id": "CP-9f190a617d12",
+ "dependencies": [
+  {
+   "requires": [
+    "vl-build"
+   ],
+   "test": "vl-sim"
+  },
+  {
+   "requires": [
+    "iv-build"
+   ],
+   "test": "iv-sim"
+  },
+  {
+   "requires": [
+    "cc-build"
+   ],
+   "test": "cc-test"
+  }
+ ],
+ "estimated_duration": {
+  "basis": "no estimate: real tool stages have no measured history here",
+  "lower_bound": true,
+  "measured_duration_s": null,
+  "parallel_s": null,
+  "sequential_s": null
+ },
+ "excluded_tests": [],
+ "executed": false,
+ "execution_constraints": {
+  "approval_required": true,
+  "max_parallel": 3,
+  "retries_on_error": 0,
+  "retry_policy": "only stages that ended without a verdict are retried",
+  "runners": [
+   "eda-local"
+  ]
+ },
+ "note": "a plan is not a campaign result: nothing has run",
+ "objective": {
+  "design": "alu",
+  "kind": "verification_campaign",
+  "name": "ALU golden equivalence, INJECT_BUG=1"
+ },
+ "resource_requirements": {
+  "per_test": {
+   "cc-build": {
+    "cpu": 1
+   },
+   "cc-test": {
+    "cpu": 1
+   },
+   "fv-prove": {
+    "cpu": 1
+   },
+   "iv-build": {
+    "cpu": 1
+   },
+   "iv-sim": {
+    "cpu": 1
+   },
+   "vl-build": {
+    "cpu": 1
+   },
+   "vl-sim": {
+    "cpu": 1
+   }
+  },
+  "pool": {
+   "cpu": 3
+  }
+ },
+ "schema": "ava-campaign-plan/1.0",
+ "selected_tests": [
+  {
+   "check": null,
+   "config": null,
+   "kind": "verilator_build",
+   "objectives": [],
+   "priority": "high",
+   "repeats": 1,
+   "requires": [],
+   "resources": {
+    "cpu": 1
+   },
+   "runner": "eda-local",
+   "seed": 1,
+   "test": "vl-build",
+   "timeout_s": 600,
+   "tools": {
+    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+   },
+   "tools_available": true,
+   "why": "compile the self-checking SV testbench with Verilator"
+  },
+  {
+   "check": "alu.golden_equivalence",
+   "config": null,
+   "kind": "verilator_run",
+   "objectives": [
+    "alu.equivalence.simulated"
+   ],
+   "priority": "high",
+   "repeats": 1,
+   "requires": [
+    "vl-build"
+   ],
+   "resources": {
+    "cpu": 1
+   },
+   "runner": "eda-local",
+   "seed": 1,
+   "test": "vl-sim",
+   "timeout_s": 300,
+   "tools": {
+    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+   },
+   "tools_available": true,
+   "why": "20000 random vectors against the SV golden in tb_alu.sv"
+  },
+  {
+   "check": null,
+   "config": null,
+   "kind": "icarus_build",
+   "objectives": [],
+   "priority": "high",
+   "repeats": 1,
+   "requires": [],
+   "resources": {
+    "cpu": 1
+   },
+   "runner": "eda-local",
+   "seed": 1,
+   "test": "iv-build",
+   "timeout_s": 300,
+   "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()"
+   },
+   "tools_available": true,
+   "why": "the same testbench under a second simulator"
+  },
+  {
+   "check": "alu.golden_equivalence",
+   "config": null,
+   "kind": "icarus_run",
+   "objectives": [
+    "alu.equivalence.simulated"
+   ],
+   "priority": "high",
+   "repeats": 1,
+   "requires": [
+    "iv-build"
+   ],
+   "resources": {
+    "cpu": 1
+   },
+   "runner": "eda-local",
+   "seed": 1,
+   "test": "iv-sim",
+   "timeout_s": 600,
+   "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()"
+   },
+   "tools_available": true,
+   "why": "cross-simulator check; Icarus's $urandom uses its default seed"
+  },
+  {
+   "check": null,
+   "config": null,
+   "kind": "cocotb_build",
+   "objectives": [],
+   "priority": "high",
+   "repeats": 1,
+   "requires": [],
+   "resources": {
+    "cpu": 1
+   },
+   "runner": "eda-local",
+   "seed": 1,
+   "test": "cc-build",
+   "timeout_s": 600,
+   "tools": {
+    "cocotb-config": "1.9.2",
+    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+   },
+   "tools_available": true,
+   "why": "build the RTL alone for cocotb, under Verilator"
+  },
+  {
+   "check": "alu.golden_equivalence",
+   "config": null,
+   "kind": "cocotb_test",
+   "objectives": [
+    "alu.equivalence.simulated"
+   ],
+   "priority": "high",
+   "repeats": 1,
+   "requires": [
+    "cc-build"
+   ],
+   "resources": {
+    "cpu": 1
+   },
+   "runner": "eda-local",
+   "seed": 7,
+   "test": "cc-test",
+   "timeout_s": 600,
+   "tools": {
+    "cocotb-config": "1.9.2",
+    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+   },
+   "tools_available": true,
+   "why": "a Python reference model, independent of the SV golden, on random and corner vectors"
+  },
+  {
+   "check": "alu.golden_equivalence",
+   "config": null,
+   "kind": "formal",
+   "objectives": [
+    "alu.equivalence.exhaustive"
+   ],
+   "priority": "high",
+   "repeats": 1,
+   "requires": [],
+   "resources": {
+    "cpu": 1
+   },
+   "runner": "eda-local",
+   "seed": 1,
+   "test": "fv-prove",
+   "timeout_s": 600,
+   "tools": {
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+    "yosys-smtbmc": "present (no version flag; see yosys)",
+    "z3": "Z3 version 4.8.12 - 64 bit"
+   },
+   "tools_available": true,
+   "why": "k-induction proof of the golden-equivalence assertion in alu_fv.sv"
+  }
+ ],
+ "state": "PLANNED",
+ "vcampaign": {
+  "design": {
+   "name": "alu",
+   "params": {
+    "INJECT_BUG": 1
+   },
+   "sources": [
+    "phase3/rtl/alu.sv"
+   ]
+  },
+  "nonce": "28400e0827624fd0be92d0f549004b6c",
+  "objectives": [
+   {
+    "claim": "the ALU result matches an independent model on random and corner vectors, in every simulator used",
+    "id": "alu.equivalence.simulated",
+    "needs": "any_strength",
+    "required": true
+   },
+   {
+    "claim": "the ALU result equals the golden model for every input (unbounded proof)",
+    "id": "alu.equivalence.exhaustive",
+    "needs": "exhaustive",
+    "required": true
+   }
+  ],
+  "spec_sha256": "bf1264611a5866ea5674d7fc805a7ff1db1c0e50146134223e1b8cb1c34254c3",
+  "tools": {
+   "cocotb-config": {
+    "unavailable": null,
+    "version": "1.9.2"
+   },
+   "iverilog": {
+    "unavailable": null,
+    "version": "Icarus Verilog version 12.0 (stable) ()"
+   },
+   "verilator": {
+    "unavailable": null,
+    "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+   },
+   "yosys": {
+    "unavailable": null,
+    "version": "Yosys 0.33 (git sha1 2584903a060)"
+   },
+   "yosys-smtbmc": {
+    "unavailable": null,
+    "version": "present (no version flag; see yosys)"
+   },
+   "z3": {
+    "unavailable": null,
+    "version": "Z3 version 4.8.12 - 64 bit"
+   }
+  },
+  "unavailable_tools": [],
+  "warnings": [],
+  "waves": [
+   [
+    "cc-build",
+    "fv-prove",
+    "iv-build",
+    "vl-build"
+   ],
+   [
+    "cc-test",
+    "iv-sim",
+    "vl-sim"
+   ]
+  ]
+ }
+}

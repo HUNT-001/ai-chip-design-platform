@@ -1,0 +1,34 @@
+[
+ {
+  "check": "alu.golden_equivalence",
+  "conflict": "Conflict:292acfc45321bb7f6cf9",
+  "resolved": false,
+  "sides": {
+   "fail": [
+    "Result:586da2aa19f1e14b2dac"
+   ],
+   "pass": [
+    "Result:469c191e1b0d0e7ece8f",
+    "Result:723c00aa4708ada8fc18",
+    "Result:8a8269c93b2dfd1e3b6a"
+   ]
+  },
+  "type": "TESTBENCH_DISAGREEMENT"
+ },
+ {
+  "check": "alu.golden_equivalence",
+  "conflict": "Conflict:ebd99e5383ab13f10ec3",
+  "resolved": false,
+  "sides": {
+   "fail": [
+    "Result:95281cb7111333a5fe12"
+   ],
+   "pass": [
+    "Result:469c191e1b0d0e7ece8f",
+    "Result:723c00aa4708ada8fc18",
+    "Result:8a8269c93b2dfd1e3b6a"
+   ]
+  },
+  "type": "SIM_PASS_FORMAL_CEX"
+ }
+]

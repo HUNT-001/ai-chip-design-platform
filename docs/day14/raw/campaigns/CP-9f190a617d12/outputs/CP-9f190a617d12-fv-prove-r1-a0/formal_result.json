@@ -1,0 +1,1 @@
+{"bmc_exit": 1, "depth": 2, "mode": "prove", "params": {"INJECT_BUG": 1}, "solver": "z3", "status": "FAIL", "top": "alu_fv"}

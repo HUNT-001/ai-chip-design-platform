@@ -1,0 +1,7 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="7" />
+    <testcase name="random_vectors" classname="cocotb_alu" file="/home/claude/ai-chip-design-platform/phase3/cocotb/cocotb_alu.py" lineno="62" time="0.20211029052734375" sim_time_ns="5000.001" ratio_time="24738.972899173306" />
+    <testcase name="corner_vectors" classname="cocotb_alu" file="/home/claude/ai-chip-design-platform/phase3/cocotb/cocotb_alu.py" lineno="72" time="0.025237560272216797" sim_time_ns="648.0010000000002" ratio_time="25676.055569973745" />
+  </testsuite>
+</testsuites>

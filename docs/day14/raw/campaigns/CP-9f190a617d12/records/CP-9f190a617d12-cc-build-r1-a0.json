@@ -1,0 +1,162 @@
+{
+ "activity": "simulation",
+ "artifacts": [
+  {
+   "path": "params.json",
+   "required": true,
+   "role": "input",
+   "sha256": "3b2663e9e2e204ed0b7dc4def325c5f6129f0ec6fd01edf2d9415ebcad15bdfa",
+   "size": 17
+  },
+  {
+   "path": ".evidence_logs/CP-9f190a617d12-cc-build-r1-a0/stderr.txt",
+   "required": false,
+   "role": "log",
+   "sha256": "c7d6429327f32263ad674f403e2847e83e413f283d8525e2fc994ec3430f1a30",
+   "size": 831
+  },
+  {
+   "path": ".evidence_logs/CP-9f190a617d12-cc-build-r1-a0/stdout.txt",
+   "required": false,
+   "role": "log",
+   "sha256": "4b69730cf4e4c996613e9dc51305bc8d7516f1dc08702269bda713f925d9398d",
+   "size": 4657
+  },
+  {
+   "path": "sim_build/alu",
+   "required": true,
+   "role": "output",
+   "sha256": "b7c1cc950e6bf9aa3a6d56105f72ea55736734d8901fbee6fb90d14df7e03f0e",
+   "size": 262160
+  },
+  {
+   "base": "repo",
+   "path": "ava_graph/vcampaign/drivers/cocotb_drive.py",
+   "required": true,
+   "role": "source",
+   "sha256": "bf49547fa5bae62025855f1c4aa8bd9233eaf26ca9e01e9d75efdfef2d7bc314",
+   "size": 2814
+  },
+  {
+   "base": "repo",
+   "path": "phase3/rtl/alu.sv",
+   "required": true,
+   "role": "source",
+   "sha256": "274212b6744718bea73c58d32c21789a817ccfcceac1293e60bf238b07705497",
+   "size": 1541
+  }
+ ],
+ "campaign_id": "CP-9f190a617d12",
+ "claims": [],
+ "environment": {
+  "machine": "x86_64",
+  "os": "Linux",
+  "os_release": "6.18.44-fc-v3140",
+  "python": "3.13.18"
+ },
+ "evidence_refs": [],
+ "execution": {
+  "command": [
+   "{python}",
+   "{repo}/ava_graph/vcampaign/drivers/cocotb_drive.py",
+   "build",
+   "verilator",
+   "alu",
+   "params.json",
+   "sim_build",
+   "{repo}/phase3/rtl/alu.sv"
+  ],
+  "duration_s": 10.613248,
+  "ended_at": "2026-12-21T12:24:17.847032Z",
+  "exit_semantics": "ava",
+  "exit_status": 0,
+  "isolation": {
+   "env": "allow-list",
+   "env_names": [
+    "LC_CTYPE",
+    "PATH",
+    "TEMP",
+    "TMP",
+    "TMPDIR"
+   ],
+   "filesystem": "not restricted",
+   "limits": {
+    "cpu_s": 900,
+    "file_mb": 512,
+    "memory_mb": 4096
+   },
+   "limits_requested": {
+    "cpu_s": 900,
+    "file_mb": 512,
+    "memory_mb": 4096
+   },
+   "network": "not restricted",
+   "sandbox": false
+  },
+  "observed_by": "process_exit",
+  "outcome": "pass",
+  "started_at": "2026-12-21T12:24:07.235196Z"
+ },
+ "execution_id": "CP-9f190a617d12-cc-build-r1-a0",
+ "independent_checks": [],
+ "lineage": {
+  "upstream": []
+ },
+ "producer": "ava-vcampaign",
+ "record_digest": "f042dfbe4047a4216b4105dd213bc721504a5c1c4c84eb7088aa2f1add6c473c",
+ "reproduction": {
+  "attempts": [],
+  "of": null
+ },
+ "schema": "ava-evidence/1.0",
+ "seed": null,
+ "source": {
+  "commit": "878a30911615fdd6e25c763b3c07e75ae4b52dd1",
+  "dirty": false,
+  "dirty_paths": [],
+  "repo": "https://github.com/HUNT-001/ai-chip-design-platform"
+ },
+ "test": {
+  "config": {
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "args": {
+    "params": {
+     "INJECT_BUG": 1
+    },
+    "sources": [
+     "phase3/rtl/alu.sv"
+    ],
+    "top": "alu"
+   },
+   "check": null,
+   "directed": true,
+   "kind": "cocotb_build",
+   "objectives": [],
+   "seed_not_applicable": "a build has no stimulus",
+   "stage": "cc-build"
+  },
+  "config_sha256": "29d7655eefe49887c1fdd43933f20897c7c2997566686b209b1ac0de09093cba",
+  "id": "cc-build"
+ },
+ "tools": [
+  {
+   "name": "cocotb-config",
+   "version": "1.9.2",
+   "version_args": [
+    "--version"
+   ]
+  },
+  {
+   "implementation": "CPython",
+   "name": "python",
+   "version": "3.13.18"
+  },
+  {
+   "name": "verilator",
+   "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "version_args": [
+    "--version"
+   ]
+  }
+ ]
+}

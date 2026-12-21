@@ -1,0 +1,256 @@
+{
+ "assessment": {
+  "conflicts": [
+   {
+    "explanation": "simulation sampled the input space and found nothing; the formal check covered it and found a counterexample.  The two are not logically inconsistent (a sample can miss a point), but the objective cannot be claimed met while the counterexample stands",
+    "type": "SIM_PASS_FORMAL_CEX"
+   },
+   {
+    "explanation": "simulation results on the same design disagree; one stimulus set reached a failing input the other did not, or one testbench or golden model is wrong",
+    "type": "TESTBENCH_DISAGREEMENT"
+   }
+  ],
+  "design_correctness": "NOT_CLAIMED",
+  "dimensions": {
+   "cross_tool_consistency": "CONFLICTED",
+   "evidence_completeness": "COMPLETE",
+   "evidence_integrity": "INTACT",
+   "execution_validity": "VALID",
+   "objective_coverage": {
+    "addressed": 2,
+    "met": 0,
+    "required": 2
+   },
+   "provenance_integrity": "INTACT",
+   "reproducibility": [
+    "READY"
+   ],
+   "tools_with_verdicts": [
+    "cocotb-config",
+    "iverilog",
+    "verilator",
+    "yosys",
+    "z3"
+   ],
+   "verification_strength": {
+    "alu.equivalence.exhaustive": null,
+    "alu.equivalence.simulated": "sampled"
+   }
+  },
+  "objectives": {
+   "alu.equivalence.exhaustive": "VIOLATED",
+   "alu.equivalence.simulated": "VIOLATED"
+  },
+  "overall": "VIOLATED",
+  "rule": "A2 a required objective has a backed FAIL"
+ },
+ "audit_chain": {
+  "entries": 14,
+  "head": "9b2f93ff1401f1ce38b50d3257ac039868895df782857ad7f97983e5420e7b74",
+  "ok": true
+ },
+ "campaign_id": "CP-ae0ca98001b6",
+ "design": {
+  "name": "alu",
+  "params": {
+   "INJECT_BUG": 1
+  },
+  "sources": [
+   "phase3/rtl/alu.sv"
+  ]
+ },
+ "launch": "approve with campaign_decision; execution starts outside this service (python -m ava_graph.vcampaign run)",
+ "plan": {
+  "unavailable_tools": [],
+  "warnings": [],
+  "waves": [
+   [
+    "cc-build",
+    "fv-prove",
+    "iv-build",
+    "vl-build"
+   ],
+   [
+    "cc-test",
+    "iv-sim",
+    "vl-sim"
+   ]
+  ]
+ },
+ "scheduler_state": "COMPLETED",
+ "stages": [
+  {
+   "kind": "verilator_build",
+   "objectives": [],
+   "requires": [],
+   "results": [
+    {
+     "classification": "PASS",
+     "execution_id": "CP-ae0ca98001b6-vl-build-r1-a0",
+     "reason": "compiled",
+     "result_id": "CP-ae0ca98001b6-vl-build-r1-a0#build",
+     "strength": "build"
+    }
+   ],
+   "stage": "vl-build",
+   "state": "COMPLETED",
+   "tools": {
+    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+   },
+   "tools_available": true,
+   "why": "compile the self-checking SV testbench with Verilator"
+  },
+  {
+   "kind": "verilator_run",
+   "objectives": [
+    "alu.equivalence.simulated"
+   ],
+   "requires": [
+    "vl-build"
+   ],
+   "results": [
+    {
+     "classification": "PASS",
+     "execution_id": "CP-ae0ca98001b6-vl-sim-r1-a0",
+     "reason": "20000 random vectors, 0 mismatches",
+     "result_id": "CP-ae0ca98001b6-vl-sim-r1-a0#testbench",
+     "strength": "sampled"
+    }
+   ],
+   "stage": "vl-sim",
+   "state": "COMPLETED",
+   "tools": {
+    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+   },
+   "tools_available": true,
+   "why": "20000 random vectors against the SV golden in tb_alu.sv"
+  },
+  {
+   "kind": "icarus_build",
+   "objectives": [],
+   "requires": [],
+   "results": [
+    {
+     "classification": "PASS",
+     "execution_id": "CP-ae0ca98001b6-iv-build-r1-a0",
+     "reason": "compiled",
+     "result_id": "CP-ae0ca98001b6-iv-build-r1-a0#build",
+     "strength": "build"
+    }
+   ],
+   "stage": "iv-build",
+   "state": "COMPLETED",
+   "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()"
+   },
+   "tools_available": true,
+   "why": "the same testbench under a second simulator"
+  },
+  {
+   "kind": "icarus_run",
+   "objectives": [
+    "alu.equivalence.simulated"
+   ],
+   "requires": [
+    "iv-build"
+   ],
+   "results": [
+    {
+     "classification": "PASS",
+     "execution_id": "CP-ae0ca98001b6-iv-sim-r1-a0",
+     "reason": "20000 random vectors, 0 mismatches",
+     "result_id": "CP-ae0ca98001b6-iv-sim-r1-a0#testbench",
+     "strength": "sampled"
+    }
+   ],
+   "stage": "iv-sim",
+   "state": "COMPLETED",
+   "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()"
+   },
+   "tools_available": true,
+   "why": "cross-simulator check; Icarus's $urandom uses its default seed"
+  },
+  {
+   "kind": "cocotb_build",
+   "objectives": [],
+   "requires": [],
+   "results": [
+    {
+     "classification": "PASS",
+     "execution_id": "CP-ae0ca98001b6-cc-build-r1-a0",
+     "reason": "compiled",
+     "result_id": "CP-ae0ca98001b6-cc-build-r1-a0#build",
+     "strength": "build"
+    }
+   ],
+   "stage": "cc-build",
+   "state": "COMPLETED",
+   "tools": {
+    "cocotb-config": "1.9.2",
+    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+   },
+   "tools_available": true,
+   "why": "build the RTL alone for cocotb, under Verilator"
+  },
+  {
+   "kind": "cocotb_test",
+   "objectives": [
+    "alu.equivalence.simulated"
+   ],
+   "requires": [
+    "cc-build"
+   ],
+   "results": [
+    {
+     "classification": "PASS",
+     "execution_id": "CP-ae0ca98001b6-cc-test-r1-a0",
+     "reason": "cocotb testcase pass",
+     "result_id": "CP-ae0ca98001b6-cc-test-r1-a0#test:random_vectors",
+     "strength": "sampled"
+    },
+    {
+     "classification": "FAIL",
+     "execution_id": "CP-ae0ca98001b6-cc-test-r1-a0",
+     "reason": "cocotb testcase fail",
+     "result_id": "CP-ae0ca98001b6-cc-test-r1-a0#test:corner_vectors",
+     "strength": "directed"
+    }
+   ],
+   "stage": "cc-test",
+   "state": "COMPLETED",
+   "tools": {
+    "cocotb-config": "1.9.2",
+    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+   },
+   "tools_available": true,
+   "why": "a Python reference model, independent of the SV golden, on random and corner vectors"
+  },
+  {
+   "kind": "formal",
+   "objectives": [
+    "alu.equivalence.exhaustive"
+   ],
+   "requires": [],
+   "results": [
+    {
+     "classification": "FAIL",
+     "execution_id": "CP-ae0ca98001b6-fv-prove-r1-a0",
+     "reason": "counterexample found at a=deadbeef",
+     "result_id": "CP-ae0ca98001b6-fv-prove-r1-a0#assertions",
+     "strength": "bounded"
+    }
+   ],
+   "stage": "fv-prove",
+   "state": "COMPLETED",
+   "tools": {
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+    "yosys-smtbmc": "present (no version flag; see yosys)",
+    "z3": "Z3 version 4.8.12 - 64 bit"
+   },
+   "tools_available": true,
+   "why": "k-induction proof of the golden-equivalence assertion in alu_fv.sv"
+  }
+ ],
+ "vstate": "COMPLETED"
+}

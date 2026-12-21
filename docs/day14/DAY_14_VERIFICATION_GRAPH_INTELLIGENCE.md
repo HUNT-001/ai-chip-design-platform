@@ -24,7 +24,7 @@ Nodes: `Objective`, `Result`, `Conflict`, `CampaignAssessment`.
 
 | # | Question | Function | Checked on the real campaigns |
 |---|---|---|---|
-| 1 | Which tools reached a verdict on this revision? | `tools_for_revision(commit)` | 4 tools (cocotb-config, iverilog, verilator, yosys + z3) |
+| 1 | Which tools reached a verdict on this revision? | `tools_for_revision(commit)` | cocotb-config, iverilog, verilator, yosys, z3 (`raw/queries/tools_for_revision.json`) |
 | 2, 3 | Objectives met / not met | `objectives(campaign)` | clean: 2 met; buggy: 2 violated |
 | 4, 5 | Recurring failing modules, signatures across stages | `recurring_failures()` | `alu` (2 results); signature in `cc-test` and `fv-prove` |
 | 6 | Disagreements | `disagreements(campaign)` | buggy: `SIM_PASS_FORMAL_CEX`, `TESTBENCH_DISAGREEMENT` |
@@ -32,4 +32,4 @@ Nodes: `Objective`, `Result`, `Conflict`, `CampaignAssessment`.
 | 8 | Which change may have introduced a regression | `regression_candidates()` | clean -> buggy pairs, inferred, with what differs |
 | 9, 10 | What supports the assessment, traced to records, files and revision | `assessment_support(campaign)` | `traceable: true` for both |
 
-Expected answers are asserted in `tests/test_day14_vcampaign.py` (fixture and real runs). I did not compare these against SQL: the Day 4 SQL baseline has no campaign tables, and adding one only to compare would be a second implementation, not a check. Graph connectivity is not correctness: `assessment_support` only says the chain to records and files exists; the per-execution trust says whether those files still match.
+Query outputs from the two real campaigns are in `raw/queries/`. Expected answers are asserted in `tests/test_day14_vcampaign.py` (fixture and real runs). I did not compare these against SQL: the Day 4 SQL baseline has no campaign tables, and adding one only to compare would be a second implementation, not a check. Graph connectivity is not correctness: `assessment_support` only says the chain to records and files exists; the per-execution trust says whether those files still match.

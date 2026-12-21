@@ -1,0 +1,24 @@
+{
+ "campaign": "CP-ae0ca98001b6",
+ "found": true,
+ "met": [],
+ "not_met": [
+  {
+   "objective": "alu.equivalence.exhaustive",
+   "results": [
+    "Result:95281cb7111333a5fe12"
+   ],
+   "status": "VIOLATED"
+  },
+  {
+   "objective": "alu.equivalence.simulated",
+   "results": [
+    "Result:469c191e1b0d0e7ece8f",
+    "Result:586da2aa19f1e14b2dac",
+    "Result:723c00aa4708ada8fc18",
+    "Result:8a8269c93b2dfd1e3b6a"
+   ],
+   "status": "VIOLATED"
+  }
+ ]
+}

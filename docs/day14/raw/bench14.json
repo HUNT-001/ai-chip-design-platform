@@ -1,0 +1,460 @@
+{
+ "campaigns": {
+  "buggy": {
+   "api_latency": {
+    "vcampaign_query:assessment_support": {
+     "median_ms": 0.06,
+     "n": 50,
+     "p95_ms": 0.11
+    },
+    "vcampaign_query:disagreements": {
+     "median_ms": 0.03,
+     "n": 50,
+     "p95_ms": 0.04
+    },
+    "vcampaign_results": {
+     "median_ms": 0.34,
+     "n": 50,
+     "p95_ms": 0.41
+    },
+    "vcampaign_status": {
+     "median_ms": 1.55,
+     "n": 50,
+     "p95_ms": 1.66
+    }
+   },
+   "campaign_id": "CP-9f190a617d12",
+   "evidence_dir": "campaigns/CP-9f190a617d12",
+   "normalization_vs_raw": [
+    {
+     "match": true,
+     "normalized": "PASS",
+     "raw": "PASS",
+     "result": "CP-9f190a617d12-vl-sim-r1-a0#testbench"
+    },
+    {
+     "match": true,
+     "normalized": "PASS",
+     "raw": "PASS",
+     "result": "CP-9f190a617d12-iv-sim-r1-a0#testbench"
+    },
+    {
+     "match": true,
+     "normalized": "PASS",
+     "raw": "PASS",
+     "result": "CP-9f190a617d12-cc-test-r1-a0#test:random_vectors"
+    },
+    {
+     "match": true,
+     "normalized": "FAIL",
+     "raw": "FAIL",
+     "result": "CP-9f190a617d12-cc-test-r1-a0#test:corner_vectors"
+    },
+    {
+     "match": true,
+     "normalized": "FAIL",
+     "raw": "FAIL",
+     "result": "CP-9f190a617d12-fv-prove-r1-a0#assertions"
+    }
+   ],
+   "reproduction": {
+    "CP-9f190a617d12-cc-test-r1-a0": {
+     "comparison": "not_valid",
+     "package_gaps": [],
+     "package_status": "READY",
+     "ran": true,
+     "reasons": [
+      "attempt record is INCOMPLETE"
+     ],
+     "refused": null
+    },
+    "CP-9f190a617d12-fv-prove-r1-a0": {
+     "comparison": "match",
+     "package_gaps": [],
+     "package_status": "READY",
+     "ran": true,
+     "reasons": [],
+     "refused": null
+    },
+    "CP-9f190a617d12-iv-sim-r1-a0": {
+     "comparison": "match",
+     "package_gaps": [],
+     "package_status": "READY",
+     "ran": true,
+     "reasons": [],
+     "refused": null
+    },
+    "CP-9f190a617d12-vl-build-r1-a0": {
+     "comparison": "match",
+     "package_gaps": [],
+     "package_status": "READY",
+     "ran": true,
+     "reasons": [],
+     "refused": null
+    },
+    "CP-9f190a617d12-vl-sim-r1-a0": {
+     "comparison": "mismatch",
+     "package_gaps": [],
+     "package_status": "READY",
+     "ran": true,
+     "reasons": [
+      "outcome 'pass' vs 'error'"
+     ],
+     "refused": null
+    }
+   },
+   "summary": {
+    "campaign_id": "CP-9f190a617d12",
+    "conflicts": [
+     [
+      "SIM_PASS_FORMAL_CEX",
+      "alu.golden_equivalence"
+     ],
+     [
+      "TESTBENCH_DISAGREEMENT",
+      "alu.golden_equivalence"
+     ]
+    ],
+    "correlations": [
+     "SHARED_FAILURE_INPUT",
+     "AGREES",
+     "AGREES",
+     "AGREES",
+     "REGRESSION_CANDIDATE",
+     "REGRESSION_CANDIDATE"
+    ],
+    "design_correctness": "NOT_CLAIMED",
+    "objectives": {
+     "alu.equivalence.exhaustive": "VIOLATED",
+     "alu.equivalence.simulated": "VIOLATED"
+    },
+    "overall": "VIOLATED",
+    "results": {
+     "CP-9f190a617d12-cc-build-r1-a0#build": "PASS",
+     "CP-9f190a617d12-cc-test-r1-a0#test:corner_vectors": "FAIL",
+     "CP-9f190a617d12-cc-test-r1-a0#test:random_vectors": "PASS",
+     "CP-9f190a617d12-fv-prove-r1-a0#assertions": "FAIL",
+     "CP-9f190a617d12-iv-build-r1-a0#build": "PASS",
+     "CP-9f190a617d12-iv-sim-r1-a0#testbench": "PASS",
+     "CP-9f190a617d12-vl-build-r1-a0#build": "PASS",
+     "CP-9f190a617d12-vl-sim-r1-a0#testbench": "PASS"
+    },
+    "rule": "A2 a required objective has a backed FAIL",
+    "vstate": "COMPLETED"
+   },
+   "timing": {
+    "ingest_s": 0.487,
+    "plan_s": 0.367,
+    "run_and_analyze_s": 13.332,
+    "scheduler_wall_s": 12.2232,
+    "stage_run_sum_s": 19.049
+   }
+  },
+  "good": {
+   "api_latency": {
+    "vcampaign_query:assessment_support": {
+     "median_ms": 0.06,
+     "n": 50,
+     "p95_ms": 0.11
+    },
+    "vcampaign_query:disagreements": {
+     "median_ms": 0.03,
+     "n": 50,
+     "p95_ms": 0.04
+    },
+    "vcampaign_results": {
+     "median_ms": 0.56,
+     "n": 50,
+     "p95_ms": 0.67
+    },
+    "vcampaign_status": {
+     "median_ms": 2.28,
+     "n": 50,
+     "p95_ms": 2.58
+    }
+   },
+   "campaign_id": "CP-799bdf994acb",
+   "evidence_dir": "campaigns/CP-799bdf994acb",
+   "normalization_vs_raw": [
+    {
+     "match": true,
+     "normalized": "PASS",
+     "raw": "PASS",
+     "result": "CP-799bdf994acb-vl-sim-r1-a0#testbench"
+    },
+    {
+     "match": true,
+     "normalized": "PASS",
+     "raw": "PASS",
+     "result": "CP-799bdf994acb-iv-sim-r1-a0#testbench"
+    },
+    {
+     "match": true,
+     "normalized": "PASS",
+     "raw": "PASS",
+     "result": "CP-799bdf994acb-cc-test-r1-a0#test:random_vectors"
+    },
+    {
+     "match": true,
+     "normalized": "PASS",
+     "raw": "PASS",
+     "result": "CP-799bdf994acb-cc-test-r1-a0#test:corner_vectors"
+    },
+    {
+     "match": true,
+     "normalized": "PASS",
+     "raw": "PASS",
+     "result": "CP-799bdf994acb-fv-prove-r1-a0#assertions"
+    }
+   ],
+   "reproduction": {
+    "CP-799bdf994acb-cc-test-r1-a0": {
+     "comparison": "not_valid",
+     "package_gaps": [],
+     "package_status": "READY",
+     "ran": true,
+     "reasons": [
+      "attempt record is INCOMPLETE"
+     ],
+     "refused": null
+    },
+    "CP-799bdf994acb-fv-prove-r1-a0": {
+     "comparison": "match",
+     "package_gaps": [],
+     "package_status": "READY",
+     "ran": true,
+     "reasons": [],
+     "refused": null
+    },
+    "CP-799bdf994acb-iv-sim-r1-a0": {
+     "comparison": "match",
+     "package_gaps": [],
+     "package_status": "READY",
+     "ran": true,
+     "reasons": [],
+     "refused": null
+    },
+    "CP-799bdf994acb-vl-build-r1-a0": {
+     "comparison": "match",
+     "package_gaps": [],
+     "package_status": "READY",
+     "ran": true,
+     "reasons": [],
+     "refused": null
+    },
+    "CP-799bdf994acb-vl-sim-r1-a0": {
+     "comparison": "mismatch",
+     "package_gaps": [],
+     "package_status": "READY",
+     "ran": true,
+     "reasons": [
+      "outcome 'pass' vs 'error'"
+     ],
+     "refused": null
+    }
+   },
+   "summary": {
+    "campaign_id": "CP-799bdf994acb",
+    "conflicts": [],
+    "correlations": [
+     "AGREES",
+     "AGREES",
+     "AGREES",
+     "AGREES",
+     "AGREES",
+     "AGREES",
+     "AGREES",
+     "AGREES",
+     "AGREES"
+    ],
+    "design_correctness": "NOT_CLAIMED",
+    "objectives": {
+     "alu.equivalence.exhaustive": "MET",
+     "alu.equivalence.simulated": "MET"
+    },
+    "overall": "OBJECTIVES_MET",
+    "results": {
+     "CP-799bdf994acb-cc-build-r1-a0#build": "PASS",
+     "CP-799bdf994acb-cc-test-r1-a0#test:corner_vectors": "PASS",
+     "CP-799bdf994acb-cc-test-r1-a0#test:random_vectors": "PASS",
+     "CP-799bdf994acb-fv-prove-r1-a0#assertions": "PASS",
+     "CP-799bdf994acb-iv-build-r1-a0#build": "PASS",
+     "CP-799bdf994acb-iv-sim-r1-a0#testbench": "PASS",
+     "CP-799bdf994acb-vl-build-r1-a0#build": "PASS",
+     "CP-799bdf994acb-vl-sim-r1-a0#testbench": "PASS"
+    },
+    "rule": "A5 every required objective is MET",
+    "vstate": "COMPLETED"
+   },
+   "timing": {
+    "ingest_s": 0.505,
+    "plan_s": 0.305,
+    "run_and_analyze_s": 14.18,
+    "scheduler_wall_s": 13.0349,
+    "stage_run_sum_s": 19.8587
+   }
+  }
+ },
+ "child_usage": {
+  "cpu_sys_s": 15.66,
+  "cpu_user_s": 153.62,
+  "max_rss_mb": 252.3
+ },
+ "ended": "2026-12-21T12:27:10.624204Z",
+ "icarus_sim_log_hashes": {
+  "distinct_good_and_buggy": 1,
+  "runs": 8
+ },
+ "machine": {
+  "commit": "878a30911615fdd6e25c763b3c07e75ae4b52dd1",
+  "cpus": 4,
+  "dirty": false,
+  "mem_gb": 15.7,
+  "os": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "tools": {
+   "cocotb-config": "1.9.2",
+   "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+   "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+   "z3": "Z3 version 4.8.12 - 64 bit"
+  }
+ },
+ "scenarios": [
+  {
+   "correct": true,
+   "expected": "OBJECTIVES_MET",
+   "false_success": false,
+   "got": "OBJECTIVES_MET",
+   "naive_all_exit_zero": "PASS",
+   "naive_false_success": false,
+   "scenario": "s01 all pass"
+  },
+  {
+   "correct": true,
+   "expected": "VIOLATED",
+   "false_success": false,
+   "got": "VIOLATED",
+   "naive_all_exit_zero": "NOT_PASS",
+   "naive_false_success": false,
+   "scenario": "s02 test fails"
+  },
+  {
+   "correct": true,
+   "expected": "VIOLATED",
+   "false_success": false,
+   "got": "VIOLATED",
+   "naive_all_exit_zero": "NOT_PASS",
+   "naive_false_success": false,
+   "scenario": "s08 formal cex"
+  },
+  {
+   "correct": true,
+   "expected": "INCOMPLETE",
+   "false_success": false,
+   "got": "INCOMPLETE",
+   "naive_all_exit_zero": "PASS",
+   "naive_false_success": true,
+   "scenario": "s09 bmc only"
+  },
+  {
+   "correct": true,
+   "expected": "INCOMPLETE",
+   "false_success": false,
+   "got": "INCOMPLETE",
+   "naive_all_exit_zero": "NOT_PASS",
+   "naive_false_success": false,
+   "scenario": "s09b unproven"
+  },
+  {
+   "correct": true,
+   "expected": "INCOMPLETE",
+   "false_success": false,
+   "got": "INCOMPLETE",
+   "naive_all_exit_zero": "NOT_PASS",
+   "naive_false_success": false,
+   "scenario": "s13 build fails"
+  },
+  {
+   "correct": true,
+   "expected": "CONFLICTED",
+   "false_success": false,
+   "got": "CONFLICTED",
+   "naive_all_exit_zero": "PASS",
+   "naive_false_success": true,
+   "scenario": "s14 exit0 no output"
+  },
+  {
+   "correct": true,
+   "expected": "CONFLICTED",
+   "false_success": false,
+   "got": "CONFLICTED",
+   "naive_all_exit_zero": "PASS",
+   "naive_false_success": true,
+   "scenario": "s14b exit0 contrary"
+  },
+  {
+   "correct": true,
+   "expected": "INCOMPLETE",
+   "false_success": false,
+   "got": "INCOMPLETE",
+   "naive_all_exit_zero": "NOT_PASS",
+   "naive_false_success": false,
+   "scenario": "s04 tool missing"
+  }
+ ],
+ "started": "2026-12-21T12:23:42.702154Z",
+ "timing": {
+  "direct_sequential": [
+   17.235,
+   16.694,
+   16.841
+  ],
+  "orchestrated_w1": [
+   {
+    "ingest_s": 0.454,
+    "plan_s": 0.293,
+    "run_and_analyze_s": 19.222,
+    "scheduler_wall_s": 18.2383,
+    "stage_run_sum_s": 16.9699
+   },
+   {
+    "ingest_s": 0.521,
+    "plan_s": 0.338,
+    "run_and_analyze_s": 20.083,
+    "scheduler_wall_s": 19.0255,
+    "stage_run_sum_s": 17.7031
+   },
+   {
+    "ingest_s": 0.531,
+    "plan_s": 0.287,
+    "run_and_analyze_s": 18.689,
+    "scheduler_wall_s": 17.6599,
+    "stage_run_sum_s": 16.3893
+   }
+  ],
+  "orchestrated_w3": [
+   {
+    "ingest_s": 0.495,
+    "plan_s": 0.293,
+    "run_and_analyze_s": 12.484,
+    "scheduler_wall_s": 11.3725,
+    "stage_run_sum_s": 17.2642
+   },
+   {
+    "ingest_s": 0.516,
+    "plan_s": 0.358,
+    "run_and_analyze_s": 12.888,
+    "scheduler_wall_s": 11.8683,
+    "stage_run_sum_s": 18.2759
+   },
+   {
+    "ingest_s": 0.477,
+    "plan_s": 0.292,
+    "run_and_analyze_s": 11.692,
+    "scheduler_wall_s": 10.6784,
+    "stage_run_sum_s": 16.51
+   }
+  ]
+ }
+}

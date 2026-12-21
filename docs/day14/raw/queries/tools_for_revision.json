@@ -1,0 +1,39 @@
+{
+ "commit": "878a30911615fdd6e25c763b3c07e75ae4b52dd1",
+ "tools": {
+  "cocotb-config=1.9.2": [
+   "Result:469c191e1b0d0e7ece8f",
+   "Result:586da2aa19f1e14b2dac",
+   "Result:725c1e309ab60096fa73",
+   "Result:88339a42037a212a2907",
+   "Result:89bc47f5752e26400fa3",
+   "Result:89d2c2c4c5c67861c4b6"
+  ],
+  "iverilog=Icarus Verilog version 12.0 (stable) ()": [
+   "Result:65d3b76f520da14bbd5c",
+   "Result:8a8269c93b2dfd1e3b6a",
+   "Result:c41ea509cc5f86d751ab",
+   "Result:f0441cbc208acb2b6f1a"
+  ],
+  "verilator=Verilator 5.020 2024-01-01 rev (Debian 5.020-1)": [
+   "Result:469c191e1b0d0e7ece8f",
+   "Result:586da2aa19f1e14b2dac",
+   "Result:723c00aa4708ada8fc18",
+   "Result:725c1e309ab60096fa73",
+   "Result:7c0a44b7b3384389c33c",
+   "Result:88339a42037a212a2907",
+   "Result:89bc47f5752e26400fa3",
+   "Result:89d2c2c4c5c67861c4b6",
+   "Result:b0a02c1b8b2f80ea0a88",
+   "Result:f39128658ad3a282df4b"
+  ],
+  "yosys=Yosys 0.33 (git sha1 2584903a060)": [
+   "Result:95281cb7111333a5fe12",
+   "Result:a8e5de3d06b43065f26f"
+  ],
+  "z3=Z3 version 4.8.12 - 64 bit": [
+   "Result:95281cb7111333a5fe12",
+   "Result:a8e5de3d06b43065f26f"
+  ]
+ }
+}
