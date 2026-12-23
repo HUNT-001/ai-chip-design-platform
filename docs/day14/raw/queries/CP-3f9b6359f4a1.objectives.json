@@ -1,0 +1,24 @@
+{
+ "campaign": "CP-3f9b6359f4a1",
+ "found": true,
+ "met": [
+  {
+   "objective": "alu.equivalence.exhaustive",
+   "results": [
+    "Result:a8e5de3d06b43065f26f"
+   ],
+   "status": "MET"
+  },
+  {
+   "objective": "alu.equivalence.simulated",
+   "results": [
+    "Result:65d3b76f520da14bbd5c",
+    "Result:725c1e309ab60096fa73",
+    "Result:89bc47f5752e26400fa3",
+    "Result:f39128658ad3a282df4b"
+   ],
+   "status": "MET"
+  }
+ ],
+ "not_met": []
+}

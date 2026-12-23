@@ -1,0 +1,18 @@
+{
+ "schema": "ava-vcampaign/1.0",
+ "name": "ALU with the injected bug, cocotb only",
+ "design": {"name": "alu", "sources": ["phase3/rtl/alu.sv"], "params": {"INJECT_BUG": 1}},
+ "objectives": [
+  {"id": "alu.equivalence.simulated", "required": true, "needs": "any_strength",
+   "claim": "the ALU result matches a Python reference model on random and corner vectors"}
+ ],
+ "stages": [
+  {"id": "cc-build", "kind": "cocotb_build", "args": {"top": "alu", "sources": ["phase3/rtl/alu.sv"],
+   "params": {"INJECT_BUG": 1}}, "timeout_s": 600, "why": "build the RTL alone for cocotb, under Verilator"},
+  {"id": "cc-test", "kind": "cocotb_test", "requires": ["cc-build"], "seed": 7, "check": "alu.golden_equivalence",
+   "objectives": ["alu.equivalence.simulated"],
+   "args": {"top": "alu", "test_dir": "phase3/cocotb", "test_module": "cocotb_alu", "plusargs": {"NVEC": 5000}},
+   "timeout_s": 600, "why": "random_vectors and corner_vectors; the corner test hits a = 0xDEADBEEF"}
+ ],
+ "limits": {"workers": 1, "cpu": 1, "retries_on_error": 0}
+}

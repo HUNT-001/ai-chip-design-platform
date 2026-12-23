@@ -440,6 +440,68 @@ def op_campaign_decision(svc, a, b):
             "note": "approval records the decision; execution is started outside this service"}
 
 
+def _vcampaign_dir(svc, a):
+    cdir = _campaign_dir(svc, a)
+    if not (cdir / "vspec.json").is_file():
+        raise ApiError("not_found", "not a verification campaign", 404)
+    return cdir
+
+
+def op_vcampaign_plan(svc, a, b):
+    """Validate a verification campaign spec and store its plan (Day 14).  Nothing runs."""
+    from .vcampaign import orchestrate as VO, spec as VS
+    if svc.campaign_root is None:
+        raise ApiError("forbidden", "this service has no campaign root", 403)
+    spec = a.get("spec")
+    if not isinstance(spec, dict):
+        raise ApiError("bad_request", "spec must be an object")
+    errs = VS.validate(spec)
+    if errs:
+        raise ApiError("bad_request", "INVALID: " + "; ".join(errs)[:900])
+    with svc._lock:
+        try:
+            cdir = VO.create(svc.campaign_root, spec, actor="ava-api")
+        except (VS.SpecError, VO.CampaignError) as exc:
+            raise ApiError("conflict", str(exc), 409)
+    from .campaign import scheduler as S
+    plan = S.load(cdir)
+    return {"campaign_id": cdir.name, "vstate": VO.vstate(cdir), "plan": plan, "executed": False}
+
+
+def op_vcampaign_status(svc, a, b):
+    from .vcampaign import forgeview as VF
+    return VF.status(_vcampaign_dir(svc, a))
+
+
+def op_vcampaign_results(svc, a, b):
+    from .vcampaign import forgeview as VF, orchestrate as VO
+    cdir = _vcampaign_dir(svc, a)
+    if not (cdir / "analysis.json").exists():
+        raise ApiError("not_found", "the campaign has not been analysed yet", 404)
+    try:
+        return VF.results(cdir)
+    except VO.CampaignError as exc:
+        return {"campaign_id": cdir.name, "vstate": "UNTRUSTED", "problem": str(exc)[:300],
+                "error_class": "evidence_validation_failure"}
+
+
+def op_vcampaign_query(svc, a, b):
+    """The Day 14 graph questions, by name; the campaign must have been ingested into this graph."""
+    from .vcampaign import graphx as GX
+    q = _s(a, "question", True, r"tools_for_revision|objectives|recurring_failures|disagreements|"
+                                r"weak_evidence|regression_candidates|assessment_support")
+    if q == "tools_for_revision":
+        return GX.tools_for_revision(svc.g, _s(a, "commit", True, r"[0-9a-f]{40}"))
+    if q in ("recurring_failures", "regression_candidates"):
+        return {"answer": getattr(GX, q)(svc.g)}
+    cid = _s(a, "campaign_id", q != "disagreements", CAMPAIGN_ID)
+    if q == "disagreements":
+        return {"answer": GX.disagreements(svc.g, cid)}
+    if q == "weak_evidence":
+        return {"answer": GX.weak_evidence(svc.g, cid)}
+    return getattr(GX, q)(svc.g, cid)
+
+
 def op_health(svc, a, b):
     """What this service depends on and whether each part is usable now (Day 9).
 
@@ -513,6 +575,10 @@ OPS: Dict[str, Tuple[str, Op, Optional[str]]] = {
     "plan_campaign": ("reader", op_plan_campaign, "selected_tests"),
     "campaign_status": ("reader", op_campaign_status, None),
     "campaign_decision": ("admin", op_campaign_decision, None),
+    "vcampaign_plan": ("admin", op_vcampaign_plan, None),
+    "vcampaign_status": ("reader", op_vcampaign_status, None),
+    "vcampaign_results": ("reader", op_vcampaign_results, None),
+    "vcampaign_query": ("reader", op_vcampaign_query, None),
     "save": ("admin", op_save, None),
 }
 

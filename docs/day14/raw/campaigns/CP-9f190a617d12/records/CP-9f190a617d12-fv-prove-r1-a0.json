@@ -1,0 +1,196 @@
+{
+ "activity": "formal",
+ "artifacts": [
+  {
+   "path": "params.json",
+   "required": true,
+   "role": "input",
+   "sha256": "3b2663e9e2e204ed0b7dc4def325c5f6129f0ec6fd01edf2d9415ebcad15bdfa",
+   "size": 17
+  },
+  {
+   "path": ".evidence_logs/CP-9f190a617d12-fv-prove-r1-a0/stderr.txt",
+   "required": false,
+   "role": "log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": ".evidence_logs/CP-9f190a617d12-fv-prove-r1-a0/stdout.txt",
+   "required": false,
+   "role": "log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "bmc.log",
+   "required": false,
+   "role": "output",
+   "sha256": "e1fb00d3a7940b95235c67749a84b7ef970666eb3b6d3dd95eae4e5994901861",
+   "size": 504
+  },
+  {
+   "path": "cex.vcd",
+   "required": false,
+   "role": "output",
+   "sha256": "23d89fcc92edd7968a208ca24f0ad6a269da9afa1a96641d3b766ed82b6250db",
+   "size": 1278
+  },
+  {
+   "path": "formal_result.json",
+   "required": true,
+   "role": "output",
+   "sha256": "a58128ede737731cb304625a4e3a4aa9443193f7559adbc192b678fafdd7120f",
+   "size": 124
+  },
+  {
+   "path": "yosys.log",
+   "required": true,
+   "role": "output",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "base": "repo",
+   "path": "ava_graph/vcampaign/drivers/formal_drive.py",
+   "required": true,
+   "role": "source",
+   "sha256": "578ea66578c7c8d1c3a0e3b3c3fb11037cac65ee74d50ad9fd8d3fceb1abfe20",
+   "size": 2901
+  },
+  {
+   "base": "repo",
+   "path": "phase3/formal/alu_fv.sv",
+   "required": true,
+   "role": "source",
+   "sha256": "c9d9f0d2d0846332a9fe0c21a8d8b4e0d001f136160065bd62a8cb575ccd8c89",
+   "size": 1112
+  },
+  {
+   "base": "repo",
+   "path": "phase3/rtl/alu.sv",
+   "required": true,
+   "role": "source",
+   "sha256": "274212b6744718bea73c58d32c21789a817ccfcceac1293e60bf238b07705497",
+   "size": 1541
+  }
+ ],
+ "campaign_id": "CP-9f190a617d12",
+ "claims": [],
+ "environment": {
+  "machine": "x86_64",
+  "os": "Linux",
+  "os_release": "6.18.44-fc-v3140",
+  "python": "3.13.18"
+ },
+ "evidence_refs": [],
+ "execution": {
+  "command": [
+   "{python}",
+   "{repo}/ava_graph/vcampaign/drivers/formal_drive.py",
+   "prove",
+   "2",
+   "z3",
+   "alu_fv",
+   "params.json",
+   "{repo}/phase3/rtl/alu.sv",
+   "{repo}/phase3/formal/alu_fv.sv"
+  ],
+  "duration_s": 0.187215,
+  "ended_at": "2026-12-21T12:24:07.550916Z",
+  "exit_semantics": "ava",
+  "exit_status": 1,
+  "isolation": {
+   "env": "allow-list",
+   "env_names": [
+    "LC_CTYPE",
+    "PATH",
+    "TEMP",
+    "TMP",
+    "TMPDIR"
+   ],
+   "filesystem": "not restricted",
+   "limits": {
+    "cpu_s": 900,
+    "file_mb": 512,
+    "memory_mb": 4096
+   },
+   "limits_requested": {
+    "cpu_s": 900,
+    "file_mb": 512,
+    "memory_mb": 4096
+   },
+   "network": "not restricted",
+   "sandbox": false
+  },
+  "observed_by": "process_exit",
+  "outcome": "fail",
+  "started_at": "2026-12-21T12:24:07.364447Z"
+ },
+ "execution_id": "CP-9f190a617d12-fv-prove-r1-a0",
+ "independent_checks": [],
+ "lineage": {
+  "upstream": []
+ },
+ "producer": "ava-vcampaign",
+ "record_digest": "a74d2f9c48dceb2935dba536ee2ea983e1594c3d156daac2e280df5a2cade9f7",
+ "reproduction": {
+  "attempts": [],
+  "of": null
+ },
+ "schema": "ava-evidence/1.0",
+ "seed": null,
+ "source": {
+  "commit": "878a30911615fdd6e25c763b3c07e75ae4b52dd1",
+  "dirty": false,
+  "dirty_paths": [],
+  "repo": "https://github.com/HUNT-001/ai-chip-design-platform"
+ },
+ "test": {
+  "config": {
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "args": {
+    "depth": 2,
+    "mode": "prove",
+    "params": {
+     "INJECT_BUG": 1
+    },
+    "solver": "z3",
+    "sources": [
+     "phase3/rtl/alu.sv",
+     "phase3/formal/alu_fv.sv"
+    ],
+    "top": "alu_fv"
+   },
+   "check": "alu.golden_equivalence",
+   "kind": "formal",
+   "objectives": [
+    "alu.equivalence.exhaustive"
+   ],
+   "stage": "fv-prove"
+  },
+  "config_sha256": "ea98c5603f97994aa8645131543f1419af140856a65c574148e42fbb429ca9e0",
+  "id": "fv-prove"
+ },
+ "tools": [
+  {
+   "implementation": "CPython",
+   "name": "python",
+   "version": "3.13.18"
+  },
+  {
+   "name": "yosys",
+   "version": "Yosys 0.33 (git sha1 2584903a060)",
+   "version_args": [
+    "-V"
+   ]
+  },
+  {
+   "name": "z3",
+   "version": "Z3 version 4.8.12 - 64 bit",
+   "version_args": [
+    "--version"
+   ]
+  }
+ ]
+}

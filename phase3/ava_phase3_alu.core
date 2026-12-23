@@ -1,0 +1,36 @@
+CAPI=2:
+# FuseSoC core for the Phase 3 ALU and its self-checking testbench.
+# AVA reads the resolved EDAM (fusesoc run --setup) and builds with its own
+# Verilator / Icarus stages: see ava_graph/eda/fusesoc.py.
+name: ava:phase3:alu_tb:1.0.0
+description: Phase 3 ALU with the self-checking SystemVerilog testbench
+
+filesets:
+  rtl:
+    files: [rtl/alu.sv]
+    file_type: systemVerilogSource
+  tb:
+    files: [sim/tb_alu.sv]
+    file_type: systemVerilogSource
+
+parameters:
+  NVEC:
+    datatype: int
+    default: 20000
+    paramtype: vlogdefine
+    description: number of random vectors
+  INJECT_BUG:
+    datatype: int
+    default: 0
+    paramtype: vlogdefine
+    description: 1 builds the ALU with the known injected bug
+
+targets:
+  sim:
+    default_tool: verilator
+    filesets: [rtl, tb]
+    toplevel: tb_alu
+    parameters: [NVEC, INJECT_BUG]
+    tools:
+      verilator:
+        mode: binary

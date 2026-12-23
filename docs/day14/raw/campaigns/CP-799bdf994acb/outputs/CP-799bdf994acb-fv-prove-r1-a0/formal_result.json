@@ -1,0 +1,1 @@
+{"bmc_exit": 0, "depth": 2, "induction_exit": 0, "mode": "prove", "params": {"INJECT_BUG": 0}, "solver": "z3", "status": "PROVEN", "top": "alu_fv"}

@@ -1,0 +1,623 @@
+{
+ "campaign_id": "CP-f7456467f3c1",
+ "executions": [
+  {
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "artifacts": [
+    {
+     "base": "run",
+     "path": "params.json",
+     "role": "input",
+     "sha256": "3b2663e9e2e204ed0b7dc4def325c5f6129f0ec6fd01edf2d9415ebcad15bdfa"
+    },
+    {
+     "base": "run",
+     "path": ".evidence_logs/CP-f7456467f3c1-cc-build-r1-a0/stderr.txt",
+     "role": "log",
+     "sha256": "8560ff51713a1b2b5196e894fd0d1b60b52dfde2b9f80aa7580b3c606c27b79a"
+    },
+    {
+     "base": "run",
+     "path": ".evidence_logs/CP-f7456467f3c1-cc-build-r1-a0/stdout.txt",
+     "role": "log",
+     "sha256": "ca971d0ce1966d6ff8e7c4d869906d79172b03ce4a4df2c043f7505392dfc6d1"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop.cpp",
+     "role": "output",
+     "sha256": "cc9556825c59162f63148fee1eea463a1e8d0fba704222fc2745fddb57d6559c"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop.h",
+     "role": "output",
+     "sha256": "730bbe5125bc7cd63b975c6b051fa9b5197a3598462e50312f1a456bd633c3f8"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop.mk",
+     "role": "output",
+     "sha256": "84686969a20aa78d71396eb4643b1b7161e768a4de8d3f36ce1902fc512664a1"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__ALL.a",
+     "role": "output",
+     "sha256": "2a84758abd5248013b1db622919103f476819ad02b715d7fbc004c80c9ceb1ab"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__ALL.cpp",
+     "role": "output",
+     "sha256": "0ec467904c0e79d0c5ac9f5a0e64f0bae842b993f44db88cccab8e76d75be784"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__ALL.d",
+     "role": "output",
+     "sha256": "ef98cc9e175f64c9b14a61ed498e79add49bae40346c58f5b8c0038c290230ec"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__ALL.o",
+     "role": "output",
+     "sha256": "607e1633e256f7d54d5375fe08efc3af6246d9507b9f06c638275e6c171865cd"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__Dpi.cpp",
+     "role": "output",
+     "sha256": "8773ff8dca9c9cd2b6bd44866425460a86a2fac90c380d17bdb32b9cc7a54934"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__Dpi.h",
+     "role": "output",
+     "sha256": "0aaefcf270d5abc8942c8cadecb540524c4db550fddfc9a42688c7cd99619f4d"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__Syms.cpp",
+     "role": "output",
+     "sha256": "021b6626d0a2b5235516a9e5d360a6db01e5b7bb513e71c341636546643d54c7"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__Syms.h",
+     "role": "output",
+     "sha256": "40cf5457f5c6ce6cef568f188fac57a423e36c6262a2de0b7fd3e612d23edd2d"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop___024root.h",
+     "role": "output",
+     "sha256": "0e4eeadc59c6347f4f033a821c402680504ac913504bc6ad4ef862a392416c98"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop___024root__DepSet_h84412442__0.cpp",
+     "role": "output",
+     "sha256": "19f482551b78ec8ef07b06c287253845714ae04316177fd61a677610318d44ae"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop___024root__DepSet_h84412442__0__Slow.cpp",
+     "role": "output",
+     "sha256": "9c3ac03cfdcf4c6b32ce2ad201351971a8f12a527c5ee540ae3b08bdc380aee8"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop___024root__DepSet_heccd7ead__0.cpp",
+     "role": "output",
+     "sha256": "8627ff5ed152cef4db3e02623992600036a385568929e781465d45274f9530d4"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop___024root__DepSet_heccd7ead__0__Slow.cpp",
+     "role": "output",
+     "sha256": "6cfe8d599b5796229e23d9efb2726167be774dceb35655ba5a4dad5713d9101c"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop___024root__Slow.cpp",
+     "role": "output",
+     "sha256": "728b054a19458651bb1093ed0978753a4bd7551d487826c4baf8f68885bb4c51"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__pch.h",
+     "role": "output",
+     "sha256": "0dc3bc69ff92c608a0e540b9cdb715e52819232b071ed7263bdce0a4a5eb56b7"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__ver.d",
+     "role": "output",
+     "sha256": "eaf65741f727cfac5e06227783bf7999f45eb5f76e5bce8f5fffa4b1d2d46a9c"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__verFiles.dat",
+     "role": "output",
+     "sha256": "d33f67d6b27e6fda7da07dbb576def71d2728954377c6c5ebca1e90d7350de2c"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop_classes.mk",
+     "role": "output",
+     "sha256": "329c990a55ec5140b64bfe9e57743d5c2f63de453127631e4be33cd0013fce30"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/alu",
+     "role": "output",
+     "sha256": "8cdb7fe4773b87340d64c03db5826b3b516d55d5e246fd2a8cf24f92769df8ee"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilated.d",
+     "role": "output",
+     "sha256": "7709a6f70e5990c409d9bc64ab43e8624a332c03230350d6046bc2e2e6f556ae"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilated.o",
+     "role": "output",
+     "sha256": "a9d1fe43e40cb1fa2303972cd75e80ee03a4dcfc9879f2d5cae0cbc814f01591"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilated_dpi.d",
+     "role": "output",
+     "sha256": "9c64ae9c9a1a37aec140a7fdeedc3ada7add484756d6cbf4141f349304845484"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilated_dpi.o",
+     "role": "output",
+     "sha256": "c439f10104042d90315e2afb7eb34dc0e0bcf50972a56126d2d28090208b02e3"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilated_threads.d",
+     "role": "output",
+     "sha256": "58e40742732676a43a74c71b41c5f7f2f74fdd58e2bb55832280afbc3d05f2f2"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilated_threads.o",
+     "role": "output",
+     "sha256": "44568744409a681b179dfa40e35e03107dee792e2508caf836bbd65292327a76"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilated_vpi.d",
+     "role": "output",
+     "sha256": "13a8577f44ca43c5ff0baebbe29f7ff2342d5a7a831bdfd56bfb4ba58a4254a1"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilated_vpi.o",
+     "role": "output",
+     "sha256": "637424e29dfc8ca4f711b7c45aff512a8ff689e7e43fceff935eb9a80059d8f5"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilator.d",
+     "role": "output",
+     "sha256": "d6a14096b218cc21770df83642a647a8bfd57590d0f70a641b1e155e98388110"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilator.o",
+     "role": "output",
+     "sha256": "692f94a72cf466d4b05ed6684cb6b7d6b0b328b0e4fcb7ee73f34b48e2a65568"
+    },
+    {
+     "base": "repo",
+     "path": "ava_graph/vcampaign/drivers/cocotb_drive.py",
+     "role": "source",
+     "sha256": "6000a2caa5d64a33751bef3140b3c8b1592c5b7f14ff44ec7a22ff24f77b0717"
+    },
+    {
+     "base": "repo",
+     "path": "phase3/rtl/alu.sv",
+     "role": "source",
+     "sha256": "274212b6744718bea73c58d32c21789a817ccfcceac1293e60bf238b07705497"
+    }
+   ],
+   "campaign_id": "CP-f7456467f3c1",
+   "command": [
+    "{python}",
+    "{repo}/ava_graph/vcampaign/drivers/cocotb_drive.py",
+    "build",
+    "verilator",
+    "alu",
+    "params.json",
+    "sim_build",
+    "{repo}/phase3/rtl/alu.sv"
+   ],
+   "config_digest": "29d7655eefe49887c1fdd43933f20897c7c2997566686b209b1ac0de09093cba",
+   "design_correctness": "NOT_CLAIMED",
+   "duration_s": 9.058016,
+   "ended_at": "2026-12-21T17:20:04.427791Z",
+   "error_class": "NONE",
+   "error_evidence": [],
+   "evidence": {
+    "findings": [
+     "info:seed_not_applicable"
+    ],
+    "integrity": "intact",
+    "voe_state": "COMPLETE"
+   },
+   "execution_id": "CP-f7456467f3c1-cc-build-r1-a0",
+   "exit_semantics": "ava",
+   "exit_status": 0,
+   "kind": "cocotb_build",
+   "lifecycle": "COMPLETED",
+   "lifecycle_path": [
+    "DISCOVERED",
+    "VALIDATED",
+    "CONFIGURED",
+    "QUEUED",
+    "RUNNING",
+    "COMPLETED"
+   ],
+   "observed": "real",
+   "observed_by": "process_exit",
+   "outcome": "pass",
+   "record_digest": "eeb01b33ba4bc2d641f91f72a48ef0bc19d70a6f50ce4486e408643c5b643a45",
+   "result": "NONE",
+   "result_items": [
+    {
+     "classification": "PASS",
+     "item": "build",
+     "result_id": "CP-f7456467f3c1-cc-build-r1-a0#build"
+    }
+   ],
+   "role": "build",
+   "schema": "ava-eda-execution/1",
+   "source": {
+    "commit": "a2e11b3b9b677c974b235eeedd84198f4f0eef77",
+    "dirty": false,
+    "repo": "https://github.com/HUNT-001/ai-chip-design-platform"
+   },
+   "stage": "cc-build",
+   "started_at": "2026-12-21T17:19:55.370840Z",
+   "tools": [
+    {
+     "name": "cocotb-config",
+     "version": "1.9.2"
+    },
+    {
+     "name": "python",
+     "version": "3.12.3"
+    },
+    {
+     "name": "verilator",
+     "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    }
+   ]
+  },
+  {
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "artifacts": [
+    {
+     "base": "run",
+     "path": "sim_build/Vtop.cpp",
+     "role": "input",
+     "sha256": "cc9556825c59162f63148fee1eea463a1e8d0fba704222fc2745fddb57d6559c"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop.h",
+     "role": "input",
+     "sha256": "730bbe5125bc7cd63b975c6b051fa9b5197a3598462e50312f1a456bd633c3f8"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop.mk",
+     "role": "input",
+     "sha256": "84686969a20aa78d71396eb4643b1b7161e768a4de8d3f36ce1902fc512664a1"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__ALL.a",
+     "role": "input",
+     "sha256": "2a84758abd5248013b1db622919103f476819ad02b715d7fbc004c80c9ceb1ab"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__ALL.cpp",
+     "role": "input",
+     "sha256": "0ec467904c0e79d0c5ac9f5a0e64f0bae842b993f44db88cccab8e76d75be784"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__ALL.d",
+     "role": "input",
+     "sha256": "ef98cc9e175f64c9b14a61ed498e79add49bae40346c58f5b8c0038c290230ec"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__ALL.o",
+     "role": "input",
+     "sha256": "607e1633e256f7d54d5375fe08efc3af6246d9507b9f06c638275e6c171865cd"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__Dpi.cpp",
+     "role": "input",
+     "sha256": "8773ff8dca9c9cd2b6bd44866425460a86a2fac90c380d17bdb32b9cc7a54934"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__Dpi.h",
+     "role": "input",
+     "sha256": "0aaefcf270d5abc8942c8cadecb540524c4db550fddfc9a42688c7cd99619f4d"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__Syms.cpp",
+     "role": "input",
+     "sha256": "021b6626d0a2b5235516a9e5d360a6db01e5b7bb513e71c341636546643d54c7"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__Syms.h",
+     "role": "input",
+     "sha256": "40cf5457f5c6ce6cef568f188fac57a423e36c6262a2de0b7fd3e612d23edd2d"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop___024root.h",
+     "role": "input",
+     "sha256": "0e4eeadc59c6347f4f033a821c402680504ac913504bc6ad4ef862a392416c98"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop___024root__DepSet_h84412442__0.cpp",
+     "role": "input",
+     "sha256": "19f482551b78ec8ef07b06c287253845714ae04316177fd61a677610318d44ae"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop___024root__DepSet_h84412442__0__Slow.cpp",
+     "role": "input",
+     "sha256": "9c3ac03cfdcf4c6b32ce2ad201351971a8f12a527c5ee540ae3b08bdc380aee8"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop___024root__DepSet_heccd7ead__0.cpp",
+     "role": "input",
+     "sha256": "8627ff5ed152cef4db3e02623992600036a385568929e781465d45274f9530d4"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop___024root__DepSet_heccd7ead__0__Slow.cpp",
+     "role": "input",
+     "sha256": "6cfe8d599b5796229e23d9efb2726167be774dceb35655ba5a4dad5713d9101c"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop___024root__Slow.cpp",
+     "role": "input",
+     "sha256": "728b054a19458651bb1093ed0978753a4bd7551d487826c4baf8f68885bb4c51"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__pch.h",
+     "role": "input",
+     "sha256": "0dc3bc69ff92c608a0e540b9cdb715e52819232b071ed7263bdce0a4a5eb56b7"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__ver.d",
+     "role": "input",
+     "sha256": "eaf65741f727cfac5e06227783bf7999f45eb5f76e5bce8f5fffa4b1d2d46a9c"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop__verFiles.dat",
+     "role": "input",
+     "sha256": "d33f67d6b27e6fda7da07dbb576def71d2728954377c6c5ebca1e90d7350de2c"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/Vtop_classes.mk",
+     "role": "input",
+     "sha256": "329c990a55ec5140b64bfe9e57743d5c2f63de453127631e4be33cd0013fce30"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/alu",
+     "role": "input",
+     "sha256": "8cdb7fe4773b87340d64c03db5826b3b516d55d5e246fd2a8cf24f92769df8ee"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilated.d",
+     "role": "input",
+     "sha256": "7709a6f70e5990c409d9bc64ab43e8624a332c03230350d6046bc2e2e6f556ae"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilated.o",
+     "role": "input",
+     "sha256": "a9d1fe43e40cb1fa2303972cd75e80ee03a4dcfc9879f2d5cae0cbc814f01591"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilated_dpi.d",
+     "role": "input",
+     "sha256": "9c64ae9c9a1a37aec140a7fdeedc3ada7add484756d6cbf4141f349304845484"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilated_dpi.o",
+     "role": "input",
+     "sha256": "c439f10104042d90315e2afb7eb34dc0e0bcf50972a56126d2d28090208b02e3"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilated_threads.d",
+     "role": "input",
+     "sha256": "58e40742732676a43a74c71b41c5f7f2f74fdd58e2bb55832280afbc3d05f2f2"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilated_threads.o",
+     "role": "input",
+     "sha256": "44568744409a681b179dfa40e35e03107dee792e2508caf836bbd65292327a76"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilated_vpi.d",
+     "role": "input",
+     "sha256": "13a8577f44ca43c5ff0baebbe29f7ff2342d5a7a831bdfd56bfb4ba58a4254a1"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilated_vpi.o",
+     "role": "input",
+     "sha256": "637424e29dfc8ca4f711b7c45aff512a8ff689e7e43fceff935eb9a80059d8f5"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilator.d",
+     "role": "input",
+     "sha256": "d6a14096b218cc21770df83642a647a8bfd57590d0f70a641b1e155e98388110"
+    },
+    {
+     "base": "run",
+     "path": "sim_build/verilator.o",
+     "role": "input",
+     "sha256": "692f94a72cf466d4b05ed6684cb6b7d6b0b328b0e4fcb7ee73f34b48e2a65568"
+    },
+    {
+     "base": "run",
+     "path": ".evidence_logs/CP-f7456467f3c1-cc-test-r1-a0/stderr.txt",
+     "role": "log",
+     "sha256": "9bc945422f9c0ed34372ea4fe6aebb248f3d10af9ebbd8e546184be5f4f8d840"
+    },
+    {
+     "base": "run",
+     "path": ".evidence_logs/CP-f7456467f3c1-cc-test-r1-a0/stdout.txt",
+     "role": "log",
+     "sha256": "b137c28240711761e215cbbd39cda7d5a23388b980fb78c902188b3b90280e41"
+    },
+    {
+     "base": "run",
+     "path": "results.canonical.json",
+     "role": "output",
+     "sha256": "f568ee16ca6e3af6977a003a056be9d77592cd37819e785b26ff56413d482ba1"
+    },
+    {
+     "base": "run",
+     "path": "results.xml",
+     "role": "output",
+     "sha256": "816c6d321ec19678ff438eb9830fb7a2aa79edd2068219fe129aacf817a6ab9e"
+    },
+    {
+     "base": "repo",
+     "path": "ava_graph/vcampaign/drivers/cocotb_drive.py",
+     "role": "source",
+     "sha256": "6000a2caa5d64a33751bef3140b3c8b1592c5b7f14ff44ec7a22ff24f77b0717"
+    },
+    {
+     "base": "repo",
+     "path": "phase3/cocotb/cocotb_alu.py",
+     "role": "source",
+     "sha256": "211fe72d09bec0f5ff455a5d3554cb0944d3a6e70e56c5e59fc0b06f917ead85"
+    }
+   ],
+   "campaign_id": "CP-f7456467f3c1",
+   "command": [
+    "{python}",
+    "{repo}/ava_graph/vcampaign/drivers/cocotb_drive.py",
+    "test",
+    "verilator",
+    "alu",
+    "sim_build",
+    "{repo}/phase3/cocotb",
+    "cocotb_alu",
+    "7",
+    "results.xml",
+    "+NVEC=5000"
+   ],
+   "config_digest": "913dab2da3a8a1a515cf14200c70ea867ee4252be2e383206cb72bb20569a996",
+   "design_correctness": "NOT_CLAIMED",
+   "duration_s": 0.871904,
+   "ended_at": "2026-12-21T17:20:05.719256Z",
+   "error_class": "TEST_FAILURE",
+   "error_evidence": [
+    "5648.00ns ERROR    cocotb.alu                         MISMATCH corner_vectors op=0 a=deadbeef b=00000000 got=deadbef0 want=deadbeef",
+    "5648.00ns ERROR    cocotb.alu                         MISMATCH corner_vectors op=0 a=deadbeef b=00000001 got=deadbef1 want=deadbef0",
+    "5648.00ns ERROR    cocotb.alu                         MISMATCH corner_vectors op=0 a=deadbeef b=00000002 got=deadbef2 want=deadbef1",
+    "5648.00ns ERROR    cocotb.alu                         MISMATCH corner_vectors op=0 a=deadbeef b=7fffffff got=5eadbeef want=5eadbeee",
+    "5648.00ns ERROR    cocotb.alu                         MISMATCH corner_vectors op=0 a=deadbeef b=80000000 got=5eadbef0 want=5eadbeef"
+   ],
+   "evidence": {
+    "findings": [],
+    "integrity": "intact",
+    "voe_state": "COMPLETE"
+   },
+   "execution_id": "CP-f7456467f3c1-cc-test-r1-a0",
+   "exit_semantics": "ava",
+   "exit_status": 1,
+   "kind": "cocotb_test",
+   "lifecycle": "COMPLETED",
+   "lifecycle_path": [
+    "DISCOVERED",
+    "VALIDATED",
+    "CONFIGURED",
+    "QUEUED",
+    "RUNNING",
+    "COMPLETED"
+   ],
+   "observed": "real",
+   "observed_by": "process_exit",
+   "outcome": "fail",
+   "record_digest": "b176a322d5f2a1ec896b4b09c0bfdd39ff447fe08ac518ed1a8f0f4a96684a86",
+   "result": "FAIL",
+   "result_items": [
+    {
+     "classification": "PASS",
+     "item": "test:random_vectors",
+     "result_id": "CP-f7456467f3c1-cc-test-r1-a0#test:random_vectors"
+    },
+    {
+     "classification": "FAIL",
+     "item": "test:corner_vectors",
+     "result_id": "CP-f7456467f3c1-cc-test-r1-a0#test:corner_vectors"
+    }
+   ],
+   "role": "simulation",
+   "schema": "ava-eda-execution/1",
+   "source": {
+    "commit": "a2e11b3b9b677c974b235eeedd84198f4f0eef77",
+    "dirty": false,
+    "repo": "https://github.com/HUNT-001/ai-chip-design-platform"
+   },
+   "stage": "cc-test",
+   "started_at": "2026-12-21T17:20:04.848140Z",
+   "tools": [
+    {
+     "name": "cocotb-config",
+     "version": "1.9.2"
+    },
+    {
+     "name": "python",
+     "version": "3.12.3"
+    },
+    {
+     "name": "verilator",
+     "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    }
+   ]
+  }
+ ],
+ "refused": [],
+ "schema": "ava-eda-executions/1"
+}

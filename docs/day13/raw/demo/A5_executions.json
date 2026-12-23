@@ -1,0 +1,21 @@
+{
+ "accepted": 2,
+ "campaign_id": "CP-3d6361618934",
+ "executions": [
+  {
+   "error_class": "NONE",
+   "execution_id": "CP-3d6361618934-vl-build-r1-a0",
+   "lifecycle": "COMPLETED",
+   "result": "NONE",
+   "stage": "vl-build"
+  },
+  {
+   "error_class": "NONE",
+   "execution_id": "CP-3d6361618934-vl-sim-r1-a0",
+   "lifecycle": "COMPLETED",
+   "result": "PASS",
+   "stage": "vl-sim"
+  }
+ ],
+ "refused": []
+}

@@ -1,0 +1,132 @@
+{
+ "counterexamples": [],
+ "executions": [
+  {
+   "commits": [
+    {
+     "edge": "REVISION_OF_COMMIT",
+     "node": "Commit:8efb64f91af63ed63061",
+     "props": {
+      "sha": "a2e11b3b9b677c974b235eeedd84198f4f0eef77"
+     },
+     "strength": "recorded"
+    }
+   ],
+   "edge": "EXECUTION_HAS_RESULT",
+   "node": "Execution:e46c88831607bff7198d",
+   "props": {
+    "activity": "simulation",
+    "adapter": "ava-vcampaign-adapter/1.0",
+    "eda_result": "FAIL",
+    "ended_at": "2026-12-21T17:20:05.719256Z",
+    "error_class": "TEST_FAILURE",
+    "exit_semantics": "ava",
+    "exit_status": 1,
+    "id": "CP-f7456467f3c1-cc-test-r1-a0",
+    "ingest_complete": true,
+    "lifecycle": "COMPLETED",
+    "observed": "real",
+    "observed_by": "process_exit",
+    "outcome": "fail",
+    "producer": "ava-vcampaign",
+    "record_digest": "b176a322d5f2a1ec896b4b09c0bfdd39ff447fe08ac518ed1a8f0f4a96684a86",
+    "schema": "ava-evidence/1.0",
+    "started_at": "2026-12-21T17:20:04.848140Z",
+    "stub": false,
+    "trust": "FAILED",
+    "trust_rule": "R3 the run failed"
+   },
+   "revisions": [
+    {
+     "edge": "EXECUTION_AT_REVISION",
+     "node": "Revision:a17c82ed73116a23868d",
+     "props": {
+      "commit": "a2e11b3b9b677c974b235eeedd84198f4f0eef77",
+      "dirty": false,
+      "dirty_paths": [],
+      "repo": "https://github.com/HUNT-001/ai-chip-design-platform"
+     },
+     "strength": "recorded"
+    }
+   ],
+   "strength": "derived",
+   "tests": [
+    {
+     "edge": "EXECUTION_RUNS_TEST",
+     "node": "Test:336a4e78157127f1cc8d",
+     "props": {
+      "id": "cc-test"
+     },
+     "strength": "recorded"
+    }
+   ],
+   "tools": [
+    {
+     "edge": "EXECUTION_USES_TOOL",
+     "node": "ToolVersion:e48a751e07cff73a8d77",
+     "props": {
+      "name": "cocotb-config",
+      "version": "1.9.2"
+     },
+     "strength": "recorded"
+    },
+    {
+     "edge": "EXECUTION_USES_TOOL",
+     "node": "ToolVersion:6cdbf39eb81f836b7ef5",
+     "props": {
+      "name": "verilator",
+      "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+     },
+     "strength": "recorded"
+    },
+    {
+     "edge": "EXECUTION_USES_TOOL",
+     "node": "ToolVersion:7b0b007cb62791076dba",
+     "props": {
+      "name": "python",
+      "version": "3.12.3"
+     },
+     "strength": "recorded"
+    }
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "edge": "RESULT_AFFECTS_MODULE",
+   "node": "Module:3aca27142a0c336ba99d",
+   "props": {
+    "name": "alu",
+    "path": "phase3/rtl/alu.sv",
+    "repo": "https://github.com/HUNT-001/ai-chip-design-platform"
+   },
+   "strength": "inferred"
+  }
+ ],
+ "result": {
+  "id": "Result:e07c2cbff3029ea1a478",
+  "kind": "Result",
+  "props": {
+   "campaign": "CP-f7456467f3c1",
+   "check": "alu.golden_equivalence",
+   "classification": "FAIL",
+   "design_digest": "eec6770a9d6ca48a28a12d77756be0666464ef58b6c7d1f5912ff90713dfbf9e",
+   "id": "CP-f7456467f3c1-cc-test-r1-a0#test:corner_vectors",
+   "item": "test:corner_vectors",
+   "kind": "cocotb_test",
+   "raw": [
+    "results.xml@816c6d321ec19678ff438eb9830fb7a2aa79edd2068219fe129aacf817a6ab9e"
+   ],
+   "reason": "cocotb testcase fail",
+   "signatures": [
+    "1a80f010fd1e"
+   ],
+   "stage": "cc-test",
+   "strength": "directed",
+   "tools": [
+    "cocotb-config=1.9.2",
+    "verilator=Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+   ]
+  }
+ }
+}

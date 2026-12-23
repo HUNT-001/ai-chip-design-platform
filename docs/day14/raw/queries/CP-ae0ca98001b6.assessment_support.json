@@ -1,0 +1,114 @@
+{
+ "assessment": "CampaignAssessment:6b4c32ec105d87f81fdf",
+ "campaign": "CP-ae0ca98001b6",
+ "found": true,
+ "overall": "VIOLATED",
+ "results": [
+  {
+   "classification": "PASS",
+   "depends_on": [
+    "Execution:878d0d4d134a74961403"
+   ],
+   "evidence": [
+    "Evidence:13abf81bdb3702df997a",
+    "Evidence:47379468aaacf9f3e65e",
+    "Evidence:a830671d557a0fd45dc6"
+   ],
+   "execution": "Execution:cfdc6db50c6fc0700810",
+   "raw": [
+    "results.xml@d26261da655557951106c88a82904a3d4d585bd8bf45862192be0307acc4b8df"
+   ],
+   "record_digest": "48d2897b9447032d9cd1e5188351742ab107f8fe6b9432693f9dbacc5deeef12",
+   "result": "Result:469c191e1b0d0e7ece8f",
+   "revision": [
+    "878a30911615fdd6e25c763b3c07e75ae4b52dd1"
+   ],
+   "trust": "FAILED"
+  },
+  {
+   "classification": "FAIL",
+   "depends_on": [
+    "Execution:878d0d4d134a74961403"
+   ],
+   "evidence": [
+    "Evidence:13abf81bdb3702df997a",
+    "Evidence:47379468aaacf9f3e65e",
+    "Evidence:a830671d557a0fd45dc6"
+   ],
+   "execution": "Execution:cfdc6db50c6fc0700810",
+   "raw": [
+    "results.xml@d26261da655557951106c88a82904a3d4d585bd8bf45862192be0307acc4b8df"
+   ],
+   "record_digest": "48d2897b9447032d9cd1e5188351742ab107f8fe6b9432693f9dbacc5deeef12",
+   "result": "Result:586da2aa19f1e14b2dac",
+   "revision": [
+    "878a30911615fdd6e25c763b3c07e75ae4b52dd1"
+   ],
+   "trust": "FAILED"
+  },
+  {
+   "classification": "PASS",
+   "depends_on": [
+    "Execution:b8d0a723231cf8986104"
+   ],
+   "evidence": [
+    "Evidence:13b96b36f8e254810fbe",
+    "Evidence:81d5aae79407dec69924"
+   ],
+   "execution": "Execution:7c6b921c6ef998c26272",
+   "raw": [
+    "sim.log@f10a27db5d0bca8a4039c0856f6f77930cd035526169a0559ddfc4692db6289d"
+   ],
+   "record_digest": "2acc23eedc24d7ef4551385397ea24d35ae1fb97a3539bb1e12da0de6a2949f0",
+   "result": "Result:723c00aa4708ada8fc18",
+   "revision": [
+    "878a30911615fdd6e25c763b3c07e75ae4b52dd1"
+   ],
+   "trust": "SUPPORTED"
+  },
+  {
+   "classification": "PASS",
+   "depends_on": [
+    "Execution:50312e8435d253f56def"
+   ],
+   "evidence": [
+    "Evidence:81d5aae79407dec69924",
+    "Evidence:e402da6004aedf2ac4f8"
+   ],
+   "execution": "Execution:d33e2d5f29775a8e9792",
+   "raw": [
+    "sim.log@572b9a3a5d54eed53b2426937c54a45dc254f1b1644d8fcd6de3882ecab8917b"
+   ],
+   "record_digest": "e5e61fdd53812b82b19db37e3423f6a2fe3cd3425ebc066bc0ac5bcc1ea8ef43",
+   "result": "Result:8a8269c93b2dfd1e3b6a",
+   "revision": [
+    "878a30911615fdd6e25c763b3c07e75ae4b52dd1"
+   ],
+   "trust": "SUPPORTED"
+  },
+  {
+   "classification": "FAIL",
+   "depends_on": [],
+   "evidence": [
+    "Evidence:81d5aae79407dec69924",
+    "Evidence:96a96009293dd0811001",
+    "Evidence:b6438d99fcac75a0170a",
+    "Evidence:e34532dfb3bfe977e2b7"
+   ],
+   "execution": "Execution:ef9346543039aa58be9d",
+   "raw": [
+    "formal_result.json@a58128ede737731cb304625a4e3a4aa9443193f7559adbc192b678fafdd7120f",
+    "bmc.log@e1fb00d3a7940b95235c67749a84b7ef970666eb3b6d3dd95eae4e5994901861",
+    "cex.vcd@23d89fcc92edd7968a208ca24f0ad6a269da9afa1a96641d3b766ed82b6250db"
+   ],
+   "record_digest": "6922de10fa9edc86a7fb9ffe5242479f7f3db14290b2499b1be4f26ee1530f84",
+   "result": "Result:95281cb7111333a5fe12",
+   "revision": [
+    "878a30911615fdd6e25c763b3c07e75ae4b52dd1"
+   ],
+   "trust": "FAILED"
+  }
+ ],
+ "traceable": true,
+ "untraced": []
+}

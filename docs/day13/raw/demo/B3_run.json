@@ -1,0 +1,22 @@
+{
+ "campaign_id": "CP-f7456467f3c1",
+ "conflicts": [
+  [
+   "TESTBENCH_DISAGREEMENT",
+   "alu.golden_equivalence"
+  ]
+ ],
+ "correlations": [],
+ "design_correctness": "NOT_CLAIMED",
+ "objectives": {
+  "alu.equivalence.simulated": "VIOLATED"
+ },
+ "overall": "VIOLATED",
+ "results": {
+  "CP-f7456467f3c1-cc-build-r1-a0#build": "PASS",
+  "CP-f7456467f3c1-cc-test-r1-a0#test:corner_vectors": "FAIL",
+  "CP-f7456467f3c1-cc-test-r1-a0#test:random_vectors": "PASS"
+ },
+ "rule": "A2 a required objective has a backed FAIL",
+ "vstate": "COMPLETED"
+}

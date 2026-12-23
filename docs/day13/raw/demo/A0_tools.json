@@ -1,0 +1,388 @@
+{
+ "descriptors": [
+  {
+   "activity": "simulation",
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "consumes": [],
+   "exit_semantics": "ava",
+   "isolation": {
+    "cpu_s": 900,
+    "env": "allow-list",
+    "file_mb": 512,
+    "memory_mb": 4096,
+    "sandbox": false
+   },
+   "kind": "cocotb_build",
+   "required_args": [
+    "top",
+    "sources"
+   ],
+   "role": "build",
+   "schema": "ava-eda-tool/1",
+   "supports": {
+    "build_diagnostics": true,
+    "coverage": false,
+    "test_level_results": false,
+    "waveform": false
+   },
+   "tools": [
+    {
+     "name": "cocotb-config",
+     "presence_only": false,
+     "version_args": [
+      "--version"
+     ]
+    },
+    {
+     "name": "verilator",
+     "presence_only": false,
+     "version_args": [
+      "--version"
+     ]
+    }
+   ]
+  },
+  {
+   "activity": "simulation",
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "consumes": [
+    "cocotb_build"
+   ],
+   "exit_semantics": "ava",
+   "isolation": {
+    "cpu_s": 900,
+    "env": "allow-list",
+    "file_mb": 512,
+    "memory_mb": 4096,
+    "sandbox": false
+   },
+   "kind": "cocotb_test",
+   "required_args": [
+    "top",
+    "test_dir",
+    "test_module"
+   ],
+   "role": "simulation",
+   "schema": "ava-eda-tool/1",
+   "supports": {
+    "build_diagnostics": false,
+    "coverage": false,
+    "test_level_results": true,
+    "waveform": false
+   },
+   "tools": [
+    {
+     "name": "cocotb-config",
+     "presence_only": false,
+     "version_args": [
+      "--version"
+     ]
+    },
+    {
+     "name": "verilator",
+     "presence_only": false,
+     "version_args": [
+      "--version"
+     ]
+    }
+   ]
+  },
+  {
+   "activity": "formal",
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "consumes": [],
+   "exit_semantics": "ava",
+   "isolation": {
+    "cpu_s": 900,
+    "env": "allow-list",
+    "file_mb": 512,
+    "memory_mb": 4096,
+    "sandbox": false
+   },
+   "kind": "formal",
+   "required_args": [
+    "top",
+    "sources",
+    "mode",
+    "depth"
+   ],
+   "role": "formal",
+   "schema": "ava-eda-tool/1",
+   "supports": {
+    "build_diagnostics": true,
+    "counterexample": true,
+    "coverage": false,
+    "test_level_results": false,
+    "waveform": true
+   },
+   "tools": [
+    {
+     "name": "yosys",
+     "presence_only": false,
+     "version_args": [
+      "-V"
+     ]
+    },
+    {
+     "name": "yosys-smtbmc",
+     "presence_only": true,
+     "version_args": null
+    },
+    {
+     "name": "z3",
+     "presence_only": false,
+     "version_args": [
+      "--version"
+     ]
+    }
+   ]
+  },
+  {
+   "activity": "simulation",
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "consumes": [],
+   "exit_semantics": "posix",
+   "isolation": {
+    "cpu_s": 900,
+    "env": "allow-list",
+    "file_mb": 512,
+    "memory_mb": 4096,
+    "sandbox": false
+   },
+   "kind": "icarus_build",
+   "required_args": [
+    "top",
+    "sources"
+   ],
+   "role": "build",
+   "schema": "ava-eda-tool/1",
+   "supports": {
+    "build_diagnostics": true,
+    "coverage": false,
+    "test_level_results": false,
+    "waveform": false
+   },
+   "tools": [
+    {
+     "name": "iverilog",
+     "presence_only": false,
+     "version_args": [
+      "-V"
+     ]
+    }
+   ]
+  },
+  {
+   "activity": "simulation",
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "consumes": [
+    "icarus_build"
+   ],
+   "exit_semantics": "ava",
+   "isolation": {
+    "cpu_s": 900,
+    "env": "allow-list",
+    "file_mb": 512,
+    "memory_mb": 4096,
+    "sandbox": false
+   },
+   "kind": "icarus_run",
+   "required_args": [],
+   "role": "simulation",
+   "schema": "ava-eda-tool/1",
+   "supports": {
+    "build_diagnostics": false,
+    "coverage": false,
+    "test_level_results": false,
+    "waveform": false
+   },
+   "tools": [
+    {
+     "name": "iverilog",
+     "presence_only": false,
+     "version_args": [
+      "-V"
+     ]
+    }
+   ]
+  },
+  {
+   "activity": "simulation",
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "consumes": [],
+   "exit_semantics": "posix",
+   "isolation": {
+    "cpu_s": 900,
+    "env": "allow-list",
+    "file_mb": 512,
+    "memory_mb": 4096,
+    "sandbox": false
+   },
+   "kind": "verilator_build",
+   "required_args": [
+    "top",
+    "sources"
+   ],
+   "role": "build",
+   "schema": "ava-eda-tool/1",
+   "supports": {
+    "build_diagnostics": true,
+    "coverage": false,
+    "test_level_results": false,
+    "waveform": false
+   },
+   "tools": [
+    {
+     "name": "verilator",
+     "presence_only": false,
+     "version_args": [
+      "--version"
+     ]
+    }
+   ]
+  },
+  {
+   "activity": "simulation",
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "consumes": [
+    "verilator_build"
+   ],
+   "exit_semantics": "ava",
+   "isolation": {
+    "cpu_s": 900,
+    "env": "allow-list",
+    "file_mb": 512,
+    "memory_mb": 4096,
+    "sandbox": false
+   },
+   "kind": "verilator_run",
+   "required_args": [],
+   "role": "simulation",
+   "schema": "ava-eda-tool/1",
+   "supports": {
+    "build_diagnostics": false,
+    "coverage": false,
+    "test_level_results": false,
+    "waveform": false
+   },
+   "tools": [
+    {
+     "name": "verilator",
+     "presence_only": false,
+     "version_args": [
+      "--version"
+     ]
+    }
+   ]
+  }
+ ],
+ "discovered": {
+  "cocotb_build": {
+   "error_class": "NONE",
+   "kind": "cocotb_build",
+   "missing": [],
+   "state": "DISCOVERED",
+   "tools": {
+    "cocotb-config": {
+     "unavailable": null,
+     "version": "1.9.2"
+    },
+    "verilator": {
+     "unavailable": null,
+     "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    }
+   }
+  },
+  "cocotb_test": {
+   "error_class": "NONE",
+   "kind": "cocotb_test",
+   "missing": [],
+   "state": "DISCOVERED",
+   "tools": {
+    "cocotb-config": {
+     "unavailable": null,
+     "version": "1.9.2"
+    },
+    "verilator": {
+     "unavailable": null,
+     "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    }
+   }
+  },
+  "formal": {
+   "error_class": "NONE",
+   "kind": "formal",
+   "missing": [],
+   "state": "DISCOVERED",
+   "tools": {
+    "yosys": {
+     "unavailable": null,
+     "version": "Yosys 0.33 (git sha1 2584903a060)"
+    },
+    "yosys-smtbmc": {
+     "unavailable": null,
+     "version": "present (no version flag; see yosys)"
+    },
+    "z3": {
+     "unavailable": null,
+     "version": "Z3 version 4.8.12 - 64 bit"
+    }
+   }
+  },
+  "icarus_build": {
+   "error_class": "NONE",
+   "kind": "icarus_build",
+   "missing": [],
+   "state": "DISCOVERED",
+   "tools": {
+    "iverilog": {
+     "unavailable": null,
+     "version": "Icarus Verilog version 12.0 (stable) ()"
+    }
+   }
+  },
+  "icarus_run": {
+   "error_class": "NONE",
+   "kind": "icarus_run",
+   "missing": [],
+   "state": "DISCOVERED",
+   "tools": {
+    "iverilog": {
+     "unavailable": null,
+     "version": "Icarus Verilog version 12.0 (stable) ()"
+    }
+   }
+  },
+  "verilator_build": {
+   "error_class": "NONE",
+   "kind": "verilator_build",
+   "missing": [],
+   "state": "DISCOVERED",
+   "tools": {
+    "verilator": {
+     "unavailable": null,
+     "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    }
+   }
+  },
+  "verilator_run": {
+   "error_class": "NONE",
+   "kind": "verilator_run",
+   "missing": [],
+   "state": "DISCOVERED",
+   "tools": {
+    "verilator": {
+     "unavailable": null,
+     "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    }
+   }
+  }
+ },
+ "fusesoc": {
+  "name": "fusesoc",
+  "version": "2.4.7",
+  "version_args": [
+   "--version"
+  ]
+ }
+}

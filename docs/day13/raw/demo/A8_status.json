@@ -1,0 +1,108 @@
+{
+ "assessment": {
+  "conflicts": [],
+  "design_correctness": "NOT_CLAIMED",
+  "dimensions": {
+   "cross_tool_consistency": "SINGLE_TOOL",
+   "evidence_completeness": "COMPLETE",
+   "evidence_integrity": "INTACT",
+   "execution_validity": "VALID",
+   "objective_coverage": {
+    "addressed": 1,
+    "met": 1,
+    "required": 1
+   },
+   "provenance_integrity": "INTACT",
+   "reproducibility": [
+    "READY"
+   ],
+   "tools_with_verdicts": [
+    "verilator"
+   ],
+   "verification_strength": {
+    "alu.equivalence.simulated": "sampled"
+   }
+  },
+  "objectives": {
+   "alu.equivalence.simulated": "MET"
+  },
+  "overall": "OBJECTIVES_MET",
+  "rule": "A5 every required objective is MET"
+ },
+ "audit_chain": {
+  "entries": 12,
+  "head": "7052d44202d98da00de305b543061359722a8108097f8346384a9392cb1c956f",
+  "ok": true
+ },
+ "campaign_id": "CP-3d6361618934",
+ "design": {
+  "name": "alu",
+  "sources": [
+   "phase3/rtl/alu.sv",
+   "phase3/sim/tb_alu.sv"
+  ]
+ },
+ "launch": "approve with campaign_decision; execution starts outside this service (python -m ava_graph.vcampaign run)",
+ "plan": {
+  "unavailable_tools": [],
+  "warnings": [],
+  "waves": [
+   [
+    "vl-build"
+   ],
+   [
+    "vl-sim"
+   ]
+  ]
+ },
+ "scheduler_state": "COMPLETED",
+ "stages": [
+  {
+   "kind": "verilator_build",
+   "objectives": [],
+   "requires": [],
+   "results": [
+    {
+     "classification": "PASS",
+     "execution_id": "CP-3d6361618934-vl-build-r1-a0",
+     "reason": "compiled",
+     "result_id": "CP-3d6361618934-vl-build-r1-a0#build",
+     "strength": "build"
+    }
+   ],
+   "stage": "vl-build",
+   "state": "COMPLETED",
+   "tools": {
+    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+   },
+   "tools_available": true,
+   "why": "top, sources and defines come from fusesoc run --setup (ava_graph/eda/fusesoc.py)"
+  },
+  {
+   "kind": "verilator_run",
+   "objectives": [
+    "alu.equivalence.simulated"
+   ],
+   "requires": [
+    "vl-build"
+   ],
+   "results": [
+    {
+     "classification": "PASS",
+     "execution_id": "CP-3d6361618934-vl-sim-r1-a0",
+     "reason": "20000 random vectors, 0 mismatches",
+     "result_id": "CP-3d6361618934-vl-sim-r1-a0#testbench",
+     "strength": "sampled"
+    }
+   ],
+   "stage": "vl-sim",
+   "state": "COMPLETED",
+   "tools": {
+    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+   },
+   "tools_available": true,
+   "why": "20000 random vectors against the SV golden in tb_alu.sv"
+  }
+ ],
+ "vstate": "COMPLETED"
+}

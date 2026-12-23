@@ -1,0 +1,978 @@
+{
+ "assessment": {
+  "claims": {
+   "design_correctness": "NOT_CLAIMED",
+   "evidence_intact": {
+    "failed": 0,
+    "other": 0,
+    "supported_or_better": 7
+   },
+   "executions_observed": {
+    "observed": 7,
+    "stages": 7
+   },
+   "objectives": {
+    "alu.equivalence.exhaustive": "MET",
+    "alu.equivalence.simulated": "MET"
+   },
+   "test_results": {
+    "backed_fail": 0,
+    "backed_pass": 8,
+    "no_verdict": 0
+   }
+  },
+  "conflicts": [],
+  "dimensions": {
+   "cross_tool_consistency": "CONSISTENT",
+   "evidence_completeness": "COMPLETE",
+   "evidence_integrity": "INTACT",
+   "execution_validity": "VALID",
+   "objective_coverage": {
+    "addressed": 2,
+    "met": 2,
+    "required": 2
+   },
+   "provenance_integrity": "INTACT",
+   "reproducibility": [
+    "READY"
+   ],
+   "tools_with_verdicts": [
+    "cocotb-config",
+    "iverilog",
+    "verilator",
+    "yosys",
+    "z3"
+   ],
+   "verification_strength": {
+    "alu.equivalence.exhaustive": "exhaustive",
+    "alu.equivalence.simulated": "sampled"
+   }
+  },
+  "not_claimed": [
+   "design correctness",
+   "coverage closure",
+   "independence of runs that share RTL, a testbench or a golden model",
+   "anything beyond a formal check's depth when it is bounded"
+  ],
+  "notes": [],
+  "objectives": [
+   {
+    "addressed": true,
+    "best_strength": "sampled",
+    "claim": "the ALU result matches an independent model on random and corner vectors, in every simulator used",
+    "conflicts": [],
+    "fail_results": [],
+    "id": "alu.equivalence.simulated",
+    "needs": "any_strength",
+    "pass_results": [
+     "CP-799bdf994acb-cc-test-r1-a0#test:corner_vectors",
+     "CP-799bdf994acb-cc-test-r1-a0#test:random_vectors",
+     "CP-799bdf994acb-iv-sim-r1-a0#testbench",
+     "CP-799bdf994acb-vl-sim-r1-a0#testbench"
+    ],
+    "required": true,
+    "stages": [
+     "vl-sim",
+     "iv-sim",
+     "cc-test"
+    ],
+    "stages_without_verdict": [],
+    "status": "MET",
+    "unusable_results": []
+   },
+   {
+    "addressed": true,
+    "best_strength": "exhaustive",
+    "claim": "the ALU result equals the golden model for every input (unbounded proof)",
+    "conflicts": [],
+    "fail_results": [],
+    "id": "alu.equivalence.exhaustive",
+    "needs": "exhaustive",
+    "pass_results": [
+     "CP-799bdf994acb-fv-prove-r1-a0#assertions"
+    ],
+    "required": true,
+    "stages": [
+     "fv-prove"
+    ],
+    "stages_without_verdict": [],
+    "status": "MET",
+    "unusable_results": []
+   }
+  ],
+  "overall": "OBJECTIVES_MET",
+  "rule": "A5 every required objective is MET",
+  "schema": "ava-vcampaign-assessment/1.0"
+ },
+ "campaign_id": "CP-799bdf994acb",
+ "conflicts": [],
+ "correlations": [
+  {
+   "check": "alu.golden_equivalence",
+   "confirmed": true,
+   "correlation_id": "AGREES:fa437c9810465ea3",
+   "limits": "agreement between runs that share inputs or a golden model is not independent confirmation of what they share",
+   "results": [
+    "CP-799bdf994acb-cc-test-r1-a0#test:corner_vectors",
+    "CP-799bdf994acb-fv-prove-r1-a0#assertions"
+   ],
+   "shared": [
+    "same RTL bytes and parameters"
+   ],
+   "strength": "derived",
+   "strengths": [
+    "directed",
+    "exhaustive"
+   ],
+   "type": "AGREES"
+  },
+  {
+   "check": "alu.golden_equivalence",
+   "confirmed": true,
+   "correlation_id": "AGREES:3848f95b383cdc06",
+   "limits": "agreement between runs that share inputs or a golden model is not independent confirmation of what they share",
+   "results": [
+    "CP-799bdf994acb-cc-test-r1-a0#test:corner_vectors",
+    "CP-799bdf994acb-iv-sim-r1-a0#testbench"
+   ],
+   "shared": [
+    "same RTL bytes and parameters"
+   ],
+   "strength": "derived",
+   "strengths": [
+    "directed",
+    "sampled"
+   ],
+   "type": "AGREES"
+  },
+  {
+   "check": "alu.golden_equivalence",
+   "confirmed": true,
+   "correlation_id": "AGREES:eaed6c3fce23ed59",
+   "limits": "agreement between runs that share inputs or a golden model is not independent confirmation of what they share",
+   "results": [
+    "CP-799bdf994acb-cc-test-r1-a0#test:corner_vectors",
+    "CP-799bdf994acb-vl-sim-r1-a0#testbench"
+   ],
+   "shared": [
+    "same RTL bytes and parameters",
+    "share a tool: verilator"
+   ],
+   "strength": "derived",
+   "strengths": [
+    "directed",
+    "sampled"
+   ],
+   "type": "AGREES"
+  },
+  {
+   "check": "alu.golden_equivalence",
+   "confirmed": true,
+   "correlation_id": "AGREES:ecf084237ba4729d",
+   "limits": "agreement between runs that share inputs or a golden model is not independent confirmation of what they share",
+   "results": [
+    "CP-799bdf994acb-cc-test-r1-a0#test:random_vectors",
+    "CP-799bdf994acb-fv-prove-r1-a0#assertions"
+   ],
+   "shared": [
+    "same RTL bytes and parameters"
+   ],
+   "strength": "derived",
+   "strengths": [
+    "sampled",
+    "exhaustive"
+   ],
+   "type": "AGREES"
+  },
+  {
+   "check": "alu.golden_equivalence",
+   "confirmed": true,
+   "correlation_id": "AGREES:35968685aa54e858",
+   "limits": "agreement between runs that share inputs or a golden model is not independent confirmation of what they share",
+   "results": [
+    "CP-799bdf994acb-cc-test-r1-a0#test:random_vectors",
+    "CP-799bdf994acb-iv-sim-r1-a0#testbench"
+   ],
+   "shared": [
+    "same RTL bytes and parameters"
+   ],
+   "strength": "derived",
+   "strengths": [
+    "sampled",
+    "sampled"
+   ],
+   "type": "AGREES"
+  },
+  {
+   "check": "alu.golden_equivalence",
+   "confirmed": true,
+   "correlation_id": "AGREES:9c9c4dca06654d48",
+   "limits": "agreement between runs that share inputs or a golden model is not independent confirmation of what they share",
+   "results": [
+    "CP-799bdf994acb-cc-test-r1-a0#test:random_vectors",
+    "CP-799bdf994acb-vl-sim-r1-a0#testbench"
+   ],
+   "shared": [
+    "same RTL bytes and parameters",
+    "share a tool: verilator"
+   ],
+   "strength": "derived",
+   "strengths": [
+    "sampled",
+    "sampled"
+   ],
+   "type": "AGREES"
+  },
+  {
+   "check": "alu.golden_equivalence",
+   "confirmed": true,
+   "correlation_id": "AGREES:471210553b57acb4",
+   "limits": "agreement between runs that share inputs or a golden model is not independent confirmation of what they share",
+   "results": [
+    "CP-799bdf994acb-fv-prove-r1-a0#assertions",
+    "CP-799bdf994acb-iv-sim-r1-a0#testbench"
+   ],
+   "shared": [
+    "same RTL bytes and parameters"
+   ],
+   "strength": "derived",
+   "strengths": [
+    "exhaustive",
+    "sampled"
+   ],
+   "type": "AGREES"
+  },
+  {
+   "check": "alu.golden_equivalence",
+   "confirmed": true,
+   "correlation_id": "AGREES:72ab014dcfb0ce70",
+   "limits": "agreement between runs that share inputs or a golden model is not independent confirmation of what they share",
+   "results": [
+    "CP-799bdf994acb-fv-prove-r1-a0#assertions",
+    "CP-799bdf994acb-vl-sim-r1-a0#testbench"
+   ],
+   "shared": [
+    "same RTL bytes and parameters"
+   ],
+   "strength": "derived",
+   "strengths": [
+    "exhaustive",
+    "sampled"
+   ],
+   "type": "AGREES"
+  },
+  {
+   "check": "alu.golden_equivalence",
+   "confirmed": true,
+   "correlation_id": "AGREES:d890f7a4e341dacd",
+   "limits": "agreement between runs that share inputs or a golden model is not independent confirmation of what they share",
+   "results": [
+    "CP-799bdf994acb-iv-sim-r1-a0#testbench",
+    "CP-799bdf994acb-vl-sim-r1-a0#testbench"
+   ],
+   "shared": [
+    "same RTL bytes and parameters",
+    "same testbench and golden model (sim/tb_alu.sv)"
+   ],
+   "strength": "derived",
+   "strengths": [
+    "sampled",
+    "sampled"
+   ],
+   "type": "AGREES"
+  }
+ ],
+ "history_results": 0,
+ "records": {
+  "CP-799bdf994acb-cc-build-r1-a0": "bbd0a66ff60eba6f758e81177c1e5d223dcf4b41da98de3f6cbfad9925c7f501",
+  "CP-799bdf994acb-cc-test-r1-a0": "e722aee87885002d827c3df20816e42c22a46649484b84c68c724072410b3c40",
+  "CP-799bdf994acb-fv-prove-r1-a0": "1759c53fe2f66baa76f1a59d67fcaf16dce30b640dcc26c9a7bcf3f35deb679e",
+  "CP-799bdf994acb-iv-build-r1-a0": "e4881d463f58246c8f203b05c1bfcbb9c67ddf7a6231cf4e6ca7acf0f900b921",
+  "CP-799bdf994acb-iv-sim-r1-a0": "36884354b2eef0eed83ab807e6cdd70a82f1953ef1926f1bead58e5add5a1f7d",
+  "CP-799bdf994acb-vl-build-r1-a0": "7250fd3b9d0655d0947ffe3b3e9c900cb79a06e9f637d2a75ff26c8ce47f5ab5",
+  "CP-799bdf994acb-vl-sim-r1-a0": "b7a04a9e74abb0ff557993550f5ce50005a87596c763c4ac26423ac4549d3873"
+ },
+ "results": [
+  {
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "campaign_id": "CP-799bdf994acb",
+   "check": null,
+   "classification": "PASS",
+   "config_sha256": "5e687e2846e3cdd33b0f533a774952436681db1c27526999c70e6df05413cce9",
+   "design": "alu",
+   "design_digest": "491fa26a322d58397c4af216e8e1c9907e84edc7066a9a7c37a9e93de428bd58",
+   "ended_at": "2026-12-21T12:23:50.356403Z",
+   "execution_id": "CP-799bdf994acb-vl-build-r1-a0",
+   "exit_status": 0,
+   "failure_signatures": [],
+   "item": "build",
+   "kind": "verilator_build",
+   "objectives": [],
+   "raw": [
+    {
+     "path": ".evidence_logs/CP-799bdf994acb-vl-build-r1-a0/stdout.txt",
+     "role": "log",
+     "sha256": "ff775e37851a292e8f8101b35331d8172a9f62d4e4d6c00cf28b036f79350694"
+    },
+    {
+     "path": ".evidence_logs/CP-799bdf994acb-vl-build-r1-a0/stderr.txt",
+     "role": "log",
+     "sha256": "0d3b182cd92dd3085af265efa0caa5997f224c899134173181612ca7cf4b5503"
+    }
+   ],
+   "reason": "compiled",
+   "record_digest": "7250fd3b9d0655d0947ffe3b3e9c900cb79a06e9f637d2a75ff26c8ce47f5ab5",
+   "result_id": "CP-799bdf994acb-vl-build-r1-a0#build",
+   "revision": {
+    "commit": "878a30911615fdd6e25c763b3c07e75ae4b52dd1",
+    "dirty": false
+   },
+   "role": "build",
+   "runtime_s": 7.198909,
+   "schema": "ava-vcampaign-result/1.0",
+   "seed": null,
+   "stage": "vl-build",
+   "started_at": "2026-12-21T12:23:43.159587Z",
+   "strength": "build",
+   "tool_specific": {},
+   "tools": [
+    {
+     "name": "verilator",
+     "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    }
+   ]
+  },
+  {
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "campaign_id": "CP-799bdf994acb",
+   "check": "alu.golden_equivalence",
+   "classification": "PASS",
+   "config_sha256": "7e8336032bf4f652e9cfe4a2e6437bf3962076986e01624447cec0ba8ae87a16",
+   "design": "alu",
+   "design_digest": "491fa26a322d58397c4af216e8e1c9907e84edc7066a9a7c37a9e93de428bd58",
+   "ended_at": "2026-12-21T12:23:50.559379Z",
+   "execution_id": "CP-799bdf994acb-vl-sim-r1-a0",
+   "exit_status": 0,
+   "failure_signatures": [],
+   "item": "testbench",
+   "kind": "verilator_run",
+   "objectives": [
+    "alu.equivalence.simulated"
+   ],
+   "raw": [
+    {
+     "path": "sim.log",
+     "role": "output",
+     "sha256": "f10a27db5d0bca8a4039c0856f6f77930cd035526169a0559ddfc4692db6289d"
+    }
+   ],
+   "reason": "20000 random vectors, 0 mismatches",
+   "record_digest": "b7a04a9e74abb0ff557993550f5ce50005a87596c763c4ac26423ac4549d3873",
+   "result_id": "CP-799bdf994acb-vl-sim-r1-a0#testbench",
+   "revision": {
+    "commit": "878a30911615fdd6e25c763b3c07e75ae4b52dd1",
+    "dirty": false
+   },
+   "role": "simulation",
+   "runtime_s": 0.047762,
+   "schema": "ava-vcampaign-result/1.0",
+   "seed": 1,
+   "stage": "vl-sim",
+   "started_at": "2026-12-21T12:23:50.512467Z",
+   "strength": "sampled",
+   "tool_specific": {
+    "fails": 0,
+    "mismatch_a": [],
+    "result_line": "SIM_RESULT PASS n=20000 fails=0",
+    "vectors": 20000
+   },
+   "tools": [
+    {
+     "name": "verilator",
+     "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    }
+   ]
+  },
+  {
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "campaign_id": "CP-799bdf994acb",
+   "check": null,
+   "classification": "PASS",
+   "config_sha256": "222123456a24cdd192077c1ea93591e6f90211f38e2c62e0bdc81e8c29a1b9f9",
+   "design": "alu",
+   "design_digest": "491fa26a322d58397c4af216e8e1c9907e84edc7066a9a7c37a9e93de428bd58",
+   "ended_at": "2026-12-21T12:23:43.121141Z",
+   "execution_id": "CP-799bdf994acb-iv-build-r1-a0",
+   "exit_status": 0,
+   "failure_signatures": [],
+   "item": "build",
+   "kind": "icarus_build",
+   "objectives": [],
+   "raw": [
+    {
+     "path": ".evidence_logs/CP-799bdf994acb-iv-build-r1-a0/stdout.txt",
+     "role": "log",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": ".evidence_logs/CP-799bdf994acb-iv-build-r1-a0/stderr.txt",
+     "role": "log",
+     "sha256": "dbc3887a41fe4ff2a5e4d2c184b791742f42cdaf7ffee45bb2e0c7706fd3cde4"
+    }
+   ],
+   "reason": "compiled",
+   "record_digest": "e4881d463f58246c8f203b05c1bfcbb9c67ddf7a6231cf4e6ca7acf0f900b921",
+   "result_id": "CP-799bdf994acb-iv-build-r1-a0#build",
+   "revision": {
+    "commit": "878a30911615fdd6e25c763b3c07e75ae4b52dd1",
+    "dirty": false
+   },
+   "role": "build",
+   "runtime_s": 0.010526,
+   "schema": "ava-vcampaign-result/1.0",
+   "seed": null,
+   "stage": "iv-build",
+   "started_at": "2026-12-21T12:23:43.111417Z",
+   "strength": "build",
+   "tool_specific": {},
+   "tools": [
+    {
+     "name": "iverilog",
+     "version": "Icarus Verilog version 12.0 (stable) ()"
+    }
+   ]
+  },
+  {
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "campaign_id": "CP-799bdf994acb",
+   "check": "alu.golden_equivalence",
+   "classification": "PASS",
+   "config_sha256": "4b4d18f4dfcd9166de96d02f021670c5b2de8c3e47bca6336e6cf32684084502",
+   "design": "alu",
+   "design_digest": "491fa26a322d58397c4af216e8e1c9907e84edc7066a9a7c37a9e93de428bd58",
+   "ended_at": "2026-12-21T12:23:43.357478Z",
+   "execution_id": "CP-799bdf994acb-iv-sim-r1-a0",
+   "exit_status": 0,
+   "failure_signatures": [],
+   "item": "testbench",
+   "kind": "icarus_run",
+   "objectives": [
+    "alu.equivalence.simulated"
+   ],
+   "raw": [
+    {
+     "path": "sim.log",
+     "role": "output",
+     "sha256": "572b9a3a5d54eed53b2426937c54a45dc254f1b1644d8fcd6de3882ecab8917b"
+    }
+   ],
+   "reason": "20000 random vectors, 0 mismatches",
+   "record_digest": "36884354b2eef0eed83ab807e6cdd70a82f1953ef1926f1bead58e5add5a1f7d",
+   "result_id": "CP-799bdf994acb-iv-sim-r1-a0#testbench",
+   "revision": {
+    "commit": "878a30911615fdd6e25c763b3c07e75ae4b52dd1",
+    "dirty": false
+   },
+   "role": "simulation",
+   "runtime_s": 0.132485,
+   "schema": "ava-vcampaign-result/1.0",
+   "seed": null,
+   "stage": "iv-sim",
+   "started_at": "2026-12-21T12:23:43.225580Z",
+   "strength": "sampled",
+   "tool_specific": {
+    "fails": 0,
+    "mismatch_a": [],
+    "result_line": "SIM_RESULT PASS n=20000 fails=0",
+    "vectors": 20000
+   },
+   "tools": [
+    {
+     "name": "iverilog",
+     "version": "Icarus Verilog version 12.0 (stable) ()"
+    }
+   ]
+  },
+  {
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "campaign_id": "CP-799bdf994acb",
+   "check": null,
+   "classification": "PASS",
+   "config_sha256": "b4fc8c53547e6ae840c546dab5df3d0912f87c7851178d0cc025af1c3ecb3401",
+   "design": "alu",
+   "design_digest": "491fa26a322d58397c4af216e8e1c9907e84edc7066a9a7c37a9e93de428bd58",
+   "ended_at": "2026-12-21T12:23:54.533218Z",
+   "execution_id": "CP-799bdf994acb-cc-build-r1-a0",
+   "exit_status": 0,
+   "failure_signatures": [],
+   "item": "build",
+   "kind": "cocotb_build",
+   "objectives": [],
+   "raw": [
+    {
+     "path": ".evidence_logs/CP-799bdf994acb-cc-build-r1-a0/stdout.txt",
+     "role": "log",
+     "sha256": "46d7969fe4e567d4cab5175c60d166a11b64679e535e2a416c3caa1be31eef59"
+    },
+    {
+     "path": ".evidence_logs/CP-799bdf994acb-cc-build-r1-a0/stderr.txt",
+     "role": "log",
+     "sha256": "ae7028e9e099814fe8cdc6e28910de6243628f7f45ee5c1e5c22b7836e186cc0"
+    }
+   ],
+   "reason": "compiled",
+   "record_digest": "bbd0a66ff60eba6f758e81177c1e5d223dcf4b41da98de3f6cbfad9925c7f501",
+   "result_id": "CP-799bdf994acb-cc-build-r1-a0#build",
+   "revision": {
+    "commit": "878a30911615fdd6e25c763b3c07e75ae4b52dd1",
+    "dirty": false
+   },
+   "role": "build",
+   "runtime_s": 11.14787,
+   "schema": "ava-vcampaign-result/1.0",
+   "seed": null,
+   "stage": "cc-build",
+   "started_at": "2026-12-21T12:23:43.386693Z",
+   "strength": "build",
+   "tool_specific": {},
+   "tools": [
+    {
+     "name": "cocotb-config",
+     "version": "1.9.2"
+    },
+    {
+     "name": "verilator",
+     "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    }
+   ]
+  },
+  {
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "campaign_id": "CP-799bdf994acb",
+   "check": "alu.golden_equivalence",
+   "classification": "PASS",
+   "config_sha256": "fe5aef7d9d198a64a1ac0697fe8aa2e727a99f3a7ccd6e765642daabb2ea8c05",
+   "design": "alu",
+   "design_digest": "491fa26a322d58397c4af216e8e1c9907e84edc7066a9a7c37a9e93de428bd58",
+   "ended_at": "2026-12-21T12:23:56.040329Z",
+   "execution_id": "CP-799bdf994acb-cc-test-r1-a0",
+   "exit_status": 0,
+   "failure_signatures": [],
+   "item": "test:random_vectors",
+   "kind": "cocotb_test",
+   "objectives": [
+    "alu.equivalence.simulated"
+   ],
+   "raw": [
+    {
+     "path": "results.xml",
+     "role": "output",
+     "sha256": "4d57ce694ffd8b89cf12e64c4770a68eeea08755c98395c271ae3969522bbde3"
+    }
+   ],
+   "reason": "cocotb testcase pass",
+   "record_digest": "e722aee87885002d827c3df20816e42c22a46649484b84c68c724072410b3c40",
+   "result_id": "CP-799bdf994acb-cc-test-r1-a0#test:random_vectors",
+   "revision": {
+    "commit": "878a30911615fdd6e25c763b3c07e75ae4b52dd1",
+    "dirty": false
+   },
+   "role": "simulation",
+   "runtime_s": 1.071553,
+   "schema": "ava-vcampaign-result/1.0",
+   "seed": 7,
+   "stage": "cc-test",
+   "started_at": "2026-12-21T12:23:54.969823Z",
+   "strength": "sampled",
+   "tool_specific": {
+    "classname": "cocotb_alu",
+    "mismatch_a": [],
+    "sim_time_ns": "5000.001",
+    "testcase": "random_vectors"
+   },
+   "tools": [
+    {
+     "name": "cocotb-config",
+     "version": "1.9.2"
+    },
+    {
+     "name": "verilator",
+     "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    }
+   ]
+  },
+  {
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "campaign_id": "CP-799bdf994acb",
+   "check": "alu.golden_equivalence",
+   "classification": "PASS",
+   "config_sha256": "fe5aef7d9d198a64a1ac0697fe8aa2e727a99f3a7ccd6e765642daabb2ea8c05",
+   "design": "alu",
+   "design_digest": "491fa26a322d58397c4af216e8e1c9907e84edc7066a9a7c37a9e93de428bd58",
+   "ended_at": "2026-12-21T12:23:56.040329Z",
+   "execution_id": "CP-799bdf994acb-cc-test-r1-a0",
+   "exit_status": 0,
+   "failure_signatures": [],
+   "item": "test:corner_vectors",
+   "kind": "cocotb_test",
+   "objectives": [
+    "alu.equivalence.simulated"
+   ],
+   "raw": [
+    {
+     "path": "results.xml",
+     "role": "output",
+     "sha256": "4d57ce694ffd8b89cf12e64c4770a68eeea08755c98395c271ae3969522bbde3"
+    }
+   ],
+   "reason": "cocotb testcase pass",
+   "record_digest": "e722aee87885002d827c3df20816e42c22a46649484b84c68c724072410b3c40",
+   "result_id": "CP-799bdf994acb-cc-test-r1-a0#test:corner_vectors",
+   "revision": {
+    "commit": "878a30911615fdd6e25c763b3c07e75ae4b52dd1",
+    "dirty": false
+   },
+   "role": "simulation",
+   "runtime_s": 1.071553,
+   "schema": "ava-vcampaign-result/1.0",
+   "seed": 7,
+   "stage": "cc-test",
+   "started_at": "2026-12-21T12:23:54.969823Z",
+   "strength": "directed",
+   "tool_specific": {
+    "classname": "cocotb_alu",
+    "mismatch_a": [],
+    "sim_time_ns": "648.0010000000002",
+    "testcase": "corner_vectors"
+   },
+   "tools": [
+    {
+     "name": "cocotb-config",
+     "version": "1.9.2"
+    },
+    {
+     "name": "verilator",
+     "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    }
+   ]
+  },
+  {
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "campaign_id": "CP-799bdf994acb",
+   "check": "alu.golden_equivalence",
+   "classification": "PASS",
+   "config_sha256": "b6cd5d74809f68dfd164e5c441a86dcf0a0a7c863a1d492923918f48b9561fcd",
+   "design": "alu",
+   "design_digest": "491fa26a322d58397c4af216e8e1c9907e84edc7066a9a7c37a9e93de428bd58",
+   "ended_at": "2026-12-21T12:23:43.693315Z",
+   "execution_id": "CP-799bdf994acb-fv-prove-r1-a0",
+   "exit_status": 0,
+   "failure_signatures": [],
+   "item": "assertions",
+   "kind": "formal",
+   "objectives": [
+    "alu.equivalence.exhaustive"
+   ],
+   "raw": [
+    {
+     "path": "formal_result.json",
+     "role": "output",
+     "sha256": "9a426f27355e846e9dd711603622f526b463bec1d429e90c32d9233e1bc5ce28"
+    },
+    {
+     "path": "bmc.log",
+     "role": "output",
+     "sha256": "3de240498a904609288f2411eecf3390dd14ee95bb4881e7897a4a205a7f8152"
+    },
+    {
+     "path": "induction.log",
+     "role": "output",
+     "sha256": "6e5b1007e509297c206ebf22df578010b8b1fae0461adcc95f6f41082768d8d4"
+    }
+   ],
+   "reason": "base case to depth 2 and induction both passed",
+   "record_digest": "1759c53fe2f66baa76f1a59d67fcaf16dce30b640dcc26c9a7bcf3f35deb679e",
+   "result_id": "CP-799bdf994acb-fv-prove-r1-a0#assertions",
+   "revision": {
+    "commit": "878a30911615fdd6e25c763b3c07e75ae4b52dd1",
+    "dirty": false
+   },
+   "role": "formal",
+   "runtime_s": 0.24959,
+   "schema": "ava-vcampaign-result/1.0",
+   "seed": null,
+   "stage": "fv-prove",
+   "started_at": "2026-12-21T12:23:43.444448Z",
+   "strength": "exhaustive",
+   "tool_specific": {
+    "depth": 2,
+    "failed_assertions": [],
+    "mode": "prove",
+    "solver": "z3",
+    "status": "PROVEN"
+   },
+   "tools": [
+    {
+     "name": "yosys",
+     "version": "Yosys 0.33 (git sha1 2584903a060)"
+    },
+    {
+     "name": "z3",
+     "version": "Z3 version 4.8.12 - 64 bit"
+    }
+   ]
+  }
+ ],
+ "scheduler_state": "COMPLETED",
+ "schema": "ava-vcampaign-analysis/1.0",
+ "spec": {
+  "design": {
+   "name": "alu",
+   "params": {
+    "INJECT_BUG": 0
+   },
+   "sources": [
+    "phase3/rtl/alu.sv"
+   ]
+  },
+  "limits": {
+   "cpu": 3,
+   "retries_on_error": 0,
+   "workers": 3
+  },
+  "name": "ALU golden equivalence, clean RTL",
+  "objectives": [
+   {
+    "claim": "the ALU result matches an independent model on random and corner vectors, in every simulator used",
+    "id": "alu.equivalence.simulated",
+    "needs": "any_strength",
+    "required": true
+   },
+   {
+    "claim": "the ALU result equals the golden model for every input (unbounded proof)",
+    "id": "alu.equivalence.exhaustive",
+    "needs": "exhaustive",
+    "required": true
+   }
+  ],
+  "schema": "ava-vcampaign/1.0",
+  "stages": [
+   {
+    "args": {
+     "defines": {
+      "INJECT_BUG": 0,
+      "NVEC": 20000
+     },
+     "sources": [
+      "phase3/rtl/alu.sv",
+      "phase3/sim/tb_alu.sv"
+     ],
+     "top": "tb_alu"
+    },
+    "id": "vl-build",
+    "kind": "verilator_build",
+    "timeout_s": 600,
+    "why": "compile the self-checking SV testbench with Verilator"
+   },
+   {
+    "check": "alu.golden_equivalence",
+    "id": "vl-sim",
+    "kind": "verilator_run",
+    "objectives": [
+     "alu.equivalence.simulated"
+    ],
+    "requires": [
+     "vl-build"
+    ],
+    "seed": 1,
+    "timeout_s": 300,
+    "why": "20000 random vectors against the SV golden in tb_alu.sv"
+   },
+   {
+    "args": {
+     "defines": {
+      "INJECT_BUG": 0,
+      "NVEC": 20000
+     },
+     "sources": [
+      "phase3/rtl/alu.sv",
+      "phase3/sim/tb_alu.sv"
+     ],
+     "top": "tb_alu"
+    },
+    "id": "iv-build",
+    "kind": "icarus_build",
+    "timeout_s": 300,
+    "why": "the same testbench under a second simulator"
+   },
+   {
+    "check": "alu.golden_equivalence",
+    "id": "iv-sim",
+    "kind": "icarus_run",
+    "objectives": [
+     "alu.equivalence.simulated"
+    ],
+    "requires": [
+     "iv-build"
+    ],
+    "timeout_s": 600,
+    "why": "cross-simulator check; Icarus's $urandom uses its default seed"
+   },
+   {
+    "args": {
+     "params": {
+      "INJECT_BUG": 0
+     },
+     "sources": [
+      "phase3/rtl/alu.sv"
+     ],
+     "top": "alu"
+    },
+    "id": "cc-build",
+    "kind": "cocotb_build",
+    "timeout_s": 600,
+    "why": "build the RTL alone for cocotb, under Verilator"
+   },
+   {
+    "args": {
+     "plusargs": {
+      "NVEC": 5000
+     },
+     "test_dir": "phase3/cocotb",
+     "test_module": "cocotb_alu",
+     "top": "alu"
+    },
+    "check": "alu.golden_equivalence",
+    "id": "cc-test",
+    "kind": "cocotb_test",
+    "objectives": [
+     "alu.equivalence.simulated"
+    ],
+    "requires": [
+     "cc-build"
+    ],
+    "seed": 7,
+    "timeout_s": 600,
+    "why": "a Python reference model, independent of the SV golden, on random and corner vectors"
+   },
+   {
+    "args": {
+     "depth": 2,
+     "mode": "prove",
+     "params": {
+      "INJECT_BUG": 0
+     },
+     "solver": "z3",
+     "sources": [
+      "phase3/rtl/alu.sv",
+      "phase3/formal/alu_fv.sv"
+     ],
+     "top": "alu_fv"
+    },
+    "check": "alu.golden_equivalence",
+    "id": "fv-prove",
+    "kind": "formal",
+    "objectives": [
+     "alu.equivalence.exhaustive"
+    ],
+    "timeout_s": 600,
+    "why": "k-induction proof of the golden-equivalence assertion in alu_fv.sv"
+   }
+  ]
+ },
+ "spec_sha256": "28e0f0906949442ef7aefb76b64f1e29440fe7cc707ea2388e046034d5155fba",
+ "voe": {
+  "CP-799bdf994acb-cc-build-r1-a0": {
+   "accepted": true,
+   "completeness": "COMPLETE",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "overall": "SUPPORTED",
+   "reason": "",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence",
+   "stored": "stored",
+   "voe_status": "pass",
+   "witnesses": 6
+  },
+  "CP-799bdf994acb-cc-test-r1-a0": {
+   "accepted": true,
+   "completeness": "COMPLETE",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "overall": "SUPPORTED",
+   "reason": "",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence",
+   "stored": "stored",
+   "voe_status": "pass",
+   "witnesses": 6
+  },
+  "CP-799bdf994acb-fv-prove-r1-a0": {
+   "accepted": true,
+   "completeness": "COMPLETE",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "overall": "SUPPORTED",
+   "reason": "",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence",
+   "stored": "stored",
+   "voe_status": "pass",
+   "witnesses": 10
+  },
+  "CP-799bdf994acb-iv-build-r1-a0": {
+   "accepted": true,
+   "completeness": "COMPLETE",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "overall": "SUPPORTED",
+   "reason": "",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence",
+   "stored": "stored",
+   "voe_status": "pass",
+   "witnesses": 6
+  },
+  "CP-799bdf994acb-iv-sim-r1-a0": {
+   "accepted": true,
+   "completeness": "COMPLETE",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "overall": "SUPPORTED",
+   "reason": "",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence",
+   "stored": "stored",
+   "voe_status": "pass",
+   "witnesses": 5
+  },
+  "CP-799bdf994acb-vl-build-r1-a0": {
+   "accepted": true,
+   "completeness": "COMPLETE",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "overall": "SUPPORTED",
+   "reason": "",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence",
+   "stored": "stored",
+   "voe_status": "pass",
+   "witnesses": 6
+  },
+  "CP-799bdf994acb-vl-sim-r1-a0": {
+   "accepted": true,
+   "completeness": "COMPLETE",
+   "independent": "NONE",
+   "integrity": "INTACT",
+   "overall": "SUPPORTED",
+   "reason": "",
+   "reproducibility": "READY",
+   "rule": "R6 observed pass with complete evidence",
+   "stored": "stored",
+   "voe_status": "pass",
+   "witnesses": 5
+  }
+ },
+ "vstate": "COMPLETED"
+}

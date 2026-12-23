@@ -1,0 +1,158 @@
+{
+ "assessments": [
+  {
+   "edge": "EVIDENCE_SUPPORTS_ASSESSMENT",
+   "node": "Assessment:3fe2d8395caf7ee8557e",
+   "props": {
+    "completeness": "COMPLETE",
+    "execution": "CP-3d6361618934-vl-sim-r1-a0",
+    "independent": "NONE",
+    "integrity": "INTACT",
+    "outcome": "PASSED",
+    "overall": "SUPPORTED",
+    "reasons": [
+     "reproducibility READY",
+     "independent verification NONE",
+     "no independent check"
+    ],
+    "record_digest": "50546dd98841cf79fc09b07740c32284ca0fc168fefb69055cbd575dee2839b6",
+    "reproducibility": "READY",
+    "rule": "R6 observed pass with complete evidence"
+   },
+   "strength": "derived",
+   "via": ".evidence_logs/CP-3d6361618934-vl-sim-r1-a0/stdout.txt"
+  },
+  {
+   "edge": "EVIDENCE_SUPPORTS_ASSESSMENT",
+   "node": "Assessment:3fe2d8395caf7ee8557e",
+   "props": {
+    "completeness": "COMPLETE",
+    "execution": "CP-3d6361618934-vl-sim-r1-a0",
+    "independent": "NONE",
+    "integrity": "INTACT",
+    "outcome": "PASSED",
+    "overall": "SUPPORTED",
+    "reasons": [
+     "reproducibility READY",
+     "independent verification NONE",
+     "no independent check"
+    ],
+    "record_digest": "50546dd98841cf79fc09b07740c32284ca0fc168fefb69055cbd575dee2839b6",
+    "reproducibility": "READY",
+    "rule": "R6 observed pass with complete evidence"
+   },
+   "strength": "derived",
+   "via": "sim.log"
+  },
+  {
+   "edge": "RESULT_SUPPORTS_ASSESSMENT",
+   "node": "CampaignAssessment:8b4782a4990e37c06793",
+   "props": {
+    "campaign": "CP-3d6361618934",
+    "consistency": "SINGLE_TOOL",
+    "design_correctness": "NOT_CLAIMED",
+    "digest": "27a28e929e81bacb2c81bc77406a66a06696303d1f7430dbd4e26f1199cdc3ae",
+    "overall": "OBJECTIVES_MET",
+    "provenance": "INTACT",
+    "rule": "A5 every required objective is MET"
+   },
+   "strength": "derived",
+   "via": "Result:748e7bfd6d3cb0349b86"
+  }
+ ],
+ "counterexamples": [],
+ "evidence": [
+  {
+   "edge": "EXECUTION_PRODUCES_EVIDENCE",
+   "node": "Evidence:81d5aae79407dec69924",
+   "props": {
+    "path": ".evidence_logs/CP-3d6361618934-vl-sim-r1-a0/stdout.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+   },
+   "strength": "recorded"
+  },
+  {
+   "edge": "EXECUTION_PRODUCES_EVIDENCE",
+   "node": "Evidence:9a53bec04e4824783db5",
+   "props": {
+    "path": "sim.log",
+    "sha256": "a68f6ce09ef1d899fd7a969d2bf084efa540ddcd0ba7d88c8be190bff46996a9",
+    "size": 119
+   },
+   "strength": "recorded"
+  }
+ ],
+ "execution": {
+  "id": "Execution:6b3db0681be5b5bc5a1f",
+  "kind": "Execution",
+  "props": {
+   "activity": "simulation",
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "eda_result": "PASS",
+   "ended_at": "2026-12-21T17:19:52.869224Z",
+   "error_class": "NONE",
+   "exit_semantics": "ava",
+   "exit_status": 0,
+   "id": "CP-3d6361618934-vl-sim-r1-a0",
+   "ingest_complete": true,
+   "lifecycle": "COMPLETED",
+   "observed": "real",
+   "observed_by": "process_exit",
+   "outcome": "pass",
+   "producer": "ava-vcampaign",
+   "record_digest": "50546dd98841cf79fc09b07740c32284ca0fc168fefb69055cbd575dee2839b6",
+   "schema": "ava-evidence/1.0",
+   "started_at": "2026-12-21T17:19:52.800688Z",
+   "stub": false,
+   "trust": "SUPPORTED",
+   "trust_rule": "R6 observed pass with complete evidence"
+  }
+ },
+ "results": [
+  {
+   "edge": "EXECUTION_HAS_RESULT",
+   "node": "Result:748e7bfd6d3cb0349b86",
+   "props": {
+    "campaign": "CP-3d6361618934",
+    "check": "alu.golden_equivalence",
+    "classification": "PASS",
+    "design_digest": "171b1656af477f4c1e2e350fa67e781f4047cb2f2f7806389ba73f915551f75f",
+    "id": "CP-3d6361618934-vl-sim-r1-a0#testbench",
+    "item": "testbench",
+    "kind": "verilator_run",
+    "raw": [
+     "sim.log@a68f6ce09ef1d899fd7a969d2bf084efa540ddcd0ba7d88c8be190bff46996a9"
+    ],
+    "reason": "20000 random vectors, 0 mismatches",
+    "signatures": [],
+    "stage": "vl-sim",
+    "strength": "sampled",
+    "tools": [
+     "verilator=Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    ]
+   },
+   "strength": "derived"
+  }
+ ],
+ "tools": [
+  {
+   "edge": "EXECUTION_USES_TOOL",
+   "node": "ToolVersion:7b0b007cb62791076dba",
+   "props": {
+    "name": "python",
+    "version": "3.12.3"
+   },
+   "strength": "recorded"
+  },
+  {
+   "edge": "EXECUTION_USES_TOOL",
+   "node": "ToolVersion:6cdbf39eb81f836b7ef5",
+   "props": {
+    "name": "verilator",
+    "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+   },
+   "strength": "recorded"
+  }
+ ]
+}

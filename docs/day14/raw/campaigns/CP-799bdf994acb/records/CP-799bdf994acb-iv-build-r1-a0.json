@@ -1,0 +1,159 @@
+{
+ "activity": "simulation",
+ "artifacts": [
+  {
+   "path": "build.json",
+   "required": true,
+   "role": "input",
+   "sha256": "1329cd2ed9e47e126df5422feb3516c8d2b41e9ca017f0e8575ba57bc650d938",
+   "size": 120
+  },
+  {
+   "path": ".evidence_logs/CP-799bdf994acb-iv-build-r1-a0/stderr.txt",
+   "required": false,
+   "role": "log",
+   "sha256": "dbc3887a41fe4ff2a5e4d2c184b791742f42cdaf7ffee45bb2e0c7706fd3cde4",
+   "size": 237
+  },
+  {
+   "path": ".evidence_logs/CP-799bdf994acb-iv-build-r1-a0/stdout.txt",
+   "required": false,
+   "role": "log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "tb.vvp",
+   "required": true,
+   "role": "output",
+   "sha256": "69392c0543a5a9fa7960ffc0dc6c33e71cdcc9a45c16458eb4888c37758a3462",
+   "size": 8650
+  },
+  {
+   "base": "repo",
+   "path": "phase3/rtl/alu.sv",
+   "required": true,
+   "role": "source",
+   "sha256": "274212b6744718bea73c58d32c21789a817ccfcceac1293e60bf238b07705497",
+   "size": 1541
+  },
+  {
+   "base": "repo",
+   "path": "phase3/sim/tb_alu.sv",
+   "required": true,
+   "role": "source",
+   "sha256": "b6dcf4d6a343fe9ac9afdcac9a8fde117a91a2799ee4442029c8f27dbcaba9f7",
+   "size": 1969
+  }
+ ],
+ "campaign_id": "CP-799bdf994acb",
+ "claims": [],
+ "environment": {
+  "machine": "x86_64",
+  "os": "Linux",
+  "os_release": "6.18.44-fc-v3140",
+  "python": "3.13.18"
+ },
+ "evidence_refs": [],
+ "execution": {
+  "command": [
+   "iverilog",
+   "-g2012",
+   "-s",
+   "tb_alu",
+   "-DINJECT_BUG=0",
+   "-DNVEC=20000",
+   "-o",
+   "tb.vvp",
+   "{repo}/phase3/rtl/alu.sv",
+   "{repo}/phase3/sim/tb_alu.sv"
+  ],
+  "duration_s": 0.010526,
+  "ended_at": "2026-12-21T12:23:43.121141Z",
+  "exit_semantics": "posix",
+  "exit_status": 0,
+  "isolation": {
+   "env": "allow-list",
+   "env_names": [
+    "LC_CTYPE",
+    "PATH",
+    "TEMP",
+    "TMP",
+    "TMPDIR"
+   ],
+   "filesystem": "not restricted",
+   "limits": {
+    "cpu_s": 900,
+    "file_mb": 512,
+    "memory_mb": 4096
+   },
+   "limits_requested": {
+    "cpu_s": 900,
+    "file_mb": 512,
+    "memory_mb": 4096
+   },
+   "network": "not restricted",
+   "sandbox": false
+  },
+  "observed_by": "process_exit",
+  "outcome": "pass",
+  "started_at": "2026-12-21T12:23:43.111417Z"
+ },
+ "execution_id": "CP-799bdf994acb-iv-build-r1-a0",
+ "independent_checks": [],
+ "lineage": {
+  "upstream": []
+ },
+ "producer": "ava-vcampaign",
+ "record_digest": "e4881d463f58246c8f203b05c1bfcbb9c67ddf7a6231cf4e6ca7acf0f900b921",
+ "reproduction": {
+  "attempts": [],
+  "of": null
+ },
+ "schema": "ava-evidence/1.0",
+ "seed": null,
+ "source": {
+  "commit": "878a30911615fdd6e25c763b3c07e75ae4b52dd1",
+  "dirty": false,
+  "dirty_paths": [],
+  "repo": "https://github.com/HUNT-001/ai-chip-design-platform"
+ },
+ "test": {
+  "config": {
+   "adapter": "ava-vcampaign-adapter/1.0",
+   "args": {
+    "defines": {
+     "INJECT_BUG": 0,
+     "NVEC": 20000
+    },
+    "sources": [
+     "phase3/rtl/alu.sv",
+     "phase3/sim/tb_alu.sv"
+    ],
+    "top": "tb_alu"
+   },
+   "check": null,
+   "directed": true,
+   "kind": "icarus_build",
+   "objectives": [],
+   "seed_not_applicable": "a build has no stimulus",
+   "stage": "iv-build"
+  },
+  "config_sha256": "222123456a24cdd192077c1ea93591e6f90211f38e2c62e0bdc81e8c29a1b9f9",
+  "id": "iv-build"
+ },
+ "tools": [
+  {
+   "name": "iverilog",
+   "version": "Icarus Verilog version 12.0 (stable) ()",
+   "version_args": [
+    "-V"
+   ]
+  },
+  {
+   "implementation": "CPython",
+   "name": "python",
+   "version": "3.13.18"
+  }
+ ]
+}

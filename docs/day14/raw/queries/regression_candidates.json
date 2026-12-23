@@ -1,0 +1,16 @@
+[
+ {
+  "correlation": "REGRESSION_CANDIDATE:a9fab0b7fc8c7111",
+  "from": "Result:89bc47f5752e26400fa3",
+  "strength": "inferred",
+  "to": "Result:586da2aa19f1e14b2dac",
+  "type": "REGRESSION_CANDIDATE"
+ },
+ {
+  "correlation": "REGRESSION_CANDIDATE:02541229cdfc3a5a",
+  "from": "Result:a8e5de3d06b43065f26f",
+  "strength": "inferred",
+  "to": "Result:95281cb7111333a5fe12",
+  "type": "REGRESSION_CANDIDATE"
+ }
+]

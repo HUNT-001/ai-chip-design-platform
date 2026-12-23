@@ -1,0 +1,15 @@
+{
+ "assessment": "CampaignAssessment:af3b497b86530d1fa1a9",
+ "campaign": "Campaign:80b9d18f6b417da75ec3",
+ "conflicts": 1,
+ "eda": {
+  "counterexamples": 0,
+  "executions": 2
+ },
+ "records": {
+  "CP-f7456467f3c1-cc-build-r1-a0": "ingested",
+  "CP-f7456467f3c1-cc-test-r1-a0": "ingested"
+ },
+ "refused": 0,
+ "results": 3
+}

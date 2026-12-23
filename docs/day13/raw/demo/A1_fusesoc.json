@@ -1,0 +1,18 @@
+{
+ "configured_by": "ava-eda-fusesoc/1",
+ "edam_sha256": "181b94bc1a7152348a86bbc8e4b7330094b690bedf15aab137d64e8207ecb2b8",
+ "fusesoc_record": "20261221T171945Z-18d83675ee3f47fb",
+ "fusesoc_record_digest": "f772041aa8302934752c684640c903052e66e5b677baca2934a4aebc39a1b158",
+ "map": [
+  {
+   "edam": "src/ava_phase3_alu_tb_1.0.0/rtl/alu.sv",
+   "repo": "phase3/rtl/alu.sv",
+   "sha256": "274212b6744718bea73c58d32c21789a817ccfcceac1293e60bf238b07705497"
+  },
+  {
+   "edam": "src/ava_phase3_alu_tb_1.0.0/sim/tb_alu.sv",
+   "repo": "phase3/sim/tb_alu.sv",
+   "sha256": "b6dcf4d6a343fe9ac9afdcac9a8fde117a91a2799ee4442029c8f27dbcaba9f7"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+[
+ {
+  "campaign_id": "CP-3f9b6359f4a1",
+  "conflicts": [],
+  "correlations": [
+   "AGREES",
+   "AGREES",
+   "AGREES",
+   "AGREES",
+   "AGREES",
+   "AGREES",
+   "AGREES",
+   "AGREES",
+   "AGREES"
+  ],
+  "design_correctness": "NOT_CLAIMED",
+  "objectives": {
+   "alu.equivalence.exhaustive": "MET",
+   "alu.equivalence.simulated": "MET"
+  },
+  "overall": "OBJECTIVES_MET",
+  "results": {
+   "CP-3f9b6359f4a1-cc-build-r1-a0#build": "PASS",
+   "CP-3f9b6359f4a1-cc-test-r1-a0#test:corner_vectors": "PASS",
+   "CP-3f9b6359f4a1-cc-test-r1-a0#test:random_vectors": "PASS",
+   "CP-3f9b6359f4a1-fv-prove-r1-a0#assertions": "PASS",
+   "CP-3f9b6359f4a1-iv-build-r1-a0#build": "PASS",
+   "CP-3f9b6359f4a1-iv-sim-r1-a0#testbench": "PASS",
+   "CP-3f9b6359f4a1-vl-build-r1-a0#build": "PASS",
+   "CP-3f9b6359f4a1-vl-sim-r1-a0#testbench": "PASS"
+  },
+  "rule": "A5 every required objective is MET",
+  "vstate": "COMPLETED"
+ },
+ {
+  "campaign_id": "CP-ae0ca98001b6",
+  "conflicts": [
+   [
+    "SIM_PASS_FORMAL_CEX",
+    "alu.golden_equivalence"
+   ],
+   [
+    "TESTBENCH_DISAGREEMENT",
+    "alu.golden_equivalence"
+   ]
+  ],
+  "correlations": [
+   "SHARED_FAILURE_INPUT",
+   "AGREES",
+   "AGREES",
+   "AGREES",
+   "REGRESSION_CANDIDATE",
+   "REGRESSION_CANDIDATE"
+  ],
+  "design_correctness": "NOT_CLAIMED",
+  "objectives": {
+   "alu.equivalence.exhaustive": "VIOLATED",
+   "alu.equivalence.simulated": "VIOLATED"
+  },
+  "overall": "VIOLATED",
+  "results": {
+   "CP-ae0ca98001b6-cc-build-r1-a0#build": "PASS",
+   "CP-ae0ca98001b6-cc-test-r1-a0#test:corner_vectors": "FAIL",
+   "CP-ae0ca98001b6-cc-test-r1-a0#test:random_vectors": "PASS",
+   "CP-ae0ca98001b6-fv-prove-r1-a0#assertions": "FAIL",
+   "CP-ae0ca98001b6-iv-build-r1-a0#build": "PASS",
+   "CP-ae0ca98001b6-iv-sim-r1-a0#testbench": "PASS",
+   "CP-ae0ca98001b6-vl-build-r1-a0#build": "PASS",
+   "CP-ae0ca98001b6-vl-sim-r1-a0#testbench": "PASS"
+  },
+  "rule": "A2 a required objective has a backed FAIL",
+  "vstate": "COMPLETED"
+ }
+]

@@ -1,0 +1,155 @@
+{
+ "design": {
+  "name": "alu",
+  "params": {
+   "INJECT_BUG": 0
+  },
+  "sources": [
+   "phase3/rtl/alu.sv"
+  ]
+ },
+ "limits": {
+  "cpu": 3,
+  "retries_on_error": 0,
+  "workers": 3
+ },
+ "name": "ALU golden equivalence, clean RTL",
+ "objectives": [
+  {
+   "claim": "the ALU result matches an independent model on random and corner vectors, in every simulator used",
+   "id": "alu.equivalence.simulated",
+   "needs": "any_strength",
+   "required": true
+  },
+  {
+   "claim": "the ALU result equals the golden model for every input (unbounded proof)",
+   "id": "alu.equivalence.exhaustive",
+   "needs": "exhaustive",
+   "required": true
+  }
+ ],
+ "schema": "ava-vcampaign/1.0",
+ "stages": [
+  {
+   "args": {
+    "defines": {
+     "INJECT_BUG": 0,
+     "NVEC": 20000
+    },
+    "sources": [
+     "phase3/rtl/alu.sv",
+     "phase3/sim/tb_alu.sv"
+    ],
+    "top": "tb_alu"
+   },
+   "id": "vl-build",
+   "kind": "verilator_build",
+   "timeout_s": 600,
+   "why": "compile the self-checking SV testbench with Verilator"
+  },
+  {
+   "check": "alu.golden_equivalence",
+   "id": "vl-sim",
+   "kind": "verilator_run",
+   "objectives": [
+    "alu.equivalence.simulated"
+   ],
+   "requires": [
+    "vl-build"
+   ],
+   "seed": 1,
+   "timeout_s": 300,
+   "why": "20000 random vectors against the SV golden in tb_alu.sv"
+  },
+  {
+   "args": {
+    "defines": {
+     "INJECT_BUG": 0,
+     "NVEC": 20000
+    },
+    "sources": [
+     "phase3/rtl/alu.sv",
+     "phase3/sim/tb_alu.sv"
+    ],
+    "top": "tb_alu"
+   },
+   "id": "iv-build",
+   "kind": "icarus_build",
+   "timeout_s": 300,
+   "why": "the same testbench under a second simulator"
+  },
+  {
+   "check": "alu.golden_equivalence",
+   "id": "iv-sim",
+   "kind": "icarus_run",
+   "objectives": [
+    "alu.equivalence.simulated"
+   ],
+   "requires": [
+    "iv-build"
+   ],
+   "timeout_s": 600,
+   "why": "cross-simulator check; Icarus's $urandom uses its default seed"
+  },
+  {
+   "args": {
+    "params": {
+     "INJECT_BUG": 0
+    },
+    "sources": [
+     "phase3/rtl/alu.sv"
+    ],
+    "top": "alu"
+   },
+   "id": "cc-build",
+   "kind": "cocotb_build",
+   "timeout_s": 600,
+   "why": "build the RTL alone for cocotb, under Verilator"
+  },
+  {
+   "args": {
+    "plusargs": {
+     "NVEC": 5000
+    },
+    "test_dir": "phase3/cocotb",
+    "test_module": "cocotb_alu",
+    "top": "alu"
+   },
+   "check": "alu.golden_equivalence",
+   "id": "cc-test",
+   "kind": "cocotb_test",
+   "objectives": [
+    "alu.equivalence.simulated"
+   ],
+   "requires": [
+    "cc-build"
+   ],
+   "seed": 7,
+   "timeout_s": 600,
+   "why": "a Python reference model, independent of the SV golden, on random and corner vectors"
+  },
+  {
+   "args": {
+    "depth": 2,
+    "mode": "prove",
+    "params": {
+     "INJECT_BUG": 0
+    },
+    "solver": "z3",
+    "sources": [
+     "phase3/rtl/alu.sv",
+     "phase3/formal/alu_fv.sv"
+    ],
+    "top": "alu_fv"
+   },
+   "check": "alu.golden_equivalence",
+   "id": "fv-prove",
+   "kind": "formal",
+   "objectives": [
+    "alu.equivalence.exhaustive"
+   ],
+   "timeout_s": 600,
+   "why": "k-induction proof of the golden-equivalence assertion in alu_fv.sv"
+  }
+ ]
+}

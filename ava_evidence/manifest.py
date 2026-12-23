@@ -400,19 +400,30 @@ def run_and_record(record: Dict[str, Any], command: Sequence[str], workdir: Path
         iso_rec = {"env": "allow-list", "env_names": sorted(run_kw["env"]),
                    "limits": limits if applied else {}, "limits_requested": limits,
                    "sandbox": False, "network": "not restricted", "filesystem": "not restricted"}
-    try:
-        proc = subprocess.run(argv, cwd=workdir, capture_output=True,
-                              timeout=timeout, check=False, **run_kw)
-        exit_status, out, err, why = proc.returncode, proc.stdout, proc.stderr, None
-    except subprocess.TimeoutExpired as exc:
-        exit_status, out, err, why = None, exc.stdout or b"", exc.stderr or b"", "timeout"
-    except OSError as exc:
-        exit_status, out, err, why = None, b"", str(exc).encode(), "could not start"
-    ended = utc_now()
     logs = Path(workdir) / ".evidence_logs" / rec["execution_id"]
     logs.mkdir(parents=True, exist_ok=True)
-    (logs / "stdout.txt").write_bytes(out)
-    (logs / "stderr.txt").write_bytes(err)
+    # The child writes its output straight to the log files: nothing is held in memory here, and
+    # under ``isolation`` RLIMIT_FSIZE bounds the logs too.  On POSIX the child leads its own
+    # process group, so a timeout kills everything it started (a simulator under a driver
+    # script), not only the direct child.
+    if os.name == "posix":
+        run_kw["start_new_session"] = True
+    with open(logs / "stdout.txt", "wb") as fo, open(logs / "stderr.txt", "wb") as fe:
+        try:
+            proc = subprocess.Popen(argv, cwd=workdir, stdout=fo, stderr=fe, **run_kw)
+        except OSError as exc:
+            exit_status, why = None, "could not start"
+            fe.write(str(exc).encode())
+        else:
+            try:
+                exit_status, why = proc.wait(timeout=timeout), None
+            except subprocess.TimeoutExpired:
+                _kill_tree(proc)
+                exit_status, why = None, "timeout"
+            except BaseException:
+                _kill_tree(proc)
+                raise
+    ended = utc_now()
     for name in ("stdout.txt", "stderr.txt"):
         rel = (Path(".evidence_logs") / rec["execution_id"] / name).as_posix()
         rec["artifacts"].append(artifact(workdir, rel, "log", required=False))
@@ -431,6 +442,24 @@ def run_and_record(record: Dict[str, Any], command: Sequence[str], workdir: Path
         if exit_status is not None and exit_status < 0 and iso_rec["limits"]:
             rec["execution"]["signal"] = -exit_status  # e.g. SIGXCPU or SIGKILL from a limit
     return seal(rec)
+
+
+def _kill_tree(proc: "subprocess.Popen") -> None:
+    """Kill ``proc`` and, on POSIX, its whole process group; then reap it."""
+    if os.name == "posix":
+        import signal
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+    try:
+        proc.kill()
+    except OSError:
+        pass
+    try:
+        proc.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        pass
 
 
 SAFE_ENV_NAMES = ("PATH", "LANG", "LC_ALL", "LC_CTYPE", "TZ", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "TMPDIR",
