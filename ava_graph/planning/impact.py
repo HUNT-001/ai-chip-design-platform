@@ -101,6 +101,12 @@ def analyze(d: Dict[str, Any], model: Dict[str, Any]) -> Dict[str, Any]:
         uncertainty.append(f"{p}: the RTL reader could not parse it")
     for m in idx.get("ambiguous") or []:
         unknown[m] = "defined in more than one file"
+    if changed or d.get("headers"):
+        for m, calls in sorted((idx.get("opaque") or {}).items()):
+            if m not in changed:
+                unknown[m] = (f"its body calls macro(s) {', '.join(calls)}; instances built by a macro are not "
+                              f"visible, so a changed module may sit under it")
+                uncertainty.append(f"{m}: dependency edges inside macro calls ({', '.join(calls)}) are not read")
     out_of_rtl = [f for f in d["files"] if f["category"] in UNKNOWN_FILE_CLASSES]
     global_unknown = bool(out_of_rtl)
     if global_unknown:

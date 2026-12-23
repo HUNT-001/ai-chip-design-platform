@@ -659,3 +659,21 @@ def test_api_plans_approves_and_reports_but_never_runs(frepo, tmp_path):
     ex = svc.handle("r", {"op": "vplan_explain", "args": {"plan_id": pid}})["result"]
     assert ex["markdown"].startswith(f"# Verification plan {pid}")
     assert "vplan_run" not in api.OPS
+
+
+def test_a_module_that_builds_instances_with_a_macro_makes_impact_unknown():
+    edits = {"phase15/rtl/mc_top.sv": ("  mc_rst_sync u_rst (.clk_i(clk_i), .rst_async_ni(rst_ni), .rst_sync_no(rst_n));",
+                                       "  `MC_RST_INST(u_rst)"),
+             "phase15/rtl/mc_defs.svh": ("`endif",
+                                         "`define MC_RST_INST(n) mc_rst_sync n (.clk_i(clk_i), .rst_async_ni(rst_ni), "
+                                         ".rst_sync_no(rst_n));\n`endif")}
+    t = _mutate(edits)
+    base = D.MemTree(t)
+    t2 = dict(t)
+    t2["phase15/rtl/mc_rst_sync.sv"] = t2["phase15/rtl/mc_rst_sync.sv"].replace("sync_q[1];", "sync_q[0];")
+    d = D.diff(base, D.MemTree(t2), ["phase15/"])
+    model = K.build(CAT, {p: x for p, x in t2.items() if p.startswith("phase15/rtl/")})
+    imp = I.analyze(d, model)
+    assert imp["bands"]["mc_top"] == "unknown"
+    plan = S.select(model, imp, RK.assess(imp, model), {})
+    assert sorted(plan["selected"]) == sorted(plan["full_regression"]["selected"])

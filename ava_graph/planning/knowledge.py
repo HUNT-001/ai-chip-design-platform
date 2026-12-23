@@ -214,6 +214,7 @@ def build(cat: Dict[str, Any], files: Dict[str, str], history: Optional[List[Dic
             "policy": pol, "index": {"module_file": mfile, "depends": idx["depends"],
                                      "parents": R.parents_of(idx["depends"]), "external": idx["external"],
                                      "include_users": idx["include_users"], "ambiguous": idx["ambiguous"],
+                                     "opaque": idx.get("opaque", {}),
                                      "unparsed": idx["unparsed"]},
             "relations": rels, "history": hist,
             "unknown_modules": sorted(set(unknown_modules)),

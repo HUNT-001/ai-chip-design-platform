@@ -116,11 +116,12 @@ def parse_text(text: str, path: str = "") -> Dict[str, Any]:
                 continue
             insts.append({"type": t, "name": inst, "params": _norm(prm) if prm else ""})
         constructs = sorted(k for k, rx in _CONSTRUCTS.items() if rx.search(body))
+        macro_calls = sorted(set(re.findall(r"`([A-Za-z_]\w*)\s*\(", body)))
         line = clean[:m.start()].count("\n") + 1
         pub_params = [p for p in params if p["kind"] == "parameter"]
         modules[name] = {
             "name": name, "line": line, "ports": ports, "params": params, "instances": insts,
-            "constructs": constructs,
+            "constructs": constructs, "macro_calls": macro_calls,
             "body_sha": sha(_norm(body)), "header_sha": sha(_norm(header)),
             "ports_sha": sha(repr([(p["dir"], p["range"], p["name"]) for p in ports])),
             "params_sha": sha(repr([(p["name"], p["range"], p["default"]) for p in pub_params])),
@@ -184,6 +185,9 @@ def design_index(files: Dict[str, str]) -> Dict[str, Any]:
             "ambiguous": sorted(m for m, ps in where.items() if len(ps) > 1),
             "depends": depends, "external": external,
             "include_users": {k: sorted(v) for k, v in users.items()},
+            # a module whose body calls a function-like macro may build instances the reader cannot see
+            "opaque": {m: info["macro_calls"] for s in parsed.values() for m, info in s["modules"].items()
+                       if info.get("macro_calls")},
             "unparsed": sorted(p for p, s in parsed.items() if not s["ok"])}
 
 
