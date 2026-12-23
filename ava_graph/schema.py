@@ -105,6 +105,16 @@ NODE_KINDS: Dict[str, NodeKind] = {k.name: k for k in (
     NodeKind("Property", ("id",), "An assertion or formal property a test checks, as the catalog names it."),
     NodeKind("VerificationPolicy", ("id",), "The verification policy of a catalog (mandatory rules)."),
     NodeKind("VerificationPlan", ("id",), "A Day 15 risk-aware plan for one revision change, by plan id."),
+    # Day 16: closed-loop debugging and guarded repair (ava_graph.repair)
+    NodeKind("TriagedFailure", ("id",), "One non-passing result with its Day 16 triage category, by failure id."),
+    NodeKind("RootCauseHypothesis", ("id",), "One competing explanation of a failure group, with its evidence tier."),
+    NodeKind("EvidenceItem", ("id",), "One supporting or contradicting observation a hypothesis cites, by digest."),
+    NodeKind("SourceRegion", ("repo", "path", "file_sha256", "first_line", "last_line"),
+             "Lines of one source file, at the file content the localisation read."),
+    NodeKind("DiagnosticExperiment", ("id",), "A planned or executed run that separates hypotheses."),
+    NodeKind("CandidatePatch", ("id",), "A generated RTL patch candidate, by candidate id (hash of revision and diff)."),
+    NodeKind("RepairAssessment", ("id",), "The multi-dimensional assessment of one candidate, by digest."),
+    NodeKind("HumanApproval", ("id",), "An engineer's recorded decision on a candidate, by audit-log entry hash."),
 )}
 
 EDGE_KINDS: Dict[str, EdgeKind] = {k.name: k for k in (
@@ -228,10 +238,46 @@ EDGE_KINDS: Dict[str, EdgeKind] = {k.name: k for k in (
              "A round of the plan ran as this Day 14 campaign."),
     EdgeKind("EXECUTION_EXERCISES_MODULE", "Execution", "Module", DERIVED,
              "The execution's record lists the module's file as a source it read."),
+    # Day 16: closed-loop debugging and guarded repair
+    EdgeKind("FAILURE_OBSERVED_IN_EXECUTION", "TriagedFailure", "Execution", RECORDED,
+             "The triaged failure is a result of this execution's sealed record."),
+    EdgeKind("FAILURE_GROUPED_WITH_FAILURE", "TriagedFailure", "TriagedFailure", INFERRED,
+             "Correlation put both failures in one group (relation and rule on the edge); records stay separate."),
+    EdgeKind("FAILURE_HAS_HYPOTHESIS", "TriagedFailure", "RootCauseHypothesis", DERIVED,
+             "A hypothesis generated for the failure's group (tier on the hypothesis)."),
+    EdgeKind("HYPOTHESIS_SUPPORTED_BY_EVIDENCE", "RootCauseHypothesis", "EvidenceItem", DERIVED,
+             "The observation supports the hypothesis; the observation's own provenance is on the item."),
+    EdgeKind("HYPOTHESIS_CONTRADICTED_BY_EVIDENCE", "RootCauseHypothesis", "EvidenceItem", DERIVED,
+             "The observation contradicts the hypothesis (weight on the edge)."),
+    EdgeKind("HYPOTHESIS_REFERENCES_MODULE", "RootCauseHypothesis", "Module", DERIVED,
+             "The hypothesis names this module."),
+    EdgeKind("HYPOTHESIS_REFERENCES_SOURCE_REGION", "RootCauseHypothesis", "SourceRegion", DERIVED,
+             "The hypothesis names these lines, at the file content hashed on the region."),
+    EdgeKind("REGION_IN_FILE", "SourceRegion", "SourceFile", RECORDED, "The region's lines are in this file."),
+    EdgeKind("DIAGNOSTIC_EXPERIMENT_TESTS_HYPOTHESIS", "DiagnosticExperiment", "RootCauseHypothesis", DERIVED,
+             "The experiment was planned to support or weaken the hypothesis (verdict on the edge once run)."),
+    EdgeKind("EXPERIMENT_RAN_CAMPAIGN", "DiagnosticExperiment", "Campaign", RECORDED,
+             "The experiment ran as this Day 14 campaign in a sandbox worktree."),
+    EdgeKind("REPAIR_ADDRESSES_HYPOTHESIS", "CandidatePatch", "RootCauseHypothesis", DERIVED,
+             "The candidate was generated from this hypothesis."),
+    EdgeKind("PATCH_MODIFIES_FILE", "CandidatePatch", "SourceFile", RECORDED, "The candidate's diff changes this file."),
+    EdgeKind("PATCH_MODIFIES_MODULE", "CandidatePatch", "Module", DERIVED, "The changed lines are inside this module."),
+    EdgeKind("PATCH_VALIDATED_BY_EXECUTION", "CandidatePatch", "Execution", RECORDED,
+             "An execution of the candidate's validation (candidate side or control side on the edge)."),
+    EdgeKind("PATCH_INTRODUCES_RESULT", "CandidatePatch", "Test", DERIVED,
+             "The test's outcome under the candidate against the control (fixed, newly_failing, unchanged)."),
+    EdgeKind("PATCH_REJECTED_DUE_TO_FAILURE", "CandidatePatch", "Test", DERIVED,
+             "The candidate was rejected because this test still or newly failed."),
+    EdgeKind("REPAIR_ASSESSMENT_OF_PATCH", "RepairAssessment", "CandidatePatch", DERIVED,
+             "The assessment is about this candidate."),
+    EdgeKind("REPAIR_ASSESSMENT_REFERENCES_EVIDENCE", "RepairAssessment", "Execution", DERIVED,
+             "An execution the assessment rests on."),
+    EdgeKind("HUMAN_APPROVAL_AUTHORIZES_PATCH", "HumanApproval", "CandidatePatch", RECORDED,
+             "A named engineer's decision recorded in the candidate's hash-chained audit log."),
 )}
 
 # Edge kinds whose strength depends on the instance (see MODULE_DEPENDS_ON_MODULE).
-VARIABLE_STRENGTH = {"MODULE_DEPENDS_ON_MODULE", "RESULT_CORRELATES_WITH_RESULT"}
+VARIABLE_STRENGTH = {"MODULE_DEPENDS_ON_MODULE", "RESULT_CORRELATES_WITH_RESULT", "FAILURE_GROUPED_WITH_FAILURE"}
 
 PROVENANCE_RE = re.compile(r"^(record|git|file|annotation|report|derived|import):\S{1,400}$")
 ID_RE = re.compile(r"^[A-Za-z]+:[0-9a-f]{20}$")
