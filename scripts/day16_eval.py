@@ -278,7 +278,7 @@ def run_scenario(s: dict, repo: Path, work: Path, base_run: dict, cache: dict) -
     out = {"id": sid, "title": s["title"], "class": s["class"], "expect": s["expect"], "branch": br}
     if s.get("flaky") and os.path.exists(FLAKY):
         os.remove(FLAKY)
-    if br in cache:
+    if br in cache and (Path(cache[br]["cdir"]) / "analysis.json").exists():
         fault = cache[br]
     else:
         fault = campaign(repo, br, None, root, f"{sid}-full")
@@ -299,8 +299,8 @@ def run_scenario(s: dict, repo: Path, work: Path, base_run: dict, cache: dict) -
     t1 = time.monotonic()
     case = SV.diagnose(repo, CATALOG, Path(fault["cdir"]), root / "cases", baseline_cdir=baseline, history=history)
     out["diagnose_s"] = round(time.monotonic() - t1, 3)
-    tri = json.loads((case / "triage.json").read_text())
-    cor = json.loads((case / "correlation.json").read_text())
+    tri = json.loads((case / "triage.json").read_text(encoding="utf-8"))
+    cor = json.loads((case / "correlation.json").read_text(encoding="utf-8"))
     out["case"] = str(case)
     out["triage"] = [{"stage": f["stage"], "category": f["category"], "subcategory": f["subcategory"],
                       "uncertainty": f["uncertainty"]["level"], "regression": cor["regression"][f["failure_id"]]["status"]}
@@ -312,7 +312,7 @@ def run_scenario(s: dict, repo: Path, work: Path, base_run: dict, cache: dict) -
     xr = SV.run_experiments(case, repo, ENGINEER, budget_s=240)
     out["experiments_s"] = round(time.monotonic() - t2, 3)
     out["experiments"] = xr["experiments"]
-    rs = json.loads((case / "rootcause.json").read_text())["groups"]
+    rs = json.loads((case / "rootcause.json").read_text(encoding="utf-8"))["groups"]
     out["diagnoses"] = [{"group_id": r["group_id"], "status": r["status"],
                          "top": next(({"kind": h["kind"], "key": h["key"], "tier": h["tier"],
                                        "score": h["score"]["points"]} for h in r["hypotheses"]
@@ -329,11 +329,11 @@ def run_scenario(s: dict, repo: Path, work: Path, base_run: dict, cache: dict) -
     repairs = []
     if s.get("hand"):
         hands = s["hand"] if isinstance(s["hand"], list) else [s["hand"]]
-        man = json.loads((case / "case.json").read_text())
+        man = json.loads((case / "case.json").read_text(encoding="utf-8"))
         ctx = SV._context(repo, CATALOG, man["failing_revision"])
         rep = max(rs, key=lambda r: len(r["members"]))
         fails = {f["failure_id"]: f for f in tri["failures"]}
-        locs = json.loads((case / "localization.json").read_text())["failures"]
+        locs = json.loads((case / "localization.json").read_text(encoding="utf-8"))["failures"]
         hk = LO.hunks(repo, man["baseline_revision"], man["failing_revision"]) if man.get("baseline_revision") else []
         req = RP.request(rep, fails, locs, ctx["files"], man["failing_revision"], hk, ctx["catalog"], ctx["model"])
         if not req["target_files"]:
@@ -416,14 +416,73 @@ def judge(s: dict, o: dict) -> dict:
     return {"checks": checks, "met": all(checks.values()) if checks else None}
 
 
+DESIGN_WITH_FAULT = ("S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S12", "S16", "S19")
+
+
+def summarize(out: Path) -> dict:
+    """Counts over the named scenarios (no rates with confidence claims: n is small)."""
+    rows = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(out.glob("S*.json"))}
+    ok = {k: r for k, r in rows.items() if "error" not in r}
+    loc = {k: r.get("localisation") for k, r in ok.items() if k in DESIGN_WITH_FAULT and r.get("localisation")}
+    strong = ("CONFIRMED", "STRONGLY_SUPPORTED")
+    unsupported = []
+    for k, r in ok.items():
+        lo = r.get("localisation") or {}
+        main = max(r["diagnoses"], key=lambda d: len(d.get("hypotheses") or []), default=None) if r["diagnoses"] else None
+        for d in r["diagnoses"]:
+            top = d.get("top") or {}
+            if d["status"] in strong and top.get("kind") in ("RTL_REGION", "HEADER_DEFINE") and k in DESIGN_WITH_FAULT \
+                    and lo and not lo.get("top1") and d is main:
+                unsupported.append(k)
+    cands = [c for r in ok.values() for g in r["repairs"] for c in (g.get("candidates") or [])]
+    vals = [c for c in cands if c.get("validation")]
+    eng = [c for r in ok.values() for c in r["repairs"] if c.get("strategy") == "ENGINEER_DIFF"]
+    met = sorted(k for k, r in rows.items() if (r.get("verdict") or {}).get("met"))
+    full_missed = []
+    for k, r in ok.items():
+        case = Path(r["case"])
+        for d in sorted((case / "candidates").glob("RP-*")) if (case / "candidates").is_dir() else []:
+            vp = d / "validation.json"
+            if vp.is_file():
+                v = json.loads(vp.read_text(encoding="utf-8"))
+                fr = (v.get("steps") or {}).get("full_regression_candidate") or {}
+                if v["outcome"] == "PATCH_VALIDATED_FOR_REVIEW" and any(o != "pass" for o in (fr.get("tests") or {}).values()):
+                    full_missed.append(f"{k}:{d.name}")
+    return {
+        "scenarios": len(rows), "errors": sorted(k for k in rows if k not in ok), "expectations_met": met,
+        "expectations_not_met": sorted(k for k in rows if k not in met),
+        "localisation": {"scored": sorted(loc), "top1": sorted(k for k, v in loc.items() if v["top1"]),
+                         "top3": sorted(k for k, v in loc.items() if v["top3"]),
+                         "decoy_top": sorted(k for k, v in loc.items() if v["top_is_decoy"])},
+        "unsupported_strong_diagnoses": sorted(set(unsupported)),
+        "triage": {k: sorted({t["category"] for t in r["triage"]}) for k, r in ok.items()},
+        "diagnosis_status": {k: [d["status"] for d in r["diagnoses"]] for k, r in ok.items()},
+        "repair": {"candidates_listed": len(cands), "validated": len(vals),
+                   "validated_for_review": sum(1 for c in vals if c["validation"] == "PATCH_VALIDATED_FOR_REVIEW"),
+                   "rejected": sum(1 for c in vals if c["validation"] == "PATCH_REJECTED"),
+                   "incomplete_or_more_testing": sum(1 for c in vals if c["validation"] in (
+                       "PATCH_VALIDATION_INCOMPLETE", "PATCH_REQUIRES_ADDITIONAL_TESTING", "PATCH_VALIDATION_INCONCLUSIVE")),
+                   "engineer_diffs": {c["candidate"]: c.get("validation") or c.get("state") for c in eng},
+                   "generation": {k: [g.get("generation") for g in r["repairs"] if g.get("generation")]
+                                  for k, r in ok.items()},
+                   "validated_but_full_regression_fails": full_missed},
+        "times_s": {k: {"diagnose": r.get("diagnose_s"), "experiments": r.get("experiments_s"),
+                        "repair": r.get("repair_s"), "total": r.get("total_s")} for k, r in ok.items()},
+    }
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", default="/tmp/d16eval")
     ap.add_argument("--out", default=str(ROOT / "docs/day16/raw"))
     ap.add_argument("--only")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--summarize-only", action="store_true")
     a = ap.parse_args(argv)
     work, out = Path(a.work), Path(a.out)
+    if a.summarize_only:
+        (out / "metrics.json").write_text(json.dumps(summarize(out), indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        return 0
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     repo = work / "evalrepo"
@@ -431,13 +490,13 @@ def main(argv=None) -> int:
         repo = make_repo(work)
     bfile = work / "base_run.json"
     if bfile.exists():
-        base_run = json.loads(bfile.read_text())
+        base_run = json.loads(bfile.read_text(encoding="utf-8"))
     else:
         base_run = campaign(repo, "base", None, work, "base-full")
-        bfile.write_text(json.dumps(base_run, indent=1))
-    (out / "baseline.json").write_text(json.dumps(base_run, indent=1, sort_keys=True) + "\n")
+        bfile.write_text(json.dumps(base_run, indent=1), encoding="utf-8")
+    (out / "baseline.json").write_text(json.dumps(base_run, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     cfile = work / "fault_runs.json"
-    cache = json.loads(cfile.read_text()) if cfile.exists() else {}
+    cache = json.loads(cfile.read_text(encoding="utf-8")) if cfile.exists() else {}
     only = set(a.only.split(",")) if a.only else None
     for s in SCENARIOS:
         if only and s["id"] not in only:
@@ -452,17 +511,18 @@ def main(argv=None) -> int:
             import traceback
             res = {"id": s["id"], "title": s["title"], "error": f"{type(exc).__name__}: {exc}",
                    "trace": traceback.format_exc()[-3000:], "verdict": {"met": False, "checks": {"ran": False}}}
-        cfile.write_text(json.dumps(cache, indent=1))
-        f.write_text(json.dumps(res, indent=1, sort_keys=True, default=str) + "\n")
+        cfile.write_text(json.dumps(cache, indent=1), encoding="utf-8")
+        f.write_text(json.dumps(res, indent=1, sort_keys=True, default=str) + "\n", encoding="utf-8")
         print(f"  -> {res.get('verdict')}", flush=True)
-    rows = [json.loads((out / f"{s['id']}.json").read_text()) for s in SCENARIOS if (out / f"{s['id']}.json").exists()]
+    rows = [json.loads((out / f"{s['id']}.json").read_text(encoding="utf-8")) for s in SCENARIOS if (out / f"{s['id']}.json").exists()]
     (out / "summary.json").write_text(json.dumps({"scenarios": len(rows),
                                                   "met": sum(1 for r in rows if (r.get("verdict") or {}).get("met")),
                                                   "rows": [{"id": r["id"], "verdict": r.get("verdict"),
                                                             "error": r.get("error")} for r in rows],
                                                   "tools": {n: T.probe(n).get("version") for n in
                                                             ("verilator", "iverilog", "yosys", "z3", "cocotb-config")}},
-                                                 indent=1, sort_keys=True) + "\n")
+                                                 indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    (out / "metrics.json").write_text(json.dumps(summarize(out), indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return 0
 
 
