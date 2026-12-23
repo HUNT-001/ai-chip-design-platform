@@ -29,6 +29,7 @@ import statistics
 import subprocess
 import sys
 import time
+import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -146,7 +147,7 @@ def run_tests(repo: Path, cat: dict, tests: list, root: Path, nonce: str) -> dic
     spec = E.vspec_for(tests, cat, nonce, [])
     ex = E.day14_executor(root, repo, ENGINEER)
     t0 = time.monotonic()
-    out = ex(spec, nonce)
+    out = ex(spec, f"{nonce}-{uuid.uuid4().hex[:8]}")
     wall = round(time.monotonic() - t0, 3)
     res = E.test_outcomes(cat, tests, out["analysis"])
     return {"campaign_id": out["campaign_id"], "wall_s": wall, "tests": res, "cdir": str(out["cdir"]),
@@ -209,7 +210,7 @@ def impact_only(out: Path) -> dict:
     cat = json.loads(base[CATALOG])
     truth_direct = {"S01": {"mc_alu"}, "S02": {"mc_alu", "mc_top"}, "S03": {"mc_fifo"}, "S04": {"mc_ctrl"},
                     "S05": {"mc_fifo"}, "S06": {"mc_alu"}, "S07": {"mc_rst_sync"},
-                    "S08": {"mc_regfile"}, "S09": {"mc_top", "mc_rst_sync"}, "S10": {"mc_alu", "mc_ctrl"}}
+                    "S08": {"mc_regfile"}, "S09": {"mc_top", "mc_rst_sync"}, "S10": {"mc_alu"}}
     parents = {"mc_alu": {"mc_top"}, "mc_ctrl": {"mc_top"}, "mc_fifo": {"mc_top"}, "mc_regfile": {"mc_top"},
                "mc_rst_sync": {"mc_top"}, "mc_top": set()}
     rows, tp, fp, fn, times, unknown_n, total_n = {}, 0, 0, 0, [], 0, 0

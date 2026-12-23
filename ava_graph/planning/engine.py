@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import json
 import time
+import uuid
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
@@ -157,7 +158,7 @@ def test_outcomes(catalog: Dict[str, Any], tests: List[str], analysis: Dict[str,
             for r in rs:
                 if r.get("execution_id"):
                     ex.append(r["execution_id"])
-                    dur += float(r.get("duration_s") or 0.0)
+                    dur += float(r.get("runtime_s") or r.get("duration_s") or 0.0)
         vals = set(cls.values())
         bad_voe = [e for e in ex if (voe.get(e) or {}).get("overall") in ("INVALID", "CONTRADICTORY")]
         if bad_voe:
@@ -320,7 +321,7 @@ def execute(d: Path, model: Dict[str, Any], catalog: Dict[str, Any], repo: Path,
         if run:
             spec = vspec_for(run, catalog, f"{plan['plan_id']} round {rnd + 1}",
                              [o for o, v in plan["objective_coverage"].items() if v["status"] == "addressed"])
-            ex = executor(spec, f"{plan['plan_id']}-r{rnd + 1}")
+            ex = executor(spec, f"{plan['plan_id']}-r{rnd + 1}-{uuid.uuid4().hex[:8]}")
             campaign_id = ex.get("campaign_id")
             res = test_outcomes(catalog, run, ex["analysis"])
             conflicts += [{"check": c.get("check"), "type": c.get("type"), "campaign": campaign_id}

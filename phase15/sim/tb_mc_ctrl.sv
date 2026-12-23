@@ -53,7 +53,7 @@ module tb_mc_ctrl;
 
   initial begin
     int cyc;
-    logic [3:0] op; logic [2:0] rd, r1, r2; logic [14:0] imm;
+    logic [3:0] op; logic [2:0] rd, r1, r2; logic [14:0] imm; logic [31:0] want;
     for (int i = 0; i < 8; i++) begin rf[i] = 0; model[i] = 0; end
     @(negedge clk); @(negedge clk); rst_n = 1;
     for (int i = 0; i < `NVEC; i++) begin
@@ -63,10 +63,9 @@ module tb_mc_ctrl;
       expect_eq(done, 1, "done pulse");
       expect_eq(we, 1, "write in WB");
       expect_eq(wa, rd, "write address");
-      if (op == 4'd8) model[rd] = (rd == 0) ? 32'd0 : {17'b0, imm};
-      else model[rd] = (rd == 0) ? 32'd0 : alu(op, model[r1], model[r2]);
-      expect_eq(wd, (op == 4'd8) ? {17'b0, imm} : alu(op, model[r1] , model[r2]) , "write data");
-      if (rd == 0) model[0] = 0;
+      want = (op == 4'd8) ? {17'b0, imm} : alu(op, model[r1], model[r2]);
+      expect_eq(wd, want, "write data");
+      if (rd != 0) model[rd] = want;
       @(negedge clk);
       expect_eq(busy, 0, "idle after WB");
       for (int r = 1; r < 8; r++) expect_eq(rf[r], model[r], "register state");
