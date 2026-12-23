@@ -1,0 +1,218 @@
+{
+ "branch": "S08",
+ "case": "/tmp/d16A/S08/cases/CASE-c94bd086ab44",
+ "class": "dependent",
+ "consequences": 0,
+ "diagnose_s": 4.997,
+ "diagnoses": [
+  {
+   "group_id": "G-c8e61676099d",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:19-19",
+     "weak",
+     3
+    ],
+    [
+     "RTL_MODULE",
+     "mc_top",
+     "weak",
+     0
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -2
+    ]
+   ],
+   "status": "WEAK",
+   "top": {
+    "key": "phase15/rtl/mc_alu.sv:19-19",
+    "kind": "RTL_REGION",
+    "score": 3,
+    "tier": "weak"
+   }
+  },
+  {
+   "group_id": "G-d3b1aaa9da65",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:19-19",
+     "weak",
+     3
+    ],
+    [
+     "RTL_MODULE",
+     "mc_top",
+     "weak",
+     0
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -2
+    ]
+   ],
+   "status": "WEAK",
+   "top": {
+    "key": "phase15/rtl/mc_alu.sv:19-19",
+    "kind": "RTL_REGION",
+    "score": 3,
+    "tier": "weak"
+   }
+  }
+ ],
+ "expect": {
+  "category": "DESIGN",
+  "diagnosis": [
+   "CONFIRMED",
+   "STRONGLY_SUPPORTED",
+   "WEAK",
+   "MULTIPLE_PLAUSIBLE"
+  ],
+  "note": "only top tests fail; two files changed; a one-region restore may or may not be enough",
+  "repair": "ANY"
+ },
+ "experiments": [
+  {
+   "experiment_id": "X-ec3a8063fd",
+   "summary": "rerun: {'t_top_random_iv': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-1767b46fb8",
+   "summary": "region restored: {'t_top_random_iv': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-5ca8404c40": "supports"
+   }
+  },
+  {
+   "experiment_id": "X-138d621dce",
+   "summary": "independent engine: {'t_alu_formal': 'pass'}",
+   "type": "INDEPENDENT_ENGINE",
+   "verdicts": {
+    "H-5ca8404c40": "weakens"
+   }
+  },
+  {
+   "experiment_id": "X-502bb4e1bd",
+   "summary": "rerun: {'t_top_random_vl': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-81ebfb63d5",
+   "summary": "region restored: {'t_top_random_vl': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-4280e86f00": "supports"
+   }
+  },
+  {
+   "experiment_id": "X-138d621dce",
+   "summary": "independent engine: {'t_alu_formal': 'pass'}",
+   "type": "INDEPENDENT_ENGINE",
+   "verdicts": {
+    "H-4280e86f00": "weakens"
+   }
+  }
+ ],
+ "experiments_s": 19.528,
+ "failing_tests": [
+  "t_top_random_iv",
+  "t_top_random_vl"
+ ],
+ "ground_truth_full_regression": {
+  "t_alu_cocotb": "pass",
+  "t_alu_formal": "pass",
+  "t_alu_sim": "pass",
+  "t_ctrl_formal": "pass",
+  "t_ctrl_sim": "pass",
+  "t_fifo_formal": "pass",
+  "t_fifo_sim": "pass",
+  "t_regfile_sim": "pass",
+  "t_rst_sim": "pass",
+  "t_top_random_iv": "fail",
+  "t_top_random_vl": "fail",
+  "t_top_smoke": "pass"
+ },
+ "groups": [
+  {
+   "group_id": "G-c8e61676099d",
+   "members": 1,
+   "stages": [
+    "top-rand-iv-run"
+   ]
+  },
+  {
+   "group_id": "G-d3b1aaa9da65",
+   "members": 1,
+   "stages": [
+    "top-rand-vl-run"
+   ]
+  }
+ ],
+ "id": "S08",
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "repair_s": 2.068,
+ "repairs": [
+  {
+   "candidates": [],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-c8e61676099d",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-06c3b4fae8af",
+   "screened": 0,
+   "validated": 0
+  },
+  {
+   "candidates": [],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-d3b1aaa9da65",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-3bd7a94f6f65",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "reproduced": true,
+ "title": "defect across dependent modules (top overrides a new ALU parameter)",
+ "total_s": 59.842,
+ "triage": [
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "top-rand-iv-run",
+   "subcategory": "FUNCTIONAL_MISMATCH",
+   "uncertainty": "low"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "top-rand-vl-run",
+   "subcategory": "FUNCTIONAL_MISMATCH",
+   "uncertainty": "low"
+  }
+ ],
+ "verdict": {
+  "checks": {
+   "category": true,
+   "diagnosis": true
+  },
+  "met": true
+ }
+}

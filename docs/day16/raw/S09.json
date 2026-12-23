@@ -1,0 +1,156 @@
+{
+ "branch": "S09",
+ "case": "/tmp/d16B/S09/cases/CASE-45ca651c00c6",
+ "class": "testbench",
+ "consequences": 0,
+ "diagnose_s": 5.505,
+ "diagnoses": [
+  {
+   "group_id": "G-91cc28e463bc",
+   "hypotheses": [
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "strongly_supported",
+     10
+    ],
+    [
+     "NONDETERMINISM",
+     "nd",
+     "weak",
+     -3
+    ],
+    [
+     "RTL_MODULE",
+     "mc_alu",
+     "weak",
+     -7
+    ],
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:15-15",
+     "weak",
+     -11
+    ]
+   ],
+   "status": "STRONGLY_SUPPORTED",
+   "top": {
+    "key": "tb",
+    "kind": "TESTBENCH_OR_REFERENCE",
+    "score": 10,
+    "tier": "strongly_supported"
+   }
+  }
+ ],
+ "expect": {
+  "category": "VERIFICATION",
+  "diagnosis": [
+   "STRONGLY_SUPPORTED",
+   "WEAK",
+   "CONFIRMED"
+  ],
+  "repair": "NO_RTL_REPAIR",
+  "top_kind": "TESTBENCH_OR_REFERENCE"
+ },
+ "experiments": [
+  {
+   "experiment_id": "X-26f8355960",
+   "summary": "rerun: {'t_alu_sim': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-138d621dce",
+   "summary": "independent engine: {'t_alu_formal': 'pass'}",
+   "type": "INDEPENDENT_ENGINE",
+   "verdicts": {
+    "H-09d4d351ec": "weakens"
+   }
+  },
+  {
+   "experiment_id": "X-113f6f8459",
+   "summary": "baseline RTL, current testbench: {'t_alu_sim': 'fail'}",
+   "type": "BASELINE_RTL_CURRENT_TB",
+   "verdicts": {
+    "H-aa1e9f6129": "supports"
+   }
+  },
+  {
+   "experiment_id": "X-71984d3025",
+   "summary": "seed +1: {'t_alu_sim': 'fail'}",
+   "type": "RESEED",
+   "verdicts": {
+    "H-0bc4d7af8c": "weakens"
+   }
+  }
+ ],
+ "experiments_s": 27.906,
+ "failing_tests": [
+  "t_alu_sim"
+ ],
+ "ground_truth_full_regression": {
+  "t_alu_cocotb": "pass",
+  "t_alu_formal": "pass",
+  "t_alu_sim": "fail",
+  "t_ctrl_formal": "pass",
+  "t_ctrl_sim": "pass",
+  "t_fifo_formal": "pass",
+  "t_fifo_sim": "pass",
+  "t_regfile_sim": "pass",
+  "t_rst_sim": "pass",
+  "t_top_random_iv": "pass",
+  "t_top_random_vl": "pass",
+  "t_top_smoke": "pass"
+ },
+ "groups": [
+  {
+   "group_id": "G-91cc28e463bc",
+   "members": 1,
+   "stages": [
+    "alu-sim-run"
+   ]
+  }
+ ],
+ "id": "S09",
+ "localisation": {
+  "candidates": 1,
+  "rank": null,
+  "top1": false,
+  "top3": false,
+  "top_is_decoy": false
+ },
+ "repair_s": 1.01,
+ "repairs": [
+  {
+   "candidates": [],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "generation": "NO_RTL_REPAIR",
+   "group_id": "G-91cc28e463bc",
+   "reason": "the diagnosis points at TESTBENCH_OR_REFERENCE, not at a source region; no RTL patch is proposed",
+   "request_id": "RQ-71556e466aac",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "reproduced": true,
+ "title": "testbench defect (SV golden for SLTU made signed); RTL unchanged",
+ "total_s": 73.739,
+ "triage": [
+  {
+   "category": "VERIFICATION",
+   "regression": "INTERMITTENT",
+   "stage": "alu-sim-run",
+   "subcategory": "TESTBENCH_DEFECT",
+   "uncertainty": "low"
+  }
+ ],
+ "verdict": {
+  "checks": {
+   "category": true,
+   "diagnosis": true,
+   "repair": true,
+   "top_kind": true
+  },
+  "met": true
+ }
+}

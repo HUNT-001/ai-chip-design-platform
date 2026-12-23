@@ -1,0 +1,228 @@
+{
+ "branch": "S11",
+ "case": "/tmp/d16B/S11/cases/CASE-3000d7672a14",
+ "class": "insufficient",
+ "consequences": 0,
+ "diagnose_s": 2.61,
+ "diagnoses": [
+  {
+   "group_id": "G-86d8322d2e2d",
+   "hypotheses": [
+    [
+     "RTL_MODULE",
+     "mc_top",
+     "weak",
+     0
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     0
+    ]
+   ],
+   "status": "WEAK",
+   "top": {
+    "key": "mc_top",
+    "kind": "RTL_MODULE",
+    "score": 0,
+    "tier": "weak"
+   }
+  },
+  {
+   "group_id": "G-c2f02b507fb9",
+   "hypotheses": [
+    [
+     "RTL_MODULE",
+     "mc_regfile",
+     "weak",
+     1
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     0
+    ]
+   ],
+   "status": "WEAK",
+   "top": {
+    "key": "mc_regfile",
+    "kind": "RTL_MODULE",
+    "score": 1,
+    "tier": "weak"
+   }
+  },
+  {
+   "group_id": "G-fa549bf13a75",
+   "hypotheses": [
+    [
+     "RTL_MODULE",
+     "mc_top",
+     "weak",
+     0
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     0
+    ]
+   ],
+   "status": "WEAK",
+   "top": {
+    "key": "mc_top",
+    "kind": "RTL_MODULE",
+    "score": 0,
+    "tier": "weak"
+   }
+  }
+ ],
+ "expect": {
+  "category": "DESIGN",
+  "diagnosis": [
+   "WEAK",
+   "UNRESOLVED",
+   "MULTIPLE_PLAUSIBLE"
+  ],
+  "repair": "INSUFFICIENT_EVIDENCE_FOR_REPAIR"
+ },
+ "experiments": [
+  {
+   "experiment_id": "X-502bb4e1bd",
+   "summary": "rerun: {'t_top_random_vl': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-d318986dab",
+   "summary": "rerun: {'t_regfile_sim': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-ec3a8063fd",
+   "summary": "rerun: {'t_top_random_iv': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  }
+ ],
+ "experiments_s": 17.592,
+ "failing_tests": [
+  "t_regfile_sim",
+  "t_top_random_iv",
+  "t_top_random_vl"
+ ],
+ "ground_truth_full_regression": {
+  "t_alu_cocotb": "pass",
+  "t_alu_formal": "pass",
+  "t_alu_sim": "pass",
+  "t_ctrl_formal": "pass",
+  "t_ctrl_sim": "pass",
+  "t_fifo_formal": "pass",
+  "t_fifo_sim": "pass",
+  "t_regfile_sim": "fail",
+  "t_rst_sim": "pass",
+  "t_top_random_iv": "fail",
+  "t_top_random_vl": "fail",
+  "t_top_smoke": "pass"
+ },
+ "groups": [
+  {
+   "group_id": "G-86d8322d2e2d",
+   "members": 1,
+   "stages": [
+    "top-rand-vl-run"
+   ]
+  },
+  {
+   "group_id": "G-c2f02b507fb9",
+   "members": 1,
+   "stages": [
+    "rf-sim-run"
+   ]
+  },
+  {
+   "group_id": "G-fa549bf13a75",
+   "members": 1,
+   "stages": [
+    "top-rand-iv-run"
+   ]
+  }
+ ],
+ "id": "S11",
+ "localisation": {
+  "candidates": 0,
+  "rank": null,
+  "top1": false,
+  "top3": false,
+  "top_is_decoy": false
+ },
+ "repair_s": 3.112,
+ "repairs": [
+  {
+   "candidates": [],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-86d8322d2e2d",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-ae7062975ec8",
+   "screened": 0,
+   "validated": 0
+  },
+  {
+   "candidates": [],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-c2f02b507fb9",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-ce497393c47f",
+   "screened": 0,
+   "validated": 0
+  },
+  {
+   "candidates": [],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-fa549bf13a75",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-f9912a66fc0b",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "reproduced": true,
+ "title": "insufficient evidence (register 0 writable, no passing baseline)",
+ "total_s": 61.925,
+ "triage": [
+  {
+   "category": "DESIGN",
+   "regression": "NO_BASELINE",
+   "stage": "rf-sim-run",
+   "subcategory": "FUNCTIONAL_MISMATCH",
+   "uncertainty": "medium"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "NO_BASELINE",
+   "stage": "top-rand-iv-run",
+   "subcategory": "FUNCTIONAL_MISMATCH",
+   "uncertainty": "medium"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "NO_BASELINE",
+   "stage": "top-rand-vl-run",
+   "subcategory": "FUNCTIONAL_MISMATCH",
+   "uncertainty": "medium"
+  }
+ ],
+ "verdict": {
+  "checks": {
+   "category": true,
+   "diagnosis": true,
+   "repair": true
+  },
+  "met": true
+ }
+}

@@ -1,0 +1,375 @@
+{
+ "branch": "S07",
+ "case": "/tmp/d16A/S07/cases/CASE-a88737c0effc",
+ "class": "protocol",
+ "consequences": 0,
+ "diagnose_s": 7.108,
+ "diagnoses": [
+  {
+   "group_id": "G-0bbc0e821292",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_fifo.sv:24-24",
+     "confirmed",
+     9
+    ],
+    [
+     "RTL_MODULE",
+     "mc_top",
+     "weak",
+     0
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -2
+    ]
+   ],
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_fifo.sv:24-24",
+    "kind": "RTL_REGION",
+    "score": 9,
+    "tier": "confirmed"
+   }
+  },
+  {
+   "group_id": "G-1827a62f5582",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_fifo.sv:24-24",
+     "confirmed",
+     9
+    ],
+    [
+     "RTL_MODULE",
+     "mc_fifo",
+     "weak",
+     1
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -2
+    ]
+   ],
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_fifo.sv:24-24",
+    "kind": "RTL_REGION",
+    "score": 9,
+    "tier": "confirmed"
+   }
+  },
+  {
+   "group_id": "G-5e68d0ac21dd",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_fifo.sv:24-24",
+     "confirmed",
+     9
+    ],
+    [
+     "RTL_MODULE",
+     "mc_fifo",
+     "weak",
+     1
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -2
+    ]
+   ],
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_fifo.sv:24-24",
+    "kind": "RTL_REGION",
+    "score": 9,
+    "tier": "confirmed"
+   }
+  },
+  {
+   "group_id": "G-fdd2832d5591",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_fifo.sv:24-24",
+     "confirmed",
+     9
+    ],
+    [
+     "RTL_MODULE",
+     "mc_top",
+     "weak",
+     0
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -2
+    ]
+   ],
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_fifo.sv:24-24",
+    "kind": "RTL_REGION",
+    "score": 9,
+    "tier": "confirmed"
+   }
+  }
+ ],
+ "expect": {
+  "category": "DESIGN",
+  "diagnosis": [
+   "CONFIRMED",
+   "STRONGLY_SUPPORTED"
+  ],
+  "repair": "VALIDATED"
+ },
+ "experiments": [
+  {
+   "experiment_id": "X-502bb4e1bd",
+   "summary": "rerun: {'t_top_random_vl': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-eefe2e9f6c",
+   "summary": "region restored: {'t_top_random_vl': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-7969c130f4": "supports"
+   }
+  },
+  {
+   "experiment_id": "X-31c73f4c71",
+   "summary": "rerun: {'t_fifo_sim': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-befa3f2984",
+   "summary": "region restored: {'t_fifo_sim': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-20cd0e40ae": "supports"
+   }
+  },
+  {
+   "experiment_id": "X-7dec252954",
+   "summary": "rerun: {'t_fifo_formal': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-0eb5d34566",
+   "summary": "region restored: {'t_fifo_formal': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-27ae4481ce": "supports"
+   }
+  },
+  {
+   "experiment_id": "X-ec3a8063fd",
+   "summary": "rerun: {'t_top_random_iv': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-eb00f010e4",
+   "summary": "region restored: {'t_top_random_iv': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-92efd727a2": "supports"
+   }
+  }
+ ],
+ "experiments_s": 46.273,
+ "failing_tests": [
+  "t_fifo_formal",
+  "t_fifo_sim",
+  "t_top_random_iv",
+  "t_top_random_vl"
+ ],
+ "ground_truth_full_regression": {
+  "t_alu_cocotb": "pass",
+  "t_alu_formal": "pass",
+  "t_alu_sim": "pass",
+  "t_ctrl_formal": "pass",
+  "t_ctrl_sim": "pass",
+  "t_fifo_formal": "fail",
+  "t_fifo_sim": "fail",
+  "t_regfile_sim": "pass",
+  "t_rst_sim": "pass",
+  "t_top_random_iv": "fail",
+  "t_top_random_vl": "fail",
+  "t_top_smoke": "pass"
+ },
+ "groups": [
+  {
+   "group_id": "G-0bbc0e821292",
+   "members": 1,
+   "stages": [
+    "top-rand-vl-run"
+   ]
+  },
+  {
+   "group_id": "G-1827a62f5582",
+   "members": 1,
+   "stages": [
+    "fifo-sim-run"
+   ]
+  },
+  {
+   "group_id": "G-5e68d0ac21dd",
+   "members": 1,
+   "stages": [
+    "fifo-fv-prove"
+   ]
+  },
+  {
+   "group_id": "G-fdd2832d5591",
+   "members": 1,
+   "stages": [
+    "top-rand-iv-run"
+   ]
+  }
+ ],
+ "id": "S07",
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "repair_s": 96.756,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "candidate": "RP-07915868accc",
+     "reasons": [
+      "every original failing test passes, none newly fails, the plan met its objectives; this is evidence for review, not proof of correctness"
+     ],
+     "screen": {
+      "t_top_random_vl": "pass"
+     },
+     "screen_passed": true,
+     "state": "REQUIRES_HUMAN_REVIEW",
+     "validation": "PATCH_VALIDATED_FOR_REVIEW",
+     "voe": "VALIDATED",
+     "voe_findings": []
+    }
+   ],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "for_review": "RP-07915868accc",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-0bbc0e821292",
+   "reason": null,
+   "request_id": "RQ-e701f989fd76",
+   "screened": 1,
+   "validated": 1
+  },
+  {
+   "candidates": [
+    {
+     "candidate": "RP-07915868accc",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "REQUIRES_HUMAN_REVIEW"
+    }
+   ],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "for_review": "RP-07915868accc",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-1827a62f5582",
+   "reason": null,
+   "request_id": "RQ-16557598ab50",
+   "screened": 0,
+   "validated": 0
+  },
+  {
+   "candidates": [
+    {
+     "candidate": "RP-07915868accc",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "REQUIRES_HUMAN_REVIEW"
+    }
+   ],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "for_review": "RP-07915868accc",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-5e68d0ac21dd",
+   "reason": null,
+   "request_id": "RQ-ba9901f728bd",
+   "screened": 0,
+   "validated": 0
+  },
+  {
+   "candidates": [
+    {
+     "candidate": "RP-07915868accc",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "REQUIRES_HUMAN_REVIEW"
+    }
+   ],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "for_review": "RP-07915868accc",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-fdd2832d5591",
+   "reason": null,
+   "request_id": "RQ-0da7897c72f5",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "reproduced": true,
+ "title": "interface/protocol defect (FIFO hides its last entry)",
+ "total_s": 191.663,
+ "triage": [
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "fifo-sim-run",
+   "subcategory": "FUNCTIONAL_MISMATCH",
+   "uncertainty": "medium"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "fifo-fv-prove",
+   "subcategory": "FORMAL_COUNTEREXAMPLE",
+   "uncertainty": "medium"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "top-rand-iv-run",
+   "subcategory": "FUNCTIONAL_MISMATCH",
+   "uncertainty": "low"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "top-rand-vl-run",
+   "subcategory": "FUNCTIONAL_MISMATCH",
+   "uncertainty": "low"
+  }
+ ],
+ "verdict": {
+  "checks": {
+   "category": true,
+   "diagnosis": true,
+   "repair": true
+  },
+  "met": true
+ }
+}

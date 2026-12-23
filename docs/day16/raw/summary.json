@@ -1,0 +1,232 @@
+{
+ "met": 19,
+ "rows": [
+  {
+   "error": null,
+   "id": "S01",
+   "verdict": {
+    "checks": {
+     "category": true,
+     "diagnosis": true,
+     "repair": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S02",
+   "verdict": {
+    "checks": {
+     "category": true,
+     "diagnosis": true,
+     "repair": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S03",
+   "verdict": {
+    "checks": {
+     "category": true,
+     "diagnosis": true,
+     "repair": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S04",
+   "verdict": {
+    "checks": {
+     "category": true,
+     "diagnosis": true,
+     "repair": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S05",
+   "verdict": {
+    "checks": {
+     "category": true,
+     "diagnosis": true,
+     "repair": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S06",
+   "verdict": {
+    "checks": {
+     "category": true,
+     "diagnosis": true,
+     "repair": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S07",
+   "verdict": {
+    "checks": {
+     "category": true,
+     "diagnosis": true,
+     "repair": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S08",
+   "verdict": {
+    "checks": {
+     "category": true,
+     "diagnosis": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S09",
+   "verdict": {
+    "checks": {
+     "category": true,
+     "diagnosis": true,
+     "repair": true,
+     "top_kind": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S10",
+   "verdict": {
+    "checks": {
+     "category": true,
+     "diagnosis": true,
+     "repair": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S11",
+   "verdict": {
+    "checks": {
+     "category": true,
+     "diagnosis": true,
+     "repair": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S12",
+   "verdict": {
+    "checks": {
+     "category": true,
+     "diagnosis": true,
+     "repair": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S13",
+   "verdict": {
+    "checks": {
+     "repair": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S14",
+   "verdict": {
+    "checks": {
+     "newly_failing": true,
+     "repair": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S15",
+   "verdict": {
+    "checks": {
+     "repair": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S16",
+   "verdict": {
+    "checks": {
+     "category": true,
+     "regression": true,
+     "repair": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S17",
+   "verdict": {
+    "checks": {
+     "repair": true,
+     "reproduced": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S18",
+   "verdict": {
+    "checks": {
+     "repair": true
+    },
+    "met": true
+   }
+  },
+  {
+   "error": null,
+   "id": "S19",
+   "verdict": {
+    "checks": {
+     "category": true,
+     "diagnosis": true
+    },
+    "met": true
+   }
+  }
+ ],
+ "scenarios": 19,
+ "tools": {
+  "cocotb-config": "1.9.2",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+  "z3": "Z3 version 4.8.12 - 64 bit"
+ }
+}

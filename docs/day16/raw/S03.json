@@ -1,0 +1,283 @@
+{
+ "branch": "S03",
+ "case": "/tmp/d16A/S03/cases/CASE-ca7e22089663",
+ "class": "signedness",
+ "consequences": 0,
+ "diagnose_s": 5.411,
+ "diagnoses": [
+  {
+   "group_id": "G-2c1c45a9566c",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:15-15",
+     "confirmed",
+     13
+    ],
+    [
+     "RTL_MODULE",
+     "mc_alu",
+     "weak",
+     1
+    ],
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:14-14",
+     "weak",
+     -2
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -8
+    ]
+   ],
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_alu.sv:15-15",
+    "kind": "RTL_REGION",
+    "score": 13,
+    "tier": "confirmed"
+   }
+  },
+  {
+   "group_id": "G-6492a48b2d8c",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:15-15",
+     "confirmed",
+     9
+    ],
+    [
+     "TOOLCHAIN",
+     "tool",
+     "weak",
+     2
+    ],
+    [
+     "RTL_MODULE",
+     "mc_top",
+     "weak",
+     -1
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -2
+    ],
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:14-14",
+     "weak",
+     -3
+    ]
+   ],
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_alu.sv:15-15",
+    "kind": "RTL_REGION",
+    "score": 9,
+    "tier": "confirmed"
+   }
+  }
+ ],
+ "expect": {
+  "category": "DESIGN",
+  "diagnosis": [
+   "CONFIRMED"
+  ],
+  "repair": "VALIDATED"
+ },
+ "experiments": [
+  {
+   "experiment_id": "X-d9fb7e7a92",
+   "summary": "rerun: {'t_alu_cocotb': 'fail', 't_alu_formal': 'fail', 't_alu_sim': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-41051444cb",
+   "summary": "region restored: {'t_alu_cocotb': 'pass', 't_alu_formal': 'pass', 't_alu_sim': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-569eee8eb5": "supports"
+   }
+  },
+  {
+   "experiment_id": "X-f6373bf5f8",
+   "summary": "region restored: {'t_alu_cocotb': 'fail', 't_alu_formal': 'fail', 't_alu_sim': 'fail'}; still failing",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-3490fedc8b": "weakens"
+   }
+  },
+  {
+   "experiment_id": "X-502bb4e1bd",
+   "summary": "rerun: {'t_top_random_vl': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-0415bbd5e0",
+   "summary": "region restored: {'t_top_random_vl': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-a7a9b67dd5": "supports"
+   }
+  },
+  {
+   "experiment_id": "X-93ba454df4",
+   "summary": "region restored: {'t_top_random_vl': 'fail'}; still failing",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-8373f0a4a7": "weakens"
+   }
+  }
+ ],
+ "experiments_s": 62.182,
+ "failing_tests": [
+  "t_alu_cocotb",
+  "t_alu_formal",
+  "t_alu_sim",
+  "t_top_random_vl"
+ ],
+ "ground_truth_full_regression": {
+  "t_alu_cocotb": "fail",
+  "t_alu_formal": "fail",
+  "t_alu_sim": "fail",
+  "t_ctrl_formal": "pass",
+  "t_ctrl_sim": "pass",
+  "t_fifo_formal": "pass",
+  "t_fifo_sim": "pass",
+  "t_regfile_sim": "pass",
+  "t_rst_sim": "pass",
+  "t_top_random_iv": "pass",
+  "t_top_random_vl": "fail",
+  "t_top_smoke": "pass"
+ },
+ "groups": [
+  {
+   "group_id": "G-2c1c45a9566c",
+   "members": 4,
+   "stages": [
+    "alu-cc-test",
+    "alu-fv-prove",
+    "alu-sim-run"
+   ]
+  },
+  {
+   "group_id": "G-6492a48b2d8c",
+   "members": 1,
+   "stages": [
+    "top-rand-vl-run"
+   ]
+  }
+ ],
+ "id": "S03",
+ "localisation": {
+  "candidates": 2,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "repair_s": 103.352,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "candidate": "RP-2ed7ba43053e",
+     "reasons": [
+      "every original failing test passes, none newly fails, the plan met its objectives; this is evidence for review, not proof of correctness"
+     ],
+     "screen": {
+      "t_alu_cocotb": "pass",
+      "t_alu_formal": "pass",
+      "t_alu_sim": "pass"
+     },
+     "screen_passed": true,
+     "state": "REQUIRES_HUMAN_REVIEW",
+     "validation": "PATCH_VALIDATED_FOR_REVIEW",
+     "voe": "VALIDATED",
+     "voe_findings": []
+    }
+   ],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "for_review": "RP-2ed7ba43053e",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-2c1c45a9566c",
+   "reason": null,
+   "request_id": "RQ-1031694a7fa7",
+   "screened": 1,
+   "validated": 1
+  },
+  {
+   "candidates": [
+    {
+     "candidate": "RP-2ed7ba43053e",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "REQUIRES_HUMAN_REVIEW"
+    }
+   ],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "for_review": "RP-2ed7ba43053e",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-6492a48b2d8c",
+   "reason": null,
+   "request_id": "RQ-93578864ca39",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "reproduced": true,
+ "title": "signedness defect (SLTU compares signed), with a decoy",
+ "total_s": 205.602,
+ "triage": [
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "alu-sim-run",
+   "subcategory": "DATAPATH_MISMATCH",
+   "uncertainty": "low"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "alu-fv-prove",
+   "subcategory": "FORMAL_COUNTEREXAMPLE",
+   "uncertainty": "medium"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "alu-cc-test",
+   "subcategory": "DATAPATH_MISMATCH",
+   "uncertainty": "low"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "alu-cc-test",
+   "subcategory": "DATAPATH_MISMATCH",
+   "uncertainty": "low"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "top-rand-vl-run",
+   "subcategory": "FUNCTIONAL_MISMATCH",
+   "uncertainty": "low"
+  }
+ ],
+ "verdict": {
+  "checks": {
+   "category": true,
+   "diagnosis": true,
+   "repair": true
+  },
+  "met": true
+ }
+}

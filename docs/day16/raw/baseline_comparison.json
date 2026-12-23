@@ -1,0 +1,284 @@
+{
+ "S01": {
+  "day15_module_level": [
+   "mc_ctrl"
+  ],
+  "day16_candidates": [
+   {
+    "changed_lines": 2,
+    "id": "RP-676c3505b83e",
+    "strategy": "RESTORE_REGION",
+    "touches_decoy": false,
+    "validation": "PATCH_VALIDATED_FOR_REVIEW"
+   }
+  ],
+  "day7_commit_revert_changed_lines": 2,
+  "day7_reverts_decoy": false
+ },
+ "S02": {
+  "day15_module_level": [
+   "mc_alu"
+  ],
+  "day16_candidates": [
+   {
+    "changed_lines": 2,
+    "id": "RP-d785711e084b",
+    "strategy": "RESTORE_REGION",
+    "touches_decoy": false,
+    "validation": "PATCH_VALIDATED_FOR_REVIEW"
+   }
+  ],
+  "day7_commit_revert_changed_lines": 4,
+  "day7_reverts_decoy": true
+ },
+ "S03": {
+  "day15_module_level": [
+   "mc_alu"
+  ],
+  "day16_candidates": [
+   {
+    "changed_lines": 2,
+    "id": "RP-2ed7ba43053e",
+    "strategy": "RESTORE_REGION",
+    "touches_decoy": false,
+    "validation": "PATCH_VALIDATED_FOR_REVIEW"
+   }
+  ],
+  "day7_commit_revert_changed_lines": 4,
+  "day7_reverts_decoy": true
+ },
+ "S04": {
+  "day15_module_level": [
+   "mc_alu"
+  ],
+  "day16_candidates": [
+   {
+    "changed_lines": 2,
+    "id": "RP-224d36f5f173",
+    "strategy": "RESTORE_REGION",
+    "touches_decoy": false,
+    "validation": "PATCH_VALIDATED_FOR_REVIEW"
+   }
+  ],
+  "day7_commit_revert_changed_lines": 4,
+  "day7_reverts_decoy": true
+ },
+ "S05": {
+  "day15_module_level": [
+   "mc_ctrl"
+  ],
+  "day16_candidates": [
+   {
+    "changed_lines": 2,
+    "id": "RP-700b849e1b8a",
+    "strategy": "RESTORE_REGION",
+    "touches_decoy": false,
+    "validation": "PATCH_VALIDATED_FOR_REVIEW"
+   }
+  ],
+  "day7_commit_revert_changed_lines": 2,
+  "day7_reverts_decoy": false
+ },
+ "S06": {
+  "day15_module_level": [
+   "mc_fifo"
+  ],
+  "day16_candidates": [
+   {
+    "changed_lines": 1,
+    "id": "RP-941bc07a05b5",
+    "strategy": "RESTORE_REGION",
+    "touches_decoy": false,
+    "validation": "PATCH_VALIDATED_FOR_REVIEW"
+   }
+  ],
+  "day7_commit_revert_changed_lines": 1,
+  "day7_reverts_decoy": false
+ },
+ "S07": {
+  "day15_module_level": [
+   "mc_fifo"
+  ],
+  "day16_candidates": [
+   {
+    "changed_lines": 2,
+    "id": "RP-07915868accc",
+    "strategy": "RESTORE_REGION",
+    "touches_decoy": false,
+    "validation": "PATCH_VALIDATED_FOR_REVIEW"
+   }
+  ],
+  "day7_commit_revert_changed_lines": 2,
+  "day7_reverts_decoy": false
+ },
+ "S08": {
+  "day15_module_level": [
+   "mc_alu",
+   "mc_top"
+  ],
+  "day16_candidates": [],
+  "day7_commit_revert_changed_lines": 8,
+  "day7_reverts_decoy": false
+ },
+ "S09": {
+  "day15_module_level": [],
+  "day16_candidates": [],
+  "day7_commit_revert_changed_lines": 0,
+  "day7_reverts_decoy": false
+ },
+ "S10": {
+  "day15_module_level": [
+   "mc_rst_sync"
+  ],
+  "day16_candidates": [],
+  "day7_commit_revert_changed_lines": 2,
+  "day7_reverts_decoy": false
+ },
+ "S11": {
+  "day15_module_level": [
+   "mc_regfile"
+  ],
+  "day16_candidates": [],
+  "day7_commit_revert_changed_lines": 4,
+  "day7_reverts_decoy": false
+ },
+ "S12": {
+  "day15_module_level": [
+   "mc_alu"
+  ],
+  "day16_candidates": [
+   {
+    "changed_lines": 2,
+    "id": "RP-9502d4c9fc4f",
+    "strategy": "RESTORE_REGION",
+    "touches_decoy": false,
+    "validation": "PATCH_REJECTED"
+   }
+  ],
+  "day7_commit_revert_changed_lines": 4,
+  "day7_reverts_decoy": false
+ },
+ "S13": {
+  "day15_module_level": [
+   "mc_alu"
+  ],
+  "day16_candidates": [
+   {
+    "changed_lines": 2,
+    "id": "RP-69ef7fc1065e",
+    "strategy": "ENGINEER_DIFF",
+    "touches_decoy": false,
+    "validation": "PATCH_REJECTED"
+   }
+  ],
+  "day7_commit_revert_changed_lines": 4,
+  "day7_reverts_decoy": true
+ },
+ "S14": {
+  "day15_module_level": [
+   "mc_alu"
+  ],
+  "day16_candidates": [
+   {
+    "changed_lines": 4,
+    "id": "RP-a7bdf70fa502",
+    "strategy": "ENGINEER_DIFF",
+    "touches_decoy": false,
+    "validation": "PATCH_REJECTED"
+   }
+  ],
+  "day7_commit_revert_changed_lines": 4,
+  "day7_reverts_decoy": true
+ },
+ "S15": {
+  "day15_module_level": [
+   "mc_alu"
+  ],
+  "day16_candidates": [
+   {
+    "changed_lines": 4,
+    "id": "RP-2556fd8eaaa3",
+    "strategy": "ENGINEER_DIFF",
+    "touches_decoy": false,
+    "validation": null
+   }
+  ],
+  "day7_commit_revert_changed_lines": 4,
+  "day7_reverts_decoy": true
+ },
+ "S16": {
+  "day15_module_level": [
+   "mc_alu"
+  ],
+  "day16_candidates": [
+   {
+    "changed_lines": 2,
+    "id": "RP-7e2a925b4c33",
+    "strategy": "RESTORE_REGION",
+    "touches_decoy": false,
+    "validation": "PATCH_VALIDATED_FOR_REVIEW"
+   }
+  ],
+  "day7_commit_revert_changed_lines": 2,
+  "day7_reverts_decoy": false
+ },
+ "S17": {
+  "day15_module_level": [],
+  "day16_candidates": [],
+  "day7_commit_revert_changed_lines": 0,
+  "day7_reverts_decoy": false
+ },
+ "S18": {
+  "day15_module_level": [
+   "mc_fifo"
+  ],
+  "day16_candidates": [
+   {
+    "changed_lines": 2,
+    "id": "RP-07915868accc",
+    "strategy": "RESTORE_REGION",
+    "touches_decoy": false,
+    "validation": "PATCH_VALIDATION_INCOMPLETE"
+   }
+  ],
+  "day7_commit_revert_changed_lines": 2,
+  "day7_reverts_decoy": false
+ },
+ "S19": {
+  "day15_module_level": [
+   "mc_alu"
+  ],
+  "day16_candidates": [
+   {
+    "changed_lines": 2,
+    "id": "RP-09b239ed2c95",
+    "strategy": "SINGLE_EDIT",
+    "touches_decoy": false,
+    "validation": null
+   },
+   {
+    "changed_lines": 2,
+    "id": "RP-0b28a1dd6b33",
+    "strategy": "SINGLE_EDIT",
+    "touches_decoy": false,
+    "validation": "PATCH_VALIDATED_FOR_REVIEW"
+   },
+   {
+    "changed_lines": 2,
+    "id": "RP-6801450a3870",
+    "strategy": "SINGLE_EDIT",
+    "touches_decoy": false,
+    "validation": null
+   },
+   {
+    "changed_lines": 2,
+    "id": "RP-c551cd68e4cb",
+    "strategy": "SINGLE_EDIT",
+    "touches_decoy": false,
+    "validation": null
+   }
+  ],
+  "day7_commit_revert_changed_lines": 2,
+  "day7_reverts_decoy": false
+ }
+}

@@ -1,0 +1,351 @@
+{
+ "case": "S03",
+ "exported": {
+  "edges": 196,
+  "failures": 5,
+  "hypotheses": 9
+ },
+ "queries": {
+  "q10_human_approval": {
+   "RP-2ed7ba43053e": []
+  },
+  "q1_evidence_for_suspected_cause": {
+   "H-569eee8eb5": {
+    "contradicting": [],
+    "hypothesis": {
+     "group": "G-2c1c45a9566c",
+     "id": "H-569eee8eb5",
+     "key": "phase15/rtl/mc_alu.sv:15-15",
+     "kind": "RTL_REGION",
+     "score": 13,
+     "status_of_group": "CONFIRMED",
+     "tier": "confirmed",
+     "top": true
+    },
+    "supporting": [
+     {
+      "detail": "region restored: {'t_alu_cocotb': 'pass', 't_alu_formal': 'pass', 't_alu_sim': 'pass'}; every failing test passes",
+      "id": "27a9a47cb526e9bece18",
+      "kind": "experiment",
+      "source": "derived:experiment:X-41051444cb",
+      "weight": "experiment_supports"
+     },
+     {
+      "detail": "changed since the passing baseline: -[\"      `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};\"] +[\"      `MC_OP_SLTU: y_o = {31'b0, ($signed(a_i) < $signed(b_i))};\"]",
+      "id": "1d848e857c303d547d13",
+      "kind": "changed_since_baseline",
+      "source": "record:CP-7632340d8ff8-alu-fv-prove-r1-a0@b8b5bfadda2b1e7cc6cbade60616ff345430653b0dcfe5400067ccb60bd3a069",
+      "weight": "changed_since_baseline"
+     },
+     {
+      "detail": "case label ['`MC_OP_SLTU'] decodes to failing operation(s) [5] (MC_OP_SLTU in phase15/rtl/mc_defs.svh)",
+      "id": "b37b472c2664444ec807",
+      "kind": "op_decode",
+      "source": "record:CP-7632340d8ff8-alu-sim-run-r1-a0@14ba1409cdcf71899e82071a15140c9c07158987fc830f516af4042c2575227d",
+      "weight": "op_decode"
+     },
+     {
+      "detail": "changed since the passing baseline: -[\"      `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};\"] +[\"      `MC_OP_SLTU: y_o = {31'b0, ($signed(a_i) < $signed(b_i))};\"]",
+      "id": "ab448429f88ea117c23d",
+      "kind": "changed_since_baseline",
+      "source": "record:CP-7632340d8ff8-alu-cc-test-r1-a0@ff7d48ab6d6f5f8e11ac894f746cbf7a11f9b6b063031e2cfa9ddb0d283755dc",
+      "weight": "changed_since_baseline"
+     },
+     {
+      "detail": "case label ['`MC_OP_SLTU'] decodes to failing operation(s) [5] (MC_OP_SLTU in phase15/rtl/mc_defs.svh)",
+      "id": "628de8e2df932d19cb6e",
+      "kind": "op_decode",
+      "source": "record:CP-7632340d8ff8-alu-cc-test-r1-a0@ff7d48ab6d6f5f8e11ac894f746cbf7a11f9b6b063031e2cfa9ddb0d283755dc",
+      "weight": "op_decode"
+     },
+     {
+      "detail": "3 engines fail on the same RTL (['cocotb_test', 'formal', 'verilator_run'])",
+      "id": "6546803c23028cfe46a1",
+      "kind": "independent_failing_check",
+      "source": "derived:correlation",
+      "weight": "independent_failing_check"
+     },
+     {
+      "detail": "changed since the passing baseline: -[\"      `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};\"] +[\"      `MC_OP_SLTU: y_o = {31'b0, ($signed(a_i) < $signed(b_i))};\"]",
+      "id": "ae196462b77ec8c3f24c",
+      "kind": "changed_since_baseline",
+      "source": "record:CP-7632340d8ff8-alu-sim-run-r1-a0@14ba1409cdcf71899e82071a15140c9c07158987fc830f516af4042c2575227d",
+      "weight": "changed_since_baseline"
+     },
+     {
+      "detail": "case label ['`MC_OP_SLTU'] decodes to failing operation(s) [5] (MC_OP_SLTU in phase15/rtl/mc_defs.svh)",
+      "id": "db111e4e6ff9511a7d69",
+      "kind": "op_decode",
+      "source": "record:CP-7632340d8ff8-alu-fv-prove-r1-a0@b8b5bfadda2b1e7cc6cbade60616ff345430653b0dcfe5400067ccb60bd3a069",
+      "weight": "op_decode"
+     }
+    ]
+   },
+   "H-a7a9b67dd5": {
+    "contradicting": [],
+    "hypothesis": {
+     "group": "G-6492a48b2d8c",
+     "id": "H-a7a9b67dd5",
+     "key": "phase15/rtl/mc_alu.sv:15-15",
+     "kind": "RTL_REGION",
+     "score": 9,
+     "status_of_group": "CONFIRMED",
+     "tier": "confirmed",
+     "top": true
+    },
+    "supporting": [
+     {
+      "detail": "region restored: {'t_top_random_vl': 'pass'}; every failing test passes",
+      "id": "9decca2591b4a157179f",
+      "kind": "experiment",
+      "source": "derived:experiment:X-0415bbd5e0",
+      "weight": "experiment_supports"
+     },
+     {
+      "detail": "changed since the passing baseline: -[\"      `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};\"] +[\"      `MC_OP_SLTU: y_o = {31'b0, ($signed(a_i) < $signed(b_i))};\"]",
+      "id": "1a3c4b631ef6e8a6e5d8",
+      "kind": "changed_since_baseline",
+      "source": "record:CP-7632340d8ff8-top-rand-vl-run-r1-a0@cfef19a041015e050222186441eaedabf551e68c22c6a9a51366456cc452bc4d",
+      "weight": "changed_since_baseline"
+     }
+    ]
+   }
+  },
+  "q2_unresolved_hypotheses": [
+   "H-33d0534f76",
+   "H-3490fedc8b",
+   "H-8373f0a4a7",
+   "H-8847b741a2",
+   "H-f480b49627"
+  ],
+  "q3_experiments_by_hypothesis": {
+   "H-17ff16165e": [
+    {
+     "experiment": "X-41051444cb",
+     "type": "REVERT_REGION",
+     "verdict": null
+    },
+    {
+     "experiment": "X-d9fb7e7a92",
+     "type": "RERUN_IDENTICAL",
+     "verdict": null
+    },
+    {
+     "experiment": "X-f6373bf5f8",
+     "type": "REVERT_REGION",
+     "verdict": null
+    }
+   ],
+   "H-33d0534f76": [
+    {
+     "experiment": "X-93ba454df4",
+     "type": "REVERT_REGION",
+     "verdict": null
+    },
+    {
+     "experiment": "X-0415bbd5e0",
+     "type": "REVERT_REGION",
+     "verdict": null
+    },
+    {
+     "experiment": "X-502bb4e1bd",
+     "type": "RERUN_IDENTICAL",
+     "verdict": null
+    }
+   ],
+   "H-3490fedc8b": [
+    {
+     "experiment": "X-f6373bf5f8",
+     "type": "REVERT_REGION",
+     "verdict": "weakens"
+    },
+    {
+     "experiment": "X-d9fb7e7a92",
+     "type": "RERUN_IDENTICAL",
+     "verdict": null
+    },
+    {
+     "experiment": "X-41051444cb",
+     "type": "REVERT_REGION",
+     "verdict": null
+    }
+   ],
+   "H-569eee8eb5": [
+    {
+     "experiment": "X-41051444cb",
+     "type": "REVERT_REGION",
+     "verdict": "supports"
+    },
+    {
+     "experiment": "X-d9fb7e7a92",
+     "type": "RERUN_IDENTICAL",
+     "verdict": null
+    },
+    {
+     "experiment": "X-f6373bf5f8",
+     "type": "REVERT_REGION",
+     "verdict": null
+    }
+   ],
+   "H-8373f0a4a7": [
+    {
+     "experiment": "X-93ba454df4",
+     "type": "REVERT_REGION",
+     "verdict": "weakens"
+    },
+    {
+     "experiment": "X-0415bbd5e0",
+     "type": "REVERT_REGION",
+     "verdict": null
+    },
+    {
+     "experiment": "X-502bb4e1bd",
+     "type": "RERUN_IDENTICAL",
+     "verdict": null
+    }
+   ],
+   "H-8847b741a2": [
+    {
+     "experiment": "X-93ba454df4",
+     "type": "REVERT_REGION",
+     "verdict": null
+    },
+    {
+     "experiment": "X-502bb4e1bd",
+     "type": "RERUN_IDENTICAL",
+     "verdict": null
+    },
+    {
+     "experiment": "X-0415bbd5e0",
+     "type": "REVERT_REGION",
+     "verdict": null
+    }
+   ],
+   "H-a7a9b67dd5": [
+    {
+     "experiment": "X-502bb4e1bd",
+     "type": "RERUN_IDENTICAL",
+     "verdict": null
+    },
+    {
+     "experiment": "X-0415bbd5e0",
+     "type": "REVERT_REGION",
+     "verdict": "supports"
+    },
+    {
+     "experiment": "X-93ba454df4",
+     "type": "REVERT_REGION",
+     "verdict": null
+    }
+   ],
+   "H-d96fef2eb3": [
+    {
+     "experiment": "X-502bb4e1bd",
+     "type": "RERUN_IDENTICAL",
+     "verdict": null
+    },
+    {
+     "experiment": "X-0415bbd5e0",
+     "type": "REVERT_REGION",
+     "verdict": null
+    },
+    {
+     "experiment": "X-93ba454df4",
+     "type": "REVERT_REGION",
+     "verdict": null
+    }
+   ],
+   "H-f480b49627": [
+    {
+     "experiment": "X-d9fb7e7a92",
+     "type": "RERUN_IDENTICAL",
+     "verdict": null
+    },
+    {
+     "experiment": "X-41051444cb",
+     "type": "REVERT_REGION",
+     "verdict": null
+    },
+    {
+     "experiment": "X-f6373bf5f8",
+     "type": "REVERT_REGION",
+     "verdict": null
+    }
+   ]
+  },
+  "q4_patches_by_failure": {
+   "F-2c1c45a9566c": [
+    "RP-2ed7ba43053e"
+   ],
+   "F-666f1cfb549c": [
+    "RP-2ed7ba43053e"
+   ],
+   "F-a984e3b55dd9": [
+    "RP-2ed7ba43053e"
+   ],
+   "F-ffef0c8d801a": [
+    "RP-2ed7ba43053e"
+   ]
+  },
+  "q5_patch_changes": {
+   "RP-2ed7ba43053e": {
+    "files": [
+     "phase15/rtl/mc_alu.sv"
+    ],
+    "modules": [
+     "mc_alu"
+    ]
+   }
+  },
+  "q6_validating_executions": {
+   "RP-2ed7ba43053e": [
+    "candidate:CP-061a1e0f3d70-alu-cc-build-r1-a0",
+    "candidate:CP-061a1e0f3d70-alu-cc-test-r1-a0",
+    "candidate:CP-061a1e0f3d70-alu-fv-prove-r1-a0",
+    "candidate:CP-061a1e0f3d70-alu-sim-build-r1-a0",
+    "candidate:CP-061a1e0f3d70-alu-sim-run-r1-a0",
+    "candidate:CP-061a1e0f3d70-top-rand-iv-build-r1-a0",
+    "candidate:CP-061a1e0f3d70-top-rand-iv-run-r1-a0",
+    "candidate:CP-061a1e0f3d70-top-smoke-build-r1-a0",
+    "candidate:CP-061a1e0f3d70-top-smoke-run-r1-a0",
+    "candidate:CP-ab1a803784da-alu-cc-build-r1-a0",
+    "candidate:CP-ab1a803784da-alu-cc-test-r1-a0",
+    "candidate:CP-ab1a803784da-alu-fv-prove-r1-a0",
+    "candidate:CP-ab1a803784da-alu-sim-build-r1-a0",
+    "candidate:CP-ab1a803784da-alu-sim-run-r1-a0",
+    "candidate:CP-ab1a803784da-ctrl-fv-prove-r1-a0",
+    "candidate:CP-ab1a803784da-ctrl-sim-build-r1-a0",
+    "candidate:CP-ab1a803784da-ctrl-sim-run-r1-a0",
+    "candidate:CP-ab1a803784da-fifo-fv-prove-r1-a0",
+    "candidate:CP-ab1a803784da-fifo-sim-build-r1-a0",
+    "candidate:CP-ab1a803784da-fifo-sim-run-r1-a0",
+    "candidate:CP-ab1a803784da-rf-sim-build-r1-a0",
+    "candidate:CP-ab1a803784da-rf-sim-run-r1-a0",
+    "candidate:CP-ab1a803784da-rst-sim-build-r1-a0",
+    "candidate:CP-ab1a803784da-rst-sim-run-r1-a0",
+    "candidate:CP-ab1a803784da-top-rand-iv-build-r1-a0",
+    "candidate:CP-ab1a803784da-top-rand-iv-run-r1-a0",
+    "candidate:CP-ab1a803784da-top-rand-vl-build-r1-a0",
+    "candidate:CP-ab1a803784da-top-rand-vl-run-r1-a0",
+    "candidate:CP-ab1a803784da-top-smoke-build-r1-a0",
+    "candidate:CP-ab1a803784da-top-smoke-run-r1-a0",
+    "control:CP-5a03b9036270-alu-cc-build-r1-a0",
+    "control:CP-5a03b9036270-alu-cc-test-r1-a0",
+    "control:CP-5a03b9036270-alu-fv-prove-r1-a0",
+    "control:CP-5a03b9036270-alu-sim-build-r1-a0",
+    "control:CP-5a03b9036270-alu-sim-run-r1-a0",
+    "control:CP-5a03b9036270-top-rand-iv-build-r1-a0",
+    "control:CP-5a03b9036270-top-rand-iv-run-r1-a0",
+    "control:CP-5a03b9036270-top-smoke-build-r1-a0",
+    "control:CP-5a03b9036270-top-smoke-run-r1-a0"
+   ]
+  },
+  "q7_new_failures": {
+   "RP-2ed7ba43053e": []
+  },
+  "q8_unverified_failures": {},
+  "q9_assessment_evidence": {
+   "RP-2ed7ba43053e": 39
+  }
+ }
+}
