@@ -1,0 +1,267 @@
+{
+ "actual": {
+  "tests_reused": 0,
+  "tests_run": 5,
+  "tool_s": 21.294,
+  "wall_s": 16.877
+ },
+ "added_by_expansion": [
+  "t_top_random_vl"
+ ],
+ "approval": {
+  "allow_expansion": true,
+  "engineer": "Pavan (Day 15 evaluation)",
+  "expansion_budget_s": null,
+  "note": ""
+ },
+ "assessment": {
+  "design_correctness": "NOT_CLAIMED: tests passing on a subset of objectives is not a proof the design is correct",
+  "failed_tests": [
+   "t_ctrl_formal",
+   "t_ctrl_sim",
+   "t_top_smoke"
+  ],
+  "invalid": [],
+  "meaning": "a test verifying a required objective failed with valid evidence",
+  "no_verdict": [],
+  "objectives": {
+   "mc.ctrl.fsm": {
+    "criticality": "critical",
+    "exposure": "direct",
+    "failing_tests": [
+     "t_ctrl_formal",
+     "t_ctrl_sim"
+    ],
+    "passing_tests": [],
+    "required": true,
+    "status": "VIOLATED",
+    "tests": {
+     "t_ctrl_formal": "declared",
+     "t_ctrl_sim": "declared"
+    }
+   },
+   "mc.ctrl.illegal": {
+    "criticality": "high",
+    "exposure": "direct",
+    "failing_tests": [
+     "t_ctrl_formal",
+     "t_ctrl_sim",
+     "t_top_smoke"
+    ],
+    "passing_tests": [],
+    "required": false,
+    "status": "VIOLATED",
+    "tests": {
+     "t_ctrl_formal": "declared",
+     "t_ctrl_sim": "declared",
+     "t_top_smoke": "declared"
+    }
+   },
+   "mc.top.dataflow": {
+    "criticality": "high",
+    "exposure": "related",
+    "failing_tests": [],
+    "passing_tests": [
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "required": false,
+    "status": "MET",
+    "tests": {
+     "t_top_random_iv": "declared",
+     "t_top_random_vl": "declared"
+    }
+   },
+   "mc.top.integration": {
+    "criticality": "critical",
+    "exposure": "related",
+    "failing_tests": [
+     "t_top_smoke"
+    ],
+    "passing_tests": [
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "required": true,
+    "status": "VIOLATED",
+    "tests": {
+     "t_top_random_iv": "declared",
+     "t_top_random_vl": "declared",
+     "t_top_smoke": "declared"
+    }
+   }
+  },
+  "pending": [],
+  "stop": "MANDATORY_OBJECTIVE_FAILED",
+  "success": false
+ },
+ "base": "git:647b3af6cae9af7e39c7d27334f9effbe10d5194",
+ "plan_id": "VP-c3576e986bca",
+ "rounds": [
+  {
+   "campaign_id": "CP-562183c46bb5",
+   "decisions": [
+    {
+     "add_tests": [
+      "t_top_random_vl"
+     ],
+     "applied": true,
+     "decision_id": "XD-5fd427b865",
+     "explanation": "a failure on mc_ctrl: tests linked to those modules, to mc_top and to its objectives become diagnostic",
+     "meaning": "failure_expansion: a test failed; add unselected tests linked (declared or stronger) to its modules, to the modules that instantiate them, and to its objectives",
+     "rule": "E1",
+     "trigger": "t_ctrl_formal failed"
+    },
+    {
+     "add_tests": [
+      "t_top_random_vl"
+     ],
+     "applied": true,
+     "decision_id": "XD-7fe57598ef",
+     "explanation": "a failure on mc_ctrl: tests linked to those modules, to mc_top and to its objectives become diagnostic",
+     "meaning": "failure_expansion: a test failed; add unselected tests linked (declared or stronger) to its modules, to the modules that instantiate them, and to its objectives",
+     "rule": "E1",
+     "trigger": "t_ctrl_sim failed"
+    },
+    {
+     "add_tests": [
+      "t_top_random_vl"
+     ],
+     "applied": true,
+     "decision_id": "XD-404b9ac838",
+     "explanation": "a failure on mc_top: tests linked to those modules, to no parent and to its objectives become diagnostic",
+     "meaning": "failure_expansion: a test failed; add unselected tests linked (declared or stronger) to its modules, to the modules that instantiate them, and to its objectives",
+     "rule": "E1",
+     "trigger": "t_top_smoke failed"
+    }
+   ],
+   "elapsed_s": 8.61,
+   "outcomes": {
+    "t_ctrl_formal": "fail",
+    "t_ctrl_sim": "fail",
+    "t_top_random_iv": "pass",
+    "t_top_smoke": "fail"
+   },
+   "ran": [
+    "t_ctrl_formal",
+    "t_ctrl_sim",
+    "t_top_random_iv",
+    "t_top_smoke"
+   ],
+   "reuse_reasons": {},
+   "reused": [],
+   "round": 1
+  },
+  {
+   "campaign_id": "CP-239ec225ac67",
+   "decisions": [],
+   "elapsed_s": 8.267,
+   "outcomes": {
+    "t_top_random_vl": "pass"
+   },
+   "ran": [
+    "t_top_random_vl"
+   ],
+   "reuse_reasons": {},
+   "reused": [],
+   "round": 2
+  }
+ ],
+ "schema": "ava-vplan-run/1.0",
+ "selected_initially": [
+  "t_ctrl_formal",
+  "t_ctrl_sim",
+  "t_top_random_iv",
+  "t_top_smoke"
+ ],
+ "settled": {
+  "t_ctrl_formal": {
+   "campaign": "CP-562183c46bb5",
+   "duration_s": 0.2214,
+   "executions": [
+    "CP-562183c46bb5-ctrl-fv-prove-r1-a0"
+   ],
+   "outcome": "fail",
+   "retried": false,
+   "stages": {
+    "ctrl-fv-prove": "FAIL"
+   },
+   "voe": {
+    "CP-562183c46bb5-ctrl-fv-prove-r1-a0": "FAILED"
+   }
+  },
+  "t_ctrl_sim": {
+   "campaign": "CP-562183c46bb5",
+   "duration_s": 6.6276,
+   "executions": [
+    "CP-562183c46bb5-ctrl-sim-build-r1-a0",
+    "CP-562183c46bb5-ctrl-sim-run-r1-a0"
+   ],
+   "outcome": "fail",
+   "retried": false,
+   "stages": {
+    "ctrl-sim-build": "PASS",
+    "ctrl-sim-run": "FAIL"
+   },
+   "voe": {
+    "CP-562183c46bb5-ctrl-sim-build-r1-a0": "SUPPORTED",
+    "CP-562183c46bb5-ctrl-sim-run-r1-a0": "FAILED"
+   }
+  },
+  "t_top_random_iv": {
+   "campaign": "CP-562183c46bb5",
+   "duration_s": 0.0947,
+   "executions": [
+    "CP-562183c46bb5-top-rand-iv-build-r1-a0",
+    "CP-562183c46bb5-top-rand-iv-run-r1-a0"
+   ],
+   "outcome": "pass",
+   "retried": false,
+   "stages": {
+    "top-rand-iv-build": "PASS",
+    "top-rand-iv-run": "PASS"
+   },
+   "voe": {
+    "CP-562183c46bb5-top-rand-iv-build-r1-a0": "SUPPORTED",
+    "CP-562183c46bb5-top-rand-iv-run-r1-a0": "SUPPORTED"
+   }
+  },
+  "t_top_random_vl": {
+   "campaign": "CP-239ec225ac67",
+   "duration_s": 7.5772,
+   "executions": [
+    "CP-239ec225ac67-top-rand-vl-build-r1-a0",
+    "CP-239ec225ac67-top-rand-vl-run-r1-a0"
+   ],
+   "outcome": "pass",
+   "retried": false,
+   "stages": {
+    "top-rand-vl-build": "PASS",
+    "top-rand-vl-run": "PASS"
+   },
+   "voe": {
+    "CP-239ec225ac67-top-rand-vl-build-r1-a0": "SUPPORTED",
+    "CP-239ec225ac67-top-rand-vl-run-r1-a0": "SUPPORTED"
+   }
+  },
+  "t_top_smoke": {
+   "campaign": "CP-562183c46bb5",
+   "duration_s": 6.7735,
+   "executions": [
+    "CP-562183c46bb5-top-smoke-build-r1-a0",
+    "CP-562183c46bb5-top-smoke-run-r1-a0"
+   ],
+   "outcome": "fail",
+   "retried": false,
+   "stages": {
+    "top-smoke-build": "PASS",
+    "top-smoke-run": "FAIL"
+   },
+   "voe": {
+    "CP-562183c46bb5-top-smoke-build-r1-a0": "SUPPORTED",
+    "CP-562183c46bb5-top-smoke-run-r1-a0": "FAILED"
+   }
+  }
+ },
+ "target": "git:530bf4197556efc3e4fb9212a60bd7f71f6d3839"
+}

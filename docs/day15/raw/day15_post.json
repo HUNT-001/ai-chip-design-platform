@@ -1,0 +1,73 @@
+{
+ "B01": {
+  "classes": [
+   "arithmetic_datapath",
+   "documentation_only"
+  ],
+  "day15_actual": {
+   "tests_reused": 0,
+   "tests_run": 5,
+   "tool_s": 27.346,
+   "wall_s": 14.223
+  },
+  "day15_selected": [
+   "t_alu_cocotb",
+   "t_alu_formal",
+   "t_alu_sim",
+   "t_top_random_iv",
+   "t_top_smoke"
+  ],
+  "day15_stop": "OBJECTIVES_MET",
+  "edits": "two comment-only edits and one XOR rewritten as an equivalent expression",
+  "full_outcomes": {
+   "t_alu_cocotb": "pass",
+   "t_alu_formal": "pass",
+   "t_alu_sim": "pass",
+   "t_ctrl_formal": "pass",
+   "t_ctrl_sim": "pass",
+   "t_fifo_formal": "pass",
+   "t_fifo_sim": "pass",
+   "t_regfile_sim": "pass",
+   "t_rst_sim": "pass",
+   "t_top_random_iv": "pass",
+   "t_top_random_vl": "pass",
+   "t_top_smoke": "pass"
+  },
+  "full_tool_s": 67.777,
+  "full_wall_s": 27.852,
+  "rounds": [
+   {
+    "elapsed_s": 14.223,
+    "ran": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "reused": [],
+    "round": 1
+   }
+  ]
+ },
+ "S11_engine": {
+  "added": [],
+  "note": "outcomes are the measured S01 full-regression outcomes, fed to the engine",
+  "plan_unresolved": [
+   "mc.alu.arith",
+   "mc.alu.formal"
+  ],
+  "stop": "UNRESOLVED_OBJECTIVES",
+  "success": false
+ },
+ "S14_keys": {
+  "base_key": "133ffe64902d9e04",
+  "differ": true,
+  "differing_fields": [
+   "repo_files.phase15/rtl/mc_alu.sv"
+  ],
+  "s01_key": "e5ae784fd372f92f",
+  "s01_lookup": "REUSE",
+  "s01_lookup_outcome": "fail"
+ }
+}

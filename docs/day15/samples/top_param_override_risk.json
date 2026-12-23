@@ -1,0 +1,265 @@
+{
+ "calibration": {
+  "history_runs": 0,
+  "status": "not calibrated: scores rank work; they are not probabilities of a defect",
+  "why": "calibration needs held-out labelled regressions; see docs/day15/RISK_MODEL_CALIBRATION_AND_LIMITATIONS.md"
+ },
+ "day8": "no graph given",
+ "method": {
+  "class_points": {
+   "arithmetic_datapath": 2,
+   "assertion_or_verification_only": 0,
+   "documentation_only": 0,
+   "handshake_interface": 2,
+   "header_or_macro_modification": 3,
+   "instance_parameter_override": 3,
+   "interface_modification": 3,
+   "memory_or_storage": 2,
+   "module_added": 3,
+   "module_removed": 3,
+   "parameter_modification": 2,
+   "pipeline": 2,
+   "reset_behavior": 3,
+   "state_machine": 3,
+   "unclassified": 3
+  },
+  "factors": {
+   "C1": {
+    "kind": "deterministic",
+    "meaning": "points of the riskiest change class on the module (CLASS_POINTS)",
+    "name": "change_class"
+   },
+   "C2": {
+    "kind": "deterministic",
+    "meaning": "+1 above 20 changed lines, +2 above 60",
+    "name": "change_size"
+   },
+   "C3": {
+    "kind": "heuristic",
+    "meaning": "+2 when the change is unclassified, +1 when classes are mixed",
+    "name": "classification_uncertainty"
+   },
+   "D1": {
+    "kind": "deterministic",
+    "meaning": "indirect through changed ports or parameters +2, through logic only +1",
+    "name": "dependency_position"
+   },
+   "D2": {
+    "kind": "heuristic",
+    "meaning": "+1: shares a parent with a module whose interface changed",
+    "name": "sibling_of_protocol_change"
+   },
+   "D8": {
+    "kind": "deterministic",
+    "meaning": "the Day 8 graph risk score, when a graph is given",
+    "name": "day8_graph_risk"
+   },
+   "H1": {
+    "kind": "statistical",
+    "meaning": "+1 per recorded failure of a linked test, up to 2",
+    "name": "linked_test_failures"
+   },
+   "H2": {
+    "kind": "statistical",
+    "meaning": "+2: a linked test failed at a revision that changed this module",
+    "name": "prior_regression_here"
+   },
+   "H3": {
+    "kind": "statistical",
+    "meaning": "+1: a linked test both passed and failed at one revision",
+    "name": "intermittent_linked_test"
+   },
+   "M1": {
+    "kind": "missing",
+    "meaning": "+3: no test is linked to the module by any basis",
+    "name": "no_linked_test"
+   },
+   "M2": {
+    "kind": "missing",
+    "meaning": "+1: every linked test is linked only by an inferred rule",
+    "name": "only_inferred_links"
+   },
+   "M3": {
+    "kind": "missing",
+    "meaning": "+1: no linked test has a recorded execution",
+    "name": "no_history"
+   },
+   "M4": {
+    "kind": "missing",
+    "meaning": "+3: the module's impact could not be computed",
+    "name": "unknown_impact"
+   },
+   "O1": {
+    "kind": "deterministic",
+    "meaning": "+2 if a critical objective on the module is exposed, +1 if a high one is",
+    "name": "objective_criticality"
+   }
+  },
+  "levels": {
+   "high": ">= 6",
+   "medium": ">= 3"
+  },
+  "nature": "fixed policy weights; a prioritisation heuristic, not a probability",
+  "not_scored": [
+   "number of dependents (blast radius is reported, not scored)"
+  ]
+ },
+ "modules": [
+  {
+   "band": "direct",
+   "by_kind": {
+    "deterministic": [
+     "C1",
+     "O1"
+    ],
+    "heuristic": [],
+    "missing": [
+     "M3"
+    ],
+    "statistical": []
+   },
+   "contradictory_evidence": [],
+   "factors": [
+    {
+     "detail": "classes: instance_parameter_override",
+     "evidence": [],
+     "id": "C1",
+     "kind": "deterministic",
+     "name": "change_class",
+     "points": 3
+    },
+    {
+     "detail": "critical: mc.top.integration",
+     "evidence": [
+      "mc.top.integration"
+     ],
+     "id": "O1",
+     "kind": "deterministic",
+     "name": "objective_criticality",
+     "points": 2
+    },
+    {
+     "detail": "no recorded execution of any linked test",
+     "evidence": [],
+     "id": "M3",
+     "kind": "missing",
+     "name": "no_history",
+     "points": 1
+    }
+   ],
+   "level": "high",
+   "linked_tests": {
+    "t_top_random_iv": "declared",
+    "t_top_random_vl": "declared",
+    "t_top_smoke": "declared"
+   },
+   "missing_information": [
+    "no recorded execution of any linked test"
+   ],
+   "module": "mc_top",
+   "recommended": "run every linked test (t_top_random_iv, t_top_random_vl, t_top_smoke); expand on any failure",
+   "score": 6
+  },
+  {
+   "band": "potential",
+   "by_kind": {
+    "deterministic": [],
+    "heuristic": [
+     "D2"
+    ],
+    "missing": [
+     "M3"
+    ],
+    "statistical": []
+   },
+   "contradictory_evidence": [],
+   "factors": [
+    {
+     "detail": "mc_top changed how it parameterises its instances; mc_fifo's instance may now run with values its own tests do not use",
+     "evidence": [],
+     "id": "D2",
+     "kind": "heuristic",
+     "name": "sibling_of_protocol_change",
+     "points": 1
+    },
+    {
+     "detail": "no recorded execution of any linked test",
+     "evidence": [],
+     "id": "M3",
+     "kind": "missing",
+     "name": "no_history",
+     "points": 1
+    }
+   ],
+   "level": "low",
+   "linked_tests": {
+    "t_fifo_formal": "declared",
+    "t_fifo_sim": "declared",
+    "t_top_random_iv": "inferred",
+    "t_top_random_vl": "inferred",
+    "t_top_smoke": "inferred"
+   },
+   "missing_information": [
+    "no recorded execution of any linked test"
+   ],
+   "module": "mc_fifo",
+   "recommended": "covered by policy and the strongest-linked test",
+   "score": 2
+  }
+ ],
+ "objectives": {
+  "mc.fifo.order": {
+   "exposure": "potential",
+   "level": "low",
+   "module": "mc_fifo",
+   "score": 2
+  },
+  "mc.fifo.protocol": {
+   "exposure": "potential",
+   "level": "low",
+   "module": "mc_fifo",
+   "score": 2
+  },
+  "mc.top.dataflow": {
+   "exposure": "direct",
+   "level": "high",
+   "module": "mc_top",
+   "score": 6
+  },
+  "mc.top.integration": {
+   "exposure": "direct",
+   "level": "high",
+   "module": "mc_top",
+   "score": 6
+  }
+ },
+ "overall": "high",
+ "schema": "ava-vplan-risk/1.0",
+ "tests": {
+  "t_fifo_formal": {
+   "level": "low",
+   "module": "mc_fifo",
+   "score": 2
+  },
+  "t_fifo_sim": {
+   "level": "low",
+   "module": "mc_fifo",
+   "score": 2
+  },
+  "t_top_random_iv": {
+   "level": "high",
+   "module": "mc_top",
+   "score": 6
+  },
+  "t_top_random_vl": {
+   "level": "high",
+   "module": "mc_top",
+   "score": 6
+  },
+  "t_top_smoke": {
+   "level": "high",
+   "module": "mc_top",
+   "score": 6
+  }
+ }
+}

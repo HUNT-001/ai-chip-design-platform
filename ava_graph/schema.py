@@ -98,6 +98,13 @@ NODE_KINDS: Dict[str, NodeKind] = {k.name: k for k in (
              "An unresolved disagreement between results, or between a tool and its evidence."),
     NodeKind("CampaignAssessment", ("campaign", "digest"),
              "The campaign-level assessment (ava_graph.vcampaign.assess), by its content digest."),
+    # Day 15: verification planning
+    NodeKind("VerificationObjective", ("id",),
+             "A verification objective from a Day 15 catalog (not tied to one campaign)."),
+    NodeKind("Tool", ("name",), "A tool a test needs, by name (versions are ToolVersion nodes)."),
+    NodeKind("Property", ("id",), "An assertion or formal property a test checks, as the catalog names it."),
+    NodeKind("VerificationPolicy", ("id",), "The verification policy of a catalog (mandatory rules)."),
+    NodeKind("VerificationPlan", ("id",), "A Day 15 risk-aware plan for one revision change, by plan id."),
 )}
 
 EDGE_KINDS: Dict[str, EdgeKind] = {k.name: k for k in (
@@ -194,6 +201,33 @@ EDGE_KINDS: Dict[str, EdgeKind] = {k.name: k for k in (
              "It locates the failure no finer than the design under test."),
     EdgeKind("RESULT_HAS_COUNTEREXAMPLE", "Result", "Evidence", DERIVED,
              "A failing formal result and the counterexample trace its own execution wrote (hash-checked)."),
+    # Day 15: verification planning (catalog links are recorded in the catalog file; a link's
+    # ``basis`` property says whether it is declared, measured, derived from records or inferred)
+    EdgeKind("TEST_VERIFIES_OBJECTIVE", "Test", "VerificationObjective", RECORDED,
+             "The catalog states the test verifies the objective (basis on the edge)."),
+    EdgeKind("TEST_EXERCISES_MODULE", "Test", "Module", RECORDED,
+             "The test reaches the module: declared, measured coverage, read in a record, a historical "
+             "failure association, or an inferred instantiation rule (basis and rule on the edge)."),
+    EdgeKind("TEST_DEPENDS_ON_TEST", "Test", "Test", RECORDED, "The catalog says the test needs the other first."),
+    EdgeKind("TEST_REQUIRES_TOOL", "Test", "Tool", RECORDED, "The test's stages need this tool."),
+    EdgeKind("TEST_COVERS_PROPERTY", "Test", "Property", RECORDED, "The test checks this property."),
+    EdgeKind("OBJECTIVE_CONCERNS_MODULE", "VerificationObjective", "Module", RECORDED,
+             "The catalog says the objective is about this module."),
+    EdgeKind("OBJECTIVE_REQUIRED_BY_POLICY", "VerificationObjective", "VerificationPolicy", RECORDED,
+             "The policy requires the objective whenever a change exposes it."),
+    EdgeKind("COMMIT_MODIFIES_MODULE", "Commit", "Module", DERIVED,
+             "The commit's diff changes the module's text (read by the Day 15 revision diff)."),
+    EdgeKind("PLAN_TARGETS_COMMIT", "VerificationPlan", "Commit", RECORDED, "The plan is for this target revision."),
+    EdgeKind("PLAN_SELECTS_TEST", "VerificationPlan", "Test", DERIVED,
+             "The plan selected the test; the rule ids and mandatory flag are on the edge."),
+    EdgeKind("PLAN_EXCLUDES_TEST", "VerificationPlan", "Test", DERIVED,
+             "The plan excluded the test; the rule ids are on the edge."),
+    EdgeKind("PLAN_REUSES_EXECUTION", "VerificationPlan", "Execution", DERIVED,
+             "The plan reused this execution's result after re-validating its identity and evidence."),
+    EdgeKind("PLAN_RAN_CAMPAIGN", "VerificationPlan", "Campaign", RECORDED,
+             "A round of the plan ran as this Day 14 campaign."),
+    EdgeKind("EXECUTION_EXERCISES_MODULE", "Execution", "Module", DERIVED,
+             "The execution's record lists the module's file as a source it read."),
 )}
 
 # Edge kinds whose strength depends on the instance (see MODULE_DEPENDS_ON_MODULE).

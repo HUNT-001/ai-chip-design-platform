@@ -1,0 +1,99 @@
+{
+ "complete": true,
+ "inputs": {
+  "adapter": "ava-vcampaign-adapter/1.0",
+  "design_params": {},
+  "environment": {
+   "implementation": "cpython",
+   "machine": "x86_64",
+   "os": "Linux",
+   "python": "3.13.18"
+  },
+  "repo_files": {
+   "ava_graph/vcampaign/drivers/sim_drive.py": "f334bae34b7043ac4adfd8dd26034e0632e25f5a673c3a2706e1281a85815002",
+   "phase15/rtl/mc_alu.sv": "ae56e5f41f46197ab9eb8829e18e566b06acab5523abb16bc9e0e98ebd71e27d",
+   "phase15/rtl/mc_defs.svh": "b287044498b199a37dbc391df296ae9307230080c9ee0e630bd0842e8490c662",
+   "phase15/sim/tb_mc_alu.sv": "3615d57e521e9d50bfb5a0fa04bdb4e1a7814bb938d8f46974b596d7ed0450b4"
+  },
+  "schema": "ava-vplan-identity/1.0",
+  "stages": [
+   {
+    "args": {
+     "defines": {
+      "NVEC": 20000
+     },
+     "sources": [
+      "phase15/rtl/mc_defs.svh",
+      "phase15/rtl/mc_alu.sv",
+      "phase15/sim/tb_mc_alu.sv"
+     ],
+     "top": "tb_mc_alu"
+    },
+    "check": null,
+    "command": [
+     "verilator",
+     "--binary",
+     "--timing",
+     "-Wno-fatal",
+     "--top-module",
+     "tb_mc_alu",
+     "-Mdir",
+     "obj",
+     "-DNVEC=20000",
+     "{repo}/phase15/rtl/mc_defs.svh",
+     "{repo}/phase15/rtl/mc_alu.sv",
+     "{repo}/phase15/sim/tb_mc_alu.sv",
+     "-o",
+     "Vtb"
+    ],
+    "id": "alu-sim-build",
+    "inputs": [
+     "build.json"
+    ],
+    "kind": "verilator_build",
+    "requires": [],
+    "seed": null,
+    "write": {
+     "build.json": {
+      "defines": {
+       "NVEC": 20000
+      },
+      "sources": [
+       "phase15/rtl/mc_defs.svh",
+       "phase15/rtl/mc_alu.sv",
+       "phase15/sim/tb_mc_alu.sv"
+      ],
+      "top": "tb_mc_alu"
+     }
+    }
+   },
+   {
+    "args": {},
+    "check": "mc_alu.golden",
+    "command": [
+     "{python}",
+     "{repo}/ava_graph/vcampaign/drivers/sim_drive.py",
+     "sim.log",
+     "./Vtb",
+     "+verilator+seed+1"
+    ],
+    "id": "alu-sim-run",
+    "inputs": [
+     "Vtb"
+    ],
+    "kind": "verilator_run",
+    "requires": [
+     "alu-sim-build"
+    ],
+    "seed": 1,
+    "write": {}
+   }
+  ],
+  "test": "t_alu_sim",
+  "tools": {
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+  }
+ },
+ "key": "133ffe64902d9e0422ec7576e239b5d680fe5a5cf15014938f2629536f294d00",
+ "missing_files": []
+}

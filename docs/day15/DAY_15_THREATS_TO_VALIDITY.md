@@ -1,0 +1,10 @@
+# Day 15 threats to validity
+
+- **One small, original design.** The minicore (6 modules, 12 tests) was written for Day 15. Detection and reduction figures describe this design and this catalog, not production RTL. The Ibex rounds, which would test a public design, need the laptop.
+- **Same author for faults, catalog and planner.** The faults were chosen to cover the brief's categories, and the catalog's declared links were written by the same hand. Leakage control: fault identities live only in `scripts/day15_eval.py`; planner weights and rules were fixed before the real-tool runs. One post-hoc change was made after the first run and is reported: the Day 8 source-link fix (a bug in the baseline, not in the Day 15 planner). The S10 impact truth label was corrected to its stated definition.
+- **Ten faults.** Recall over ten faults has a wide uncertainty: with 10 of 10 detected, the exact 95% binomial interval for the true recall is about 0.69 to 1.0.
+- **Deterministic seeds.** Each test runs with a fixed seed, so each fault is one sample per test. A fault that a different seed would expose (or hide) is not measured. Timing was repeated three times only for the baseline.
+- **Detection judged on full-regression outcomes.** For the selection-only comparisons, a fault counts as detected if a selected test failed in the full run at the same commit. Tests are deterministic here, so a subset run gives the same outcomes; the adaptive runs confirm this by executing the plans.
+- **Module-targeted, not coverage closure.** No test reports instrumented coverage; links are declared, recorded or inferred.
+- **Simulator semantics.** S05 depends on Verilator being 2-state and Icarus 4-state; another simulator set would change which tests fail.
+- **Runtime.** Measured on a 4-CPU cloud machine with 3 workers; Verilator build time dominates. Subset runtimes for selections that were not executed alone are sums of measured per-test durations, labelled measured_subset, and are not wall times.

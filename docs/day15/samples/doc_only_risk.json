@@ -1,0 +1,112 @@
+{
+ "calibration": {
+  "history_runs": 0,
+  "status": "not calibrated: scores rank work; they are not probabilities of a defect",
+  "why": "calibration needs held-out labelled regressions; see docs/day15/RISK_MODEL_CALIBRATION_AND_LIMITATIONS.md"
+ },
+ "day8": "no graph given",
+ "method": {
+  "class_points": {
+   "arithmetic_datapath": 2,
+   "assertion_or_verification_only": 0,
+   "documentation_only": 0,
+   "handshake_interface": 2,
+   "header_or_macro_modification": 3,
+   "instance_parameter_override": 3,
+   "interface_modification": 3,
+   "memory_or_storage": 2,
+   "module_added": 3,
+   "module_removed": 3,
+   "parameter_modification": 2,
+   "pipeline": 2,
+   "reset_behavior": 3,
+   "state_machine": 3,
+   "unclassified": 3
+  },
+  "factors": {
+   "C1": {
+    "kind": "deterministic",
+    "meaning": "points of the riskiest change class on the module (CLASS_POINTS)",
+    "name": "change_class"
+   },
+   "C2": {
+    "kind": "deterministic",
+    "meaning": "+1 above 20 changed lines, +2 above 60",
+    "name": "change_size"
+   },
+   "C3": {
+    "kind": "heuristic",
+    "meaning": "+2 when the change is unclassified, +1 when classes are mixed",
+    "name": "classification_uncertainty"
+   },
+   "D1": {
+    "kind": "deterministic",
+    "meaning": "indirect through changed ports or parameters +2, through logic only +1",
+    "name": "dependency_position"
+   },
+   "D2": {
+    "kind": "heuristic",
+    "meaning": "+1: shares a parent with a module whose interface changed",
+    "name": "sibling_of_protocol_change"
+   },
+   "D8": {
+    "kind": "deterministic",
+    "meaning": "the Day 8 graph risk score, when a graph is given",
+    "name": "day8_graph_risk"
+   },
+   "H1": {
+    "kind": "statistical",
+    "meaning": "+1 per recorded failure of a linked test, up to 2",
+    "name": "linked_test_failures"
+   },
+   "H2": {
+    "kind": "statistical",
+    "meaning": "+2: a linked test failed at a revision that changed this module",
+    "name": "prior_regression_here"
+   },
+   "H3": {
+    "kind": "statistical",
+    "meaning": "+1: a linked test both passed and failed at one revision",
+    "name": "intermittent_linked_test"
+   },
+   "M1": {
+    "kind": "missing",
+    "meaning": "+3: no test is linked to the module by any basis",
+    "name": "no_linked_test"
+   },
+   "M2": {
+    "kind": "missing",
+    "meaning": "+1: every linked test is linked only by an inferred rule",
+    "name": "only_inferred_links"
+   },
+   "M3": {
+    "kind": "missing",
+    "meaning": "+1: no linked test has a recorded execution",
+    "name": "no_history"
+   },
+   "M4": {
+    "kind": "missing",
+    "meaning": "+3: the module's impact could not be computed",
+    "name": "unknown_impact"
+   },
+   "O1": {
+    "kind": "deterministic",
+    "meaning": "+2 if a critical objective on the module is exposed, +1 if a high one is",
+    "name": "objective_criticality"
+   }
+  },
+  "levels": {
+   "high": ">= 6",
+   "medium": ">= 3"
+  },
+  "nature": "fixed policy weights; a prioritisation heuristic, not a probability",
+  "not_scored": [
+   "number of dependents (blast radius is reported, not scored)"
+  ]
+ },
+ "modules": [],
+ "objectives": {},
+ "overall": "low",
+ "schema": "ava-vplan-risk/1.0",
+ "tests": {}
+}

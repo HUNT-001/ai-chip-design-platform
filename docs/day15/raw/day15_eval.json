@@ -1,0 +1,3569 @@
+{
+ "base": "647b3af6cae9af7e39c7d27334f9effbe10d5194",
+ "baseline": {
+  "all_pass": true,
+  "cache_seeded": 12,
+  "day8_graph": {
+   "executions": 21,
+   "source_links": {
+    "linked": 60,
+    "not_matching_git": 0
+   },
+   "tests": 21
+  },
+  "runs": [
+   {
+    "assessment": "OBJECTIVES_MET",
+    "campaign_id": "CP-75562c185452",
+    "cdir": "/tmp/d15eval/campaigns/CP-75562c185452",
+    "conflicts": [],
+    "run_root": "/tmp/d15eval/campaigns/CP-75562c185452/work",
+    "tests": {
+     "t_alu_cocotb": {
+      "duration_s": 14.2699,
+      "executions": [
+       "CP-75562c185452-alu-cc-build-r1-a0",
+       "CP-75562c185452-alu-cc-test-r1-a0",
+       "CP-75562c185452-alu-cc-test-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "alu-cc-build": "PASS",
+       "alu-cc-test": "PASS"
+      },
+      "voe": {
+       "CP-75562c185452-alu-cc-build-r1-a0": "SUPPORTED",
+       "CP-75562c185452-alu-cc-test-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_alu_formal": {
+      "duration_s": 0.5224,
+      "executions": [
+       "CP-75562c185452-alu-fv-prove-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "alu-fv-prove": "PASS"
+      },
+      "voe": {
+       "CP-75562c185452-alu-fv-prove-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_alu_sim": {
+      "duration_s": 11.1442,
+      "executions": [
+       "CP-75562c185452-alu-sim-build-r1-a0",
+       "CP-75562c185452-alu-sim-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "alu-sim-build": "PASS",
+       "alu-sim-run": "PASS"
+      },
+      "voe": {
+       "CP-75562c185452-alu-sim-build-r1-a0": "SUPPORTED",
+       "CP-75562c185452-alu-sim-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_ctrl_formal": {
+      "duration_s": 0.2697,
+      "executions": [
+       "CP-75562c185452-ctrl-fv-prove-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "ctrl-fv-prove": "PASS"
+      },
+      "voe": {
+       "CP-75562c185452-ctrl-fv-prove-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_ctrl_sim": {
+      "duration_s": 6.7698,
+      "executions": [
+       "CP-75562c185452-ctrl-sim-build-r1-a0",
+       "CP-75562c185452-ctrl-sim-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "ctrl-sim-build": "PASS",
+       "ctrl-sim-run": "PASS"
+      },
+      "voe": {
+       "CP-75562c185452-ctrl-sim-build-r1-a0": "SUPPORTED",
+       "CP-75562c185452-ctrl-sim-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_fifo_formal": {
+      "duration_s": 0.3773,
+      "executions": [
+       "CP-75562c185452-fifo-fv-prove-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "fifo-fv-prove": "PASS"
+      },
+      "voe": {
+       "CP-75562c185452-fifo-fv-prove-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_fifo_sim": {
+      "duration_s": 7.1276,
+      "executions": [
+       "CP-75562c185452-fifo-sim-build-r1-a0",
+       "CP-75562c185452-fifo-sim-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "fifo-sim-build": "PASS",
+       "fifo-sim-run": "PASS"
+      },
+      "voe": {
+       "CP-75562c185452-fifo-sim-build-r1-a0": "SUPPORTED",
+       "CP-75562c185452-fifo-sim-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_regfile_sim": {
+      "duration_s": 10.4015,
+      "executions": [
+       "CP-75562c185452-rf-sim-build-r1-a0",
+       "CP-75562c185452-rf-sim-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "rf-sim-build": "PASS",
+       "rf-sim-run": "PASS"
+      },
+      "voe": {
+       "CP-75562c185452-rf-sim-build-r1-a0": "SUPPORTED",
+       "CP-75562c185452-rf-sim-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_rst_sim": {
+      "duration_s": 8.7894,
+      "executions": [
+       "CP-75562c185452-rst-sim-build-r1-a0",
+       "CP-75562c185452-rst-sim-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "rst-sim-build": "PASS",
+       "rst-sim-run": "PASS"
+      },
+      "voe": {
+       "CP-75562c185452-rst-sim-build-r1-a0": "SUPPORTED",
+       "CP-75562c185452-rst-sim-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_top_random_iv": {
+      "duration_s": 0.1915,
+      "executions": [
+       "CP-75562c185452-top-rand-iv-build-r1-a0",
+       "CP-75562c185452-top-rand-iv-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "top-rand-iv-build": "PASS",
+       "top-rand-iv-run": "PASS"
+      },
+      "voe": {
+       "CP-75562c185452-top-rand-iv-build-r1-a0": "SUPPORTED",
+       "CP-75562c185452-top-rand-iv-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_top_random_vl": {
+      "duration_s": 8.1277,
+      "executions": [
+       "CP-75562c185452-top-rand-vl-build-r1-a0",
+       "CP-75562c185452-top-rand-vl-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "top-rand-vl-build": "PASS",
+       "top-rand-vl-run": "PASS"
+      },
+      "voe": {
+       "CP-75562c185452-top-rand-vl-build-r1-a0": "SUPPORTED",
+       "CP-75562c185452-top-rand-vl-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_top_smoke": {
+      "duration_s": 8.0722,
+      "executions": [
+       "CP-75562c185452-top-smoke-build-r1-a0",
+       "CP-75562c185452-top-smoke-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "top-smoke-build": "PASS",
+       "top-smoke-run": "PASS"
+      },
+      "voe": {
+       "CP-75562c185452-top-smoke-build-r1-a0": "SUPPORTED",
+       "CP-75562c185452-top-smoke-run-r1-a0": "SUPPORTED"
+      }
+     }
+    },
+    "wall_s": 31.008
+   },
+   {
+    "assessment": "OBJECTIVES_MET",
+    "campaign_id": "CP-04aae8e40d8c",
+    "cdir": "/tmp/d15eval/campaigns/CP-04aae8e40d8c",
+    "conflicts": [],
+    "run_root": "/tmp/d15eval/campaigns/CP-04aae8e40d8c/work",
+    "tests": {
+     "t_alu_cocotb": {
+      "duration_s": 12.9199,
+      "executions": [
+       "CP-04aae8e40d8c-alu-cc-build-r1-a0",
+       "CP-04aae8e40d8c-alu-cc-test-r1-a0",
+       "CP-04aae8e40d8c-alu-cc-test-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "alu-cc-build": "PASS",
+       "alu-cc-test": "PASS"
+      },
+      "voe": {
+       "CP-04aae8e40d8c-alu-cc-build-r1-a0": "SUPPORTED",
+       "CP-04aae8e40d8c-alu-cc-test-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_alu_formal": {
+      "duration_s": 0.3223,
+      "executions": [
+       "CP-04aae8e40d8c-alu-fv-prove-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "alu-fv-prove": "PASS"
+      },
+      "voe": {
+       "CP-04aae8e40d8c-alu-fv-prove-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_alu_sim": {
+      "duration_s": 8.2862,
+      "executions": [
+       "CP-04aae8e40d8c-alu-sim-build-r1-a0",
+       "CP-04aae8e40d8c-alu-sim-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "alu-sim-build": "PASS",
+       "alu-sim-run": "PASS"
+      },
+      "voe": {
+       "CP-04aae8e40d8c-alu-sim-build-r1-a0": "SUPPORTED",
+       "CP-04aae8e40d8c-alu-sim-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_ctrl_formal": {
+      "duration_s": 0.2245,
+      "executions": [
+       "CP-04aae8e40d8c-ctrl-fv-prove-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "ctrl-fv-prove": "PASS"
+      },
+      "voe": {
+       "CP-04aae8e40d8c-ctrl-fv-prove-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_ctrl_sim": {
+      "duration_s": 6.527,
+      "executions": [
+       "CP-04aae8e40d8c-ctrl-sim-build-r1-a0",
+       "CP-04aae8e40d8c-ctrl-sim-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "ctrl-sim-build": "PASS",
+       "ctrl-sim-run": "PASS"
+      },
+      "voe": {
+       "CP-04aae8e40d8c-ctrl-sim-build-r1-a0": "SUPPORTED",
+       "CP-04aae8e40d8c-ctrl-sim-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_fifo_formal": {
+      "duration_s": 0.4217,
+      "executions": [
+       "CP-04aae8e40d8c-fifo-fv-prove-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "fifo-fv-prove": "PASS"
+      },
+      "voe": {
+       "CP-04aae8e40d8c-fifo-fv-prove-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_fifo_sim": {
+      "duration_s": 6.2695,
+      "executions": [
+       "CP-04aae8e40d8c-fifo-sim-build-r1-a0",
+       "CP-04aae8e40d8c-fifo-sim-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "fifo-sim-build": "PASS",
+       "fifo-sim-run": "PASS"
+      },
+      "voe": {
+       "CP-04aae8e40d8c-fifo-sim-build-r1-a0": "SUPPORTED",
+       "CP-04aae8e40d8c-fifo-sim-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_regfile_sim": {
+      "duration_s": 7.4267,
+      "executions": [
+       "CP-04aae8e40d8c-rf-sim-build-r1-a0",
+       "CP-04aae8e40d8c-rf-sim-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "rf-sim-build": "PASS",
+       "rf-sim-run": "PASS"
+      },
+      "voe": {
+       "CP-04aae8e40d8c-rf-sim-build-r1-a0": "SUPPORTED",
+       "CP-04aae8e40d8c-rf-sim-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_rst_sim": {
+      "duration_s": 8.6056,
+      "executions": [
+       "CP-04aae8e40d8c-rst-sim-build-r1-a0",
+       "CP-04aae8e40d8c-rst-sim-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "rst-sim-build": "PASS",
+       "rst-sim-run": "PASS"
+      },
+      "voe": {
+       "CP-04aae8e40d8c-rst-sim-build-r1-a0": "SUPPORTED",
+       "CP-04aae8e40d8c-rst-sim-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_top_random_iv": {
+      "duration_s": 0.0918,
+      "executions": [
+       "CP-04aae8e40d8c-top-rand-iv-build-r1-a0",
+       "CP-04aae8e40d8c-top-rand-iv-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "top-rand-iv-build": "PASS",
+       "top-rand-iv-run": "PASS"
+      },
+      "voe": {
+       "CP-04aae8e40d8c-top-rand-iv-build-r1-a0": "SUPPORTED",
+       "CP-04aae8e40d8c-top-rand-iv-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_top_random_vl": {
+      "duration_s": 7.3808,
+      "executions": [
+       "CP-04aae8e40d8c-top-rand-vl-build-r1-a0",
+       "CP-04aae8e40d8c-top-rand-vl-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "top-rand-vl-build": "PASS",
+       "top-rand-vl-run": "PASS"
+      },
+      "voe": {
+       "CP-04aae8e40d8c-top-rand-vl-build-r1-a0": "SUPPORTED",
+       "CP-04aae8e40d8c-top-rand-vl-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_top_smoke": {
+      "duration_s": 6.7201,
+      "executions": [
+       "CP-04aae8e40d8c-top-smoke-build-r1-a0",
+       "CP-04aae8e40d8c-top-smoke-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "top-smoke-build": "PASS",
+       "top-smoke-run": "PASS"
+      },
+      "voe": {
+       "CP-04aae8e40d8c-top-smoke-build-r1-a0": "SUPPORTED",
+       "CP-04aae8e40d8c-top-smoke-run-r1-a0": "SUPPORTED"
+      }
+     }
+    },
+    "wall_s": 27.207
+   },
+   {
+    "assessment": "OBJECTIVES_MET",
+    "campaign_id": "CP-cb550ab5af53",
+    "cdir": "/tmp/d15eval/campaigns/CP-cb550ab5af53",
+    "conflicts": [],
+    "run_root": "/tmp/d15eval/campaigns/CP-cb550ab5af53/work",
+    "tests": {
+     "t_alu_cocotb": {
+      "duration_s": 12.0269,
+      "executions": [
+       "CP-cb550ab5af53-alu-cc-build-r1-a0",
+       "CP-cb550ab5af53-alu-cc-test-r1-a0",
+       "CP-cb550ab5af53-alu-cc-test-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "alu-cc-build": "PASS",
+       "alu-cc-test": "PASS"
+      },
+      "voe": {
+       "CP-cb550ab5af53-alu-cc-build-r1-a0": "SUPPORTED",
+       "CP-cb550ab5af53-alu-cc-test-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_alu_formal": {
+      "duration_s": 0.3216,
+      "executions": [
+       "CP-cb550ab5af53-alu-fv-prove-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "alu-fv-prove": "PASS"
+      },
+      "voe": {
+       "CP-cb550ab5af53-alu-fv-prove-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_alu_sim": {
+      "duration_s": 7.9284,
+      "executions": [
+       "CP-cb550ab5af53-alu-sim-build-r1-a0",
+       "CP-cb550ab5af53-alu-sim-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "alu-sim-build": "PASS",
+       "alu-sim-run": "PASS"
+      },
+      "voe": {
+       "CP-cb550ab5af53-alu-sim-build-r1-a0": "SUPPORTED",
+       "CP-cb550ab5af53-alu-sim-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_ctrl_formal": {
+      "duration_s": 0.2749,
+      "executions": [
+       "CP-cb550ab5af53-ctrl-fv-prove-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "ctrl-fv-prove": "PASS"
+      },
+      "voe": {
+       "CP-cb550ab5af53-ctrl-fv-prove-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_ctrl_sim": {
+      "duration_s": 6.8796,
+      "executions": [
+       "CP-cb550ab5af53-ctrl-sim-build-r1-a0",
+       "CP-cb550ab5af53-ctrl-sim-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "ctrl-sim-build": "PASS",
+       "ctrl-sim-run": "PASS"
+      },
+      "voe": {
+       "CP-cb550ab5af53-ctrl-sim-build-r1-a0": "SUPPORTED",
+       "CP-cb550ab5af53-ctrl-sim-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_fifo_formal": {
+      "duration_s": 0.4227,
+      "executions": [
+       "CP-cb550ab5af53-fifo-fv-prove-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "fifo-fv-prove": "PASS"
+      },
+      "voe": {
+       "CP-cb550ab5af53-fifo-fv-prove-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_fifo_sim": {
+      "duration_s": 7.0243,
+      "executions": [
+       "CP-cb550ab5af53-fifo-sim-build-r1-a0",
+       "CP-cb550ab5af53-fifo-sim-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "fifo-sim-build": "PASS",
+       "fifo-sim-run": "PASS"
+      },
+      "voe": {
+       "CP-cb550ab5af53-fifo-sim-build-r1-a0": "SUPPORTED",
+       "CP-cb550ab5af53-fifo-sim-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_regfile_sim": {
+      "duration_s": 7.216,
+      "executions": [
+       "CP-cb550ab5af53-rf-sim-build-r1-a0",
+       "CP-cb550ab5af53-rf-sim-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "rf-sim-build": "PASS",
+       "rf-sim-run": "PASS"
+      },
+      "voe": {
+       "CP-cb550ab5af53-rf-sim-build-r1-a0": "SUPPORTED",
+       "CP-cb550ab5af53-rf-sim-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_rst_sim": {
+      "duration_s": 8.8307,
+      "executions": [
+       "CP-cb550ab5af53-rst-sim-build-r1-a0",
+       "CP-cb550ab5af53-rst-sim-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "rst-sim-build": "PASS",
+       "rst-sim-run": "PASS"
+      },
+      "voe": {
+       "CP-cb550ab5af53-rst-sim-build-r1-a0": "SUPPORTED",
+       "CP-cb550ab5af53-rst-sim-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_top_random_iv": {
+      "duration_s": 0.0958,
+      "executions": [
+       "CP-cb550ab5af53-top-rand-iv-build-r1-a0",
+       "CP-cb550ab5af53-top-rand-iv-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "top-rand-iv-build": "PASS",
+       "top-rand-iv-run": "PASS"
+      },
+      "voe": {
+       "CP-cb550ab5af53-top-rand-iv-build-r1-a0": "SUPPORTED",
+       "CP-cb550ab5af53-top-rand-iv-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_top_random_vl": {
+      "duration_s": 8.0845,
+      "executions": [
+       "CP-cb550ab5af53-top-rand-vl-build-r1-a0",
+       "CP-cb550ab5af53-top-rand-vl-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "top-rand-vl-build": "PASS",
+       "top-rand-vl-run": "PASS"
+      },
+      "voe": {
+       "CP-cb550ab5af53-top-rand-vl-build-r1-a0": "SUPPORTED",
+       "CP-cb550ab5af53-top-rand-vl-run-r1-a0": "SUPPORTED"
+      }
+     },
+     "t_top_smoke": {
+      "duration_s": 7.1325,
+      "executions": [
+       "CP-cb550ab5af53-top-smoke-build-r1-a0",
+       "CP-cb550ab5af53-top-smoke-run-r1-a0"
+      ],
+      "outcome": "pass",
+      "stages": {
+       "top-smoke-build": "PASS",
+       "top-smoke-run": "PASS"
+      },
+      "voe": {
+       "CP-cb550ab5af53-top-smoke-build-r1-a0": "SUPPORTED",
+       "CP-cb550ab5af53-top-smoke-run-r1-a0": "SUPPORTED"
+      }
+     }
+    },
+    "wall_s": 27.97
+   }
+  ],
+  "wall_median_s": 27.97,
+  "wall_s": [
+   31.008,
+   27.207,
+   27.97
+  ]
+ },
+ "faults": {
+  "S01": {
+   "class": "direct",
+   "expect": "alu unit tests and the formal proof fail; Day 15 selects them (M5)",
+   "title": "fault in a directly modified module (ALU SLTU made signed)"
+  },
+  "S02": {
+   "class": "dependent",
+   "expect": "alu unit tests pass (default parameter); only top-level tests fail; Day 15 selects them (M4/M5/M6)",
+   "title": "fault in a dependent module (top overrides a new ALU parameter)"
+  },
+  "S03": {
+   "class": "interface",
+   "expect": "fifo simulation, fifo formal and top tests fail",
+   "title": "interface/protocol fault (FIFO hides its last entry)"
+  },
+  "S04": {
+   "class": "state_machine",
+   "expect": "ctrl simulation, ctrl formal (err_sticky) and top smoke fail",
+   "title": "state-machine fault (error state no longer sticky)"
+  },
+  "S05": {
+   "class": "reset",
+   "expect": "Verilator tests pass (2-state, count starts 0); Icarus top test fails (X); fifo formal fails (free initial count); Day 14 reports a cross-simulator conflict on mc_top.random",
+   "title": "reset fault (FIFO count not reset); also the conflicting-outcomes case S15"
+  },
+  "S06": {
+   "class": "datapath",
+   "expect": "alu unit tests and the proof fail",
+   "title": "arithmetic/datapath fault (SLL uses 4 shift bits)"
+  },
+  "S07": {
+   "class": "only_one",
+   "expect": "only t_rst_sim fails; Day 15 selects it (M4/M5)",
+   "title": "regression only one test detects (reset released after one edge)"
+  },
+  "S08": {
+   "class": "correlated",
+   "expect": "regfile simulation and the top tests fail",
+   "title": "fault with several correlated tests (register 0 writable)"
+  },
+  "S09": {
+   "class": "outside_region",
+   "expect": "the reader cannot see the instance inside the macro; impact marks mc_top unknown; the unknown-impact policy runs the full regression; t_rst_sim fails",
+   "title": "fault outside the statically visible region (top builds rst_sync through a macro)"
+  },
+  "S10": {
+   "class": "header",
+   "expect": "every user of the header is direct (alu, ctrl); alu tests and top tests fail",
+   "title": "fault through a shared header (SUB encoding moved)"
+  }
+ },
+ "planner_cases": {
+  "S11": {
+   "alu_risk": {
+    "missing": [
+     "inferred links only: t_top_random_iv, t_top_random_vl, t_top_smoke"
+    ],
+    "score": 4
+   },
+   "detected": false,
+   "detecting_selected": [],
+   "failing_in_full": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_top_random_vl"
+   ],
+   "gaps": [
+    {
+     "gap": "only inferred links: t_top_random_iv, t_top_random_vl, t_top_smoke",
+     "module": "mc_alu"
+    },
+    {
+     "gap": "no test verifies it",
+     "objective": "mc.alu.arith"
+    },
+    {
+     "gap": "no test verifies it",
+     "objective": "mc.alu.formal"
+    }
+   ],
+   "missed_tests": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_top_random_vl"
+   ],
+   "selected": [
+    "t_top_random_iv",
+    "t_top_smoke"
+   ]
+  },
+  "S12": {
+   "detected": true,
+   "detecting_selected": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim"
+   ],
+   "estimate": {
+    "actual_s": null,
+    "from_hints": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "kind": "estimate",
+    "lower_bound": false,
+    "sequential_s": 46.0,
+    "unmeasured": []
+   },
+   "failing_in_full": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_top_random_vl"
+   ],
+   "missed_tests": [
+    "t_top_random_vl"
+   ],
+   "missing_factors": [
+    "M3"
+   ],
+   "selected": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_top_random_iv",
+    "t_top_smoke"
+   ]
+  },
+  "S13": {
+   "detected": true,
+   "detecting_selected": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim"
+   ],
+   "failing_in_full": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_top_random_vl"
+   ],
+   "fifo_sim_decision": [
+    "X2"
+   ],
+   "mandatory": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_top_random_iv",
+    "t_top_smoke"
+   ],
+   "missed_tests": [
+    "t_top_random_vl"
+   ],
+   "selected": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_top_random_iv",
+    "t_top_smoke"
+   ]
+  },
+  "S14": {
+   "changed_rtl_lookup": "REUSE",
+   "same_rtl_lookup": "REUSE",
+   "tampered_lookup": "REJECT",
+   "tampered_reason": [
+    "artifact_changed: CP-75562c185452-alu-sim-run-r1-a0 integrity BROKEN (invalid:artifact_modified:sim.log; no independent check)"
+   ]
+  },
+  "S15": {
+   "day15_stop": "MANDATORY_OBJECTIVE_FAILED",
+   "full_conflicts": [
+    {
+     "check": "mc_top.random",
+     "type": "TESTBENCH_DISAGREEMENT"
+    }
+   ],
+   "full_outcomes": {
+    "t_alu_cocotb": "pass",
+    "t_alu_formal": "pass",
+    "t_alu_sim": "pass",
+    "t_ctrl_formal": "pass",
+    "t_ctrl_sim": "pass",
+    "t_fifo_formal": "fail",
+    "t_fifo_sim": "pass",
+    "t_regfile_sim": "pass",
+    "t_rst_sim": "pass",
+    "t_top_random_iv": "fail",
+    "t_top_random_vl": "pass",
+    "t_top_smoke": "pass"
+   }
+  },
+  "S16": {
+   "if_cut": {
+    "note": "not applied: leaving a mandatory test unrun is the engineer's decision",
+    "would_leave_unrun": [
+     "t_alu_cocotb",
+     "t_alu_sim",
+     "t_top_smoke"
+    ],
+    "would_run": [
+     "t_alu_formal",
+     "t_top_random_iv"
+    ]
+   },
+   "selected_equals_mandatory_superset": true,
+   "status": "BLOCKED"
+  },
+  "S17": {
+   "first": {
+    "pending": [
+     "t_top_random_vl"
+    ],
+    "state": "INTERRUPTED"
+   },
+   "rerun_of_settled": [],
+   "resumed_stop": "MANDATORY_OBJECTIVE_FAILED",
+   "rounds": [
+    {
+     "campaign_id": "CP-ee9891e94b91",
+     "ran": [
+      "t_ctrl_formal",
+      "t_ctrl_sim",
+      "t_top_random_iv",
+      "t_top_smoke"
+     ],
+     "round": 1
+    },
+    {
+     "campaign_id": "CP-77443a810228",
+     "ran": [
+      "t_top_random_vl"
+     ],
+     "round": 2
+    }
+   ],
+   "settled_kept": true
+  },
+  "S18": {
+   "reasons": [
+    "mandatory tests need unavailable tools: t_alu_formal (yosys, yosys-smtbmc)"
+   ],
+   "status": "BLOCKED",
+   "tools_unavailable": {
+    "t_alu_formal": [
+     "yosys",
+     "yosys-smtbmc"
+    ],
+    "t_ctrl_formal": [
+     "yosys",
+     "yosys-smtbmc"
+    ],
+    "t_fifo_formal": [
+     "yosys",
+     "yosys-smtbmc"
+    ]
+   }
+  }
+ },
+ "scenarios": {
+  "S01": {
+   "bands": {
+    "mc_alu": "direct",
+    "mc_top": "indirect"
+   },
+   "classes": [
+    "arithmetic_datapath"
+   ],
+   "day15": {
+    "decisions": {
+     "t_alu_cocotb": [
+      "M5"
+     ],
+     "t_alu_formal": [
+      "M4",
+      "M5"
+     ],
+     "t_alu_sim": [
+      "M5"
+     ],
+     "t_ctrl_formal": [
+      "X1"
+     ],
+     "t_ctrl_sim": [
+      "X1"
+     ],
+     "t_fifo_formal": [
+      "X1"
+     ],
+     "t_fifo_sim": [
+      "X1"
+     ],
+     "t_regfile_sim": [
+      "X1"
+     ],
+     "t_rst_sim": [
+      "X1"
+     ],
+     "t_top_random_iv": [
+      "M4"
+     ],
+     "t_top_random_vl": [
+      "X2"
+     ],
+     "t_top_smoke": [
+      "M1",
+      "M4"
+     ]
+    },
+    "detected": true,
+    "detecting_selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim"
+    ],
+    "failing_in_full": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_vl"
+    ],
+    "mandatory": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "measured_subset_s": 27.393,
+    "missed_tests": [
+     "t_top_random_vl"
+    ],
+    "plan_s": 3.1048,
+    "selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "status": "READY",
+    "unresolved_objectives": []
+   },
+   "day15_adaptive": {
+    "actual": {
+     "tests_reused": 0,
+     "tests_run": 6,
+     "tool_s": 40.593,
+     "wall_s": 24.982
+    },
+    "added_by_expansion": [
+     "t_top_random_vl"
+    ],
+    "detected": true,
+    "detecting_selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_vl"
+    ],
+    "failing_in_full": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_vl"
+    ],
+    "missed_tests": [],
+    "rounds": [
+     {
+      "campaign_id": "CP-d7cfa18d1469",
+      "elapsed_s": 16.282,
+      "ran": [
+       "t_alu_cocotb",
+       "t_alu_formal",
+       "t_alu_sim",
+       "t_top_random_iv",
+       "t_top_smoke"
+      ],
+      "reused": [],
+      "round": 1
+     },
+     {
+      "campaign_id": "CP-bd7ddd045d1d",
+      "elapsed_s": 8.7,
+      "ran": [
+       "t_top_random_vl"
+      ],
+      "reused": [],
+      "round": 2
+     }
+    ],
+    "settled": {
+     "t_alu_cocotb": "fail",
+     "t_alu_formal": "fail",
+     "t_alu_sim": "fail",
+     "t_top_random_iv": "pass",
+     "t_top_random_vl": "fail",
+     "t_top_smoke": "pass"
+    },
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day15_rerun_cached": {
+    "actual": {
+     "tests_reused": 6,
+     "tests_run": 0,
+     "tool_s": 0.0,
+     "wall_s": 1.752
+    },
+    "same_outcomes": true,
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day8": {
+    "detected": true,
+    "detecting_selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_vl"
+    ],
+    "excluded_reasons": {
+     "alu-cc-test": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-iv-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-vl-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-smoke-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+    },
+    "failing_in_full": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_vl"
+    ],
+    "measured_subset_s": 35.42,
+    "missed_tests": [],
+    "plan_s": 0.0063,
+    "selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "stages": [
+     "top-rand-iv-build",
+     "alu-fv-prove",
+     "top-smoke-build",
+     "top-rand-vl-build",
+     "alu-sim-build",
+     "alu-cc-build"
+    ]
+   },
+   "files": [
+    {
+     "category": "rtl",
+     "classes": [
+      "arithmetic_datapath"
+     ],
+     "path": "phase15/rtl/mc_alu.sv",
+     "status": "modified"
+    }
+   ],
+   "full": {
+    "assessment": "CONFLICTED",
+    "campaign": "CP-0224943659d5",
+    "conflicts": [
+     {
+      "check": "mc_top.random",
+      "type": "TESTBENCH_DISAGREEMENT"
+     }
+    ],
+    "durations": {
+     "t_alu_cocotb": 12.2725,
+     "t_alu_formal": 0.2235,
+     "t_alu_sim": 7.4834,
+     "t_ctrl_formal": 0.2203,
+     "t_ctrl_sim": 6.9255,
+     "t_fifo_formal": 0.3727,
+     "t_fifo_sim": 6.2761,
+     "t_regfile_sim": 7.1731,
+     "t_rst_sim": 8.8449,
+     "t_top_random_iv": 0.093,
+     "t_top_random_vl": 8.0276,
+     "t_top_smoke": 7.3202
+    },
+    "outcomes": {
+     "t_alu_cocotb": "fail",
+     "t_alu_formal": "fail",
+     "t_alu_sim": "fail",
+     "t_ctrl_formal": "pass",
+     "t_ctrl_sim": "pass",
+     "t_fifo_formal": "pass",
+     "t_fifo_sim": "pass",
+     "t_regfile_sim": "pass",
+     "t_rst_sim": "pass",
+     "t_top_random_iv": "pass",
+     "t_top_random_vl": "fail",
+     "t_top_smoke": "pass"
+    },
+    "wall_s": 27.423
+   },
+   "risk": [
+    [
+     "mc_alu",
+     3,
+     "medium"
+    ],
+    [
+     "mc_top",
+     3,
+     "medium"
+    ]
+   ],
+   "target": "fbaa0ce05384fc97227e2239ef1577908b50863d"
+  },
+  "S02": {
+   "bands": {
+    "mc_alu": "direct",
+    "mc_ctrl": "potential",
+    "mc_fifo": "potential",
+    "mc_regfile": "potential",
+    "mc_rst_sync": "potential",
+    "mc_top": "direct"
+   },
+   "classes": [
+    "arithmetic_datapath",
+    "instance_parameter_override",
+    "parameter_modification"
+   ],
+   "day15": {
+    "decisions": {
+     "t_alu_cocotb": [
+      "M5"
+     ],
+     "t_alu_formal": [
+      "M4",
+      "M5"
+     ],
+     "t_alu_sim": [
+      "M5"
+     ],
+     "t_ctrl_formal": [
+      "S1"
+     ],
+     "t_ctrl_sim": [
+      "X2"
+     ],
+     "t_fifo_formal": [
+      "X2"
+     ],
+     "t_fifo_sim": [
+      "S1"
+     ],
+     "t_regfile_sim": [
+      "S1"
+     ],
+     "t_rst_sim": [
+      "S1"
+     ],
+     "t_top_random_iv": [
+      "M4",
+      "M5",
+      "M6"
+     ],
+     "t_top_random_vl": [
+      "M5",
+      "M6"
+     ],
+     "t_top_smoke": [
+      "M1",
+      "M4",
+      "M5",
+      "M6"
+     ]
+    },
+    "detected": true,
+    "detecting_selected": [
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "failing_in_full": [
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "mandatory": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "measured_subset_s": 62.337,
+    "missed_tests": [],
+    "plan_s": 3.316,
+    "selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke",
+     "t_regfile_sim",
+     "t_fifo_sim",
+     "t_ctrl_formal",
+     "t_rst_sim"
+    ],
+    "status": "READY",
+    "unresolved_objectives": []
+   },
+   "day15_adaptive": {
+    "actual": {
+     "tests_reused": 4,
+     "tests_run": 6,
+     "tool_s": 39.861,
+     "wall_s": 20.941
+    },
+    "added_by_expansion": [],
+    "detected": true,
+    "detecting_selected": [
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "failing_in_full": [
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "missed_tests": [],
+    "rounds": [
+     {
+      "campaign_id": "CP-7d66cde6ab67",
+      "elapsed_s": 20.941,
+      "ran": [
+       "t_alu_cocotb",
+       "t_alu_formal",
+       "t_alu_sim",
+       "t_top_random_iv",
+       "t_top_random_vl",
+       "t_top_smoke"
+      ],
+      "reused": [
+       "t_ctrl_formal",
+       "t_fifo_sim",
+       "t_regfile_sim",
+       "t_rst_sim"
+      ],
+      "round": 1
+     }
+    ],
+    "settled": {
+     "t_alu_cocotb": "pass",
+     "t_alu_formal": "pass",
+     "t_alu_sim": "pass",
+     "t_ctrl_formal": "pass",
+     "t_fifo_sim": "pass",
+     "t_regfile_sim": "pass",
+     "t_rst_sim": "pass",
+     "t_top_random_iv": "fail",
+     "t_top_random_vl": "fail",
+     "t_top_smoke": "pass"
+    },
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day15_rerun_cached": {
+    "actual": {
+     "tests_reused": 10,
+     "tests_run": 0,
+     "tool_s": 0.0,
+     "wall_s": 2.667
+    },
+    "same_outcomes": true,
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day8": {
+    "detected": true,
+    "detecting_selected": [
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "excluded_reasons": {
+     "alu-cc-test": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-iv-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-vl-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-smoke-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+    },
+    "failing_in_full": [
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "measured_subset_s": 38.973,
+    "missed_tests": [],
+    "plan_s": 0.0021,
+    "selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "stages": [
+     "top-rand-iv-build",
+     "alu-fv-prove",
+     "top-smoke-build",
+     "top-rand-vl-build",
+     "alu-sim-build",
+     "alu-cc-build"
+    ]
+   },
+   "files": [
+    {
+     "category": "rtl",
+     "classes": [
+      "arithmetic_datapath",
+      "instance_parameter_override",
+      "parameter_modification"
+     ],
+     "path": "phase15/rtl/mc_alu.sv",
+     "status": "modified"
+    },
+    {
+     "category": "rtl",
+     "classes": [
+      "instance_parameter_override"
+     ],
+     "path": "phase15/rtl/mc_top.sv",
+     "status": "modified"
+    }
+   ],
+   "full": {
+    "assessment": "OBJECTIVES_MET",
+    "campaign": "CP-81032c8b1019",
+    "conflicts": [],
+    "durations": {
+     "t_alu_cocotb": 13.3794,
+     "t_alu_formal": 0.2748,
+     "t_alu_sim": 8.0452,
+     "t_ctrl_formal": 0.2729,
+     "t_ctrl_sim": 6.7714,
+     "t_fifo_formal": 0.321,
+     "t_fifo_sim": 7.0797,
+     "t_regfile_sim": 7.0219,
+     "t_rst_sim": 8.99,
+     "t_top_random_iv": 0.0914,
+     "t_top_random_vl": 8.3383,
+     "t_top_smoke": 8.8435
+    },
+    "outcomes": {
+     "t_alu_cocotb": "pass",
+     "t_alu_formal": "pass",
+     "t_alu_sim": "pass",
+     "t_ctrl_formal": "pass",
+     "t_ctrl_sim": "pass",
+     "t_fifo_formal": "pass",
+     "t_fifo_sim": "pass",
+     "t_regfile_sim": "pass",
+     "t_rst_sim": "pass",
+     "t_top_random_iv": "fail",
+     "t_top_random_vl": "fail",
+     "t_top_smoke": "pass"
+    },
+    "wall_s": 28.142
+   },
+   "risk": [
+    [
+     "mc_top",
+     6,
+     "high"
+    ],
+    [
+     "mc_alu",
+     5,
+     "medium"
+    ],
+    [
+     "mc_regfile",
+     2,
+     "low"
+    ],
+    [
+     "mc_ctrl",
+     1,
+     "low"
+    ],
+    [
+     "mc_fifo",
+     1,
+     "low"
+    ],
+    [
+     "mc_rst_sync",
+     1,
+     "low"
+    ]
+   ],
+   "target": "6ab639bb0350911d4f97970447b9a63eacd2ff6c"
+  },
+  "S03": {
+   "bands": {
+    "mc_alu": "potential",
+    "mc_ctrl": "potential",
+    "mc_fifo": "direct",
+    "mc_regfile": "potential",
+    "mc_rst_sync": "potential",
+    "mc_top": "indirect"
+   },
+   "classes": [
+    "arithmetic_datapath",
+    "handshake_interface"
+   ],
+   "day15": {
+    "decisions": {
+     "t_alu_cocotb": [
+      "X2"
+     ],
+     "t_alu_formal": [
+      "S1"
+     ],
+     "t_alu_sim": [
+      "X2"
+     ],
+     "t_ctrl_formal": [
+      "S1"
+     ],
+     "t_ctrl_sim": [
+      "X2"
+     ],
+     "t_fifo_formal": [
+      "M4",
+      "M5"
+     ],
+     "t_fifo_sim": [
+      "M4",
+      "M5"
+     ],
+     "t_regfile_sim": [
+      "S1"
+     ],
+     "t_rst_sim": [
+      "S1"
+     ],
+     "t_top_random_iv": [
+      "M4"
+     ],
+     "t_top_random_vl": [
+      "X2"
+     ],
+     "t_top_smoke": [
+      "M1",
+      "M4"
+     ]
+    },
+    "detected": true,
+    "detecting_selected": [
+     "t_fifo_formal",
+     "t_fifo_sim",
+     "t_top_random_iv"
+    ],
+    "failing_in_full": [
+     "t_fifo_formal",
+     "t_fifo_sim",
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "mandatory": [
+     "t_fifo_formal",
+     "t_fifo_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "measured_subset_s": 32.943,
+    "missed_tests": [
+     "t_top_random_vl"
+    ],
+    "plan_s": 3.0805,
+    "selected": [
+     "t_fifo_formal",
+     "t_fifo_sim",
+     "t_top_random_iv",
+     "t_top_smoke",
+     "t_alu_formal",
+     "t_regfile_sim",
+     "t_ctrl_formal",
+     "t_rst_sim"
+    ],
+    "status": "READY",
+    "unresolved_objectives": []
+   },
+   "day15_adaptive": {
+    "actual": {
+     "tests_reused": 4,
+     "tests_run": 5,
+     "tool_s": 22.148,
+     "wall_s": 18.119
+    },
+    "added_by_expansion": [
+     "t_top_random_vl"
+    ],
+    "detected": true,
+    "detecting_selected": [
+     "t_fifo_formal",
+     "t_fifo_sim",
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "failing_in_full": [
+     "t_fifo_formal",
+     "t_fifo_sim",
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "missed_tests": [],
+    "rounds": [
+     {
+      "campaign_id": "CP-be6823875513",
+      "elapsed_s": 9.935,
+      "ran": [
+       "t_fifo_formal",
+       "t_fifo_sim",
+       "t_top_random_iv",
+       "t_top_smoke"
+      ],
+      "reused": [
+       "t_alu_formal",
+       "t_ctrl_formal",
+       "t_regfile_sim",
+       "t_rst_sim"
+      ],
+      "round": 1
+     },
+     {
+      "campaign_id": "CP-d757e34438cd",
+      "elapsed_s": 8.184,
+      "ran": [
+       "t_top_random_vl"
+      ],
+      "reused": [],
+      "round": 2
+     }
+    ],
+    "settled": {
+     "t_alu_formal": "pass",
+     "t_ctrl_formal": "pass",
+     "t_fifo_formal": "fail",
+     "t_fifo_sim": "fail",
+     "t_regfile_sim": "pass",
+     "t_rst_sim": "pass",
+     "t_top_random_iv": "fail",
+     "t_top_random_vl": "fail",
+     "t_top_smoke": "pass"
+    },
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day15_rerun_cached": {
+    "actual": {
+     "tests_reused": 9,
+     "tests_run": 0,
+     "tool_s": 0.0,
+     "wall_s": 1.636
+    },
+    "same_outcomes": true,
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day8": {
+    "detected": true,
+    "detecting_selected": [
+     "t_fifo_formal",
+     "t_fifo_sim",
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "excluded_reasons": {
+     "alu-cc-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-cc-test": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-iv-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-vl-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-smoke-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+    },
+    "failing_in_full": [
+     "t_fifo_formal",
+     "t_fifo_sim",
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "measured_subset_s": 23.91,
+    "missed_tests": [],
+    "plan_s": 0.0022,
+    "selected": [
+     "t_fifo_formal",
+     "t_fifo_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "stages": [
+     "top-rand-iv-build",
+     "fifo-fv-prove",
+     "fifo-sim-build",
+     "top-smoke-build",
+     "top-rand-vl-build"
+    ]
+   },
+   "files": [
+    {
+     "category": "rtl",
+     "classes": [
+      "arithmetic_datapath",
+      "handshake_interface"
+     ],
+     "path": "phase15/rtl/mc_fifo.sv",
+     "status": "modified"
+    }
+   ],
+   "full": {
+    "assessment": "OBJECTIVES_MET",
+    "campaign": "CP-ddf438a9dc6f",
+    "conflicts": [],
+    "durations": {
+     "t_alu_cocotb": 13.488,
+     "t_alu_formal": 0.2709,
+     "t_alu_sim": 9.4509,
+     "t_ctrl_formal": 0.2209,
+     "t_ctrl_sim": 6.9817,
+     "t_fifo_formal": 0.2211,
+     "t_fifo_sim": 7.1731,
+     "t_regfile_sim": 7.5834,
+     "t_rst_sim": 9.4406,
+     "t_top_random_iv": 0.1455,
+     "t_top_random_vl": 8.4828,
+     "t_top_smoke": 7.8872
+    },
+    "outcomes": {
+     "t_alu_cocotb": "pass",
+     "t_alu_formal": "pass",
+     "t_alu_sim": "pass",
+     "t_ctrl_formal": "pass",
+     "t_ctrl_sim": "pass",
+     "t_fifo_formal": "fail",
+     "t_fifo_sim": "fail",
+     "t_regfile_sim": "pass",
+     "t_rst_sim": "pass",
+     "t_top_random_iv": "fail",
+     "t_top_random_vl": "fail",
+     "t_top_smoke": "pass"
+    },
+    "wall_s": 29.882
+   },
+   "risk": [
+    [
+     "mc_fifo",
+     5,
+     "medium"
+    ],
+    [
+     "mc_top",
+     3,
+     "medium"
+    ],
+    [
+     "mc_alu",
+     1,
+     "low"
+    ],
+    [
+     "mc_ctrl",
+     1,
+     "low"
+    ],
+    [
+     "mc_regfile",
+     1,
+     "low"
+    ],
+    [
+     "mc_rst_sync",
+     1,
+     "low"
+    ]
+   ],
+   "target": "3c25df86ade44379b2d0a287d58b18d86e239fe8"
+  },
+  "S04": {
+   "bands": {
+    "mc_ctrl": "direct",
+    "mc_top": "indirect"
+   },
+   "classes": [
+    "state_machine"
+   ],
+   "day15": {
+    "decisions": {
+     "t_alu_cocotb": [
+      "X1"
+     ],
+     "t_alu_formal": [
+      "X1"
+     ],
+     "t_alu_sim": [
+      "X1"
+     ],
+     "t_ctrl_formal": [
+      "M4",
+      "M5"
+     ],
+     "t_ctrl_sim": [
+      "M4",
+      "M5"
+     ],
+     "t_fifo_formal": [
+      "X1"
+     ],
+     "t_fifo_sim": [
+      "X1"
+     ],
+     "t_regfile_sim": [
+      "X1"
+     ],
+     "t_rst_sim": [
+      "X1"
+     ],
+     "t_top_random_iv": [
+      "M4"
+     ],
+     "t_top_random_vl": [
+      "X2"
+     ],
+     "t_top_smoke": [
+      "M1",
+      "M4"
+     ]
+    },
+    "detected": true,
+    "detecting_selected": [
+     "t_ctrl_formal",
+     "t_ctrl_sim",
+     "t_top_smoke"
+    ],
+    "failing_in_full": [
+     "t_ctrl_formal",
+     "t_ctrl_sim",
+     "t_top_smoke"
+    ],
+    "mandatory": [
+     "t_ctrl_formal",
+     "t_ctrl_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "measured_subset_s": 13.823,
+    "missed_tests": [],
+    "plan_s": 3.2887,
+    "selected": [
+     "t_ctrl_formal",
+     "t_ctrl_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "status": "READY",
+    "unresolved_objectives": []
+   },
+   "day15_adaptive": {
+    "actual": {
+     "tests_reused": 0,
+     "tests_run": 5,
+     "tool_s": 21.294,
+     "wall_s": 16.877
+    },
+    "added_by_expansion": [
+     "t_top_random_vl"
+    ],
+    "detected": true,
+    "detecting_selected": [
+     "t_ctrl_formal",
+     "t_ctrl_sim",
+     "t_top_smoke"
+    ],
+    "failing_in_full": [
+     "t_ctrl_formal",
+     "t_ctrl_sim",
+     "t_top_smoke"
+    ],
+    "missed_tests": [],
+    "rounds": [
+     {
+      "campaign_id": "CP-562183c46bb5",
+      "elapsed_s": 8.61,
+      "ran": [
+       "t_ctrl_formal",
+       "t_ctrl_sim",
+       "t_top_random_iv",
+       "t_top_smoke"
+      ],
+      "reused": [],
+      "round": 1
+     },
+     {
+      "campaign_id": "CP-239ec225ac67",
+      "elapsed_s": 8.267,
+      "ran": [
+       "t_top_random_vl"
+      ],
+      "reused": [],
+      "round": 2
+     }
+    ],
+    "settled": {
+     "t_ctrl_formal": "fail",
+     "t_ctrl_sim": "fail",
+     "t_top_random_iv": "pass",
+     "t_top_random_vl": "pass",
+     "t_top_smoke": "fail"
+    },
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day15_rerun_cached": {
+    "actual": {
+     "tests_reused": 5,
+     "tests_run": 0,
+     "tool_s": 0.0,
+     "wall_s": 0.962
+    },
+    "same_outcomes": true,
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day8": {
+    "detected": true,
+    "detecting_selected": [
+     "t_ctrl_formal",
+     "t_ctrl_sim",
+     "t_top_smoke"
+    ],
+    "excluded_reasons": {
+     "alu-cc-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-cc-test": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-iv-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-vl-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-smoke-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+    },
+    "failing_in_full": [
+     "t_ctrl_formal",
+     "t_ctrl_sim",
+     "t_top_smoke"
+    ],
+    "measured_subset_s": 22.208,
+    "missed_tests": [],
+    "plan_s": 0.002,
+    "selected": [
+     "t_ctrl_formal",
+     "t_ctrl_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "stages": [
+     "top-rand-iv-build",
+     "ctrl-fv-prove",
+     "ctrl-sim-build",
+     "top-smoke-build",
+     "top-rand-vl-build"
+    ]
+   },
+   "files": [
+    {
+     "category": "rtl",
+     "classes": [
+      "state_machine"
+     ],
+     "path": "phase15/rtl/mc_ctrl.sv",
+     "status": "modified"
+    }
+   ],
+   "full": {
+    "assessment": "OBJECTIVES_MET",
+    "campaign": "CP-07837186b56d",
+    "conflicts": [],
+    "durations": {
+     "t_alu_cocotb": 12.232,
+     "t_alu_formal": 0.3235,
+     "t_alu_sim": 7.8362,
+     "t_ctrl_formal": 0.2213,
+     "t_ctrl_sim": 6.8297,
+     "t_fifo_formal": 0.3207,
+     "t_fifo_sim": 7.1385,
+     "t_regfile_sim": 7.3264,
+     "t_rst_sim": 9.2386,
+     "t_top_random_iv": 0.1423,
+     "t_top_random_vl": 8.3845,
+     "t_top_smoke": 6.6299
+    },
+    "outcomes": {
+     "t_alu_cocotb": "pass",
+     "t_alu_formal": "pass",
+     "t_alu_sim": "pass",
+     "t_ctrl_formal": "fail",
+     "t_ctrl_sim": "fail",
+     "t_fifo_formal": "pass",
+     "t_fifo_sim": "pass",
+     "t_regfile_sim": "pass",
+     "t_rst_sim": "pass",
+     "t_top_random_iv": "pass",
+     "t_top_random_vl": "pass",
+     "t_top_smoke": "fail"
+    },
+    "wall_s": 27.997
+   },
+   "risk": [
+    [
+     "mc_ctrl",
+     5,
+     "medium"
+    ],
+    [
+     "mc_top",
+     3,
+     "medium"
+    ]
+   ],
+   "target": "530bf4197556efc3e4fb9212a60bd7f71f6d3839"
+  },
+  "S05": {
+   "bands": {
+    "mc_fifo": "direct",
+    "mc_top": "indirect"
+   },
+   "classes": [
+    "unclassified"
+   ],
+   "day15": {
+    "decisions": {
+     "t_alu_cocotb": [
+      "X1"
+     ],
+     "t_alu_formal": [
+      "X1"
+     ],
+     "t_alu_sim": [
+      "X1"
+     ],
+     "t_ctrl_formal": [
+      "X1"
+     ],
+     "t_ctrl_sim": [
+      "X1"
+     ],
+     "t_fifo_formal": [
+      "M4",
+      "M5"
+     ],
+     "t_fifo_sim": [
+      "M4",
+      "M5"
+     ],
+     "t_regfile_sim": [
+      "X1"
+     ],
+     "t_rst_sim": [
+      "X1"
+     ],
+     "t_top_random_iv": [
+      "M4"
+     ],
+     "t_top_random_vl": [
+      "X2"
+     ],
+     "t_top_smoke": [
+      "M1",
+      "M4"
+     ]
+    },
+    "detected": true,
+    "detecting_selected": [
+     "t_fifo_formal",
+     "t_top_random_iv"
+    ],
+    "failing_in_full": [
+     "t_fifo_formal",
+     "t_top_random_iv"
+    ],
+    "mandatory": [
+     "t_fifo_formal",
+     "t_fifo_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "measured_subset_s": 14.486,
+    "missed_tests": [],
+    "plan_s": 3.0029,
+    "selected": [
+     "t_fifo_formal",
+     "t_fifo_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "status": "READY",
+    "unresolved_objectives": []
+   },
+   "day15_adaptive": {
+    "actual": {
+     "tests_reused": 0,
+     "tests_run": 5,
+     "tool_s": 20.706,
+     "wall_s": 16.163
+    },
+    "added_by_expansion": [
+     "t_top_random_vl"
+    ],
+    "detected": true,
+    "detecting_selected": [
+     "t_fifo_formal",
+     "t_top_random_iv"
+    ],
+    "failing_in_full": [
+     "t_fifo_formal",
+     "t_top_random_iv"
+    ],
+    "missed_tests": [],
+    "rounds": [
+     {
+      "campaign_id": "CP-4135de9e362e",
+      "elapsed_s": 8.359,
+      "ran": [
+       "t_fifo_formal",
+       "t_fifo_sim",
+       "t_top_random_iv",
+       "t_top_smoke"
+      ],
+      "reused": [],
+      "round": 1
+     },
+     {
+      "campaign_id": "CP-1528f7f8a33a",
+      "elapsed_s": 7.804,
+      "ran": [
+       "t_top_random_vl"
+      ],
+      "reused": [],
+      "round": 2
+     }
+    ],
+    "settled": {
+     "t_fifo_formal": "fail",
+     "t_fifo_sim": "pass",
+     "t_top_random_iv": "fail",
+     "t_top_random_vl": "pass",
+     "t_top_smoke": "pass"
+    },
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day15_rerun_cached": {
+    "actual": {
+     "tests_reused": 5,
+     "tests_run": 0,
+     "tool_s": 0.0,
+     "wall_s": 0.947
+    },
+    "same_outcomes": true,
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day8": {
+    "detected": true,
+    "detecting_selected": [
+     "t_fifo_formal",
+     "t_top_random_iv"
+    ],
+    "excluded_reasons": {
+     "alu-cc-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-cc-test": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-iv-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-vl-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-smoke-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+    },
+    "failing_in_full": [
+     "t_fifo_formal",
+     "t_top_random_iv"
+    ],
+    "measured_subset_s": 22.117,
+    "missed_tests": [],
+    "plan_s": 0.002,
+    "selected": [
+     "t_fifo_formal",
+     "t_fifo_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "stages": [
+     "top-rand-iv-build",
+     "fifo-fv-prove",
+     "fifo-sim-build",
+     "top-smoke-build",
+     "top-rand-vl-build"
+    ]
+   },
+   "files": [
+    {
+     "category": "rtl",
+     "classes": [
+      "unclassified"
+     ],
+     "path": "phase15/rtl/mc_fifo.sv",
+     "status": "modified"
+    }
+   ],
+   "full": {
+    "assessment": "CONFLICTED",
+    "campaign": "CP-d54a6ac558c5",
+    "conflicts": [
+     {
+      "check": "mc_top.random",
+      "type": "TESTBENCH_DISAGREEMENT"
+     }
+    ],
+    "durations": {
+     "t_alu_cocotb": 12.738,
+     "t_alu_formal": 0.2296,
+     "t_alu_sim": 7.3303,
+     "t_ctrl_formal": 0.2709,
+     "t_ctrl_sim": 6.4715,
+     "t_fifo_formal": 0.2251,
+     "t_fifo_sim": 6.6752,
+     "t_regfile_sim": 7.6814,
+     "t_rst_sim": 9.0415,
+     "t_top_random_iv": 0.0939,
+     "t_top_random_vl": 7.6317,
+     "t_top_smoke": 7.4915
+    },
+    "outcomes": {
+     "t_alu_cocotb": "pass",
+     "t_alu_formal": "pass",
+     "t_alu_sim": "pass",
+     "t_ctrl_formal": "pass",
+     "t_ctrl_sim": "pass",
+     "t_fifo_formal": "fail",
+     "t_fifo_sim": "pass",
+     "t_regfile_sim": "pass",
+     "t_rst_sim": "pass",
+     "t_top_random_iv": "fail",
+     "t_top_random_vl": "pass",
+     "t_top_smoke": "pass"
+    },
+    "wall_s": 26.869
+   },
+   "risk": [
+    [
+     "mc_fifo",
+     7,
+     "high"
+    ],
+    [
+     "mc_top",
+     3,
+     "medium"
+    ]
+   ],
+   "target": "8421086aad1b3298b45514047b2f6c37cff8e11c"
+  },
+  "S06": {
+   "bands": {
+    "mc_alu": "direct",
+    "mc_top": "indirect"
+   },
+   "classes": [
+    "arithmetic_datapath"
+   ],
+   "day15": {
+    "decisions": {
+     "t_alu_cocotb": [
+      "M5"
+     ],
+     "t_alu_formal": [
+      "M4",
+      "M5"
+     ],
+     "t_alu_sim": [
+      "M5"
+     ],
+     "t_ctrl_formal": [
+      "X1"
+     ],
+     "t_ctrl_sim": [
+      "X1"
+     ],
+     "t_fifo_formal": [
+      "X1"
+     ],
+     "t_fifo_sim": [
+      "X1"
+     ],
+     "t_regfile_sim": [
+      "X1"
+     ],
+     "t_rst_sim": [
+      "X1"
+     ],
+     "t_top_random_iv": [
+      "M4"
+     ],
+     "t_top_random_vl": [
+      "X2"
+     ],
+     "t_top_smoke": [
+      "M1",
+      "M4"
+     ]
+    },
+    "detected": true,
+    "detecting_selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv"
+    ],
+    "failing_in_full": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "mandatory": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "measured_subset_s": 25.986,
+    "missed_tests": [
+     "t_top_random_vl"
+    ],
+    "plan_s": 2.7625,
+    "selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "status": "READY",
+    "unresolved_objectives": []
+   },
+   "day15_adaptive": {
+    "actual": {
+     "tests_reused": 0,
+     "tests_run": 6,
+     "tool_s": 32.249,
+     "wall_s": 21.398
+    },
+    "added_by_expansion": [
+     "t_top_random_vl"
+    ],
+    "detected": true,
+    "detecting_selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "failing_in_full": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "missed_tests": [],
+    "rounds": [
+     {
+      "campaign_id": "CP-4d01486d2041",
+      "elapsed_s": 13.136,
+      "ran": [
+       "t_alu_cocotb",
+       "t_alu_formal",
+       "t_alu_sim",
+       "t_top_random_iv",
+       "t_top_smoke"
+      ],
+      "reused": [],
+      "round": 1
+     },
+     {
+      "campaign_id": "CP-ae71ad4afa08",
+      "elapsed_s": 8.262,
+      "ran": [
+       "t_top_random_vl"
+      ],
+      "reused": [],
+      "round": 2
+     }
+    ],
+    "settled": {
+     "t_alu_cocotb": "fail",
+     "t_alu_formal": "fail",
+     "t_alu_sim": "fail",
+     "t_top_random_iv": "fail",
+     "t_top_random_vl": "fail",
+     "t_top_smoke": "pass"
+    },
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day15_rerun_cached": {
+    "actual": {
+     "tests_reused": 6,
+     "tests_run": 0,
+     "tool_s": 0.0,
+     "wall_s": 1.68
+    },
+    "same_outcomes": true,
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day8": {
+    "detected": true,
+    "detecting_selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "excluded_reasons": {
+     "alu-cc-test": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-iv-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-vl-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-smoke-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+    },
+    "failing_in_full": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_random_vl"
+    ],
+    "measured_subset_s": 33.007,
+    "missed_tests": [],
+    "plan_s": 0.0017,
+    "selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "stages": [
+     "top-rand-iv-build",
+     "alu-fv-prove",
+     "top-smoke-build",
+     "top-rand-vl-build",
+     "alu-sim-build",
+     "alu-cc-build"
+    ]
+   },
+   "files": [
+    {
+     "category": "rtl",
+     "classes": [
+      "arithmetic_datapath"
+     ],
+     "path": "phase15/rtl/mc_alu.sv",
+     "status": "modified"
+    }
+   ],
+   "full": {
+    "assessment": "OBJECTIVES_MET",
+    "campaign": "CP-042eb4781e5e",
+    "conflicts": [],
+    "durations": {
+     "t_alu_cocotb": 11.6595,
+     "t_alu_formal": 0.1722,
+     "t_alu_sim": 7.425,
+     "t_ctrl_formal": 0.2718,
+     "t_ctrl_sim": 6.3286,
+     "t_fifo_formal": 0.3715,
+     "t_fifo_sim": 6.5323,
+     "t_regfile_sim": 6.6722,
+     "t_rst_sim": 7.7999,
+     "t_top_random_iv": 0.0936,
+     "t_top_random_vl": 7.0208,
+     "t_top_smoke": 6.6354
+    },
+    "outcomes": {
+     "t_alu_cocotb": "fail",
+     "t_alu_formal": "fail",
+     "t_alu_sim": "fail",
+     "t_ctrl_formal": "pass",
+     "t_ctrl_sim": "pass",
+     "t_fifo_formal": "pass",
+     "t_fifo_sim": "pass",
+     "t_regfile_sim": "pass",
+     "t_rst_sim": "pass",
+     "t_top_random_iv": "fail",
+     "t_top_random_vl": "fail",
+     "t_top_smoke": "pass"
+    },
+    "wall_s": 25.528
+   },
+   "risk": [
+    [
+     "mc_alu",
+     3,
+     "medium"
+    ],
+    [
+     "mc_top",
+     3,
+     "medium"
+    ]
+   ],
+   "target": "849a3c8de87d7a30d04e4401181c66bf3d699fbe"
+  },
+  "S07": {
+   "bands": {
+    "mc_rst_sync": "direct",
+    "mc_top": "indirect"
+   },
+   "classes": [
+    "reset_behavior"
+   ],
+   "day15": {
+    "decisions": {
+     "t_alu_cocotb": [
+      "X1"
+     ],
+     "t_alu_formal": [
+      "X1"
+     ],
+     "t_alu_sim": [
+      "X1"
+     ],
+     "t_ctrl_formal": [
+      "X1"
+     ],
+     "t_ctrl_sim": [
+      "X1"
+     ],
+     "t_fifo_formal": [
+      "X1"
+     ],
+     "t_fifo_sim": [
+      "X1"
+     ],
+     "t_regfile_sim": [
+      "M6"
+     ],
+     "t_rst_sim": [
+      "M4",
+      "M5",
+      "M6"
+     ],
+     "t_top_random_iv": [
+      "M4"
+     ],
+     "t_top_random_vl": [
+      "X2"
+     ],
+     "t_top_smoke": [
+      "M1",
+      "M4"
+     ]
+    },
+    "detected": true,
+    "detecting_selected": [
+     "t_rst_sim"
+    ],
+    "failing_in_full": [
+     "t_rst_sim"
+    ],
+    "mandatory": [
+     "t_regfile_sim",
+     "t_rst_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "measured_subset_s": 24.391,
+    "missed_tests": [],
+    "plan_s": 2.9367,
+    "selected": [
+     "t_regfile_sim",
+     "t_rst_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "status": "READY",
+    "unresolved_objectives": []
+   },
+   "day15_adaptive": {
+    "actual": {
+     "tests_reused": 1,
+     "tests_run": 4,
+     "tool_s": 24.744,
+     "wall_s": 19.47
+    },
+    "added_by_expansion": [
+     "t_top_random_vl"
+    ],
+    "detected": true,
+    "detecting_selected": [
+     "t_rst_sim"
+    ],
+    "failing_in_full": [
+     "t_rst_sim"
+    ],
+    "missed_tests": [],
+    "rounds": [
+     {
+      "campaign_id": "CP-868c78c2d3e1",
+      "elapsed_s": 11.384,
+      "ran": [
+       "t_rst_sim",
+       "t_top_random_iv",
+       "t_top_smoke"
+      ],
+      "reused": [
+       "t_regfile_sim"
+      ],
+      "round": 1
+     },
+     {
+      "campaign_id": "CP-6f98961edcdd",
+      "elapsed_s": 8.086,
+      "ran": [
+       "t_top_random_vl"
+      ],
+      "reused": [],
+      "round": 2
+     }
+    ],
+    "settled": {
+     "t_regfile_sim": "pass",
+     "t_rst_sim": "fail",
+     "t_top_random_iv": "pass",
+     "t_top_random_vl": "pass",
+     "t_top_smoke": "pass"
+    },
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day15_rerun_cached": {
+    "actual": {
+     "tests_reused": 5,
+     "tests_run": 0,
+     "tool_s": 0.0,
+     "wall_s": 1.116
+    },
+    "same_outcomes": true,
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day8": {
+    "detected": true,
+    "detecting_selected": [
+     "t_rst_sim"
+    ],
+    "excluded_reasons": {
+     "alu-cc-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-cc-test": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-iv-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-vl-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-smoke-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+    },
+    "failing_in_full": [
+     "t_rst_sim"
+    ],
+    "measured_subset_s": 24.972,
+    "missed_tests": [],
+    "plan_s": 0.0017,
+    "selected": [
+     "t_rst_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "stages": [
+     "top-rand-iv-build",
+     "top-smoke-build",
+     "top-rand-vl-build",
+     "rst-sim-build"
+    ]
+   },
+   "files": [
+    {
+     "category": "rtl",
+     "classes": [
+      "reset_behavior"
+     ],
+     "path": "phase15/rtl/mc_rst_sync.sv",
+     "status": "modified"
+    }
+   ],
+   "full": {
+    "assessment": "OBJECTIVES_MET",
+    "campaign": "CP-a06494258429",
+    "conflicts": [],
+    "durations": {
+     "t_alu_cocotb": 11.7995,
+     "t_alu_formal": 0.2733,
+     "t_alu_sim": 7.5873,
+     "t_ctrl_formal": 0.2206,
+     "t_ctrl_sim": 6.6297,
+     "t_fifo_formal": 0.3249,
+     "t_fifo_sim": 6.5343,
+     "t_regfile_sim": 7.3401,
+     "t_rst_sim": 9.9632,
+     "t_top_random_iv": 0.0929,
+     "t_top_random_vl": 7.9208,
+     "t_top_smoke": 6.995
+    },
+    "outcomes": {
+     "t_alu_cocotb": "pass",
+     "t_alu_formal": "pass",
+     "t_alu_sim": "pass",
+     "t_ctrl_formal": "pass",
+     "t_ctrl_sim": "pass",
+     "t_fifo_formal": "pass",
+     "t_fifo_sim": "pass",
+     "t_regfile_sim": "pass",
+     "t_rst_sim": "fail",
+     "t_top_random_iv": "pass",
+     "t_top_random_vl": "pass",
+     "t_top_smoke": "pass"
+    },
+    "wall_s": 27.056
+   },
+   "risk": [
+    [
+     "mc_rst_sync",
+     5,
+     "medium"
+    ],
+    [
+     "mc_top",
+     3,
+     "medium"
+    ]
+   ],
+   "target": "00c773c0b1d762a7bb7fd68637af66362044d0e6"
+  },
+  "S08": {
+   "bands": {
+    "mc_regfile": "direct",
+    "mc_top": "indirect"
+   },
+   "classes": [
+    "memory_or_storage"
+   ],
+   "day15": {
+    "decisions": {
+     "t_alu_cocotb": [
+      "X1"
+     ],
+     "t_alu_formal": [
+      "X1"
+     ],
+     "t_alu_sim": [
+      "X1"
+     ],
+     "t_ctrl_formal": [
+      "X1"
+     ],
+     "t_ctrl_sim": [
+      "X1"
+     ],
+     "t_fifo_formal": [
+      "X1"
+     ],
+     "t_fifo_sim": [
+      "X1"
+     ],
+     "t_regfile_sim": [
+      "M4",
+      "M5"
+     ],
+     "t_rst_sim": [
+      "X1"
+     ],
+     "t_top_random_iv": [
+      "M4"
+     ],
+     "t_top_random_vl": [
+      "X2"
+     ],
+     "t_top_smoke": [
+      "M1",
+      "M4"
+     ]
+    },
+    "detected": true,
+    "detecting_selected": [
+     "t_regfile_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "failing_in_full": [
+     "t_regfile_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "mandatory": [
+     "t_regfile_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "measured_subset_s": 14.404,
+    "missed_tests": [
+     "t_top_random_vl"
+    ],
+    "plan_s": 3.1846,
+    "selected": [
+     "t_regfile_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "status": "READY",
+    "unresolved_objectives": []
+   },
+   "day15_adaptive": {
+    "actual": {
+     "tests_reused": 2,
+     "tests_run": 4,
+     "tool_s": 22.378,
+     "wall_s": 17.434
+    },
+    "added_by_expansion": [
+     "t_ctrl_formal",
+     "t_ctrl_sim",
+     "t_top_random_vl"
+    ],
+    "detected": true,
+    "detecting_selected": [
+     "t_regfile_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "failing_in_full": [
+     "t_regfile_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "missed_tests": [],
+    "rounds": [
+     {
+      "campaign_id": "CP-31c60dbb517d",
+      "elapsed_s": 8.979,
+      "ran": [
+       "t_regfile_sim",
+       "t_top_random_iv",
+       "t_top_smoke"
+      ],
+      "reused": [],
+      "round": 1
+     },
+     {
+      "campaign_id": "CP-a7c5cdd566cc",
+      "elapsed_s": 8.455,
+      "ran": [
+       "t_top_random_vl"
+      ],
+      "reused": [
+       "t_ctrl_formal",
+       "t_ctrl_sim"
+      ],
+      "round": 2
+     }
+    ],
+    "settled": {
+     "t_ctrl_formal": "pass",
+     "t_ctrl_sim": "pass",
+     "t_regfile_sim": "fail",
+     "t_top_random_iv": "fail",
+     "t_top_random_vl": "fail",
+     "t_top_smoke": "fail"
+    },
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day15_rerun_cached": {
+    "actual": {
+     "tests_reused": 6,
+     "tests_run": 0,
+     "tool_s": 0.0,
+     "wall_s": 1.104
+    },
+    "same_outcomes": true,
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day8": {
+    "detected": true,
+    "detecting_selected": [
+     "t_regfile_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "excluded_reasons": {
+     "alu-cc-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-cc-test": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-iv-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-vl-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-smoke-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+    },
+    "failing_in_full": [
+     "t_regfile_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "measured_subset_s": 22.734,
+    "missed_tests": [],
+    "plan_s": 0.0019,
+    "selected": [
+     "t_regfile_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "stages": [
+     "top-rand-iv-build",
+     "top-smoke-build",
+     "top-rand-vl-build",
+     "rf-sim-build"
+    ]
+   },
+   "files": [
+    {
+     "category": "rtl",
+     "classes": [
+      "memory_or_storage"
+     ],
+     "path": "phase15/rtl/mc_regfile.sv",
+     "status": "modified"
+    }
+   ],
+   "full": {
+    "assessment": "OBJECTIVES_MET",
+    "campaign": "CP-e256bb814826",
+    "conflicts": [],
+    "durations": {
+     "t_alu_cocotb": 11.5649,
+     "t_alu_formal": 0.2766,
+     "t_alu_sim": 7.9932,
+     "t_ctrl_formal": 0.2208,
+     "t_ctrl_sim": 6.5824,
+     "t_fifo_formal": 0.3729,
+     "t_fifo_sim": 6.6864,
+     "t_regfile_sim": 7.0202,
+     "t_rst_sim": 9.2885,
+     "t_top_random_iv": 0.1438,
+     "t_top_random_vl": 8.33,
+     "t_top_smoke": 7.2397
+    },
+    "outcomes": {
+     "t_alu_cocotb": "pass",
+     "t_alu_formal": "pass",
+     "t_alu_sim": "pass",
+     "t_ctrl_formal": "pass",
+     "t_ctrl_sim": "pass",
+     "t_fifo_formal": "pass",
+     "t_fifo_sim": "pass",
+     "t_regfile_sim": "fail",
+     "t_rst_sim": "pass",
+     "t_top_random_iv": "fail",
+     "t_top_random_vl": "fail",
+     "t_top_smoke": "fail"
+    },
+    "wall_s": 27.947
+   },
+   "risk": [
+    [
+     "mc_regfile",
+     4,
+     "medium"
+    ],
+    [
+     "mc_top",
+     3,
+     "medium"
+    ]
+   ],
+   "target": "7c42dbe456edcb48c6c1d8b14c3a545d77194226"
+  },
+  "S09": {
+   "bands": {
+    "mc_alu": "direct",
+    "mc_ctrl": "direct",
+    "mc_rst_sync": "direct",
+    "mc_top": "direct"
+   },
+   "classes": [
+    "header_or_macro_modification",
+    "reset_behavior"
+   ],
+   "day15": {
+    "decisions": {
+     "t_alu_cocotb": [
+      "M5"
+     ],
+     "t_alu_formal": [
+      "M4",
+      "M5"
+     ],
+     "t_alu_sim": [
+      "M5"
+     ],
+     "t_ctrl_formal": [
+      "M4",
+      "M5"
+     ],
+     "t_ctrl_sim": [
+      "M4",
+      "M5"
+     ],
+     "t_fifo_formal": [
+      "X1"
+     ],
+     "t_fifo_sim": [
+      "X1"
+     ],
+     "t_regfile_sim": [
+      "M6"
+     ],
+     "t_rst_sim": [
+      "M4",
+      "M5",
+      "M6"
+     ],
+     "t_top_random_iv": [
+      "M4",
+      "M5"
+     ],
+     "t_top_random_vl": [
+      "M5"
+     ],
+     "t_top_smoke": [
+      "M1",
+      "M4",
+      "M5"
+     ]
+    },
+    "detected": true,
+    "detecting_selected": [
+     "t_rst_sim"
+    ],
+    "failing_in_full": [
+     "t_rst_sim"
+    ],
+    "mandatory": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_ctrl_formal",
+     "t_ctrl_sim",
+     "t_regfile_sim",
+     "t_rst_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "measured_subset_s": 56.375,
+    "missed_tests": [],
+    "plan_s": 2.906,
+    "selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_ctrl_formal",
+     "t_ctrl_sim",
+     "t_regfile_sim",
+     "t_rst_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "status": "READY",
+    "unresolved_objectives": []
+   },
+   "day15_adaptive": {
+    "actual": {
+     "tests_reused": 2,
+     "tests_run": 8,
+     "tool_s": 41.799,
+     "wall_s": 20.299
+    },
+    "added_by_expansion": [],
+    "detected": true,
+    "detecting_selected": [
+     "t_rst_sim"
+    ],
+    "failing_in_full": [
+     "t_rst_sim"
+    ],
+    "missed_tests": [],
+    "rounds": [
+     {
+      "campaign_id": "CP-df08f037cf07",
+      "elapsed_s": 20.299,
+      "ran": [
+       "t_alu_cocotb",
+       "t_alu_formal",
+       "t_alu_sim",
+       "t_ctrl_formal",
+       "t_ctrl_sim",
+       "t_top_random_iv",
+       "t_top_random_vl",
+       "t_top_smoke"
+      ],
+      "reused": [
+       "t_regfile_sim",
+       "t_rst_sim"
+      ],
+      "round": 1
+     }
+    ],
+    "settled": {
+     "t_alu_cocotb": "pass",
+     "t_alu_formal": "pass",
+     "t_alu_sim": "pass",
+     "t_ctrl_formal": "pass",
+     "t_ctrl_sim": "pass",
+     "t_regfile_sim": "pass",
+     "t_rst_sim": "fail",
+     "t_top_random_iv": "pass",
+     "t_top_random_vl": "pass",
+     "t_top_smoke": "pass"
+    },
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day15_rerun_cached": {
+    "actual": {
+     "tests_reused": 10,
+     "tests_run": 0,
+     "tool_s": 0.0,
+     "wall_s": 2.808
+    },
+    "same_outcomes": true,
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day8": {
+    "detected": true,
+    "detecting_selected": [
+     "t_rst_sim"
+    ],
+    "excluded_reasons": {
+     "alu-cc-test": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-iv-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-vl-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-smoke-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+    },
+    "failing_in_full": [
+     "t_rst_sim"
+    ],
+    "measured_subset_s": 49.555,
+    "missed_tests": [],
+    "plan_s": 0.002,
+    "selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_ctrl_formal",
+     "t_ctrl_sim",
+     "t_rst_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "stages": [
+     "top-rand-iv-build",
+     "ctrl-fv-prove",
+     "alu-fv-prove",
+     "ctrl-sim-build",
+     "top-smoke-build",
+     "top-rand-vl-build",
+     "rst-sim-build",
+     "alu-sim-build",
+     "alu-cc-build"
+    ]
+   },
+   "files": [
+    {
+     "category": "rtl",
+     "classes": [
+      "header_or_macro_modification"
+     ],
+     "path": "phase15/rtl/mc_defs.svh",
+     "status": "modified"
+    },
+    {
+     "category": "rtl",
+     "classes": [
+      "reset_behavior"
+     ],
+     "path": "phase15/rtl/mc_rst_sync.sv",
+     "status": "modified"
+    },
+    {
+     "category": "rtl",
+     "classes": [
+      "reset_behavior"
+     ],
+     "path": "phase15/rtl/mc_top.sv",
+     "status": "modified"
+    }
+   ],
+   "full": {
+    "assessment": "OBJECTIVES_MET",
+    "campaign": "CP-9860161dcae9",
+    "conflicts": [],
+    "durations": {
+     "t_alu_cocotb": 11.8192,
+     "t_alu_formal": 0.2739,
+     "t_alu_sim": 6.9713,
+     "t_ctrl_formal": 0.2211,
+     "t_ctrl_sim": 7.1808,
+     "t_fifo_formal": 0.4266,
+     "t_fifo_sim": 6.5241,
+     "t_regfile_sim": 6.82,
+     "t_rst_sim": 8.7413,
+     "t_top_random_iv": 0.0927,
+     "t_top_random_vl": 7.2737,
+     "t_top_smoke": 6.9808
+    },
+    "outcomes": {
+     "t_alu_cocotb": "pass",
+     "t_alu_formal": "pass",
+     "t_alu_sim": "pass",
+     "t_ctrl_formal": "pass",
+     "t_ctrl_sim": "pass",
+     "t_fifo_formal": "pass",
+     "t_fifo_sim": "pass",
+     "t_regfile_sim": "pass",
+     "t_rst_sim": "fail",
+     "t_top_random_iv": "pass",
+     "t_top_random_vl": "pass",
+     "t_top_smoke": "pass"
+    },
+    "wall_s": 26.294
+   },
+   "risk": [
+    [
+     "mc_ctrl",
+     6,
+     "high"
+    ],
+    [
+     "mc_alu",
+     5,
+     "medium"
+    ],
+    [
+     "mc_rst_sync",
+     5,
+     "medium"
+    ],
+    [
+     "mc_top",
+     5,
+     "medium"
+    ]
+   ],
+   "target": "8dbbc8df4e49de885ff84de52022b6b9b1d84c3b"
+  },
+  "S10": {
+   "bands": {
+    "mc_alu": "direct",
+    "mc_ctrl": "direct",
+    "mc_top": "indirect"
+   },
+   "classes": [
+    "header_or_macro_modification"
+   ],
+   "day15": {
+    "decisions": {
+     "t_alu_cocotb": [
+      "M5"
+     ],
+     "t_alu_formal": [
+      "M4",
+      "M5"
+     ],
+     "t_alu_sim": [
+      "M5"
+     ],
+     "t_ctrl_formal": [
+      "M4",
+      "M5"
+     ],
+     "t_ctrl_sim": [
+      "M4",
+      "M5"
+     ],
+     "t_fifo_formal": [
+      "X1"
+     ],
+     "t_fifo_sim": [
+      "X1"
+     ],
+     "t_regfile_sim": [
+      "X1"
+     ],
+     "t_rst_sim": [
+      "X1"
+     ],
+     "t_top_random_iv": [
+      "M4"
+     ],
+     "t_top_random_vl": [
+      "X2"
+     ],
+     "t_top_smoke": [
+      "M1",
+      "M4"
+     ]
+    },
+    "detected": true,
+    "detecting_selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "failing_in_full": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "mandatory": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_ctrl_formal",
+     "t_ctrl_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "measured_subset_s": 34.172,
+    "missed_tests": [
+     "t_top_random_vl"
+    ],
+    "plan_s": 3.3304,
+    "selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_ctrl_formal",
+     "t_ctrl_sim",
+     "t_top_random_iv",
+     "t_top_smoke"
+    ],
+    "status": "READY",
+    "unresolved_objectives": []
+   },
+   "day15_adaptive": {
+    "actual": {
+     "tests_reused": 0,
+     "tests_run": 8,
+     "tool_s": 43.851,
+     "wall_s": 27.251
+    },
+    "added_by_expansion": [
+     "t_top_random_vl"
+    ],
+    "detected": true,
+    "detecting_selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "failing_in_full": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "missed_tests": [],
+    "rounds": [
+     {
+      "campaign_id": "CP-47aad2339c7b",
+      "elapsed_s": 19.281,
+      "ran": [
+       "t_alu_cocotb",
+       "t_alu_formal",
+       "t_alu_sim",
+       "t_ctrl_formal",
+       "t_ctrl_sim",
+       "t_top_random_iv",
+       "t_top_smoke"
+      ],
+      "reused": [],
+      "round": 1
+     },
+     {
+      "campaign_id": "CP-c42965f533da",
+      "elapsed_s": 7.97,
+      "ran": [
+       "t_top_random_vl"
+      ],
+      "reused": [],
+      "round": 2
+     }
+    ],
+    "settled": {
+     "t_alu_cocotb": "fail",
+     "t_alu_formal": "fail",
+     "t_alu_sim": "fail",
+     "t_ctrl_formal": "pass",
+     "t_ctrl_sim": "pass",
+     "t_top_random_iv": "fail",
+     "t_top_random_vl": "fail",
+     "t_top_smoke": "fail"
+    },
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day15_rerun_cached": {
+    "actual": {
+     "tests_reused": 8,
+     "tests_run": 0,
+     "tool_s": 0.0,
+     "wall_s": 1.98
+    },
+    "same_outcomes": true,
+    "stop": "MANDATORY_OBJECTIVE_FAILED"
+   },
+   "day8": {
+    "detected": true,
+    "detecting_selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "excluded_reasons": {
+     "alu-cc-test": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "alu-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "ctrl-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-fv-prove": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "fifo-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rf-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-build": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "rst-sim-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-iv-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-rand-vl-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module",
+     "top-smoke-run": "not affected: no recorded read of a changed or instantiating file, no known defect, and no failure annotated to a changed module"
+    },
+    "failing_in_full": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "measured_subset_s": 42.658,
+    "missed_tests": [],
+    "plan_s": 0.0017,
+    "selected": [
+     "t_alu_cocotb",
+     "t_alu_formal",
+     "t_alu_sim",
+     "t_ctrl_formal",
+     "t_ctrl_sim",
+     "t_top_random_iv",
+     "t_top_random_vl",
+     "t_top_smoke"
+    ],
+    "stages": [
+     "top-rand-iv-build",
+     "ctrl-fv-prove",
+     "alu-fv-prove",
+     "ctrl-sim-build",
+     "top-smoke-build",
+     "top-rand-vl-build",
+     "alu-sim-build",
+     "alu-cc-build"
+    ]
+   },
+   "files": [
+    {
+     "category": "rtl",
+     "classes": [
+      "header_or_macro_modification"
+     ],
+     "path": "phase15/rtl/mc_defs.svh",
+     "status": "modified"
+    }
+   ],
+   "full": {
+    "assessment": "OBJECTIVES_MET",
+    "campaign": "CP-c0fff59e353a",
+    "conflicts": [],
+    "durations": {
+     "t_alu_cocotb": 12.1247,
+     "t_alu_formal": 0.2772,
+     "t_alu_sim": 8.0301,
+     "t_ctrl_formal": 0.2227,
+     "t_ctrl_sim": 6.3738,
+     "t_fifo_formal": 0.3203,
+     "t_fifo_sim": 6.2798,
+     "t_regfile_sim": 7.5264,
+     "t_rst_sim": 8.9909,
+     "t_top_random_iv": 0.1091,
+     "t_top_random_vl": 8.4863,
+     "t_top_smoke": 7.0345
+    },
+    "outcomes": {
+     "t_alu_cocotb": "fail",
+     "t_alu_formal": "fail",
+     "t_alu_sim": "fail",
+     "t_ctrl_formal": "pass",
+     "t_ctrl_sim": "pass",
+     "t_fifo_formal": "pass",
+     "t_fifo_sim": "pass",
+     "t_regfile_sim": "pass",
+     "t_rst_sim": "pass",
+     "t_top_random_iv": "fail",
+     "t_top_random_vl": "fail",
+     "t_top_smoke": "fail"
+    },
+    "wall_s": 27.823
+   },
+   "risk": [
+    [
+     "mc_ctrl",
+     6,
+     "high"
+    ],
+    [
+     "mc_alu",
+     5,
+     "medium"
+    ],
+    [
+     "mc_top",
+     3,
+     "medium"
+    ]
+   ],
+   "target": "77adfa48f6694bd3ecc663ded91b5cc9ebafc93f"
+  }
+ },
+ "tools": {
+  "cocotb-config": "1.9.2",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+  "yosys-smtbmc": "present (no version flag; see yosys)",
+  "z3": "Z3 version 4.8.12 - 64 bit"
+ }
+}

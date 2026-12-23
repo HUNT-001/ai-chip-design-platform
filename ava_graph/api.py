@@ -543,6 +543,96 @@ def op_health(svc, a, b):
             "failing_parts": bad, "parts": parts, "uptime_s": round(time.time() - svc.started, 1)}
 
 
+# ── Day 15: risk-aware verification plans (planning reads git; no op executes a plan) ──
+VPLAN_ID = r"VP-[0-9a-f]{12}"
+SHA = r"[0-9a-f]{7,40}"
+CATALOG_PATH = r"[A-Za-z0-9_./-]{1,200}\.json"
+
+
+def _vplan_root(svc):
+    if svc.campaign_root is None:
+        raise ApiError("forbidden", "this service has no campaign root", 403)
+    return svc.campaign_root / "vplans"
+
+
+def _vplan_dir(svc, a):
+    d = _vplan_root(svc) / _s(a, "plan_id", True, VPLAN_ID)
+    if not (d / "plan.json").is_file():
+        raise ApiError("not_found", "no such plan", 404)
+    return d
+
+
+def op_vplan_create(svc, a, b):
+    """Plan the verification of a revision change (Day 15).  Stores the plan as PLANNED; nothing runs."""
+    from .planning import engine as PE, knowledge as PK, service as PS
+    if svc.repo is None:
+        raise ApiError("forbidden", "this service has no repository", 403)
+    cons = {}
+    if a.get("budget_s") is not None:
+        if not isinstance(a["budget_s"], (int, float)) or a["budget_s"] <= 0:
+            raise ApiError("bad_request", "budget_s must be a positive number")
+        cons["budget_s"] = float(a["budget_s"])
+    cons["mandatory"] = _list(a, "mandatory", r"[\w.-]{1,80}") or []
+    cons["release"] = bool(a.get("release"))
+    root = _vplan_root(svc)
+    try:
+        hist = PK.load_history(root / "history.jsonl")
+        bun = PS.plan_change(svc.repo, _s(a, "base", True, SHA), _s(a, "target", True, SHA),
+                             _s(a, "catalog", False, CATALOG_PATH) or "phase15/catalog.json", constraints=cons,
+                             history=hist)
+    except (ValueError, PK.CatalogError) as exc:
+        raise ApiError("bad_request", str(exc)[:900])
+    plan = bun["plan"]
+    with svc._lock:
+        d = root / plan["plan_id"]
+        if not d.exists():
+            PE.create(root, plan, bun["impact"], bun["risk"], actor="ava-api")
+    return {"plan_id": plan["plan_id"], "state": PE.state(d)["state"], "plan": plan, "impact": bun["impact"],
+            "risk": bun["risk"], "forge_panel": PS.forge_panel(plan, bun["impact"]), "executed": False}
+
+
+def op_vplan_status(svc, a, b):
+    from .intel import patch as LOG
+    from .planning import engine as PE, service as PS
+    d = _vplan_dir(svc, a)
+    plan, imp = json.loads((d / "plan.json").read_text(encoding="utf-8")), \
+        json.loads((d / "impact.json").read_text(encoding="utf-8"))
+    rep = json.loads((d / "report.json").read_text(encoding="utf-8")) if (d / "report.json").exists() else None
+    st = PE.state(d)
+    return {"plan_id": plan["plan_id"], "state": st["state"], "approval": st.get("approval"),
+            "rounds": st["rounds"], "added_by_expansion": st.get("added") or [],
+            "assessment": rep["assessment"] if rep else None, "forge_panel": PS.forge_panel(plan, imp, rep),
+            "audit_chain": LOG.verify_log(d / "audit.jsonl")}
+
+
+def op_vplan_explain(svc, a, b):
+    from .planning import explain as PX
+    d = _vplan_dir(svc, a)
+    ld = lambda n: json.loads((d / n).read_text(encoding="utf-8"))  # noqa: E731
+    rep = ld("report.json") if (d / "report.json").exists() else None
+    return {"plan_id": d.name, "markdown": PX.report(ld("plan.json"), ld("impact.json"), ld("risk.json"), rep),
+            "decisions": ld("plan.json")["decisions"]}
+
+
+def op_vplan_decision(svc, a, b):
+    from .planning import engine as PE
+    d = _vplan_dir(svc, a)
+    action = _s(a, "action", True, r"approve|reject")
+    engineer = _s(a, "engineer", True, r"[\w .@'-]{1,80}")
+    budget = a.get("expansion_budget_s")
+    if budget is not None and (not isinstance(budget, (int, float)) or budget < 0):
+        raise ApiError("bad_request", "expansion_budget_s must be a non-negative number")
+    with svc._lock:
+        try:
+            st = (PE.approve(d, engineer, allow_expansion=a.get("allow_expansion", True) is not False,
+                             expansion_budget_s=budget, note=_s(a, "note", False) or "")
+                  if action == "approve" else PE.reject(d, engineer, _s(a, "note", False) or ""))
+        except PE.RunError as exc:
+            raise ApiError("conflict", str(exc), 409)
+    return {"plan_id": d.name, "state": st, "executed": False,
+            "note": "approval records the decision; the plan is run outside this service"}
+
+
 OPS: Dict[str, Tuple[str, Op, Optional[str]]] = {
     "health": ("reader", op_health, None),
     # name: (role, function, list key that is paginated)
@@ -579,6 +669,10 @@ OPS: Dict[str, Tuple[str, Op, Optional[str]]] = {
     "vcampaign_status": ("reader", op_vcampaign_status, None),
     "vcampaign_results": ("reader", op_vcampaign_results, None),
     "vcampaign_query": ("reader", op_vcampaign_query, None),
+    "vplan_create": ("admin", op_vplan_create, None),
+    "vplan_status": ("reader", op_vplan_status, None),
+    "vplan_explain": ("reader", op_vplan_explain, None),
+    "vplan_decision": ("admin", op_vplan_decision, None),
     "save": ("admin", op_save, None),
 }
 

@@ -1,0 +1,110 @@
+{
+ "campaign_id": "CP-4d01486d2041",
+ "entry_digest": "c460279c2c0036744fcbf36e94677fabd7814232d47882616402654d87cf8c00",
+ "inputs": {
+  "adapter": "ava-vcampaign-adapter/1.0",
+  "design_params": {},
+  "environment": {
+   "implementation": "cpython",
+   "machine": "x86_64",
+   "os": "Linux",
+   "python": "3.13.18"
+  },
+  "repo_files": {
+   "ava_graph/vcampaign/drivers/cocotb_drive.py": "6000a2caa5d64a33751bef3140b3c8b1592c5b7f14ff44ec7a22ff24f77b0717",
+   "phase15/cocotb/cocotb_mc_alu.py": "e7c734f56fa6d4789f5c20992756fbc81816acc8aff34e83d76c4028c4174f8e",
+   "phase15/rtl/mc_alu.sv": "ddced381180702455e707a19a6de9ba9caba689d659cdf15a59a2d991ccf9054",
+   "phase15/rtl/mc_defs.svh": "b287044498b199a37dbc391df296ae9307230080c9ee0e630bd0842e8490c662"
+  },
+  "schema": "ava-vplan-identity/1.0",
+  "stages": [
+   {
+    "args": {
+     "params": {},
+     "sources": [
+      "phase15/rtl/mc_defs.svh",
+      "phase15/rtl/mc_alu.sv"
+     ],
+     "top": "mc_alu"
+    },
+    "check": null,
+    "command": [
+     "{python}",
+     "{repo}/ava_graph/vcampaign/drivers/cocotb_drive.py",
+     "build",
+     "verilator",
+     "mc_alu",
+     "params.json",
+     "sim_build",
+     "{repo}/phase15/rtl/mc_defs.svh",
+     "{repo}/phase15/rtl/mc_alu.sv"
+    ],
+    "id": "alu-cc-build",
+    "inputs": [
+     "params.json"
+    ],
+    "kind": "cocotb_build",
+    "requires": [],
+    "seed": null,
+    "write": {
+     "params.json": {}
+    }
+   },
+   {
+    "args": {
+     "plusargs": {
+      "NVEC": 3000
+     },
+     "test_dir": "phase15/cocotb",
+     "test_module": "cocotb_mc_alu",
+     "top": "mc_alu"
+    },
+    "check": "mc_alu.golden",
+    "command": [
+     "{python}",
+     "{repo}/ava_graph/vcampaign/drivers/cocotb_drive.py",
+     "test",
+     "verilator",
+     "mc_alu",
+     "sim_build",
+     "{repo}/phase15/cocotb",
+     "cocotb_mc_alu",
+     "7",
+     "results.xml",
+     "+NVEC=3000"
+    ],
+    "id": "alu-cc-test",
+    "inputs": [
+     "sim_build/mc_alu"
+    ],
+    "kind": "cocotb_test",
+    "requires": [
+     "alu-cc-build"
+    ],
+    "seed": 7,
+    "write": {}
+   }
+  ],
+  "test": "t_alu_cocotb",
+  "tools": {
+   "cocotb-config": "1.9.2",
+   "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+  }
+ },
+ "key": "03fddb2083af0d306b4a6c757485d38f0e177c29f548e83645fb21226d6eab05",
+ "schema": "ava-vplan-cache/1.0",
+ "stages": {
+  "alu-cc-build": {
+   "execution_id": "CP-4d01486d2041-alu-cc-build-r1-a0",
+   "outcome": "pass",
+   "record_digest": "c40e1846cefc5be706342cbbfbc866cf3203abead915280c49381c7167fe0577"
+  },
+  "alu-cc-test": {
+   "execution_id": "CP-4d01486d2041-alu-cc-test-r1-a0",
+   "outcome": "fail",
+   "record_digest": "29345b04f2675c1e6572116e5d963d7d970ec9dace3f35142a1f6515722c4cda"
+  }
+ },
+ "stored_at": "2026-12-23T05:36:35.111364+00:00",
+ "test": "t_alu_cocotb"
+}

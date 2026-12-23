@@ -99,7 +99,8 @@ SRC_PREFIX = "_src/"
 
 def link_sources(g: GraphStore, repo: Path, repo_url: str,
                  executions: Optional[List[str]] = None) -> Dict[str, int]:
-    """Tie source artifacts kept as ``_src/<repo path>`` to the repository file.
+    """Tie source artifacts to the repository file: those kept as ``_src/<repo path>``, and those
+    a record cites in the repository itself (``base: repo``, as Day 14 stage records do).
 
     The link is made only when the artifact's sha256 equals the sha256 of the
     git blob ``<commit>:<repo path>`` for the commit the execution ran at, so it
@@ -115,9 +116,14 @@ def link_sources(g: GraphStore, repo: Path, repo_url: str,
         sha = g.nodes[commits[0]]["props"]["sha"]
         for e in g.out_edges(xid, "EXECUTION_READS_EVIDENCE"):
             path = (e["props"] or {}).get("path") or ""
-            if e["props"].get("role") != "source" or not path.startswith(SRC_PREFIX):
+            if e["props"].get("role") != "source":
                 continue
-            rel = path[len(SRC_PREFIX):]
+            if path.startswith(SRC_PREFIX):
+                rel = path[len(SRC_PREFIX):]
+            elif e["props"].get("base") == "repo" and path and not path.startswith(("/", "..")):
+                rel = path          # Day 14 records cite repository files directly
+            else:
+                continue
             key = (sha, rel)
             if key not in cache:
                 proc = subprocess.run(["git", "-C", str(repo), "cat-file", "blob", f"{sha}:{rel}"],
