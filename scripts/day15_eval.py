@@ -206,7 +206,8 @@ def impact_only(out: Path) -> dict:
     from ava_graph.planning import impact as I, revdiff as Dd, risk as RKm
     import glob as _g
     base = {Path(p).relative_to(ROOT).as_posix(): Path(p).read_text(encoding="utf-8")
-            for p in _g.glob(str(ROOT / "phase15/**/*"), recursive=True) if os.path.isfile(p)}
+            for p in _g.glob(str(ROOT / "phase15/**/*"), recursive=True)
+            if os.path.isfile(p) and "__pycache__" not in Path(p).parts}
     cat = json.loads(base[CATALOG])
     truth_direct = {"S01": {"mc_alu"}, "S02": {"mc_alu", "mc_top"}, "S03": {"mc_fifo"}, "S04": {"mc_ctrl"},
                     "S05": {"mc_fifo"}, "S06": {"mc_alu"}, "S07": {"mc_rst_sync"},

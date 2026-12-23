@@ -34,7 +34,8 @@ def main():
     out = Path(ap.parse_args().out)
     out.mkdir(parents=True, exist_ok=True)
     base = {Path(p).relative_to(ROOT).as_posix(): Path(p).read_text(encoding="utf-8")
-            for p in glob.glob(str(ROOT / "phase15/**/*"), recursive=True) if os.path.isfile(p)}
+            for p in glob.glob(str(ROOT / "phase15/**/*"), recursive=True)
+            if os.path.isfile(p) and "__pycache__" not in Path(p).parts}
     cat = json.loads(base["phase15/catalog.json"])
     for name, edits in CHANGES.items():
         t = dict(base)

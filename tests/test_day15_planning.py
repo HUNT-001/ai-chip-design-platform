@@ -32,7 +32,9 @@ CAT = json.loads((ROOT / "phase15/catalog.json").read_text(encoding="utf-8"))
 def _files():
     out = {}
     for p in glob.glob(str(ROOT / "phase15/**/*"), recursive=True):
-        if os.path.isfile(p):
+        # Only fixture sources: CI byte-compiles Python before pytest, which
+        # leaves __pycache__/*.pyc inside phase15/cocotb.
+        if os.path.isfile(p) and "__pycache__" not in Path(p).parts:
             rel = Path(p).relative_to(ROOT).as_posix()
             out[rel] = Path(p).read_text(encoding="utf-8")
     return out
