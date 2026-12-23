@@ -325,6 +325,9 @@ def crepo(tmp_path):
     drv = repo / "ava_graph/vcampaign/drivers"
     drv.mkdir(parents=True)
     (drv / "sim_drive.py").write_bytes((ROOT / "ava_graph/vcampaign/drivers/sim_drive.py").read_bytes())
+    # Records hash the bytes a run read; git must store those same bytes whatever
+    # core.autocrlf says (Windows runners convert line endings otherwise).
+    (repo / ".gitattributes").write_text("* -text\n", encoding="utf-8")
     subprocess.run(["git", "init", "-q", str(repo)], check=True)
     _git(repo, "add", "-A")
     _git(repo, "commit", "-qm", "init")
