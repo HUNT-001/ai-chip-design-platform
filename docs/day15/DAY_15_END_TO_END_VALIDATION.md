@@ -10,7 +10,7 @@
 4. Round 1: cache lookups, then one Day 14 campaign (`vcampaign.orchestrate`: Day 8 scheduler, sealed records, VOE intake, normalisation, conflicts) with real Verilator, Icarus, Yosys/SMT and cocotb runs.
 5. Failures trigger E1; round 2 runs the added tests as a second Day 14 campaign.
 6. Results stored in the cache; the same plan run again is answered from the cache after VOE re-validation.
-7. Report, audit log and planning page written (`samples/S04_explain.md`, `samples/S04_run_report.json`, `samples/S04_audit.jsonl`).
+7. Report, audit log and planning page written (`samples/S04_explain.md`, `samples/S04_run_report.json`; the audit log stays with the run, as `*.jsonl` is ignored by the repository).
 
 Observed on S04 (real): round 1 ran t_ctrl_formal, t_ctrl_sim, t_top_random_iv, t_top_smoke (Day 14 campaign CP-562183c46bb5); the three failures triggered E1, which added t_top_random_vl; round 2 ran it (CP-239ec225ac67); stop MANDATORY_OBJECTIVE_FAILED; mc.ctrl.fsm and mc.ctrl.illegal VIOLATED.
 
