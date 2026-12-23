@@ -1,0 +1,880 @@
+{
+ "base": "fixture@base",
+ "budget": {
+  "budget_s": null,
+  "if_cut_to_budget": null,
+  "over_budget": false,
+  "planned_cost_s": 40.0
+ },
+ "coverage_semantics": "module-targeted: tests are linked to modules by the listed bases; this is not measured coverage closure unless a link's basis is measured_coverage",
+ "decisions": [
+  {
+   "alternatives_considered": [],
+   "decision": "excluded",
+   "evidence_refs": [],
+   "input_facts": {
+    "cost": {
+     "basis": "catalog hint (estimated, never measured)",
+     "seconds": 12.0
+    },
+    "history": {
+     "fails": 0,
+     "flaky": false,
+     "runs": 0
+    },
+    "modules": {
+     "mc_alu": {
+      "band": "unaffected",
+      "basis": "declared"
+     }
+    },
+    "objectives": [],
+    "risk": null,
+    "tools": [
+     "cocotb-config",
+     "verilator"
+    ]
+   },
+   "mandatory": false,
+   "reasons": [
+    {
+     "detail": "it reaches no affected module and verifies no exposed objective",
+     "facts": {},
+     "meaning": "no rule links it to the change; earlier evidence applies if its cache identity still matches",
+     "rule": "X1"
+    }
+   ],
+   "rules": [
+    "X1"
+   ],
+   "test": "t_alu_cocotb"
+  },
+  {
+   "alternatives_considered": [],
+   "decision": "excluded",
+   "evidence_refs": [],
+   "input_facts": {
+    "cost": {
+     "basis": "catalog hint (estimated, never measured)",
+     "seconds": 6.0
+    },
+    "history": {
+     "fails": 0,
+     "flaky": false,
+     "runs": 0
+    },
+    "modules": {
+     "mc_alu": {
+      "band": "unaffected",
+      "basis": "declared"
+     }
+    },
+    "objectives": [],
+    "risk": null,
+    "tools": [
+     "yosys",
+     "yosys-smtbmc",
+     "z3"
+    ]
+   },
+   "mandatory": false,
+   "reasons": [
+    {
+     "detail": "it reaches no affected module and verifies no exposed objective",
+     "facts": {},
+     "meaning": "no rule links it to the change; earlier evidence applies if its cache identity still matches",
+     "rule": "X1"
+    }
+   ],
+   "rules": [
+    "X1"
+   ],
+   "test": "t_alu_formal"
+  },
+  {
+   "alternatives_considered": [],
+   "decision": "excluded",
+   "evidence_refs": [],
+   "input_facts": {
+    "cost": {
+     "basis": "catalog hint (estimated, never measured)",
+     "seconds": 8.0
+    },
+    "history": {
+     "fails": 0,
+     "flaky": false,
+     "runs": 0
+    },
+    "modules": {
+     "mc_alu": {
+      "band": "unaffected",
+      "basis": "declared"
+     }
+    },
+    "objectives": [],
+    "risk": null,
+    "tools": [
+     "verilator"
+    ]
+   },
+   "mandatory": false,
+   "reasons": [
+    {
+     "detail": "it reaches no affected module and verifies no exposed objective",
+     "facts": {},
+     "meaning": "no rule links it to the change; earlier evidence applies if its cache identity still matches",
+     "rule": "X1"
+    }
+   ],
+   "rules": [
+    "X1"
+   ],
+   "test": "t_alu_sim"
+  },
+  {
+   "alternatives_considered": [],
+   "decision": "excluded",
+   "evidence_refs": [],
+   "input_facts": {
+    "cost": {
+     "basis": "catalog hint (estimated, never measured)",
+     "seconds": 10.0
+    },
+    "history": {
+     "fails": 0,
+     "flaky": false,
+     "runs": 0
+    },
+    "modules": {
+     "mc_ctrl": {
+      "band": "unaffected",
+      "basis": "declared"
+     }
+    },
+    "objectives": [],
+    "risk": null,
+    "tools": [
+     "yosys",
+     "yosys-smtbmc",
+     "z3"
+    ]
+   },
+   "mandatory": false,
+   "reasons": [
+    {
+     "detail": "it reaches no affected module and verifies no exposed objective",
+     "facts": {},
+     "meaning": "no rule links it to the change; earlier evidence applies if its cache identity still matches",
+     "rule": "X1"
+    }
+   ],
+   "rules": [
+    "X1"
+   ],
+   "test": "t_ctrl_formal"
+  },
+  {
+   "alternatives_considered": [],
+   "decision": "excluded",
+   "evidence_refs": [],
+   "input_facts": {
+    "cost": {
+     "basis": "catalog hint (estimated, never measured)",
+     "seconds": 8.0
+    },
+    "history": {
+     "fails": 0,
+     "flaky": false,
+     "runs": 0
+    },
+    "modules": {
+     "mc_ctrl": {
+      "band": "unaffected",
+      "basis": "declared"
+     }
+    },
+    "objectives": [],
+    "risk": null,
+    "tools": [
+     "verilator"
+    ]
+   },
+   "mandatory": false,
+   "reasons": [
+    {
+     "detail": "it reaches no affected module and verifies no exposed objective",
+     "facts": {},
+     "meaning": "no rule links it to the change; earlier evidence applies if its cache identity still matches",
+     "rule": "X1"
+    }
+   ],
+   "rules": [
+    "X1"
+   ],
+   "test": "t_ctrl_sim"
+  },
+  {
+   "alternatives_considered": [
+    "t_fifo_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "decision": "excluded",
+   "evidence_refs": [],
+   "input_facts": {
+    "cost": {
+     "basis": "catalog hint (estimated, never measured)",
+     "seconds": 10.0
+    },
+    "history": {
+     "fails": 0,
+     "flaky": false,
+     "runs": 0
+    },
+    "modules": {
+     "mc_fifo": {
+      "band": "potential",
+      "basis": "declared"
+     }
+    },
+    "objectives": [
+     "mc.fifo.protocol"
+    ],
+    "risk": {
+     "level": "low",
+     "module": "mc_fifo",
+     "score": 2
+    },
+    "tools": [
+     "yosys",
+     "yosys-smtbmc",
+     "z3"
+    ]
+   },
+   "mandatory": false,
+   "reasons": [
+    {
+     "detail": "everything it reaches is already reached by t_fifo_sim, t_top_random_iv, t_top_random_vl, t_top_smoke",
+     "facts": {},
+     "meaning": "redundant: adds no objective, module or engine the campaign lacks",
+     "rule": "X2"
+    }
+   ],
+   "rules": [
+    "X2"
+   ],
+   "test": "t_fifo_formal"
+  },
+  {
+   "alternatives_considered": [
+    "t_fifo_formal",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "decision": "selected_risk",
+   "evidence_refs": [],
+   "input_facts": {
+    "cost": {
+     "basis": "catalog hint (estimated, never measured)",
+     "seconds": 8.0
+    },
+    "history": {
+     "fails": 0,
+     "flaky": false,
+     "runs": 0
+    },
+    "modules": {
+     "mc_fifo": {
+      "band": "potential",
+      "basis": "declared"
+     }
+    },
+    "objectives": [
+     "mc.fifo.order",
+     "mc.fifo.protocol"
+    ],
+    "risk": {
+     "level": "low",
+     "module": "mc_fifo",
+     "score": 2
+    },
+    "tools": [
+     "verilator"
+    ]
+   },
+   "mandatory": false,
+   "reasons": [
+    {
+     "detail": "adds objective mc.fifo.order, objective mc.fifo.protocol; risk low",
+     "facts": {
+      "adds": [
+       [
+        "objective",
+        "mc.fifo.order"
+       ],
+       [
+        "objective",
+        "mc.fifo.protocol"
+       ]
+      ]
+     },
+     "meaning": "linked to an affected module or exposed objective; ranked by risk and marginal contribution",
+     "rule": "S1"
+    }
+   ],
+   "rules": [
+    "S1"
+   ],
+   "test": "t_fifo_sim"
+  },
+  {
+   "alternatives_considered": [],
+   "decision": "excluded",
+   "evidence_refs": [],
+   "input_facts": {
+    "cost": {
+     "basis": "catalog hint (estimated, never measured)",
+     "seconds": 8.0
+    },
+    "history": {
+     "fails": 0,
+     "flaky": false,
+     "runs": 0
+    },
+    "modules": {
+     "mc_regfile": {
+      "band": "unaffected",
+      "basis": "declared"
+     }
+    },
+    "objectives": [],
+    "risk": null,
+    "tools": [
+     "verilator"
+    ]
+   },
+   "mandatory": false,
+   "reasons": [
+    {
+     "detail": "it reaches no affected module and verifies no exposed objective",
+     "facts": {},
+     "meaning": "no rule links it to the change; earlier evidence applies if its cache identity still matches",
+     "rule": "X1"
+    }
+   ],
+   "rules": [
+    "X1"
+   ],
+   "test": "t_regfile_sim"
+  },
+  {
+   "alternatives_considered": [],
+   "decision": "excluded",
+   "evidence_refs": [],
+   "input_facts": {
+    "cost": {
+     "basis": "catalog hint (estimated, never measured)",
+     "seconds": 6.0
+    },
+    "history": {
+     "fails": 0,
+     "flaky": false,
+     "runs": 0
+    },
+    "modules": {
+     "mc_rst_sync": {
+      "band": "unaffected",
+      "basis": "declared"
+     }
+    },
+    "objectives": [],
+    "risk": null,
+    "tools": [
+     "verilator"
+    ]
+   },
+   "mandatory": false,
+   "reasons": [
+    {
+     "detail": "it reaches no affected module and verifies no exposed objective",
+     "facts": {},
+     "meaning": "no rule links it to the change; earlier evidence applies if its cache identity still matches",
+     "rule": "X1"
+    }
+   ],
+   "rules": [
+    "X1"
+   ],
+   "test": "t_rst_sim"
+  },
+  {
+   "alternatives_considered": [
+    "t_fifo_formal",
+    "t_fifo_sim",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "decision": "selected_mandatory",
+   "evidence_refs": [],
+   "input_facts": {
+    "cost": {
+     "basis": "catalog hint (estimated, never measured)",
+     "seconds": 10.0
+    },
+    "history": {
+     "fails": 0,
+     "flaky": false,
+     "runs": 0
+    },
+    "modules": {
+     "mc_alu": {
+      "band": "unaffected",
+      "basis": "inferred"
+     },
+     "mc_ctrl": {
+      "band": "unaffected",
+      "basis": "inferred"
+     },
+     "mc_fifo": {
+      "band": "potential",
+      "basis": "inferred"
+     },
+     "mc_regfile": {
+      "band": "unaffected",
+      "basis": "inferred"
+     },
+     "mc_rst_sync": {
+      "band": "unaffected",
+      "basis": "inferred"
+     },
+     "mc_top": {
+      "band": "direct",
+      "basis": "declared"
+     }
+    },
+    "objectives": [
+     "mc.top.dataflow",
+     "mc.top.integration"
+    ],
+    "risk": {
+     "level": "high",
+     "module": "mc_top",
+     "score": 6
+    },
+    "tools": [
+     "iverilog"
+    ]
+   },
+   "mandatory": true,
+   "reasons": [
+    {
+     "detail": "required objective mc.top.integration is exposed (direct); basis declared",
+     "facts": {
+      "critical": true,
+      "exposure": "direct",
+      "objective": "mc.top.integration"
+     },
+     "meaning": "required objective exposed by the change: its strongest verifying test (one per independence group if critical)",
+     "rule": "M4"
+    },
+    {
+     "detail": "linked to changed module mc_top (declared)",
+     "facts": {
+      "basis": "declared",
+      "module": "mc_top"
+     },
+     "meaning": "test declared (or measured) to exercise a directly changed module",
+     "rule": "M5"
+    }
+   ],
+   "rules": [
+    "M4",
+    "M5"
+   ],
+   "test": "t_top_random_iv"
+  },
+  {
+   "alternatives_considered": [
+    "t_fifo_formal",
+    "t_fifo_sim",
+    "t_top_random_iv",
+    "t_top_smoke"
+   ],
+   "decision": "selected_mandatory",
+   "evidence_refs": [],
+   "input_facts": {
+    "cost": {
+     "basis": "catalog hint (estimated, never measured)",
+     "seconds": 12.0
+    },
+    "history": {
+     "fails": 0,
+     "flaky": false,
+     "runs": 0
+    },
+    "modules": {
+     "mc_alu": {
+      "band": "unaffected",
+      "basis": "inferred"
+     },
+     "mc_ctrl": {
+      "band": "unaffected",
+      "basis": "inferred"
+     },
+     "mc_fifo": {
+      "band": "potential",
+      "basis": "inferred"
+     },
+     "mc_regfile": {
+      "band": "unaffected",
+      "basis": "inferred"
+     },
+     "mc_rst_sync": {
+      "band": "unaffected",
+      "basis": "inferred"
+     },
+     "mc_top": {
+      "band": "direct",
+      "basis": "declared"
+     }
+    },
+    "objectives": [
+     "mc.top.dataflow",
+     "mc.top.integration"
+    ],
+    "risk": {
+     "level": "high",
+     "module": "mc_top",
+     "score": 6
+    },
+    "tools": [
+     "verilator"
+    ]
+   },
+   "mandatory": true,
+   "reasons": [
+    {
+     "detail": "linked to changed module mc_top (declared)",
+     "facts": {
+      "basis": "declared",
+      "module": "mc_top"
+     },
+     "meaning": "test declared (or measured) to exercise a directly changed module",
+     "rule": "M5"
+    }
+   ],
+   "rules": [
+    "M5"
+   ],
+   "test": "t_top_random_vl"
+  },
+  {
+   "alternatives_considered": [
+    "t_fifo_formal",
+    "t_fifo_sim",
+    "t_top_random_iv",
+    "t_top_random_vl"
+   ],
+   "decision": "selected_mandatory",
+   "evidence_refs": [],
+   "input_facts": {
+    "cost": {
+     "basis": "catalog hint (estimated, never measured)",
+     "seconds": 10.0
+    },
+    "history": {
+     "fails": 0,
+     "flaky": false,
+     "runs": 0
+    },
+    "modules": {
+     "mc_alu": {
+      "band": "unaffected",
+      "basis": "inferred"
+     },
+     "mc_ctrl": {
+      "band": "unaffected",
+      "basis": "inferred"
+     },
+     "mc_fifo": {
+      "band": "potential",
+      "basis": "inferred"
+     },
+     "mc_regfile": {
+      "band": "unaffected",
+      "basis": "inferred"
+     },
+     "mc_rst_sync": {
+      "band": "unaffected",
+      "basis": "inferred"
+     },
+     "mc_top": {
+      "band": "direct",
+      "basis": "declared"
+     }
+    },
+    "objectives": [
+     "mc.top.integration"
+    ],
+    "risk": {
+     "level": "high",
+     "module": "mc_top",
+     "score": 6
+    },
+    "tools": [
+     "verilator"
+    ]
+   },
+   "mandatory": true,
+   "reasons": [
+    {
+     "detail": "the policy runs it on every change",
+     "facts": {},
+     "meaning": "policy.always_run",
+     "rule": "M1"
+    },
+    {
+     "detail": "required objective mc.top.integration is exposed (direct); basis declared",
+     "facts": {
+      "critical": true,
+      "exposure": "direct",
+      "objective": "mc.top.integration"
+     },
+     "meaning": "required objective exposed by the change: its strongest verifying test (one per independence group if critical)",
+     "rule": "M4"
+    },
+    {
+     "detail": "linked to changed module mc_top (declared)",
+     "facts": {
+      "basis": "declared",
+      "module": "mc_top"
+     },
+     "meaning": "test declared (or measured) to exercise a directly changed module",
+     "rule": "M5"
+    }
+   ],
+   "rules": [
+    "M1",
+    "M4",
+    "M5"
+   ],
+   "test": "t_top_smoke"
+  }
+ ],
+ "estimate": {
+  "actual_s": null,
+  "from_hints": [
+   "t_top_random_iv",
+   "t_top_random_vl",
+   "t_top_smoke",
+   "t_fifo_sim"
+  ],
+  "kind": "estimate",
+  "lower_bound": false,
+  "sequential_s": 40.0,
+  "unmeasured": []
+ },
+ "excluded": [
+  "t_alu_cocotb",
+  "t_alu_formal",
+  "t_alu_sim",
+  "t_ctrl_formal",
+  "t_ctrl_sim",
+  "t_fifo_formal",
+  "t_regfile_sim",
+  "t_rst_sim"
+ ],
+ "executed": false,
+ "expansion_triggers": [
+  "a selected test fails: add tests linked to the same modules and objectives (A3+)",
+  "a test ends without a verdict: retry once, never count it",
+  "contradictory results on one check: add an independent engine",
+  "a reused result fails revalidation: run it"
+ ],
+ "expected_risk_reduction": {
+  "meaning": "share of module risk points that have at least one selected test linked by a declared or stronger basis; a heuristic, not a probability",
+  "reached_risk_points": 8,
+  "share": 1.0,
+  "total_risk_points": 8
+ },
+ "full_regression": {
+  "estimate": {
+   "actual_s": null,
+   "from_hints": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_ctrl_formal",
+    "t_ctrl_sim",
+    "t_fifo_formal",
+    "t_fifo_sim",
+    "t_regfile_sim",
+    "t_rst_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "kind": "estimate",
+   "lower_bound": false,
+   "sequential_s": 108.0,
+   "unmeasured": []
+  },
+  "objective_coverage": {
+   "mc.fifo.order": {
+    "criticality": "high",
+    "exposure": "potential",
+    "status": "addressed",
+    "tests": {
+     "t_fifo_sim": "declared"
+    }
+   },
+   "mc.fifo.protocol": {
+    "criticality": "critical",
+    "exposure": "potential",
+    "status": "addressed",
+    "tests": {
+     "t_fifo_formal": "declared",
+     "t_fifo_sim": "declared"
+    }
+   },
+   "mc.top.dataflow": {
+    "criticality": "high",
+    "exposure": "direct",
+    "status": "addressed",
+    "tests": {
+     "t_top_random_iv": "declared",
+     "t_top_random_vl": "declared"
+    }
+   },
+   "mc.top.integration": {
+    "criticality": "critical",
+    "exposure": "direct",
+    "status": "addressed",
+    "tests": {
+     "t_top_random_iv": "declared",
+     "t_top_random_vl": "declared",
+     "t_top_smoke": "declared"
+    }
+   }
+  },
+  "selected": [
+   "t_alu_cocotb",
+   "t_alu_formal",
+   "t_alu_sim",
+   "t_ctrl_formal",
+   "t_ctrl_sim",
+   "t_fifo_formal",
+   "t_fifo_sim",
+   "t_regfile_sim",
+   "t_rst_sim",
+   "t_top_random_iv",
+   "t_top_random_vl",
+   "t_top_smoke"
+  ],
+  "unavailable": []
+ },
+ "mandatory": [
+  "t_top_random_iv",
+  "t_top_random_vl",
+  "t_top_smoke"
+ ],
+ "module_coverage": {
+  "mc_fifo": {
+   "band": "potential",
+   "status": "targeted",
+   "tests": {
+    "t_fifo_sim": "declared",
+    "t_top_random_iv": "inferred",
+    "t_top_random_vl": "inferred",
+    "t_top_smoke": "inferred"
+   }
+  },
+  "mc_top": {
+   "band": "direct",
+   "status": "targeted",
+   "tests": {
+    "t_top_random_iv": "declared",
+    "t_top_random_vl": "declared",
+    "t_top_smoke": "declared"
+   }
+  }
+ },
+ "note": "a plan is not a result: nothing has run",
+ "objective_coverage": {
+  "mc.fifo.order": {
+   "criticality": "high",
+   "exposure": "potential",
+   "status": "addressed",
+   "tests": {
+    "t_fifo_sim": "declared"
+   }
+  },
+  "mc.fifo.protocol": {
+   "criticality": "critical",
+   "exposure": "potential",
+   "status": "addressed",
+   "tests": {
+    "t_fifo_sim": "declared"
+   }
+  },
+  "mc.top.dataflow": {
+   "criticality": "high",
+   "exposure": "direct",
+   "status": "addressed",
+   "tests": {
+    "t_top_random_iv": "declared",
+    "t_top_random_vl": "declared"
+   }
+  },
+  "mc.top.integration": {
+   "criticality": "critical",
+   "exposure": "direct",
+   "status": "addressed",
+   "tests": {
+    "t_top_random_iv": "declared",
+    "t_top_random_vl": "declared",
+    "t_top_smoke": "declared"
+   }
+  }
+ },
+ "optional": [
+  "t_fifo_sim"
+ ],
+ "plan_id": "VP-260cd5ce605c",
+ "reduction": {
+  "test_ratio": 0.667,
+  "tests": "4/12"
+ },
+ "rules": {
+  "M1": "policy.always_run",
+  "M2": "release gate (policy.release_gate with constraints.release)",
+  "M3": "named mandatory in the request",
+  "M4": "required objective exposed by the change: its strongest verifying test (one per independence group if critical)",
+  "M5": "test declared (or measured) to exercise a directly changed module",
+  "M6": "change-class rule (policy.class_rules) for a class present in the change",
+  "M7": "unknown impact: policy.unknown_impact = full_regression",
+  "M8": "prerequisite of a mandatory test",
+  "M9": "its own definition or a verification file it reads changed",
+  "S1": "linked to an affected module or exposed objective; ranked by risk and marginal contribution",
+  "S2": "adds an independent engine (formal vs simulation) for a high-risk module",
+  "X1": "no rule links it to the change; earlier evidence applies if its cache identity still matches",
+  "X2": "redundant: adds no objective, module or engine the campaign lacks",
+  "X3": "left out by the budget (Day 8 select)",
+  "X4": "a required tool is not available here",
+  "X5": "linked only by an inferred rule to a potentially affected module and below the risk threshold"
+ },
+ "schema": "ava-vplan/1.0",
+ "selected": [
+  "t_top_random_iv",
+  "t_top_random_vl",
+  "t_top_smoke",
+  "t_fifo_sim"
+ ],
+ "status": "READY",
+ "status_reasons": [],
+ "target": "fixture+top_param_override",
+ "tools_unavailable": {},
+ "unresolved_objectives": []
+}
