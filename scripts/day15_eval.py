@@ -195,8 +195,65 @@ def subset_runtime(selected: list, truth: dict) -> float:
     return round(sum(truth[t].get("duration_s") or 0.0 for t in selected), 3)
 
 
+def impact_only(out: Path) -> dict:
+    """Impact precision/recall against the modules each fault commit edits (no tools needed).
+
+    Truth for direct impact: the modules whose text the commit edits, plus every module in a file
+    that uses a macro the commit changes.  Truth for indirect: every module that instantiates a
+    truly direct module, read from the target RTL by hand-checked instance lists (mc_top here).
+    """
+    from ava_graph.planning import impact as I, revdiff as Dd, risk as RKm
+    import glob as _g
+    base = {Path(p).relative_to(ROOT).as_posix(): Path(p).read_text(encoding="utf-8")
+            for p in _g.glob(str(ROOT / "phase15/**/*"), recursive=True) if os.path.isfile(p)}
+    cat = json.loads(base[CATALOG])
+    truth_direct = {"S01": {"mc_alu"}, "S02": {"mc_alu", "mc_top"}, "S03": {"mc_fifo"}, "S04": {"mc_ctrl"},
+                    "S05": {"mc_fifo"}, "S06": {"mc_alu"}, "S07": {"mc_rst_sync"},
+                    "S08": {"mc_regfile"}, "S09": {"mc_top", "mc_rst_sync"}, "S10": {"mc_alu", "mc_ctrl"}}
+    parents = {"mc_alu": {"mc_top"}, "mc_ctrl": {"mc_top"}, "mc_fifo": {"mc_top"}, "mc_regfile": {"mc_top"},
+               "mc_rst_sync": {"mc_top"}, "mc_top": set()}
+    rows, tp, fp, fn, times, unknown_n, total_n = {}, 0, 0, 0, [], 0, 0
+    for f in FAULTS:
+        t = dict(base)
+        for path, old, new in f["edits"]:
+            t[path] = t[path].replace(old, new, 1)
+        t0 = time.perf_counter()
+        d = Dd.diff(Dd.MemTree(base), Dd.MemTree(t), ["phase15/"])
+        model = K.build(cat, {p: x for p, x in t.items() if p.startswith("phase15/rtl/")})
+        imp = I.analyze(d, model)
+        rk = RKm.assess(imp, model)
+        times.append(time.perf_counter() - t0)
+        pred = {r["module"] for r in imp["modules"]["direct"]}
+        true = truth_direct[f["id"]]
+        tind = set().union(*(parents[m] for m in true)) - true
+        pind = {r["module"] for r in imp["modules"]["indirect"]}
+        unk = {r["module"] for r in imp["modules"]["unknown"]}
+        missed = sorted((true | tind) - pred - pind - unk - {r["module"] for r in imp["modules"]["potential"]})
+        tp += len(pred & true)
+        fp += len(pred - true)
+        fn += len(true - pred)
+        unknown_n += len(unk)
+        total_n += len(imp["bands"])
+        rows[f["id"]] = {"classes": d["summary"]["classes"],
+                         "module_classes": {m["module"]: (m["classes"], m["confidence"]) for m in d["modules"]},
+                         "direct_pred": sorted(pred), "direct_true": sorted(true), "indirect_pred": sorted(pind),
+                         "indirect_true": sorted(tind), "unknown": sorted(unk),
+                         "potential": sorted(r["module"] for r in imp["modules"]["potential"]),
+                         "wrongly_excluded": missed,
+                         "risk_of_faulty_modules": {r["module"]: [r["score"], r["level"]] for r in rk["modules"]
+                                                    if r["module"] in true}}
+    res = {"per_fault": rows, "direct_precision": round(tp / (tp + fp), 3) if tp + fp else None,
+           "direct_recall": round(tp / (tp + fn), 3) if tp + fn else None,
+           "uncertainty_rate": round(unknown_n / total_n, 3) if total_n else None,
+           "wrongly_excluded_total": sum(len(r["wrongly_excluded"]) for r in rows.values()),
+           "runtime_s": {"median": round(statistics.median(times), 4), "max": round(max(times), 4)}}
+    (out / "day15_impact.json").write_text(json.dumps(res, indent=1, sort_keys=True), encoding="utf-8")
+    return res
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--impact-only", action="store_true", help="impact metrics on the fault edits; no tools")
     ap.add_argument("--work", default="/tmp/d15eval")
     ap.add_argument("--out", default=str(ROOT / "docs/day15/raw"))
     ap.add_argument("--only", nargs="*")
@@ -205,6 +262,9 @@ def main() -> int:
     work, out = Path(a.work), Path(a.out)
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
+    if a.impact_only:
+        print(json.dumps({k: v for k, v in impact_only(out).items() if k != "per_fault"}, indent=1))
+        return 0
     tools = {n: T.probe(n).get("version") for n in ("verilator", "iverilog", "yosys", "yosys-smtbmc", "z3",
                                                     "cocotb-config")}
     repo = make_repo(work)

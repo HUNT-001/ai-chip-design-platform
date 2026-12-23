@@ -1,0 +1,386 @@
+{
+ "direct_precision": 0.867,
+ "direct_recall": 1.0,
+ "per_fault": {
+  "S01": {
+   "classes": [
+    "arithmetic_datapath"
+   ],
+   "direct_pred": [
+    "mc_alu"
+   ],
+   "direct_true": [
+    "mc_alu"
+   ],
+   "indirect_pred": [
+    "mc_top"
+   ],
+   "indirect_true": [
+    "mc_top"
+   ],
+   "module_classes": {
+    "mc_alu": [
+     [
+      "arithmetic_datapath"
+     ],
+     "high"
+    ]
+   },
+   "potential": [],
+   "risk_of_faulty_modules": {
+    "mc_alu": [
+     4,
+     "medium"
+    ]
+   },
+   "unknown": [],
+   "wrongly_excluded": []
+  },
+  "S02": {
+   "classes": [
+    "arithmetic_datapath",
+    "instance_parameter_override",
+    "parameter_modification"
+   ],
+   "direct_pred": [
+    "mc_alu",
+    "mc_top"
+   ],
+   "direct_true": [
+    "mc_alu",
+    "mc_top"
+   ],
+   "indirect_pred": [],
+   "indirect_true": [],
+   "module_classes": {
+    "mc_alu": [
+     [
+      "parameter_modification",
+      "instance_parameter_override",
+      "arithmetic_datapath"
+     ],
+     "medium"
+    ],
+    "mc_top": [
+     [
+      "instance_parameter_override"
+     ],
+     "medium"
+    ]
+   },
+   "potential": [
+    "mc_ctrl",
+    "mc_fifo",
+    "mc_regfile",
+    "mc_rst_sync"
+   ],
+   "risk_of_faulty_modules": {
+    "mc_alu": [
+     6,
+     "high"
+    ],
+    "mc_top": [
+     7,
+     "high"
+    ]
+   },
+   "unknown": [],
+   "wrongly_excluded": []
+  },
+  "S03": {
+   "classes": [
+    "arithmetic_datapath",
+    "handshake_interface"
+   ],
+   "direct_pred": [
+    "mc_fifo"
+   ],
+   "direct_true": [
+    "mc_fifo"
+   ],
+   "indirect_pred": [
+    "mc_top"
+   ],
+   "indirect_true": [
+    "mc_top"
+   ],
+   "module_classes": {
+    "mc_fifo": [
+     [
+      "handshake_interface",
+      "arithmetic_datapath"
+     ],
+     "medium"
+    ]
+   },
+   "potential": [
+    "mc_alu",
+    "mc_ctrl",
+    "mc_regfile",
+    "mc_rst_sync"
+   ],
+   "risk_of_faulty_modules": {
+    "mc_fifo": [
+     6,
+     "high"
+    ]
+   },
+   "unknown": [],
+   "wrongly_excluded": []
+  },
+  "S04": {
+   "classes": [
+    "state_machine"
+   ],
+   "direct_pred": [
+    "mc_ctrl"
+   ],
+   "direct_true": [
+    "mc_ctrl"
+   ],
+   "indirect_pred": [
+    "mc_top"
+   ],
+   "indirect_true": [
+    "mc_top"
+   ],
+   "module_classes": {
+    "mc_ctrl": [
+     [
+      "state_machine"
+     ],
+     "high"
+    ]
+   },
+   "potential": [],
+   "risk_of_faulty_modules": {
+    "mc_ctrl": [
+     6,
+     "high"
+    ]
+   },
+   "unknown": [],
+   "wrongly_excluded": []
+  },
+  "S05": {
+   "classes": [
+    "unclassified"
+   ],
+   "direct_pred": [
+    "mc_fifo"
+   ],
+   "direct_true": [
+    "mc_fifo"
+   ],
+   "indirect_pred": [
+    "mc_top"
+   ],
+   "indirect_true": [
+    "mc_top"
+   ],
+   "module_classes": {
+    "mc_fifo": [
+     [
+      "unclassified"
+     ],
+     "low"
+    ]
+   },
+   "potential": [],
+   "risk_of_faulty_modules": {
+    "mc_fifo": [
+     8,
+     "high"
+    ]
+   },
+   "unknown": [],
+   "wrongly_excluded": []
+  },
+  "S06": {
+   "classes": [
+    "arithmetic_datapath"
+   ],
+   "direct_pred": [
+    "mc_alu"
+   ],
+   "direct_true": [
+    "mc_alu"
+   ],
+   "indirect_pred": [
+    "mc_top"
+   ],
+   "indirect_true": [
+    "mc_top"
+   ],
+   "module_classes": {
+    "mc_alu": [
+     [
+      "arithmetic_datapath"
+     ],
+     "high"
+    ]
+   },
+   "potential": [],
+   "risk_of_faulty_modules": {
+    "mc_alu": [
+     4,
+     "medium"
+    ]
+   },
+   "unknown": [],
+   "wrongly_excluded": []
+  },
+  "S07": {
+   "classes": [
+    "reset_behavior"
+   ],
+   "direct_pred": [
+    "mc_rst_sync"
+   ],
+   "direct_true": [
+    "mc_rst_sync"
+   ],
+   "indirect_pred": [
+    "mc_top"
+   ],
+   "indirect_true": [
+    "mc_top"
+   ],
+   "module_classes": {
+    "mc_rst_sync": [
+     [
+      "reset_behavior"
+     ],
+     "high"
+    ]
+   },
+   "potential": [],
+   "risk_of_faulty_modules": {
+    "mc_rst_sync": [
+     6,
+     "high"
+    ]
+   },
+   "unknown": [],
+   "wrongly_excluded": []
+  },
+  "S08": {
+   "classes": [
+    "memory_or_storage"
+   ],
+   "direct_pred": [
+    "mc_regfile"
+   ],
+   "direct_true": [
+    "mc_regfile"
+   ],
+   "indirect_pred": [
+    "mc_top"
+   ],
+   "indirect_true": [
+    "mc_top"
+   ],
+   "module_classes": {
+    "mc_regfile": [
+     [
+      "memory_or_storage"
+     ],
+     "medium"
+    ]
+   },
+   "potential": [],
+   "risk_of_faulty_modules": {
+    "mc_regfile": [
+     5,
+     "medium"
+    ]
+   },
+   "unknown": [],
+   "wrongly_excluded": []
+  },
+  "S09": {
+   "classes": [
+    "header_or_macro_modification",
+    "reset_behavior"
+   ],
+   "direct_pred": [
+    "mc_alu",
+    "mc_ctrl",
+    "mc_rst_sync",
+    "mc_top"
+   ],
+   "direct_true": [
+    "mc_rst_sync",
+    "mc_top"
+   ],
+   "indirect_pred": [],
+   "indirect_true": [],
+   "module_classes": {
+    "mc_rst_sync": [
+     [
+      "reset_behavior"
+     ],
+     "high"
+    ],
+    "mc_top": [
+     [
+      "reset_behavior"
+     ],
+     "high"
+    ]
+   },
+   "potential": [],
+   "risk_of_faulty_modules": {
+    "mc_rst_sync": [
+     6,
+     "high"
+    ],
+    "mc_top": [
+     6,
+     "high"
+    ]
+   },
+   "unknown": [],
+   "wrongly_excluded": []
+  },
+  "S10": {
+   "classes": [
+    "header_or_macro_modification"
+   ],
+   "direct_pred": [
+    "mc_alu",
+    "mc_ctrl"
+   ],
+   "direct_true": [
+    "mc_alu",
+    "mc_ctrl"
+   ],
+   "indirect_pred": [
+    "mc_top"
+   ],
+   "indirect_true": [
+    "mc_top"
+   ],
+   "module_classes": {},
+   "potential": [],
+   "risk_of_faulty_modules": {
+    "mc_alu": [
+     6,
+     "high"
+    ],
+    "mc_ctrl": [
+     7,
+     "high"
+    ]
+   },
+   "unknown": [],
+   "wrongly_excluded": []
+  }
+ },
+ "runtime_s": {
+  "max": 0.0216,
+  "median": 0.0206
+ },
+ "uncertainty_rate": 0.0,
+ "wrongly_excluded_total": 0
+}
