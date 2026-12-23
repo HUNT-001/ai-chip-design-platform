@@ -1,5 +1,5 @@
 {
- "direct_precision": 0.867,
+ "direct_precision": 0.8,
  "direct_recall": 1.0,
  "per_fault": {
   "S01": {
@@ -352,8 +352,7 @@
     "mc_ctrl"
    ],
    "direct_true": [
-    "mc_alu",
-    "mc_ctrl"
+    "mc_alu"
    ],
    "indirect_pred": [
     "mc_top"
@@ -367,10 +366,6 @@
     "mc_alu": [
      6,
      "high"
-    ],
-    "mc_ctrl": [
-     7,
-     "high"
     ]
    },
    "unknown": [],
@@ -378,8 +373,8 @@
   }
  },
  "runtime_s": {
-  "max": 0.0216,
-  "median": 0.0206
+  "max": 0.0217,
+  "median": 0.0205
  },
  "uncertainty_rate": 0.0,
  "wrongly_excluded_total": 0

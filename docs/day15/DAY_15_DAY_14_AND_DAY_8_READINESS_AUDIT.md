@@ -28,6 +28,10 @@ Day 14 executes campaigns over real tools and Day 8 selects and budgets tests, a
 - **Day 14** (commits a914ac2 .. b8760fa, plus Day 13 fixes e2b7cb5, 3c4b07b): campaign spec, plan, stage runner (sealed `ava-evidence/1.0` records, tool probes, allow-listed environment, resource limits), normalisation, cross-tool conflicts, VOE intake, campaign assessment, graph ingest, API status. Executable here with tools present; the stage kinds are verilator_build/run, icarus_build/run, cocotb_build/test and formal (yosys-smtbmc). Reused in Day 15 unchanged: a Day 15 plan becomes one Day 14 spec per round.
 - **Day 6** root-cause and regression detection (`intel/history.regression_events`, `intel/investigate.py`) and **Day 7** patch validation were read; Day 15 does not call them (no patch workflow in a planning run). Regression events feed the Day 8 risk (F4), which Day 15 reuses as D8.
 
+## Blocker found during Day 15 and fixed
+
+Day 8 could not use Day 14's records: Day 14 cites repository sources with `base: repo`, and `ingest.git.link_sources` only linked `_src/` copies, so Day 8's rule R1 never saw which files a Day 14 run read and its planner selected nothing for a real fault (first evaluation run). Fixed in `ava_graph/ingest/git.py` with a red test first (`test_repo_based_source_artifacts_link_to_their_git_files`). This is the one change made to Day 8/Day 14 code paths.
+
 ## Unresolved limitations carried in
 
 - Spike is not installed here; the Ibex RVFI round (Day 13 items 7-9) and the #217 RTL-bug round need the laptop and are not claimed.
