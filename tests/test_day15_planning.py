@@ -677,3 +677,21 @@ def test_a_module_that_builds_instances_with_a_macro_makes_impact_unknown():
     assert imp["bands"]["mc_top"] == "unknown"
     plan = S.select(model, imp, RK.assess(imp, model), {})
     assert sorted(plan["selected"]) == sorted(plan["full_regression"]["selected"])
+
+
+# ── Day 14 records reach the Day 8 selector (repo-based source artifacts) ──
+
+def test_repo_based_source_artifacts_link_to_their_git_files(crepo, tmp_path):
+    """Day 14 records cite repository files with base 'repo' (no _src/ copy).  Day 8's R1 rule only
+    sees a test once its source evidence is linked to the SourceFile, checked against the git blob."""
+    from ava_graph.ingest import git as GI, records as IR
+    from ava_graph.intel import recommend as RC
+    from ava_graph.store import GraphStore
+    recs, dirs = _records(crepo, tmp_path / "work")
+    g = GraphStore()
+    for r in recs:
+        IR.ingest_record(g, r, {"run": dirs[r["execution_id"]], "repo": crepo})
+    out = GI.link_sources(g, crepo, "https://example.invalid/r")
+    assert out["linked"] >= 2 and out["not_matching_git"] == 0
+    recs_ = RC.recommend_tests(g, files=["rtl/a.sv"])
+    assert "a-build" in {x["test"] for x in recs_["recommendations"]}
