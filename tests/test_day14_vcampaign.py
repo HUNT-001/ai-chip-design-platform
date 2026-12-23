@@ -10,7 +10,9 @@ for real and are skipped where those tools are missing.
 from __future__ import annotations
 
 import json
+import os
 import shutil
+import stat
 import sys
 import threading
 from pathlib import Path
@@ -250,8 +252,14 @@ def test_s05_cancelled_campaign_keeps_what_ran(tmp_path, repo, fixture):
     assert a["assessment"]["overall"] == "INCOMPLETE"
 
 
+def _clear_readonly(func, path, _exc):
+    """git marks its object files read-only, and Windows will not delete a read-only file."""
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
+
+
 def test_s06_missing_provenance_blocks_objectives_met(tmp_path, repo, fixture):
-    shutil.rmtree(repo / ".git")   # no commit can be observed
+    shutil.rmtree(repo / ".git", onerror=_clear_readonly)   # no commit can be observed
     _, a = run(tmp_path, repo, load_spec(), fixture=fixture)
     assert a["assessment"]["dimensions"]["provenance_integrity"] == "PARTIAL"
     assert a["assessment"]["overall"] != "OBJECTIVES_MET"
