@@ -239,7 +239,7 @@ def frepo(tmp_path):
     git(r, "commit", "-qm", "base")
     brev = git(r, "rev-parse", "HEAD")
     p = r / ALU
-    p.write_text(p.read_text().replace("(a_i < b_i)", "($signed(a_i) < $signed(b_i))")
+    p.write_text(p.read_text(encoding="utf-8").replace("(a_i < b_i)", "($signed(a_i) < $signed(b_i))")
                  .replace("a_i ^ b_i", "a_i ^ b_i  "), encoding="utf-8")   # a second, harmless hunk elsewhere
     git(r, "commit", "-qam", "fault")
     return r, brev, git(r, "rev-parse", "HEAD")
@@ -334,7 +334,7 @@ def test_restore_region_undoes_only_the_region_and_applies(frepo, tmp_path):
     rec = RP.load(d)
     assert rec["strategy"] == "RESTORE_REGION" and rec["state"] == "GENERATED" and rec["changed_files"] == [ALU]
     assert "no language model" in rec["engine"]
-    diff = (d / "patch.diff").read_text()
+    diff = (d / "patch.diff").read_text(encoding="utf-8")
     changed = [ln for ln in diff.splitlines() if ln[:1] in "+-" and not ln.startswith(("+++", "---"))]
     assert changed == ["-      `MC_OP_SLTU: y_o = {31'b0, ($signed(a_i) < $signed(b_i))};",
                        "+      `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};"]          # the XOR edit is kept
@@ -379,7 +379,7 @@ def test_lifecycle_system_cannot_approve_and_tampering_is_caught(frepo, tmp_path
         RP.transition(d, "ava-bot", "approve")
     with pytest.raises(RP.RepairError):
         AS.decide(d, "Pavan", "approve")                       # approval must re-run VOE
-    (d / "patch.diff").write_text("tampered\n")
+    (d / "patch.diff").write_text("tampered\n", encoding="utf-8")
     with pytest.raises(RP.RepairError):
         RP.load(d)
 
@@ -439,7 +439,7 @@ def test_real_tools_closed_loop(tmp_path):
     repo = tmp_path / "repo"
     for src in ("phase15", "ava_graph/vcampaign/drivers"):
         shutil.copytree(ROOT / src, repo / src, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-    (repo / ".gitattributes").write_text("* -text\n")
+    (repo / ".gitattributes").write_text("* -text\n", encoding="utf-8")
     git(repo, "init", "-q", "-b", "base")
     git(repo, "add", "-A")
     git(repo, "commit", "-qm", "base")
@@ -451,19 +451,19 @@ def test_real_tools_closed_loop(tmp_path):
         return ex(E.vspec_for(tests, CAT, name, []), name)["cdir"]
     base = run("base")
     p = repo / ALU
-    p.write_text(p.read_text().replace("a_i << b_i[4:0]", "a_i << b_i[3:0]"), encoding="utf-8")
+    p.write_text(p.read_text(encoding="utf-8").replace("a_i << b_i[4:0]", "a_i << b_i[3:0]"), encoding="utf-8")
     git(repo, "commit", "-qam", "fault")
     bad = run("bad")
     git(repo, "checkout", "-q", "base")
     case = SV.diagnose(repo, "phase15/catalog.json", bad, tmp_path / "cases", baseline_cdir=base)
-    tri = json.loads((case / "triage.json").read_text())
+    tri = json.loads((case / "triage.json").read_text(encoding="utf-8"))
     assert {f["category"] for f in tri["failures"]} == {"DESIGN"}
     x = SV.run_experiments(case, repo, eng, budget_s=200)
     assert x["groups"][0]["status"] == "CONFIRMED"
     out = SV.repair_group(case, x["groups"][0]["group_id"], repo, eng, approved_by=eng)
     assert out["for_review"], out
     d = case / "candidates" / out["for_review"]
-    v = json.loads((d / "validation.json").read_text())
+    v = json.loads((d / "validation.json").read_text(encoding="utf-8"))
     assert v["outcome"] == "PATCH_VALIDATED_FOR_REVIEW" and v["steps"]["comparison"]["newly_failing"] == []
     assert RP.state(d) == "REQUIRES_HUMAN_REVIEW"
     assert AS.verify(case, d, repo)["vstate"] == "VALIDATED"
@@ -474,3 +474,29 @@ def test_real_tools_closed_loop(tmp_path):
     q = RG.queries(g)
     assert q["q10_human_approval"][out["for_review"]][0]["decision"] == "approve"
     assert q["q5_patch_changes"][out["for_review"]]["modules"] == ["mc_alu"]
+
+
+def test_failed_build_is_infrastructure_even_when_day13_compares_sources_to_another_checkout():
+    # Day 13's VOE view hashes repo sources against the checkout it is given; a campaign run at another
+    # revision reads as "artifact_modified" there.  Day 14's own intake (FAILED) is what triage trusts.
+    v = view([res("rst-sim-build", "FAIL", eid="b1")], errors={"b1": "COMPILE_ERROR"},
+             voe={"b1": {"overall": "FAILED"}})
+    v["executions"]["b1"]["evidence"] = {"voe_state": "INVALID", "findings": ["invalid:artifact_modified:x"]}
+    f = TR.triage(v, CAT, MODEL)["failures"][0]
+    assert (f["category"], f["subcategory"]) == ("INFRASTRUCTURE", "COMPILATION_FAILURE")
+
+
+def test_an_inconclusive_group_stays_unresolved_after_an_experiment(frepo):
+    r, brev, frev, files, hk, fs, locs, rep = _s01(frepo)
+    for f in fs:
+        f["category"] = "INCONCLUSIVE"
+    cor = CO.correlate(fs)
+    ctx = {"view": view([]), "regression": cor["regression"], "baseline": None, "hunks": hk, "model": MODEL,
+           "owner": K.stage_owner(CAT)}
+    g = max(cor["groups"], key=lambda x: len(x["members"]))
+    rep = RC.analyse(g, {f["failure_id"]: f for f in fs}, locs, ctx)
+    hid = rep["hypotheses"][0]["hypothesis_id"]
+    for x in ({"experiment_id": "X-0", "type": "RERUN_IDENTICAL", "verdicts": {}, "reproduced": True, "summary": ""},
+              {"experiment_id": "X-1", "type": "REVERT_REGION", "verdicts": {hid: "supports"}, "summary": ""}):
+        rep = RC.apply_experiment(rep, x)
+    assert rep["status"] in ("UNRESOLVED", "MULTIPLE_PLAUSIBLE")
