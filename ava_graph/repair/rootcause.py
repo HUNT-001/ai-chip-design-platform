@@ -252,7 +252,7 @@ def analyse(group: Dict[str, Any], failures: Dict[str, Dict[str, Any]], localiza
             h["limitations"].append("region found by structural match, not by a tool-reported line")
         h["limitations"].append("score is an uncalibrated ordinal sum; tiers grade evidence, not probability")
         h["recommended_experiment"] = _recommend(h)
-    return _summarise(gid, group, ranked)
+    return dict(_summarise(gid, group, ranked), group_ok=group_ok)
 
 
 def _recommend(h: Dict[str, Any]) -> str:
@@ -300,7 +300,8 @@ def apply_experiment(rep: Dict[str, Any], exp: Dict[str, Any]) -> Dict[str, Any]
         prev = ranked[i - 1]["score"]["points"] if i else None
         unique = (nxt is None or h["score"]["points"] - nxt >= MARGIN) and (prev is None or prev - h["score"]["points"]
                                                                           >= MARGIN)
-        h["tier"] = _tier(h, i == 0, unique, True)
+        h["tier"] = _tier(h, i == 0, unique, rep.get("group_ok", True))
     out = _summarise(rep["group_id"], {"members": rep["members"]}, ranked)
+    out["group_ok"] = rep.get("group_ok", True)
     out["experiments"] = (rep.get("experiments") or []) + [exp["experiment_id"]]
     return out

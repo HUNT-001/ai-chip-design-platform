@@ -196,9 +196,13 @@ def triage(view: Dict[str, Any], catalog: Dict[str, Any], model: Dict[str, Any],
         if rec is not None and not EV.record_ok(rec):
             cat, sub = "INCONCLUSIVE", "INCONCLUSIVE"
             rules.append("T1: the record does not match its digest")
-        elif c in ("INVALID",) or overall in ("INVALID", "CONTRADICTORY") or vstate == "INVALID":
+        elif c in ("INVALID",) or overall in ("INVALID", "CONTRADICTORY"):
             cat, sub = "INCONCLUSIVE", "INCONCLUSIVE"
-            rules.append(f"T1: the evidence is not valid (result {c}, VOE {overall or vstate})")
+            rules.append(f"T1: the evidence is not valid (result {c}, VOE {overall})")
+        if vstate == "INVALID" and cat is None:
+            # Day 13 hashes sources against the checkout it was handed, not the record's commit, so a run at
+            # another revision reads as modified there.  Day 14's sealed intake is the authority; keep a note.
+            unc.append("Day 13 VOE view marks the evidence invalid relative to the current checkout")
         if cat is None:
             infra = INFRA.get(ecls)
             if c == "NOT_RUN":
