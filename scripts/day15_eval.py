@@ -293,8 +293,11 @@ def main() -> int:
     results["baseline"]["cache_seeded"] = seed_cache(cache, base, cat, repo)
     g = GraphStore()
     try:
+        from ava_graph.ingest import git as GI
         VO.ingest(g, Path(base["cdir"]), repo)
-        results["baseline"]["day8_graph"] = {"executions": len(g.of_kind("Execution")), "tests": len(g.of_kind("Test"))}
+        link = GI.link_sources(g, repo, "evalrepo")
+        results["baseline"]["day8_graph"] = {"executions": len(g.of_kind("Execution")),
+                                             "tests": len(g.of_kind("Test")), "source_links": link}
     except Exception as exc:  # noqa: BLE001
         results["baseline"]["day8_graph"] = {"error": f"{type(exc).__name__}: {exc}"[:300]}
 
