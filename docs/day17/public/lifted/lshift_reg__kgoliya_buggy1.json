@@ -1,0 +1,60 @@
+{
+ "branch": "kgoliya_buggy1",
+ "case": "lshift_reg__kgoliya_buggy1",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.23,
+ "diagnoses": [
+  {
+   "group_id": "G-af6716d6efa6",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "lshift_reg",
+    "kind": "RTL_MODULE",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 1.02,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "lifted_by_harness": [],
+ "localisation": {
+  "candidates": 0,
+  "rank": null,
+  "top1": false,
+  "top3": false,
+  "top_is_decoy": false
+ },
+ "mode": "lifted",
+ "outcome": "ABSTAINED",
+ "repair_s": 0.36,
+ "repairs": [
+  {
+   "candidates": [],
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-af6716d6efa6",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-33a4c4cadb7b",
+   "restore": "disabled",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 3.1,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

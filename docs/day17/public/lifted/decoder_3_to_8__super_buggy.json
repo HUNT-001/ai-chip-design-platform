@@ -1,0 +1,175 @@
+{
+ "branch": "super_buggy",
+ "case": "decoder_3_to_8__super_buggy",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.39,
+ "diagnoses": [
+  {
+   "group_id": "G-f72a5736fc54",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "pub/decoder_3_to_8/decoder_3_to_8.v:15-23",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 1.15,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "lifted_by_harness": [
+  {
+   "group_id": "G-f72a5736fc54",
+   "tier_was": "weak"
+  }
+ ],
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "lifted",
+ "outcome": "NO_VALIDATED_PATCH",
+ "repair_s": 12.39,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-db2c7fe472de",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-69242475aa29",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-6d09bccaf633",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-f1908cf60f89",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-df84106d7826",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-884c4bd9913a",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-5384251b0653",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-0af465d7cf9c",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-1d49f45790e9",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-bac67c8bd7a6",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-ad0d5b559c9e",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-2fe2adb93421",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    }
+   ],
+   "for_review": null,
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-f72a5736fc54",
+   "reason": null,
+   "request_id": "RQ-7ca959c1f869",
+   "restore": "disabled",
+   "screened": 12,
+   "validated": 0
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 15.5,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

@@ -1,0 +1,71 @@
+{
+ "branch": "wadden_buggy1",
+ "case": "lshift_reg__wadden_buggy1",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.28,
+ "diagnoses": [
+  {
+   "group_id": "G-e5cd55916cc6",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "pub/lshift_reg/lshift_reg.v:25-25",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "region restored: {'t_trace': 'fail'}; still failing",
+   "type": "REVERT_REGION"
+  },
+  {
+   "summary": "region restored: {'t_trace': 'fail'}; still failing",
+   "type": "REVERT_REGION"
+  },
+  {
+   "summary": "region restored: {'t_trace': 'fail'}; still failing",
+   "type": "REVERT_REGION"
+  }
+ ],
+ "experiments_s": 3.64,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "localisation": {
+  "candidates": 4,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "history",
+ "outcome": "ABSTAINED",
+ "repair_s": 0.4,
+ "repairs": [
+  {
+   "candidates": [],
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-e5cd55916cc6",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-758b63a6e820",
+   "restore": "allowed",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 5.8,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

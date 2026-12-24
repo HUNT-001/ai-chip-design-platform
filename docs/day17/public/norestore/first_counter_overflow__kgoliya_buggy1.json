@@ -1,0 +1,59 @@
+{
+ "branch": "kgoliya_buggy1",
+ "case": "first_counter_overflow__kgoliya_buggy1",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.24,
+ "diagnoses": [
+  {
+   "group_id": "G-954b11df9448",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "pub/first_counter_overflow/first_counter_overflow.v:50-50",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 1.02,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "norestore",
+ "outcome": "ABSTAINED",
+ "repair_s": 0.39,
+ "repairs": [
+  {
+   "candidates": [],
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-954b11df9448",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-fb0169ba25e0",
+   "restore": "disabled",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 3.1,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

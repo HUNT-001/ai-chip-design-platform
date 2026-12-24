@@ -1,0 +1,65 @@
+{
+ "branch": "c4",
+ "case": "axis-async-fifo-c4__c4",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.37,
+ "diagnoses": [
+  {
+   "group_id": "G-057f8a0d5f5a",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "pub/axis-async-fifo-c4/axis_async_fifo.v:105-105",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 1.17,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "lifted_by_harness": [
+  {
+   "group_id": "G-057f8a0d5f5a",
+   "tier_was": "weak"
+  }
+ ],
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "lifted",
+ "outcome": "NO_CANDIDATE",
+ "repair_s": 0.43,
+ "repairs": [
+  {
+   "candidates": [],
+   "generation": "NO_CANDIDATE",
+   "group_id": "G-057f8a0d5f5a",
+   "reason": null,
+   "request_id": "RQ-ba1cb17c9eed",
+   "restore": "disabled",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "set": "fpga-debugging",
+ "total_s": 3.4,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

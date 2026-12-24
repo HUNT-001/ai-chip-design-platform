@@ -1,0 +1,59 @@
+{
+ "branch": "buggy_var",
+ "case": "decoder_3_to_8__buggy_var",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.56,
+ "diagnoses": [
+  {
+   "group_id": "G-00d5a935d416",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "pub/decoder_3_to_8/decoder_3_to_8.v:15-23",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 1.23,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "norestore",
+ "outcome": "ABSTAINED",
+ "repair_s": 0.43,
+ "repairs": [
+  {
+   "candidates": [],
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-00d5a935d416",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-f9635d83f5d1",
+   "restore": "disabled",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 3.8,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

@@ -1,0 +1,106 @@
+{
+ "branch": "buggy_num",
+ "case": "fsm_full__buggy_num",
+ "catalogue_reaches_fix": true,
+ "diagnose_s": 1.5,
+ "diagnoses": [
+  {
+   "group_id": "G-e602796137bc",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "pub/fsm_full/fsm_full.v:54-58",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 1.2,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "lifted_by_harness": [
+  {
+   "group_id": "G-e602796137bc",
+   "tier_was": "weak"
+  }
+ ],
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "lifted",
+ "outcome": "CORRECT_FIX_WRITTEN",
+ "repair_s": 6.23,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-304064f6215a",
+     "reasons": [
+      "every original failing test passes, none newly fails, the plan met its objectives; this is evidence for review, not proof of correctness"
+     ],
+     "screen": {
+      "t_trace": "pass"
+     },
+     "screen_passed": true,
+     "state": "VALIDATION_PASSED",
+     "strategy": "SINGLE_EDIT",
+     "validation": "PATCH_VALIDATED_FOR_REVIEW",
+     "voe": "INVALID",
+     "voe_findings": [
+      "case artifact rootcause.json missing or changed"
+     ]
+    }
+   ],
+   "for_review": null,
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-e602796137bc",
+   "reason": null,
+   "request_id": "RQ-86af5f234a05",
+   "restore": "disabled",
+   "screened": 1,
+   "validated": 1
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 9.5,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": [
+  {
+   "basis": "catalogue_edit",
+   "candidate": "RP-304064f6215a",
+   "changed_files": [
+    "pub/fsm_full/fsm_full.v"
+   ],
+   "edit": {
+    "after": "    GNT0 : if (req_0 != 1'b1) begin",
+    "before": "    GNT0 : if (req_0 == 1'b1) begin",
+    "edit": "operator",
+    "line": 54,
+    "why": "'==' -> '!='"
+   },
+   "equivalence": {
+    "method": "equiv_make + equiv_simple + equiv_induct (proof)",
+    "verdict": "EQUIVALENT"
+   },
+   "identical_to_reference": false,
+   "strategy": "SINGLE_EDIT"
+  }
+ ]
+}

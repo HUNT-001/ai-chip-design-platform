@@ -1,0 +1,60 @@
+{
+ "branch": "wadden_buggy1",
+ "case": "fsm_full__wadden_buggy1",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.5,
+ "diagnoses": [
+  {
+   "group_id": "G-535b181cfa19",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "fsm_full",
+    "kind": "RTL_MODULE",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 1.12,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "lifted_by_harness": [],
+ "localisation": {
+  "candidates": 0,
+  "rank": null,
+  "top1": false,
+  "top3": false,
+  "top_is_decoy": false
+ },
+ "mode": "lifted",
+ "outcome": "ABSTAINED",
+ "repair_s": 0.44,
+ "repairs": [
+  {
+   "candidates": [],
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-535b181cfa19",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-ce8c14d1b40c",
+   "restore": "disabled",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 3.6,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

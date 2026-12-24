@@ -1,0 +1,65 @@
+{
+ "branch": "wadden_buggy2",
+ "case": "lshift_reg__wadden_buggy2",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.29,
+ "diagnoses": [
+  {
+   "group_id": "G-cb82d98fa220",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "pub/lshift_reg/lshift_reg.v:13-15",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 1.12,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "lifted_by_harness": [
+  {
+   "group_id": "G-cb82d98fa220",
+   "tier_was": "weak"
+  }
+ ],
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "lifted",
+ "outcome": "NO_CANDIDATE",
+ "repair_s": 0.39,
+ "repairs": [
+  {
+   "candidates": [],
+   "generation": "NO_CANDIDATE",
+   "group_id": "G-cb82d98fa220",
+   "reason": null,
+   "request_id": "RQ-11b48754eb0b",
+   "restore": "disabled",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 3.3,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

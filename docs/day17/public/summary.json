@@ -1,0 +1,89 @@
+{
+ "blind": {
+  "cases": 33,
+  "diagnosis_status": {
+   "WEAK": 33
+  },
+  "errors": [],
+  "localisation_top1": 0,
+  "localisation_top3": 0,
+  "no_rtl_hypothesis": 33,
+  "outcomes": {
+   "ABSTAINED": 33
+  },
+  "seconds": 78.9,
+  "validated_by_basis": {},
+  "validated_candidates": 0,
+  "validated_equivalence": {}
+ },
+ "history": {
+  "cases": 33,
+  "diagnosis_status": {
+   "CONFIRMED": 12,
+   "MULTIPLE_PLAUSIBLE": 1,
+   "WEAK": 20
+  },
+  "errors": [],
+  "localisation_top1": 26,
+  "localisation_top3": 26,
+  "no_rtl_hypothesis": 7,
+  "outcomes": {
+   "ABSTAINED": 21,
+   "CORRECT_FIX_FROM_BASELINE": 12
+  },
+  "seconds": 615.6,
+  "validated_by_basis": {
+   "baseline_restore": 12
+  },
+  "validated_candidates": 12,
+  "validated_equivalence": {
+   "EQUIVALENT": 11,
+   "UNKNOWN": 1
+  }
+ },
+ "lifted": {
+  "cases": 33,
+  "diagnosis_status": {
+   "MULTIPLE_PLAUSIBLE": 9,
+   "WEAK": 24
+  },
+  "errors": [],
+  "localisation_top1": 26,
+  "localisation_top3": 26,
+  "no_rtl_hypothesis": 7,
+  "outcomes": {
+   "ABSTAINED": 7,
+   "CORRECT_FIX_WRITTEN": 2,
+   "NO_CANDIDATE": 9,
+   "NO_VALIDATED_PATCH": 13,
+   "PLAUSIBLE_BUT_WRONG": 2
+  },
+  "seconds": 214.7,
+  "validated_by_basis": {
+   "catalogue_edit": 4
+  },
+  "validated_candidates": 4,
+  "validated_equivalence": {
+   "EQUIVALENT": 2,
+   "NOT_EQUIVALENT": 2
+  }
+ },
+ "norestore": {
+  "cases": 33,
+  "diagnosis_status": {
+   "MULTIPLE_PLAUSIBLE": 9,
+   "WEAK": 24
+  },
+  "errors": [],
+  "localisation_top1": 26,
+  "localisation_top3": 26,
+  "no_rtl_hypothesis": 7,
+  "outcomes": {
+   "ABSTAINED": 33
+  },
+  "seconds": 109.5,
+  "validated_by_basis": {},
+  "validated_candidates": 0,
+  "validated_equivalence": {}
+ }
+}

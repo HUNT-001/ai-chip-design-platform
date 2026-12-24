@@ -1,0 +1,124 @@
+{
+ "branch": "buggy_var",
+ "case": "decoder_3_to_8__buggy_var",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.36,
+ "diagnoses": [
+  {
+   "group_id": "G-b0305888c924",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "pub/decoder_3_to_8/decoder_3_to_8.v:15-23",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 1.11,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "lifted_by_harness": [
+  {
+   "group_id": "G-b0305888c924",
+   "tier_was": "weak"
+  }
+ ],
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "lifted",
+ "outcome": "PLAUSIBLE_BUT_WRONG",
+ "repair_s": 9.24,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-f44d38bd9a1c",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-826e8f8930ff",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-dc972a03540f",
+     "reasons": [
+      "every original failing test passes, none newly fails, the plan met its objectives; this is evidence for review, not proof of correctness"
+     ],
+     "screen": {
+      "t_trace": "pass"
+     },
+     "screen_passed": true,
+     "state": "VALIDATION_PASSED",
+     "strategy": "SINGLE_EDIT",
+     "validation": "PATCH_VALIDATED_FOR_REVIEW",
+     "voe": "INVALID",
+     "voe_findings": [
+      "case artifact rootcause.json missing or changed"
+     ]
+    }
+   ],
+   "for_review": null,
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-b0305888c924",
+   "reason": null,
+   "request_id": "RQ-a4867c0313fa",
+   "restore": "disabled",
+   "screened": 3,
+   "validated": 1
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 12.5,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": [
+  {
+   "basis": "catalogue_edit",
+   "candidate": "RP-dc972a03540f",
+   "changed_files": [
+    "pub/decoder_3_to_8/decoder_3_to_8.v"
+   ],
+   "edit": {
+    "after": "     assign {Y7,Y6,Y5,Y4,Y3,Y2,Y1,Y0} = ( {en,A,B,en} == 4'b1001) ? 8'b1111_1110 :",
+    "before": "     assign {Y7,Y6,Y5,Y4,Y3,Y2,Y1,Y0} = ( {en,A,B,en} == 4'b1000) ? 8'b1111_1110 :",
+    "edit": "constant",
+    "line": 15,
+    "why": "constant 8 -> 9"
+   },
+   "equivalence": {
+    "method": "miter, sat -seq 30 from all-zero registers (counterexample)",
+    "verdict": "NOT_EQUIVALENT"
+   },
+   "identical_to_reference": false,
+   "strategy": "SINGLE_EDIT"
+  }
+ ]
+}

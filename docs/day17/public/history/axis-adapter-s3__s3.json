@@ -1,0 +1,71 @@
+{
+ "branch": "s3",
+ "case": "axis-adapter-s3__s3",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.19,
+ "diagnoses": [
+  {
+   "group_id": "G-cd13fd0d3f3c",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "axis_adapter",
+    "kind": "RTL_MODULE",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "region restored: {'t_trace': 'fail'}; still failing",
+   "type": "REVERT_REGION"
+  },
+  {
+   "summary": "region restored: {'t_trace': 'fail'}; still failing",
+   "type": "REVERT_REGION"
+  },
+  {
+   "summary": "region restored: {'t_trace': 'fail'}; still failing",
+   "type": "REVERT_REGION"
+  }
+ ],
+ "experiments_s": 3.04,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "localisation": {
+  "candidates": 3,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "history",
+ "outcome": "ABSTAINED",
+ "repair_s": 0.34,
+ "repairs": [
+  {
+   "candidates": [],
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-cd13fd0d3f3c",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-04002467172f",
+   "restore": "allowed",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "set": "fpga-debugging",
+ "total_s": 5.1,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

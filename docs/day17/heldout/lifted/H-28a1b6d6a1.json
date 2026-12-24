@@ -1,0 +1,382 @@
+{
+ "branch": "H-28a1b6d6a1",
+ "case": "/tmp/d17/lifted/H-28a1b6d6a1/cases/CASE-47614ef09131",
+ "diagnose_s": 4.66,
+ "diagnoses": [
+  {
+   "group_id": "G-051427649b2b",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "phase15/rtl/mc_regfile.sv:19-21",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  },
+  {
+   "group_id": "G-37283979563d",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "phase15/rtl/mc_regfile.sv:19-21",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  },
+  {
+   "group_id": "G-807185dcc842",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "phase15/rtl/mc_regfile.sv:19-21",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  },
+  {
+   "group_id": "G-c59130c2ff91",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "phase15/rtl/mc_regfile.sv:19-21",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_top_smoke': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "rerun: {'t_top_random_vl': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "rerun: {'t_top_random_iv': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "rerun: {'t_regfile_sim': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 20.9,
+ "failing_tests": [
+  "t_regfile_sim",
+  "t_top_random_iv",
+  "t_top_random_vl",
+  "t_top_smoke"
+ ],
+ "ground_truth_full_regression": {
+  "t_alu_cocotb": "pass",
+  "t_alu_formal": "pass",
+  "t_alu_sim": "pass",
+  "t_ctrl_formal": "pass",
+  "t_ctrl_sim": "pass",
+  "t_fifo_formal": "pass",
+  "t_fifo_sim": "pass",
+  "t_regfile_sim": "fail",
+  "t_rst_sim": "pass",
+  "t_top_random_iv": "fail",
+  "t_top_random_vl": "fail",
+  "t_top_smoke": "fail"
+ },
+ "lifted_by_harness": [
+  {
+   "group_id": "G-051427649b2b",
+   "tier_was": "weak"
+  },
+  {
+   "group_id": "G-37283979563d",
+   "tier_was": "weak"
+  },
+  {
+   "group_id": "G-807185dcc842",
+   "tier_was": "weak"
+  },
+  {
+   "group_id": "G-c59130c2ff91",
+   "tier_was": "weak"
+  }
+ ],
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "lifted",
+ "mutant_id": "H-28a1b6d6a1",
+ "operator": "negation_drop",
+ "outcome": "NO_VALIDATED_PATCH",
+ "repair_s": 32.09,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-eaf9bbd43269",
+     "screen": {
+      "t_top_smoke": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-f90610ec688c",
+     "screen": {
+      "t_top_smoke": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-4c93901847fd",
+     "screen": {
+      "t_top_smoke": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-2b2894d7927d",
+     "screen": {
+      "t_top_smoke": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-6c5c55caf2de",
+     "screen": {
+      "t_top_smoke": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-8206a61398fe",
+     "screen": {
+      "t_top_smoke": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-bd33db50fb0f",
+     "screen": {
+      "t_top_smoke": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    }
+   ],
+   "for_review": null,
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-051427649b2b",
+   "reason": null,
+   "request_id": "RQ-3f5ad58232ab",
+   "restore": "disabled",
+   "screened": 7,
+   "validated": 0
+  },
+  {
+   "candidates": [
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-eaf9bbd43269",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-f90610ec688c",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-4c93901847fd",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-2b2894d7927d",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-6c5c55caf2de",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-8206a61398fe",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-bd33db50fb0f",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    }
+   ],
+   "for_review": null,
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-37283979563d",
+   "reason": null,
+   "request_id": "RQ-b7db42e20dbb",
+   "restore": "disabled",
+   "screened": 0,
+   "validated": 0
+  },
+  {
+   "candidates": [
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-eaf9bbd43269",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-f90610ec688c",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-4c93901847fd",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-2b2894d7927d",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-6c5c55caf2de",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-8206a61398fe",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-bd33db50fb0f",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    }
+   ],
+   "for_review": null,
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-807185dcc842",
+   "reason": null,
+   "request_id": "RQ-3cbc569fe94e",
+   "restore": "disabled",
+   "screened": 0,
+   "validated": 0
+  },
+  {
+   "candidates": [
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-eaf9bbd43269",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-f90610ec688c",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-4c93901847fd",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-2b2894d7927d",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-6c5c55caf2de",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-8206a61398fe",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-bd33db50fb0f",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "VALIDATION_FAILED",
+     "strategy": "SINGLE_EDIT"
+    }
+   ],
+   "for_review": null,
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-c59130c2ff91",
+   "reason": null,
+   "request_id": "RQ-72f597f4dcdc",
+   "restore": "disabled",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "total_s": 57.7,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": [],
+ "why": "drop '!'"
+}

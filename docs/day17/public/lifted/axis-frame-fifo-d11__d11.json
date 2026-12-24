@@ -1,0 +1,106 @@
+{
+ "branch": "d11",
+ "case": "axis-frame-fifo-d11__d11",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.06,
+ "diagnoses": [
+  {
+   "group_id": "G-7f2d5eacd1d6",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "pub/axis-frame-fifo-d11/axis_frame_fifo.v:97-99",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 1.01,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "lifted_by_harness": [
+  {
+   "group_id": "G-7f2d5eacd1d6",
+   "tier_was": "weak"
+  }
+ ],
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "lifted",
+ "outcome": "PLAUSIBLE_BUT_WRONG",
+ "repair_s": 5.81,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-b051b27bc424",
+     "reasons": [
+      "every original failing test passes, none newly fails, the plan met its objectives; this is evidence for review, not proof of correctness"
+     ],
+     "screen": {
+      "t_trace": "pass"
+     },
+     "screen_passed": true,
+     "state": "VALIDATION_PASSED",
+     "strategy": "SINGLE_EDIT",
+     "validation": "PATCH_VALIDATED_FOR_REVIEW",
+     "voe": "INVALID",
+     "voe_findings": [
+      "case artifact rootcause.json missing or changed"
+     ]
+    }
+   ],
+   "for_review": null,
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-7f2d5eacd1d6",
+   "reason": null,
+   "request_id": "RQ-89f107c34909",
+   "restore": "disabled",
+   "screened": 1,
+   "validated": 1
+  }
+ ],
+ "set": "fpga-debugging",
+ "total_s": 9.3,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": [
+  {
+   "basis": "catalogue_edit",
+   "candidate": "RP-b051b27bc424",
+   "changed_files": [
+    "pub/axis-frame-fifo-d11/axis_frame_fifo.v"
+   ],
+   "edit": {
+    "after": "        drop_frame <= '0;",
+    "before": "",
+    "edit": "reset_value",
+    "line": 98,
+    "why": "give drop_frame a reset value (X observed, no reset assignment)"
+   },
+   "equivalence": {
+    "method": "miter, sat -seq 30 from all-zero registers (counterexample)",
+    "verdict": "NOT_EQUIVALENT"
+   },
+   "identical_to_reference": false,
+   "strategy": "SINGLE_EDIT"
+  }
+ ]
+}
