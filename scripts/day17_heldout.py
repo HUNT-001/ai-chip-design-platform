@@ -147,7 +147,8 @@ def freeze(work: Path, out: Path) -> int:
     files = rtl_files(repo)
     pool = MU.mutants(files, sorted(files))
     seen16 = day16_fault_lines()
-    pool = [m for m in pool if not any(p == m["path"] and new in m["after"] for p, new in seen16)]
+    # a Day 16 edit that deletes a line has an empty new side: compare whole stripped lines, never substrings
+    pool = [m for m in pool if (m["path"], m["after"].strip()) not in {x for x in seen16 if x[1]}]
     order = list(pool)
     random.Random(SEED).shuffle(order)
     base = campaign(repo, "base", work, "base-full")
