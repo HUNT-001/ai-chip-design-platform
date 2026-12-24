@@ -10,7 +10,7 @@ No setuptools release has that module, so every `pip install .` and every
 Nothing in the suite built the project, so nothing noticed.  These tests do,
 and they check the three things the wheel has to get right:
 
-* the backend named in `pyproject.toml` can be imported;
+* the backend named in `pyproject.toml` builds a wheel in pip's isolated build environment;
 * `requires-python` admits exactly the Pythons CI tests, no older one;
 * the wheel carries `ava_graph` and `ava_evidence` with their non-Python files
   (the workspace web page, the Verilator coverage driver), and the installed
@@ -57,16 +57,14 @@ def _toml():
     return tomllib.loads(PYPROJECT.read_text(encoding="utf-8"))
 
 
-def test_build_backend_is_importable():
-    backend = _toml()["build-system"]["build-backend"]
-    mod, _, obj = backend.partition(":")
-    proc = subprocess.run(
-        [sys.executable, "-c",
-         f"import importlib; m = importlib.import_module({mod!r}); "
-         + (f"getattr(m, {obj!r})" if obj else "")],
-        capture_output=True, text=True, timeout=120,
-    )
-    assert proc.returncode == 0, f"build backend {backend!r} cannot be imported:\n{proc.stderr}"
+def test_the_declared_build_backend_builds_the_wheel(wheel):
+    """pip imports the backend inside its own isolated build environment, the one it fills
+    from `[build-system] requires`, so that is where to test it. Importing it into the test
+    interpreter would test the wrong environment: CI's Python 3.12 has no setuptools at all."""
+    names = zipfile.ZipFile(wheel).namelist()
+    meta = next(n for n in names if n.endswith(".dist-info/WHEEL"))
+    generator = zipfile.ZipFile(wheel).read(meta).decode("utf-8")
+    assert "Generator: setuptools" in generator, generator
 
 
 def test_requires_python_is_the_oldest_python_ci_tests():
