@@ -645,7 +645,7 @@ def test_explanation_copies_the_plan_and_labels_estimates(frepo):
 def test_api_plans_approves_and_reports_but_never_runs(frepo, tmp_path):
     from ava_graph import api
     from ava_graph.store import GraphStore
-    svc = api.GraphService(GraphStore(), {api.hash_token("r"): "reader", api.hash_token("a"): "admin"},
+    svc = api.GraphService(GraphStore(), {api.hash_token("r"): "reader", api.hash_token("a"): {"role": "admin", "name": "Pavan"}},
                            repo=frepo, campaign_root=tmp_path / "camps")
     (tmp_path / "camps").mkdir()
     base, tgt = _sha(frepo, "HEAD~1"), _sha(frepo, "HEAD")
