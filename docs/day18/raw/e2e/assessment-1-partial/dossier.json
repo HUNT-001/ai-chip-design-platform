@@ -1,0 +1,2403 @@
+{
+ "assessment": {
+  "approvals": [],
+  "gates": [
+   {
+    "evidence": [],
+    "gate_id": "G01-trace",
+    "kind": "traceability",
+    "measured": {
+     "REQ-ALU-01": "MAPPED",
+     "REQ-CTRL-01": "MAPPED",
+     "REQ-CTRL-02": "MAPPED",
+     "REQ-FIFO-01": "MAPPED",
+     "REQ-RF-01": "MAPPED",
+     "REQ-RF-02": "MAPPED",
+     "REQ-RST-01": "MAPPED",
+     "REQ-TOP-01": "MAPPED",
+     "REQ-TOP-02": "UNMAPPED"
+    },
+    "outcome": "PASS",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "every requirement in scope maps to objectives that have tests",
+    "required": "mandatory requirements MAPPED",
+    "violations": [],
+    "waivers": []
+   },
+   {
+    "evidence": [
+     "CP-0f48faa79f0f-alu-sim-build-r1-a0",
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-build-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-build-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-build-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "gate_id": "G02-requirements",
+    "kind": "requirement_verification",
+    "measured": {
+     "REQ-ALU-01": "INCOMPLETELY_VERIFIED",
+     "REQ-CTRL-01": "UNKNOWN",
+     "REQ-CTRL-02": "INCOMPLETELY_VERIFIED",
+     "REQ-FIFO-01": "INCOMPLETELY_VERIFIED",
+     "REQ-RF-01": "UNKNOWN",
+     "REQ-RST-01": "VERIFIED_WITH_EVIDENCE",
+     "REQ-TOP-01": "INCOMPLETELY_VERIFIED"
+    },
+    "outcome": "INCOMPLETE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "requirements in scope are not all verified",
+    "required": "mandatory requirements VERIFIED_WITH_EVIDENCE",
+    "violations": [
+     {
+      "requirement": "REQ-ALU-01",
+      "state": "INCOMPLETELY_VERIFIED"
+     },
+     {
+      "requirement": "REQ-CTRL-01",
+      "state": "UNKNOWN"
+     },
+     {
+      "requirement": "REQ-CTRL-02",
+      "state": "INCOMPLETELY_VERIFIED"
+     },
+     {
+      "requirement": "REQ-FIFO-01",
+      "state": "INCOMPLETELY_VERIFIED"
+     },
+     {
+      "requirement": "REQ-RF-01",
+      "state": "UNKNOWN"
+     },
+     {
+      "requirement": "REQ-TOP-01",
+      "state": "INCOMPLETELY_VERIFIED"
+     }
+    ],
+    "waivers": []
+   },
+   {
+    "evidence": [
+     "CP-0f48faa79f0f-rst-sim-build-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-build-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "gate_id": "G03-mandatory-tests",
+    "kind": "mandatory_tests",
+    "measured": {
+     "t_alu_formal": "NOT_EXECUTED",
+     "t_ctrl_formal": "NOT_EXECUTED",
+     "t_fifo_formal": "NOT_EXECUTED",
+     "t_rst_sim": "PASS",
+     "t_top_smoke": "PASS"
+    },
+    "outcome": "INCOMPLETE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "mandatory tests are protected from optimisation: each must be run on the target",
+    "required": "every mandatory test has a fresh, valid PASS",
+    "violations": [
+     {
+      "state": "NOT_EXECUTED",
+      "test": "t_alu_formal",
+      "waived": false
+     },
+     {
+      "state": "NOT_EXECUTED",
+      "test": "t_ctrl_formal",
+      "waived": false
+     },
+     {
+      "state": "NOT_EXECUTED",
+      "test": "t_fifo_formal",
+      "waived": false
+     }
+    ],
+    "waivers": []
+   },
+   {
+    "evidence": [
+     "CP-0f48faa79f0f-alu-sim-build-r1-a0",
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-build-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-build-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-build-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "gate_id": "G04-regression",
+    "kind": "regression",
+    "measured": {
+     "failing_tests": []
+    },
+    "outcome": "PASS",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "no test fails on the target",
+    "required": "no fresh FAIL verdict",
+    "violations": [],
+    "waivers": []
+   },
+   {
+    "evidence": [
+     "CP-0f48faa79f0f-alu-sim-build-r1-a0",
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-build-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-build-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-build-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "gate_id": "G05-evidence-complete",
+    "kind": "evidence_completeness",
+    "measured": null,
+    "outcome": "PASS",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "every verdict used has complete VOE evidence",
+    "required": "every verdict's VOE evidence complete",
+    "violations": [],
+    "waivers": []
+   },
+   {
+    "evidence": [
+     "CP-0f48faa79f0f-alu-sim-build-r1-a0",
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-build-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-build-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-build-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "gate_id": "G06-evidence-integrity",
+    "kind": "evidence_integrity",
+    "measured": {
+     "problems": []
+    },
+    "outcome": "PASS",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "records and artifacts check out",
+    "required": "no invalid evidence; every record matches its digest; every cited artifact present and hash-equal",
+    "violations": [],
+    "waivers": []
+   },
+   {
+    "evidence": [],
+    "gate_id": "G07-freshness",
+    "kind": "evidence_freshness",
+    "measured": {
+     "freshness": {
+      "FRESH": 8,
+      "MISSING_SOURCE": 0,
+      "NO_SOURCE_RECORD": 0,
+      "STALE_RTL": 0,
+      "STALE_TESTBENCH": 0,
+      "STALE_TOOL": 0
+     },
+     "stale_mandatory_tests": []
+    },
+    "outcome": "PASS",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "no mandatory test rests only on stale evidence",
+    "required": "mandatory evidence is fresh",
+    "violations": [],
+    "waivers": []
+   },
+   {
+    "evidence": [
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "gate_id": "G08-code-coverage",
+    "kind": "code_coverage",
+    "measured": {
+     "mc_alu:line": "10/10",
+     "mc_ctrl:branch": "8/8",
+     "mc_ctrl:line": "9/10",
+     "mc_fifo:branch": "8/8",
+     "mc_fifo:line": "2/2",
+     "mc_regfile:branch": "2/2",
+     "mc_regfile:line": "3/3",
+     "mc_rst_sync:branch": "2/2",
+     "mc_rst_sync:line": "1/1"
+    },
+    "outcome": "PASS",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "every required metric meets its minimum",
+    "required": {
+     "mc_alu": {
+      "branch": 80.0,
+      "line": 90.0
+     },
+     "mc_ctrl": {
+      "branch": 80.0,
+      "line": 90.0
+     },
+     "mc_fifo": {
+      "branch": 80.0,
+      "line": 90.0
+     },
+     "mc_regfile": {
+      "branch": 80.0,
+      "line": 90.0
+     },
+     "mc_rst_sync": {
+      "branch": 80.0,
+      "line": 90.0
+     },
+     "mc_top": {
+      "branch": 80.0,
+      "line": 90.0
+     }
+    },
+    "violations": [],
+    "waivers": []
+   },
+   {
+    "evidence": [],
+    "gate_id": "G09-functional-coverage",
+    "kind": "functional_coverage",
+    "measured": {},
+    "outcome": "NOT_APPLICABLE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "this policy sets no minimum for this coverage kind",
+    "required": "no minimum configured",
+    "violations": [],
+    "waivers": []
+   },
+   {
+    "evidence": [],
+    "gate_id": "G10-assertions",
+    "kind": "assertions",
+    "measured": {
+     "phase15/formal/mc_alu_fv.sv:24": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:29": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:30": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:31": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:34": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:35": "NOT_RUN",
+     "phase15/formal/mc_fifo_fv.sv:29": "NOT_RUN",
+     "phase15/formal/mc_fifo_fv.sv:30": "NOT_RUN",
+     "phase15/formal/mc_fifo_fv.sv:31": "NOT_RUN",
+     "phase15/formal/mc_fifo_fv.sv:34": "NOT_RUN"
+    },
+    "outcome": "INCOMPLETE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "assertions not evaluated or disabled",
+    "required": "every assertion evaluated",
+    "violations": [
+     {
+      "class": "ASSERTION_NOT_EVALUATED",
+      "gap_id": "GAP-18cf22f249d4",
+      "subject": "phase15/formal/mc_ctrl_fv.sv:29",
+      "why": "no fresh, valid result of the stage that checks this harness"
+     },
+     {
+      "class": "ASSERTION_NOT_EVALUATED",
+      "gap_id": "GAP-9c1cf3925564",
+      "subject": "phase15/formal/mc_ctrl_fv.sv:30",
+      "why": "no fresh, valid result of the stage that checks this harness"
+     },
+     {
+      "class": "ASSERTION_NOT_EVALUATED",
+      "gap_id": "GAP-fab11532bfcb",
+      "subject": "phase15/formal/mc_ctrl_fv.sv:31",
+      "why": "no fresh, valid result of the stage that checks this harness"
+     },
+     {
+      "class": "ASSERTION_NOT_EVALUATED",
+      "gap_id": "GAP-177e3a05d0fe",
+      "subject": "phase15/formal/mc_ctrl_fv.sv:34",
+      "why": "no fresh, valid result of the stage that checks this harness"
+     },
+     {
+      "class": "ASSERTION_NOT_EVALUATED",
+      "gap_id": "GAP-3f504ae69873",
+      "subject": "phase15/formal/mc_ctrl_fv.sv:35",
+      "why": "no fresh, valid result of the stage that checks this harness"
+     },
+     {
+      "class": "ASSERTION_NOT_EVALUATED",
+      "gap_id": "GAP-eefff5a1ddd6",
+      "subject": "phase15/formal/mc_fifo_fv.sv:29",
+      "why": "no fresh, valid result of the stage that checks this harness"
+     },
+     {
+      "class": "ASSERTION_NOT_EVALUATED",
+      "gap_id": "GAP-f9a1b9914ff4",
+      "subject": "phase15/formal/mc_fifo_fv.sv:30",
+      "why": "no fresh, valid result of the stage that checks this harness"
+     },
+     {
+      "class": "ASSERTION_NOT_EVALUATED",
+      "gap_id": "GAP-d67a64eb869b",
+      "subject": "phase15/formal/mc_fifo_fv.sv:31",
+      "why": "no fresh, valid result of the stage that checks this harness"
+     },
+     {
+      "class": "ASSERTION_NOT_EVALUATED",
+      "gap_id": "GAP-0cde4105217d",
+      "subject": "phase15/formal/mc_fifo_fv.sv:34",
+      "why": "no fresh, valid result of the stage that checks this harness"
+     },
+     {
+      "class": "ASSERTION_NOT_EVALUATED",
+      "gap_id": "GAP-21fd17fa7029",
+      "subject": "phase15/formal/mc_alu_fv.sv:24",
+      "why": "no fresh, valid result of the stage that checks this harness"
+     }
+    ],
+    "waivers": []
+   },
+   {
+    "evidence": [],
+    "gate_id": "G11-formal",
+    "kind": "formal",
+    "measured": {
+     "phase15/formal/mc_alu_fv.sv:24": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:29": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:30": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:31": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:34": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:35": "NOT_RUN",
+     "phase15/formal/mc_fifo_fv.sv:29": "NOT_RUN",
+     "phase15/formal/mc_fifo_fv.sv:30": "NOT_RUN",
+     "phase15/formal/mc_fifo_fv.sv:31": "NOT_RUN",
+     "phase15/formal/mc_fifo_fv.sv:34": "NOT_RUN"
+    },
+    "outcome": "INCOMPLETE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "some properties do not reach the result the policy requires (bounded results are not counted as proofs)",
+    "required": {
+     "default": "PROVEN",
+     "min_bound": {
+      "t_ctrl_formal": 10,
+      "t_fifo_formal": 12
+     },
+     "per_test": {
+      "t_alu_formal": "PROVEN",
+      "t_ctrl_formal": "BOUNDED_PROVEN",
+      "t_fifo_formal": "BOUNDED_PROVEN"
+     }
+    },
+    "violations": [
+     {
+      "property": "phase15/formal/mc_alu_fv.sv:24",
+      "required": "PROVEN",
+      "result": "NOT_RUN"
+     },
+     {
+      "property": "phase15/formal/mc_ctrl_fv.sv:29",
+      "required": "BOUNDED_PROVEN",
+      "result": "NOT_RUN"
+     },
+     {
+      "property": "phase15/formal/mc_ctrl_fv.sv:30",
+      "required": "BOUNDED_PROVEN",
+      "result": "NOT_RUN"
+     },
+     {
+      "property": "phase15/formal/mc_ctrl_fv.sv:31",
+      "required": "BOUNDED_PROVEN",
+      "result": "NOT_RUN"
+     },
+     {
+      "property": "phase15/formal/mc_ctrl_fv.sv:34",
+      "required": "BOUNDED_PROVEN",
+      "result": "NOT_RUN"
+     },
+     {
+      "property": "phase15/formal/mc_ctrl_fv.sv:35",
+      "required": "BOUNDED_PROVEN",
+      "result": "NOT_RUN"
+     },
+     {
+      "property": "phase15/formal/mc_fifo_fv.sv:29",
+      "required": "BOUNDED_PROVEN",
+      "result": "NOT_RUN"
+     },
+     {
+      "property": "phase15/formal/mc_fifo_fv.sv:30",
+      "required": "BOUNDED_PROVEN",
+      "result": "NOT_RUN"
+     },
+     {
+      "property": "phase15/formal/mc_fifo_fv.sv:31",
+      "required": "BOUNDED_PROVEN",
+      "result": "NOT_RUN"
+     },
+     {
+      "property": "phase15/formal/mc_fifo_fv.sv:34",
+      "required": "BOUNDED_PROVEN",
+      "result": "NOT_RUN"
+     }
+    ],
+    "waivers": []
+   },
+   {
+    "evidence": [
+     "CP-0f48faa79f0f-alu-sim-build-r1-a0",
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-build-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-build-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-build-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "gate_id": "G12-critical-defects",
+    "kind": "critical_defects",
+    "measured": {
+     "failed_requirements": []
+    },
+    "outcome": "PASS",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "no open failure on a critical or high requirement",
+    "required": "no open failure at ['critical', 'high']",
+    "violations": [],
+    "waivers": []
+   },
+   {
+    "evidence": [],
+    "gate_id": "G13-gap-closure",
+    "kind": "gap_closure",
+    "measured": {
+     "open": 10,
+     "waived": 0
+    },
+    "outcome": "INCOMPLETE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "open verification gaps",
+    "required": "no open gap at ['critical', 'high']",
+    "violations": [
+     {
+      "class": "TEST_NOT_EXECUTED",
+      "gap_id": "GAP-756b7b66225d",
+      "subject": "mc.fifo.protocol:mandatory",
+      "why": "mandatory verifying tests without a fresh pass: ['t_fifo_formal']"
+     },
+     {
+      "class": "TEST_NOT_EXECUTED",
+      "gap_id": "GAP-b8f658be9429",
+      "subject": "t_ctrl_formal",
+      "why": "t_ctrl_formal has no result on any revision"
+     },
+     {
+      "class": "TEST_NOT_EXECUTED",
+      "gap_id": "GAP-dbe7b7351f65",
+      "subject": "t_ctrl_sim",
+      "why": "t_ctrl_sim has no result on any revision"
+     },
+     {
+      "class": "TEST_NOT_EXECUTED",
+      "gap_id": "GAP-4a6e9ee03382",
+      "subject": "t_fifo_formal",
+      "why": "t_fifo_formal has no result on any revision"
+     },
+     {
+      "class": "TEST_NOT_EXECUTED",
+      "gap_id": "GAP-47c214d783fd",
+      "subject": "t_top_random_iv",
+      "why": "t_top_random_iv has no result on any revision"
+     },
+     {
+      "class": "TEST_NOT_EXECUTED",
+      "gap_id": "GAP-e9b0cbe4141f",
+      "subject": "t_top_random_vl",
+      "why": "t_top_random_vl has no result on any revision"
+     },
+     {
+      "class": "TEST_NOT_EXECUTED",
+      "gap_id": "GAP-e1dc6e2bc76d",
+      "subject": "mc.alu.arith:mandatory",
+      "why": "mandatory verifying tests without a fresh pass: ['t_alu_formal']"
+     },
+     {
+      "class": "TEST_NOT_EXECUTED",
+      "gap_id": "GAP-455c7c97bf8c",
+      "subject": "mc.ctrl.illegal:mandatory",
+      "why": "mandatory verifying tests without a fresh pass: ['t_ctrl_formal']"
+     },
+     {
+      "class": "TEST_NOT_EXECUTED",
+      "gap_id": "GAP-96fd4c35242b",
+      "subject": "t_alu_cocotb",
+      "why": "t_alu_cocotb has no result on any revision"
+     },
+     {
+      "class": "TEST_NOT_EXECUTED",
+      "gap_id": "GAP-3e88de7634de",
+      "subject": "t_alu_formal",
+      "why": "t_alu_formal has no result on any revision"
+     }
+    ],
+    "waivers": []
+   },
+   {
+    "evidence": [],
+    "gate_id": "G14-mutation",
+    "kind": "mutation",
+    "measured": null,
+    "outcome": "INCOMPLETE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "no mutation run was supplied",
+    "required": {
+     "min_score": 0.8
+    },
+    "violations": [],
+    "waivers": []
+   },
+   {
+    "evidence": [],
+    "gate_id": "G15-reproducibility",
+    "kind": "reproducibility",
+    "measured": null,
+    "outcome": "NOT_APPLICABLE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "reproduction is not part of this policy version",
+    "required": "not required by this policy",
+    "violations": [],
+    "waivers": []
+   },
+   {
+    "evidence": [],
+    "gate_id": "G16-human-review",
+    "kind": "human_review",
+    "measured": null,
+    "outcome": "NOT_APPLICABLE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "engineering review comes after this assessment",
+    "required": "not required",
+    "violations": [],
+    "waivers": []
+   }
+  ],
+  "limitations": [
+   "Not claimed: tapeout or silicon signoff readiness, timing closure, DRC/LVS or physical verification, complete formal verification, design correctness.",
+   "Coverage types not measured for at least one module: condition, fsm_state, fsm_transition, functional.",
+   "Formal: vacuity detection, assumption consistency analysis, cover-property reachability are not implemented.",
+   "Waiver names are recorded claims; no identity provider authenticates them.",
+   "Requirements and objectives are what the requirement file and catalog state; the engine cannot tell whether they are the right ones for the design."
+  ],
+  "not_implemented": [
+   "vacuity detection",
+   "assumption consistency analysis",
+   "cover-property reachability"
+  ],
+  "policy": {
+   "id": "minicore-readiness",
+   "sha256": "e55bd7fed17a753bf3a1cb6fc2413805931d301ceb70ec01e9464be866da7592",
+   "version": "1.0.0"
+  },
+  "property_findings": [
+   {
+    "finding": "NO_COVER_PROPERTIES",
+    "harness": "phase15/formal/mc_alu_fv.sv",
+    "why": "no cover statement, so reachability of the asserted behaviour is not checked"
+   },
+   {
+    "finding": "NO_COVER_PROPERTIES",
+    "harness": "phase15/formal/mc_ctrl_fv.sv",
+    "why": "no cover statement, so reachability of the asserted behaviour is not checked"
+   },
+   {
+    "finding": "CATALOG_NAMES_DO_NOT_MATCH_STATEMENTS",
+    "harness": "phase15/formal/mc_ctrl_fv.sv",
+    "why": "catalog names 3 properties, the harness has 5 assert statements"
+   },
+   {
+    "finding": "NO_COVER_PROPERTIES",
+    "harness": "phase15/formal/mc_fifo_fv.sv",
+    "why": "no cover statement, so reachability of the asserted behaviour is not checked"
+   },
+   {
+    "finding": "CATALOG_NAMES_DO_NOT_MATCH_STATEMENTS",
+    "harness": "phase15/formal/mc_fifo_fv.sv",
+    "why": "catalog names 3 properties, the harness has 4 assert statements"
+   }
+  ],
+  "readiness": {
+   "gates": {
+    "G01-trace": "PASS",
+    "G02-requirements": "INCOMPLETE",
+    "G03-mandatory-tests": "INCOMPLETE",
+    "G04-regression": "PASS",
+    "G05-evidence-complete": "PASS",
+    "G06-evidence-integrity": "PASS",
+    "G07-freshness": "PASS",
+    "G08-code-coverage": "PASS",
+    "G09-functional-coverage": "NOT_APPLICABLE",
+    "G10-assertions": "INCOMPLETE",
+    "G11-formal": "INCOMPLETE",
+    "G12-critical-defects": "PASS",
+    "G13-gap-closure": "INCOMPLETE",
+    "G14-mutation": "INCOMPLETE",
+    "G15-reproducibility": "NOT_APPLICABLE",
+    "G16-human-review": "NOT_APPLICABLE"
+   },
+   "means": null,
+   "not_claimed": [
+    "tapeout or silicon signoff readiness",
+    "timing closure",
+    "DRC/LVS or physical verification",
+    "complete formal verification",
+    "design correctness"
+   ],
+   "rationale": "a gate is incomplete or unknown",
+   "state": "INCOMPLETE"
+  }
+ },
+ "assessment_digest": "e1ae03faa0f2be90da866d3b31fc120497a2a22c08b539ea918a5eae7c9170ac",
+ "closure": {
+  "blocked_objectives": [],
+  "open_gaps": [
+   {
+    "class": "TEST_NOT_EXECUTED",
+    "confidence_limits": "",
+    "gap_id": "GAP-756b7b66225d",
+    "mandatory": true,
+    "modules": [
+     "mc_fifo"
+    ],
+    "objective": "mc.fifo.protocol",
+    "recommended_action": "execute_existing_test",
+    "records": [],
+    "requirements": [
+     "REQ-FIFO-01"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "mc.fifo.protocol:mandatory",
+    "tests": [
+     "t_fifo_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "mandatory verifying tests without a fresh pass: ['t_fifo_formal']",
+    "workflow": "Day 14 campaign"
+   },
+   {
+    "class": "TEST_NOT_EXECUTED",
+    "confidence_limits": "",
+    "gap_id": "GAP-b8f658be9429",
+    "mandatory": true,
+    "modules": [
+     "mc_ctrl"
+    ],
+    "objective": "mc.ctrl.fsm",
+    "recommended_action": "execute_existing_test",
+    "records": [],
+    "requirements": [
+     "REQ-CTRL-01"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "t_ctrl_formal",
+    "tests": [
+     "t_ctrl_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "t_ctrl_formal has no result on any revision",
+    "workflow": "Day 14 campaign"
+   },
+   {
+    "class": "TEST_NOT_EXECUTED",
+    "confidence_limits": "",
+    "gap_id": "GAP-dbe7b7351f65",
+    "mandatory": true,
+    "modules": [
+     "mc_ctrl"
+    ],
+    "objective": "mc.ctrl.fsm",
+    "recommended_action": "execute_existing_test",
+    "records": [],
+    "requirements": [
+     "REQ-CTRL-01"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "t_ctrl_sim",
+    "tests": [
+     "t_ctrl_sim"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "t_ctrl_sim has no result on any revision",
+    "workflow": "Day 14 campaign"
+   },
+   {
+    "class": "TEST_NOT_EXECUTED",
+    "confidence_limits": "",
+    "gap_id": "GAP-4a6e9ee03382",
+    "mandatory": true,
+    "modules": [
+     "mc_fifo"
+    ],
+    "objective": "mc.fifo.protocol",
+    "recommended_action": "execute_existing_test",
+    "records": [],
+    "requirements": [
+     "REQ-FIFO-01"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "t_fifo_formal",
+    "tests": [
+     "t_fifo_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "t_fifo_formal has no result on any revision",
+    "workflow": "Day 14 campaign"
+   },
+   {
+    "class": "TEST_NOT_EXECUTED",
+    "confidence_limits": "",
+    "gap_id": "GAP-47c214d783fd",
+    "mandatory": true,
+    "modules": [
+     "mc_alu",
+     "mc_regfile",
+     "mc_top"
+    ],
+    "objective": "mc.top.dataflow",
+    "recommended_action": "execute_existing_test",
+    "records": [],
+    "requirements": [
+     "REQ-TOP-01"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "t_top_random_iv",
+    "tests": [
+     "t_top_random_iv"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "t_top_random_iv has no result on any revision",
+    "workflow": "Day 14 campaign"
+   },
+   {
+    "class": "TEST_NOT_EXECUTED",
+    "confidence_limits": "",
+    "gap_id": "GAP-e9b0cbe4141f",
+    "mandatory": true,
+    "modules": [
+     "mc_alu",
+     "mc_regfile",
+     "mc_top"
+    ],
+    "objective": "mc.top.dataflow",
+    "recommended_action": "execute_existing_test",
+    "records": [],
+    "requirements": [
+     "REQ-TOP-01"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "t_top_random_vl",
+    "tests": [
+     "t_top_random_vl"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "t_top_random_vl has no result on any revision",
+    "workflow": "Day 14 campaign"
+   },
+   {
+    "class": "ASSERTION_NOT_EVALUATED",
+    "confidence_limits": "",
+    "gap_id": "GAP-18cf22f249d4",
+    "mandatory": false,
+    "modules": [],
+    "objective": "mc.ctrl.fsm",
+    "recommended_action": "execute_missing_assertion",
+    "records": [],
+    "requirements": [
+     "REQ-CTRL-01",
+     "REQ-CTRL-02"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "phase15/formal/mc_ctrl_fv.sv:29",
+    "tests": [
+     "t_ctrl_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "no fresh, valid result of the stage that checks this harness",
+    "workflow": "enable and run the harness"
+   },
+   {
+    "class": "ASSERTION_NOT_EVALUATED",
+    "confidence_limits": "",
+    "gap_id": "GAP-9c1cf3925564",
+    "mandatory": false,
+    "modules": [],
+    "objective": "mc.ctrl.fsm",
+    "recommended_action": "execute_missing_assertion",
+    "records": [],
+    "requirements": [
+     "REQ-CTRL-01",
+     "REQ-CTRL-02"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "phase15/formal/mc_ctrl_fv.sv:30",
+    "tests": [
+     "t_ctrl_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "no fresh, valid result of the stage that checks this harness",
+    "workflow": "enable and run the harness"
+   },
+   {
+    "class": "ASSERTION_NOT_EVALUATED",
+    "confidence_limits": "",
+    "gap_id": "GAP-fab11532bfcb",
+    "mandatory": false,
+    "modules": [],
+    "objective": "mc.ctrl.fsm",
+    "recommended_action": "execute_missing_assertion",
+    "records": [],
+    "requirements": [
+     "REQ-CTRL-01",
+     "REQ-CTRL-02"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "phase15/formal/mc_ctrl_fv.sv:31",
+    "tests": [
+     "t_ctrl_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "no fresh, valid result of the stage that checks this harness",
+    "workflow": "enable and run the harness"
+   },
+   {
+    "class": "ASSERTION_NOT_EVALUATED",
+    "confidence_limits": "",
+    "gap_id": "GAP-177e3a05d0fe",
+    "mandatory": false,
+    "modules": [],
+    "objective": "mc.ctrl.fsm",
+    "recommended_action": "execute_missing_assertion",
+    "records": [],
+    "requirements": [
+     "REQ-CTRL-01",
+     "REQ-CTRL-02"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "phase15/formal/mc_ctrl_fv.sv:34",
+    "tests": [
+     "t_ctrl_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "no fresh, valid result of the stage that checks this harness",
+    "workflow": "enable and run the harness"
+   },
+   {
+    "class": "ASSERTION_NOT_EVALUATED",
+    "confidence_limits": "",
+    "gap_id": "GAP-3f504ae69873",
+    "mandatory": false,
+    "modules": [],
+    "objective": "mc.ctrl.fsm",
+    "recommended_action": "execute_missing_assertion",
+    "records": [],
+    "requirements": [
+     "REQ-CTRL-01",
+     "REQ-CTRL-02"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "phase15/formal/mc_ctrl_fv.sv:35",
+    "tests": [
+     "t_ctrl_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "no fresh, valid result of the stage that checks this harness",
+    "workflow": "enable and run the harness"
+   },
+   {
+    "class": "ASSERTION_NOT_EVALUATED",
+    "confidence_limits": "",
+    "gap_id": "GAP-eefff5a1ddd6",
+    "mandatory": false,
+    "modules": [],
+    "objective": "mc.fifo.protocol",
+    "recommended_action": "execute_missing_assertion",
+    "records": [],
+    "requirements": [
+     "REQ-FIFO-01"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "phase15/formal/mc_fifo_fv.sv:29",
+    "tests": [
+     "t_fifo_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "no fresh, valid result of the stage that checks this harness",
+    "workflow": "enable and run the harness"
+   },
+   {
+    "class": "ASSERTION_NOT_EVALUATED",
+    "confidence_limits": "",
+    "gap_id": "GAP-f9a1b9914ff4",
+    "mandatory": false,
+    "modules": [],
+    "objective": "mc.fifo.protocol",
+    "recommended_action": "execute_missing_assertion",
+    "records": [],
+    "requirements": [
+     "REQ-FIFO-01"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "phase15/formal/mc_fifo_fv.sv:30",
+    "tests": [
+     "t_fifo_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "no fresh, valid result of the stage that checks this harness",
+    "workflow": "enable and run the harness"
+   },
+   {
+    "class": "ASSERTION_NOT_EVALUATED",
+    "confidence_limits": "",
+    "gap_id": "GAP-d67a64eb869b",
+    "mandatory": false,
+    "modules": [],
+    "objective": "mc.fifo.protocol",
+    "recommended_action": "execute_missing_assertion",
+    "records": [],
+    "requirements": [
+     "REQ-FIFO-01"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "phase15/formal/mc_fifo_fv.sv:31",
+    "tests": [
+     "t_fifo_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "no fresh, valid result of the stage that checks this harness",
+    "workflow": "enable and run the harness"
+   },
+   {
+    "class": "ASSERTION_NOT_EVALUATED",
+    "confidence_limits": "",
+    "gap_id": "GAP-0cde4105217d",
+    "mandatory": false,
+    "modules": [],
+    "objective": "mc.fifo.protocol",
+    "recommended_action": "execute_missing_assertion",
+    "records": [],
+    "requirements": [
+     "REQ-FIFO-01"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "phase15/formal/mc_fifo_fv.sv:34",
+    "tests": [
+     "t_fifo_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "no fresh, valid result of the stage that checks this harness",
+    "workflow": "enable and run the harness"
+   },
+   {
+    "class": "TEST_NOT_EXECUTED",
+    "confidence_limits": "",
+    "gap_id": "GAP-e1dc6e2bc76d",
+    "mandatory": true,
+    "modules": [
+     "mc_alu"
+    ],
+    "objective": "mc.alu.arith",
+    "recommended_action": "execute_existing_test",
+    "records": [],
+    "requirements": [
+     "REQ-ALU-01"
+    ],
+    "severity": "high",
+    "severity_rank": 3,
+    "subject": "mc.alu.arith:mandatory",
+    "tests": [
+     "t_alu_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "mandatory verifying tests without a fresh pass: ['t_alu_formal']",
+    "workflow": "Day 14 campaign"
+   },
+   {
+    "class": "TEST_NOT_EXECUTED",
+    "confidence_limits": "",
+    "gap_id": "GAP-455c7c97bf8c",
+    "mandatory": true,
+    "modules": [
+     "mc_ctrl"
+    ],
+    "objective": "mc.ctrl.illegal",
+    "recommended_action": "execute_existing_test",
+    "records": [],
+    "requirements": [
+     "REQ-CTRL-02"
+    ],
+    "severity": "high",
+    "severity_rank": 3,
+    "subject": "mc.ctrl.illegal:mandatory",
+    "tests": [
+     "t_ctrl_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "mandatory verifying tests without a fresh pass: ['t_ctrl_formal']",
+    "workflow": "Day 14 campaign"
+   },
+   {
+    "class": "TEST_NOT_EXECUTED",
+    "confidence_limits": "",
+    "gap_id": "GAP-96fd4c35242b",
+    "mandatory": true,
+    "modules": [
+     "mc_alu"
+    ],
+    "objective": "mc.alu.arith",
+    "recommended_action": "execute_existing_test",
+    "records": [],
+    "requirements": [
+     "REQ-ALU-01"
+    ],
+    "severity": "high",
+    "severity_rank": 3,
+    "subject": "t_alu_cocotb",
+    "tests": [
+     "t_alu_cocotb"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "t_alu_cocotb has no result on any revision",
+    "workflow": "Day 14 campaign"
+   },
+   {
+    "class": "TEST_NOT_EXECUTED",
+    "confidence_limits": "",
+    "gap_id": "GAP-3e88de7634de",
+    "mandatory": true,
+    "modules": [
+     "mc_alu"
+    ],
+    "objective": "mc.alu.arith",
+    "recommended_action": "execute_existing_test",
+    "records": [],
+    "requirements": [
+     "REQ-ALU-01"
+    ],
+    "severity": "high",
+    "severity_rank": 3,
+    "subject": "t_alu_formal",
+    "tests": [
+     "t_alu_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "t_alu_formal has no result on any revision",
+    "workflow": "Day 14 campaign"
+   },
+   {
+    "class": "ASSERTION_NOT_EVALUATED",
+    "confidence_limits": "",
+    "gap_id": "GAP-21fd17fa7029",
+    "mandatory": false,
+    "modules": [],
+    "objective": "mc.alu.arith",
+    "recommended_action": "execute_missing_assertion",
+    "records": [],
+    "requirements": [
+     "REQ-ALU-01"
+    ],
+    "severity": "high",
+    "severity_rank": 3,
+    "subject": "phase15/formal/mc_alu_fv.sv:24",
+    "tests": [
+     "t_alu_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "no fresh, valid result of the stage that checks this harness",
+    "workflow": "enable and run the harness"
+   },
+   {
+    "class": "REQUIREMENT_UNMAPPED",
+    "confidence_limits": "mapping is read from the requirement file and the catalog only",
+    "gap_id": "GAP-5a8419368933",
+    "mandatory": false,
+    "modules": [
+     "mc_top"
+    ],
+    "objective": null,
+    "recommended_action": "correct_objective_mapping",
+    "records": [],
+    "requirements": [
+     "REQ-TOP-02"
+    ],
+    "severity": "normal",
+    "severity_rank": 2,
+    "subject": "REQ-TOP-02",
+    "tests": [],
+    "waived": false,
+    "waivers": [],
+    "why": "no catalog objective",
+    "workflow": "requirements review"
+   },
+   {
+    "class": "TEST_NOT_EXECUTED",
+    "confidence_limits": "",
+    "gap_id": "GAP-7264f1798279",
+    "mandatory": false,
+    "modules": [
+     "mc_regfile"
+    ],
+    "objective": "mc.rf.reset",
+    "recommended_action": "execute_existing_test",
+    "records": [],
+    "requirements": [
+     "REQ-RF-02"
+    ],
+    "severity": "normal",
+    "severity_rank": 2,
+    "subject": "t_regfile_sim",
+    "tests": [
+     "t_regfile_sim"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "t_regfile_sim has no result on any revision",
+    "workflow": "Day 14 campaign"
+   }
+  ],
+  "plan": {
+   "actions": [
+    {
+     "action_id": "CA-77f2e6672fd5",
+     "closes": [
+      "GAP-4a6e9ee03382",
+      "GAP-756b7b66225d"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 10.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "TEST_NOT_EXECUTED"
+     ],
+     "notes": [],
+     "protected": true,
+     "requirements": [
+      "REQ-FIFO-01"
+     ],
+     "runnable": true,
+     "severity_rank": 4,
+     "target": "t_fifo_formal",
+     "test": "t_fifo_formal",
+     "type": "execute_existing_test",
+     "value": 8
+    },
+    {
+     "action_id": "CA-d29a226abb34",
+     "closes": [
+      "GAP-455c7c97bf8c",
+      "GAP-b8f658be9429"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 10.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "TEST_NOT_EXECUTED"
+     ],
+     "notes": [],
+     "protected": true,
+     "requirements": [
+      "REQ-CTRL-01",
+      "REQ-CTRL-02"
+     ],
+     "runnable": true,
+     "severity_rank": 4,
+     "target": "t_ctrl_formal",
+     "test": "t_ctrl_formal",
+     "type": "execute_existing_test",
+     "value": 8
+    },
+    {
+     "action_id": "CA-039fad814498",
+     "closes": [
+      "GAP-dbe7b7351f65"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 8.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "TEST_NOT_EXECUTED"
+     ],
+     "notes": [],
+     "protected": true,
+     "requirements": [
+      "REQ-CTRL-01"
+     ],
+     "runnable": true,
+     "severity_rank": 4,
+     "target": "t_ctrl_sim",
+     "test": "t_ctrl_sim",
+     "type": "execute_existing_test",
+     "value": 4
+    },
+    {
+     "action_id": "CA-5090ad8cce8c",
+     "closes": [
+      "GAP-47c214d783fd"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 10.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "TEST_NOT_EXECUTED"
+     ],
+     "notes": [],
+     "protected": true,
+     "requirements": [
+      "REQ-TOP-01"
+     ],
+     "runnable": true,
+     "severity_rank": 4,
+     "target": "t_top_random_iv",
+     "test": "t_top_random_iv",
+     "type": "execute_existing_test",
+     "value": 4
+    },
+    {
+     "action_id": "CA-83f56a8f70f0",
+     "closes": [
+      "GAP-e9b0cbe4141f"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 12.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "TEST_NOT_EXECUTED"
+     ],
+     "notes": [],
+     "protected": true,
+     "requirements": [
+      "REQ-TOP-01"
+     ],
+     "runnable": true,
+     "severity_rank": 4,
+     "target": "t_top_random_vl",
+     "test": "t_top_random_vl",
+     "type": "execute_existing_test",
+     "value": 4
+    },
+    {
+     "action_id": "CA-9f722eaec0b4",
+     "closes": [
+      "GAP-177e3a05d0fe",
+      "GAP-18cf22f249d4",
+      "GAP-3f504ae69873",
+      "GAP-9c1cf3925564",
+      "GAP-fab11532bfcb"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 10.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "ASSERTION_NOT_EVALUATED"
+     ],
+     "notes": [
+      "enable the assertion if it is disabled, then run",
+      "enable the assertion if it is disabled, then run",
+      "enable the assertion if it is disabled, then run",
+      "enable the assertion if it is disabled, then run",
+      "enable the assertion if it is disabled, then run"
+     ],
+     "protected": true,
+     "requirements": [
+      "REQ-CTRL-01",
+      "REQ-CTRL-02"
+     ],
+     "runnable": true,
+     "severity_rank": 4,
+     "target": "t_ctrl_formal",
+     "test": "t_ctrl_formal",
+     "type": "execute_missing_assertion",
+     "value": 20
+    },
+    {
+     "action_id": "CA-479f3e0073bf",
+     "closes": [
+      "GAP-0cde4105217d",
+      "GAP-d67a64eb869b",
+      "GAP-eefff5a1ddd6",
+      "GAP-f9a1b9914ff4"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 10.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "ASSERTION_NOT_EVALUATED"
+     ],
+     "notes": [
+      "enable the assertion if it is disabled, then run",
+      "enable the assertion if it is disabled, then run",
+      "enable the assertion if it is disabled, then run",
+      "enable the assertion if it is disabled, then run"
+     ],
+     "protected": true,
+     "requirements": [
+      "REQ-FIFO-01"
+     ],
+     "runnable": true,
+     "severity_rank": 4,
+     "target": "t_fifo_formal",
+     "test": "t_fifo_formal",
+     "type": "execute_missing_assertion",
+     "value": 16
+    },
+    {
+     "action_id": "CA-6ef597cfa3ed",
+     "closes": [
+      "GAP-3e88de7634de",
+      "GAP-e1dc6e2bc76d"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 6.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "TEST_NOT_EXECUTED"
+     ],
+     "notes": [],
+     "protected": true,
+     "requirements": [
+      "REQ-ALU-01"
+     ],
+     "runnable": true,
+     "severity_rank": 3,
+     "target": "t_alu_formal",
+     "test": "t_alu_formal",
+     "type": "execute_existing_test",
+     "value": 6
+    },
+    {
+     "action_id": "CA-f55391350bc7",
+     "closes": [
+      "GAP-96fd4c35242b"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 12.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "TEST_NOT_EXECUTED"
+     ],
+     "notes": [],
+     "protected": true,
+     "requirements": [
+      "REQ-ALU-01"
+     ],
+     "runnable": true,
+     "severity_rank": 3,
+     "target": "t_alu_cocotb",
+     "test": "t_alu_cocotb",
+     "type": "execute_existing_test",
+     "value": 3
+    },
+    {
+     "action_id": "CA-404b51f06051",
+     "closes": [
+      "GAP-21fd17fa7029"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 6.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "ASSERTION_NOT_EVALUATED"
+     ],
+     "notes": [
+      "enable the assertion if it is disabled, then run"
+     ],
+     "protected": true,
+     "requirements": [
+      "REQ-ALU-01"
+     ],
+     "runnable": true,
+     "severity_rank": 3,
+     "target": "t_alu_formal",
+     "test": "t_alu_formal",
+     "type": "execute_missing_assertion",
+     "value": 3
+    },
+    {
+     "action_id": "CA-0c022fbe6b54",
+     "closes": [
+      "GAP-7264f1798279"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 8.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "TEST_NOT_EXECUTED"
+     ],
+     "notes": [],
+     "protected": false,
+     "requirements": [
+      "REQ-RF-02"
+     ],
+     "runnable": true,
+     "severity_rank": 2,
+     "target": "t_regfile_sim",
+     "test": "t_regfile_sim",
+     "type": "execute_existing_test",
+     "value": 2
+    },
+    {
+     "action_id": "CA-d90799e11bc0",
+     "closes": [
+      "GAP-5a8419368933"
+     ],
+     "cost": {
+      "basis": "manual work",
+      "estimate_s": null
+     },
+     "evidence_required": "a recorded engineer decision",
+     "gap_classes": [
+      "REQUIREMENT_UNMAPPED"
+     ],
+     "notes": [],
+     "protected": false,
+     "requirements": [
+      "REQ-TOP-02"
+     ],
+     "runnable": false,
+     "severity_rank": 2,
+     "target": "REQ-TOP-02",
+     "test": null,
+     "type": "correct_objective_mapping",
+     "value": 2
+    }
+   ],
+   "budget_s": null,
+   "deferred": [],
+   "estimated_s": 76.0,
+   "expected_closures": [
+    "GAP-0cde4105217d",
+    "GAP-177e3a05d0fe",
+    "GAP-18cf22f249d4",
+    "GAP-21fd17fa7029",
+    "GAP-3e88de7634de",
+    "GAP-3f504ae69873",
+    "GAP-455c7c97bf8c",
+    "GAP-47c214d783fd",
+    "GAP-4a6e9ee03382",
+    "GAP-7264f1798279",
+    "GAP-756b7b66225d",
+    "GAP-96fd4c35242b",
+    "GAP-9c1cf3925564",
+    "GAP-b8f658be9429",
+    "GAP-d67a64eb869b",
+    "GAP-dbe7b7351f65",
+    "GAP-e1dc6e2bc76d",
+    "GAP-e9b0cbe4141f",
+    "GAP-eefff5a1ddd6",
+    "GAP-f9a1b9914ff4",
+    "GAP-fab11532bfcb"
+   ],
+   "manual_actions": [
+    "CA-d90799e11bc0"
+   ],
+   "plan_id": "CPL-7285d6609031",
+   "protected_actions": [
+    "CA-77f2e6672fd5",
+    "CA-d29a226abb34",
+    "CA-039fad814498",
+    "CA-5090ad8cce8c",
+    "CA-83f56a8f70f0",
+    "CA-9f722eaec0b4",
+    "CA-479f3e0073bf",
+    "CA-6ef597cfa3ed",
+    "CA-f55391350bc7",
+    "CA-404b51f06051"
+   ],
+   "rules": [
+    "mandatory first, never dropped for budget",
+    "severity, then gap class, then value per second",
+    "no RTL changes",
+    "runnable actions run as one Day 14 campaign"
+   ],
+   "run_tests": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_ctrl_formal",
+    "t_ctrl_sim",
+    "t_fifo_formal",
+    "t_regfile_sim",
+    "t_top_random_iv",
+    "t_top_random_vl"
+   ],
+   "schema": "ava-closure-plan/1.0"
+  },
+  "waived_gaps": [],
+  "waivers": {}
+ },
+ "design": "minicore",
+ "dossier_digest": "f27454dab231193e8059e36106d161eef02038e61752734f9b3b981a155ebbcb",
+ "evidence": {
+  "executions": {
+   "CP-0f48faa79f0f-alu-sim-build-r1-a0": {
+    "campaign_id": "CP-0f48faa79f0f",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "f5ef8dff59efd71a699fa11c32c505263993668dccb4d45d32d847c2ac2b2ecf",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "alu-sim-build",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-0f48faa79f0f-alu-sim-run-r1-a0": {
+    "campaign_id": "CP-0f48faa79f0f",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "810790f0e4df6d3c10c891c3c3deb95ec577b02b69e332aa1c541a258572c399",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "alu-sim-run",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-0f48faa79f0f-fifo-sim-build-r1-a0": {
+    "campaign_id": "CP-0f48faa79f0f",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "2511a0f9fa181a5484788d9acb29225884996169384193b685c36492bc23f0d8",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "fifo-sim-build",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-0f48faa79f0f-fifo-sim-run-r1-a0": {
+    "campaign_id": "CP-0f48faa79f0f",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "94c94bd2350cde207035fb1d50085a9e12b2e9049ef5f06d4f3ae60902ef5988",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "fifo-sim-run",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-0f48faa79f0f-rst-sim-build-r1-a0": {
+    "campaign_id": "CP-0f48faa79f0f",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "e5820270a9a4ee5f1540a4f76bf984e7050a7b2f05e9cbf9e283a1271b2a2f75",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "rst-sim-build",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-0f48faa79f0f-rst-sim-run-r1-a0": {
+    "campaign_id": "CP-0f48faa79f0f",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "07209195ef2197eb7bd778325297782f1dd26d2ce14cca4099602dbcbe44925b",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "rst-sim-run",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-0f48faa79f0f-top-smoke-build-r1-a0": {
+    "campaign_id": "CP-0f48faa79f0f",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "791b644f2dafb2663759de0bae7faca856f5bef57040bbf0c4d201b8b3325f74",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "top-smoke-build",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-0f48faa79f0f-top-smoke-run-r1-a0": {
+    "campaign_id": "CP-0f48faa79f0f",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "719621dc72258a6ee68f866b09f2014d5f240ebb4eb7c70c7ab49b13865815a1",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "top-smoke-run",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   }
+  },
+  "problems": [],
+  "reproduce": [
+   "python -m ava_graph.readiness assess --repo . --catalog phase18/catalog.json --requirements phase18/requirements.json --policy phase18/policy.json --campaigns <dir> --as-of 2026-12-24",
+   "python -m ava_graph.readiness verify --dossier <dossier.json> (same inputs)"
+  ],
+  "stale": {}
+ },
+ "identity": {
+  "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+  "design_sources": {
+   "phase15/rtl/mc_alu.sv": "ae56e5f41f46197ab9eb8829e18e566b06acab5523abb16bc9e0e98ebd71e27d",
+   "phase15/rtl/mc_ctrl.sv": "adab011303b5ad94370aa79c14f8810c4bd6b6f19e1da429d4ac789cd0f069a1",
+   "phase15/rtl/mc_defs.svh": "b287044498b199a37dbc391df296ae9307230080c9ee0e630bd0842e8490c662",
+   "phase15/rtl/mc_fifo.sv": "ccc090bf6b5c56362f31b08d0691c50920e254d3ae146ed64638d6fcba2e2e2d",
+   "phase15/rtl/mc_regfile.sv": "da8fb57446fc3da8d9f43451bf791723cf8700c6021f50a4e184bd403879b24a",
+   "phase15/rtl/mc_rst_sync.sv": "1f4b2f70ddeaae8f1243d5525c5b71eb8a0fa43e78e7afac0a18434169573070",
+   "phase15/rtl/mc_top.sv": "3b99bf4e1b7c39244f05f05b6a07057553100116cee28c42b6657535d4ca4585"
+  },
+  "dirty_design_files": false,
+  "dirty_paths": [],
+  "policy": {
+   "id": "minicore-readiness",
+   "sha256": "e55bd7fed17a753bf3a1cb6fc2413805931d301ceb70ec01e9464be866da7592",
+   "version": "1.0.0"
+  },
+  "toolchain": {
+   "python": "3.13.18",
+   "tools": [
+    {
+     "name": "verilator",
+     "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    }
+   ]
+  }
+ },
+ "inputs_digest": "28490f068a7c497361f1efb1779ba5fe6bc3df8dbdb5fc5cb85a90e119758df9",
+ "plan": {
+  "campaigns": {
+   "CP-0f48faa79f0f": {
+    "design": "minicore",
+    "dir": "/tmp/d18/e2e2/campaigns/CP-0f48faa79f0f",
+    "overall": "OBJECTIVES_MET",
+    "spec_sha256": "d10da75a5bfcb0a0e8adbe12bb691b0f918608229b32518741f88f8b6523418a",
+    "vstate": "COMPLETED"
+   }
+  },
+  "mandatory_tests": [
+   "t_alu_formal",
+   "t_ctrl_formal",
+   "t_fifo_formal",
+   "t_rst_sim",
+   "t_top_smoke"
+  ],
+  "properties": [
+   "phase15/formal/mc_alu_fv.sv:24",
+   "phase15/formal/mc_ctrl_fv.sv:29",
+   "phase15/formal/mc_ctrl_fv.sv:30",
+   "phase15/formal/mc_ctrl_fv.sv:31",
+   "phase15/formal/mc_ctrl_fv.sv:34",
+   "phase15/formal/mc_ctrl_fv.sv:35",
+   "phase15/formal/mc_fifo_fv.sv:29",
+   "phase15/formal/mc_fifo_fv.sv:30",
+   "phase15/formal/mc_fifo_fv.sv:31",
+   "phase15/formal/mc_fifo_fv.sv:34"
+  ],
+  "requirements": {
+   "REQ-ALU-01": {
+    "criticality": "high",
+    "mandatory": true,
+    "mapping": "MAPPED",
+    "objectives": [
+     "mc.alu.arith",
+     "mc.alu.formal"
+    ]
+   },
+   "REQ-CTRL-01": {
+    "criticality": "critical",
+    "mandatory": true,
+    "mapping": "MAPPED",
+    "objectives": [
+     "mc.ctrl.fsm"
+    ]
+   },
+   "REQ-CTRL-02": {
+    "criticality": "high",
+    "mandatory": true,
+    "mapping": "MAPPED",
+    "objectives": [
+     "mc.ctrl.illegal"
+    ]
+   },
+   "REQ-FIFO-01": {
+    "criticality": "critical",
+    "mandatory": true,
+    "mapping": "MAPPED",
+    "objectives": [
+     "mc.fifo.order",
+     "mc.fifo.protocol"
+    ]
+   },
+   "REQ-RF-01": {
+    "criticality": "high",
+    "mandatory": true,
+    "mapping": "MAPPED",
+    "objectives": [
+     "mc.rf.storage"
+    ]
+   },
+   "REQ-RF-02": {
+    "criticality": "normal",
+    "mandatory": false,
+    "mapping": "MAPPED",
+    "objectives": [
+     "mc.rf.reset"
+    ]
+   },
+   "REQ-RST-01": {
+    "criticality": "critical",
+    "mandatory": true,
+    "mapping": "MAPPED",
+    "objectives": [
+     "mc.rst.sync"
+    ]
+   },
+   "REQ-TOP-01": {
+    "criticality": "critical",
+    "mandatory": true,
+    "mapping": "MAPPED",
+    "objectives": [
+     "mc.top.integration",
+     "mc.top.dataflow"
+    ]
+   },
+   "REQ-TOP-02": {
+    "criticality": "normal",
+    "mandatory": false,
+    "mapping": "UNMAPPED",
+    "objectives": []
+   }
+  },
+  "tests": [
+   "t_alu_cocotb",
+   "t_alu_formal",
+   "t_alu_sim",
+   "t_ctrl_formal",
+   "t_ctrl_sim",
+   "t_fifo_formal",
+   "t_fifo_sim",
+   "t_regfile_sim",
+   "t_rst_sim",
+   "t_top_random_iv",
+   "t_top_random_vl",
+   "t_top_smoke"
+  ]
+ },
+ "results": {
+  "coverage": [
+   {
+    "coverage_type": "line",
+    "denominator": 10,
+    "execution_ids": [
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_alu",
+    "numerator": 10,
+    "observation_id": "COV-94f4983ff8d83df7",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 100,
+    "execution_ids": [
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_alu",
+    "numerator": 100,
+    "observation_id": "COV-e992d1358e60c403",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 8,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_ctrl",
+    "numerator": 8,
+    "observation_id": "COV-6148863657da21b3",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 10,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_ctrl",
+    "numerator": 9,
+    "observation_id": "COV-57f50ce0d3174774",
+    "percentage": 90.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 312,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_ctrl",
+    "numerator": 168,
+    "observation_id": "COV-802e50f4c0ff2169",
+    "percentage": 53.85,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 8,
+    "execution_ids": [
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_fifo",
+    "numerator": 8,
+    "observation_id": "COV-7fdc9835d9293e4b",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 2,
+    "execution_ids": [
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_fifo",
+    "numerator": 2,
+    "observation_id": "COV-98a504bd0023796e",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 186,
+    "execution_ids": [
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_fifo",
+    "numerator": 186,
+    "observation_id": "COV-6ec673860738796b",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 2,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_regfile",
+    "numerator": 2,
+    "observation_id": "COV-5e28f6d8d78b2dec",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 3,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_regfile",
+    "numerator": 3,
+    "observation_id": "COV-2fb95d83716c0270",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 399,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_regfile",
+    "numerator": 126,
+    "observation_id": "COV-737da56a03387bdf",
+    "percentage": 31.58,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 2,
+    "execution_ids": [
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_rst_sync",
+    "numerator": 2,
+    "observation_id": "COV-1edf38c002f42369",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 1,
+    "execution_ids": [
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_rst_sync",
+    "numerator": 1,
+    "observation_id": "COV-8ac85bfcb9e52e84",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 5,
+    "execution_ids": [
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_rst_sync",
+    "numerator": 5,
+    "observation_id": "COV-024b7bbe5db68c8f",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 310,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_top",
+    "numerator": 167,
+    "observation_id": "COV-60e06de8ff43c2a2",
+    "percentage": 53.87,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 6,
+    "execution_ids": [
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_alu",
+    "numerator": 2,
+    "observation_id": "COV-b1032b8007aa6545",
+    "percentage": 33.33,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 19,
+    "execution_ids": [
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_alu",
+    "numerator": 19,
+    "observation_id": "COV-ae1b68412d67d7fd",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 132,
+    "execution_ids": [
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_alu",
+    "numerator": 132,
+    "observation_id": "COV-e4ea0ecd824e23d9",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 12,
+    "execution_ids": [
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_fifo",
+    "numerator": 8,
+    "observation_id": "COV-652ef3011efed911",
+    "percentage": 66.67,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 11,
+    "execution_ids": [
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_fifo",
+    "numerator": 11,
+    "observation_id": "COV-e03fe1830c4cba77",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 67,
+    "execution_ids": [
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_fifo",
+    "numerator": 67,
+    "observation_id": "COV-6192cee9e2ee9082",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 6,
+    "execution_ids": [
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_rst_sync",
+    "numerator": 2,
+    "observation_id": "COV-510de76aa8f4ef44",
+    "percentage": 33.33,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 10,
+    "execution_ids": [
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_rst_sync",
+    "numerator": 10,
+    "observation_id": "COV-2077c7591c1708c4",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 3,
+    "execution_ids": [
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_rst_sync",
+    "numerator": 3,
+    "observation_id": "COV-2286eb0f91c1991b",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 10,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_top_smoke",
+    "numerator": 4,
+    "observation_id": "COV-2c85b1ed08198009",
+    "percentage": 40.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 17,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_top_smoke",
+    "numerator": 16,
+    "observation_id": "COV-8549c02c2f816670",
+    "percentage": 94.12,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 70,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_top_smoke",
+    "numerator": 58,
+    "observation_id": "COV-bbaf318e36c3f3c3",
+    "percentage": 82.86,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   }
+  ],
+  "coverage_availability": {
+   "mc_alu": {
+    "branch": "NO_POINTS",
+    "condition": "NOT_MEASURED",
+    "fsm_state": "NOT_MEASURED",
+    "fsm_transition": "NOT_MEASURED",
+    "functional": "NOT_MEASURED",
+    "line": "MEASURED",
+    "toggle": "MEASURED"
+   },
+   "mc_ctrl": {
+    "branch": "MEASURED",
+    "condition": "NOT_MEASURED",
+    "fsm_state": "NOT_MEASURED",
+    "fsm_transition": "NOT_MEASURED",
+    "functional": "NOT_MEASURED",
+    "line": "MEASURED",
+    "toggle": "MEASURED"
+   },
+   "mc_fifo": {
+    "branch": "MEASURED",
+    "condition": "NOT_MEASURED",
+    "fsm_state": "NOT_MEASURED",
+    "fsm_transition": "NOT_MEASURED",
+    "functional": "NOT_MEASURED",
+    "line": "MEASURED",
+    "toggle": "MEASURED"
+   },
+   "mc_regfile": {
+    "branch": "MEASURED",
+    "condition": "NOT_MEASURED",
+    "fsm_state": "NOT_MEASURED",
+    "fsm_transition": "NOT_MEASURED",
+    "functional": "NOT_MEASURED",
+    "line": "MEASURED",
+    "toggle": "MEASURED"
+   },
+   "mc_rst_sync": {
+    "branch": "MEASURED",
+    "condition": "NOT_MEASURED",
+    "fsm_state": "NOT_MEASURED",
+    "fsm_transition": "NOT_MEASURED",
+    "functional": "NOT_MEASURED",
+    "line": "MEASURED",
+    "toggle": "MEASURED"
+   },
+   "mc_top": {
+    "branch": "NO_POINTS",
+    "condition": "NOT_MEASURED",
+    "fsm_state": "NOT_MEASURED",
+    "fsm_transition": "NOT_MEASURED",
+    "functional": "NOT_MEASURED",
+    "line": "NO_POINTS",
+    "toggle": "MEASURED"
+   }
+  },
+  "executed": [
+   "t_alu_sim",
+   "t_fifo_sim",
+   "t_rst_sim",
+   "t_top_smoke"
+  ],
+  "failed": [],
+  "formal": {
+   "phase15/formal/mc_alu_fv.sv:24": "NOT_RUN",
+   "phase15/formal/mc_ctrl_fv.sv:29": "NOT_RUN",
+   "phase15/formal/mc_ctrl_fv.sv:30": "NOT_RUN",
+   "phase15/formal/mc_ctrl_fv.sv:31": "NOT_RUN",
+   "phase15/formal/mc_ctrl_fv.sv:34": "NOT_RUN",
+   "phase15/formal/mc_ctrl_fv.sv:35": "NOT_RUN",
+   "phase15/formal/mc_fifo_fv.sv:29": "NOT_RUN",
+   "phase15/formal/mc_fifo_fv.sv:30": "NOT_RUN",
+   "phase15/formal/mc_fifo_fv.sv:31": "NOT_RUN",
+   "phase15/formal/mc_fifo_fv.sv:34": "NOT_RUN"
+  },
+  "incomplete": [],
+  "mutation": null,
+  "not_executed": [
+   "t_alu_cocotb",
+   "t_alu_formal",
+   "t_ctrl_formal",
+   "t_ctrl_sim",
+   "t_fifo_formal",
+   "t_regfile_sim",
+   "t_top_random_iv",
+   "t_top_random_vl"
+  ],
+  "tests": {
+   "t_alu_cocotb": "NOT_EXECUTED",
+   "t_alu_formal": "NOT_EXECUTED",
+   "t_alu_sim": "PASS",
+   "t_ctrl_formal": "NOT_EXECUTED",
+   "t_ctrl_sim": "NOT_EXECUTED",
+   "t_fifo_formal": "NOT_EXECUTED",
+   "t_fifo_sim": "PASS",
+   "t_regfile_sim": "NOT_EXECUTED",
+   "t_rst_sim": "PASS",
+   "t_top_random_iv": "NOT_EXECUTED",
+   "t_top_random_vl": "NOT_EXECUTED",
+   "t_top_smoke": "PASS"
+  }
+ },
+ "schema": "ava-readiness-dossier/1.0"
+}
