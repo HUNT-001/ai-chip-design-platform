@@ -115,6 +115,15 @@ NODE_KINDS: Dict[str, NodeKind] = {k.name: k for k in (
     NodeKind("CandidatePatch", ("id",), "A generated RTL patch candidate, by candidate id (hash of revision and diff)."),
     NodeKind("RepairAssessment", ("id",), "The multi-dimensional assessment of one candidate, by digest."),
     NodeKind("HumanApproval", ("id",), "An engineer's recorded decision on a candidate, by audit-log entry hash."),
+    # Day 18: verification closure and readiness (ava_graph.readiness)
+    NodeKind("Requirement", ("id",), "A design requirement from an ava-requirements/1.0 file."),
+    NodeKind("SpecSection", ("id",), "The specification section a requirement cites, as the requirement file names it."),
+    NodeKind("CoverageObservation", ("id",),
+             "One normalized coverage figure (one type, one module) merged from runs with the same identity."),
+    NodeKind("VerificationGap", ("id",), "A classified difference between intended and demonstrated verification."),
+    NodeKind("Waiver", ("id",), "A waiver from the hash-chained waiver log, by waiver id."),
+    NodeKind("ReadinessAssessment", ("digest",), "One revision-specific readiness assessment, by assessment digest."),
+    NodeKind("GateResult", ("assessment", "gate"), "One gate's outcome inside one readiness assessment."),
 )}
 
 EDGE_KINDS: Dict[str, EdgeKind] = {k.name: k for k in (
@@ -274,6 +283,41 @@ EDGE_KINDS: Dict[str, EdgeKind] = {k.name: k for k in (
              "An execution the assessment rests on."),
     EdgeKind("HUMAN_APPROVAL_AUTHORIZES_PATCH", "HumanApproval", "CandidatePatch", RECORDED,
              "A named engineer's decision recorded in the candidate's hash-chained audit log."),
+    # Day 18: verification closure and readiness.  OBJECTIVE_APPLIES_TO_MODULE is OBJECTIVE_CONCERNS_MODULE,
+    # MODULE_IMPLEMENTED_IN_FILE is FILE_CONTAINS_MODULE read backwards; both already exist.
+    EdgeKind("REQUIREMENT_DEFINES_OBJECTIVE", "Requirement", "VerificationObjective", RECORDED,
+             "The requirement file lists the objective under the requirement."),
+    EdgeKind("OBJECTIVE_ADDRESSES_REQUIREMENT", "VerificationObjective", "Requirement", RECORDED,
+             "The same link read from the objective's side (kept so either end can be walked)."),
+    EdgeKind("REQUIREMENT_CITES_SECTION", "Requirement", "SpecSection", RECORDED,
+             "The requirement file names this specification section."),
+    EdgeKind("PROPERTY_VERIFIES_OBJECTIVE", "Property", "VerificationObjective", DERIVED,
+             "The catalog stage that checks the property's harness addresses the objective (assertions included)."),
+    EdgeKind("EXECUTION_EVALUATES_PROPERTY", "Execution", "Property", DERIVED,
+             "The execution is the formal stage that checked the property's harness; its result is on the edge."),
+    EdgeKind("EXECUTION_PRODUCES_COVERAGE", "Execution", "CoverageObservation", DERIVED,
+             "The observation counts points from this execution's coverage.dat (hash-checked against its record)."),
+    EdgeKind("COVERAGE_SUPPORTS_OBJECTIVE", "CoverageObservation", "VerificationObjective", INFERRED,
+             "The observation measures a module the objective concerns.  Module-level only: it does not say the "
+             "covered points are the ones the objective needs."),
+    EdgeKind("EVIDENCE_SUPPORTS_VERIFICATION_CLAIM", "Execution", "ReadinessAssessment", DERIVED,
+             "The assessment used this fresh, valid execution as evidence."),
+    EdgeKind("FAILURE_AFFECTS_OBJECTIVE", "Result", "VerificationObjective", DERIVED,
+             "A fresh, valid FAIL verdict of a stage that addresses the objective."),
+    EdgeKind("GAP_CONCERNS_OBJECTIVE", "VerificationGap", "VerificationObjective", DERIVED,
+             "The gap is about this objective."),
+    EdgeKind("GAP_CONCERNS_REQUIREMENT", "VerificationGap", "Requirement", DERIVED,
+             "The gap is about this requirement."),
+    EdgeKind("WAIVER_EXEMPTS_OBJECTIVE", "Waiver", "VerificationObjective", RECORDED,
+             "The waiver's scope names the objective (whether it is in force is on the edge)."),
+    EdgeKind("WAIVER_COVERS_GAP", "Waiver", "VerificationGap", RECORDED,
+             "The waiver's scope names the gap, or an objective the gap is about."),
+    EdgeKind("ASSESSMENT_EVALUATES_REQUIREMENT", "ReadinessAssessment", "Requirement", DERIVED,
+             "The assessment decided the requirement's state (on the edge)."),
+    EdgeKind("ASSESSMENT_HAS_GATE", "ReadinessAssessment", "GateResult", DERIVED, "A gate of the assessment."),
+    EdgeKind("ASSESSMENT_FINDS_GAP", "ReadinessAssessment", "VerificationGap", DERIVED, "The assessment found the gap."),
+    EdgeKind("ASSESSMENT_OF_COMMIT", "ReadinessAssessment", "Commit", DERIVED,
+             "The checkout the assessment evaluated was at this commit (dirty state on the assessment)."),
 )}
 
 # Edge kinds whose strength depends on the instance (see MODULE_DEPENDS_ON_MODULE).
