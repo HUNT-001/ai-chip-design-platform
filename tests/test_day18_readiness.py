@@ -321,3 +321,16 @@ def test_verilator_absolute_paths_and_parameter_suffixes_are_normalised():
     assert pts[0]["file"] == "phase15/rtl/mc_fifo.sv" and pts[0]["module"] == "mc_fifo"
     assert pts[0]["variant"] == "mc_fifo__W1c" and pts[0]["raw_file"].startswith("/abs/")
     assert pts[2]["file"] == "/x/y.sv" and pts[2]["module"] == "q__Z"      # unknown: kept raw
+
+
+def test_a_mutation_run_of_other_design_bytes_does_not_count(tmp_path):
+    s = next(x for x in SC.SCENARIOS if x["id"] == "S20")
+    out = SC.run_scenario(s, ROOT, tmp_path)
+    assert {g["gate_id"]: g["outcome"] for g in out["assessment"]["gates"]}["G14-mutation"] == "PASS"
+    ctx = out["ctx"]
+    m = dict(ctx["mutation"], design_sources=dict(ctx["mutation"]["design_sources"],
+                                                  **{"phase15/rtl/mc_alu.sv": "0" * 64}))
+    from ava_graph.readiness import assess as AS
+    a = AS.assess(repo=ctx["repo"], catalog=ctx["catalog"], requirements=ctx["requirements"], policy=ctx["policy"],
+                  evidence=ctx["idx"], waivers={}, as_of=SC.AS_OF, mutation=m)
+    assert {g["gate_id"]: g["outcome"] for g in a["gates"]}["G14-mutation"] == "INCOMPLETE"

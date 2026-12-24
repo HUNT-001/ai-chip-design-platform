@@ -280,8 +280,14 @@ def evaluate(pol: Dict[str, Any], ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
                                  "no open gap in scope", "open verification gaps"))
         elif k == "mutation":
             m = ctx.get("mutation")
+            tgt = ctx.get("design_sources") or {}
+            stale = sorted(f for f, h in ((m or {}).get("design_sources") or {}).items() if tgt.get(f) != h)
             if m is None:
                 out.append(_g(gate, pol, "INCOMPLETE", required=p, measured=None, why="no mutation run was supplied"))
+            elif not m.get("design_sources") or stale:
+                out.append(_g(gate, pol, "INCOMPLETE", required=p, measured={"score": m.get("score")},
+                              violations=stale or ["the mutation run records no design file hashes"],
+                              why="the mutation run is not of this revision's design files"))
             else:
                 score, valid = m.get("score"), m.get("valid")
                 oc = "INCOMPLETE" if score is None else ("PASS" if score >= p.get("min_score", 0) else "FAIL")

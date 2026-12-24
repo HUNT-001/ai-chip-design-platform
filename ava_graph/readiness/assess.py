@@ -144,7 +144,7 @@ def assess(*, repo: Path, catalog: Dict[str, Any], requirements: Dict[str, Any],
     ctx = {"requirements": reqs, "tests": tests, "objectives": objectives, "gaps": gaps, "mandatory_tests": mand,
            "coverage": cov, "properties": props, "executions": evidence["executions"], "evidence_problems": eprobs,
            "freshness_summary": FR.summary(fresh), "mutation": mutation, "approvals": approvals or [],
-           "inputs_digest": inputs_digest}
+           "inputs_digest": inputs_digest, "design_sources": target["design_sources"]}
     gates = PO.evaluate(policy, ctx)
     ready = PO.readiness(gates, bool(used))
     cov_tests: Dict[str, List[str]] = {}

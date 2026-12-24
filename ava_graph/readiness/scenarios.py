@@ -262,16 +262,20 @@ def _s18(ctx):
     return ctx
 
 
+def _design_hashes(ctx):
+    return {p: M.sha256_file(Path(ctx["repo"]) / p) for p in ctx["catalog"]["design"]["sources"]}
+
+
 def _s19(ctx):
     ctx["mutation"] = {"valid": 4, "killed": 3, "survived": 1, "score": 0.75, "survivors": ["M-fixture"],
-                       "campaigns": []}
+                       "campaigns": [], "design_sources": _design_hashes(ctx)}
     ctx["policy"]["gates"] = [g for g in ctx["policy"]["gates"] if g["kind"] in BASE_GATES + ["mutation"]]
     return ctx
 
 
 def _s20(ctx):
     ctx["mutation"] = {"valid": 3, "killed": 3, "survived": 0, "score": 1.0, "invalid": 1, "survivors": [],
-                       "campaigns": []}
+                       "campaigns": [], "design_sources": _design_hashes(ctx)}
     ctx["policy"]["gates"] = [g for g in ctx["policy"]["gates"] if g["kind"] in BASE_GATES + ["mutation"]]
     return ctx
 

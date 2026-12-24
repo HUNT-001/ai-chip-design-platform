@@ -169,9 +169,13 @@ def run(mutants: List[Dict[str, Any]], repo: Path, catalog: Dict[str, Any], out:
     rows = []
     for m in mutants:
         d = out / m["mutant_id"]
+        from ava_evidence import manifest as M
+        orig_sha = M.sha256_file(repo / m["path"])
         if (d / "result.json").is_file():
-            rows.append(json.loads((d / "result.json").read_text(encoding="utf-8")))
-            continue
+            old = json.loads((d / "result.json").read_text(encoding="utf-8"))
+            if old.get("original_file_sha256") == orig_sha:     # reuse only a result of these exact bytes
+                rows.append(old)
+                continue
         if d.exists():
             shutil.rmtree(d)
         cp = copy_tree(repo, d / "repo")
@@ -181,6 +185,7 @@ def run(mutants: List[Dict[str, Any]], repo: Path, catalog: Dict[str, Any], out:
         row = {k: m[k] for k in ("mutant_id", "generator", "operator", "path", "module", "line", "before", "after",
                                  "why")}
         row.update({"diff": RP.unified(m["path"], orig, m["text"]), "mutant_sha256": LO.sha(m["text"]),
+                    "original_file_sha256": orig_sha,
                     "lint": lt, "tests": tests_for(catalog, m["module"]), "outcomes": {}, "campaign_id": None})
         eq = None
         if lt["ok"]:
@@ -205,7 +210,9 @@ def run(mutants: List[Dict[str, Any]], repo: Path, catalog: Dict[str, Any], out:
         (d / "result.json").write_text(json.dumps(row, indent=1, sort_keys=True), encoding="utf-8")
         rows.append(row)
     s = score(rows)
-    return {"schema": SCHEMA, "design": catalog["design"]["name"], "mutants": rows, **s,
+    from ava_evidence import manifest as M
+    srcs = {p: M.sha256_file(repo / p) for p in catalog["design"]["sources"] if (repo / p).is_file()}
+    return {"schema": SCHEMA, "design": catalog["design"]["name"], "design_sources": srcs, "mutants": rows, **s,
             "campaigns": sorted(r["campaign_id"] for r in rows if r.get("campaign_id"))}
 
 
@@ -219,4 +226,4 @@ def MU_equiv(gold: Dict[str, str], gate: Dict[str, str], top: str, extra: Dict[s
 
 def summary_for_gate(run_doc: Dict[str, Any]) -> Dict[str, Any]:
     return {k: run_doc[k] for k in ("valid", "killed", "survived", "score", "survivors", "campaigns", "counts",
-                                    "excluded", "evaluated")}
+                                    "excluded", "evaluated", "design_sources")}
