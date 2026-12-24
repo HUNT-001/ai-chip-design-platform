@@ -153,6 +153,13 @@ def project_repo(bench: Path, work: Path, s: str, name: str, cases: list) -> Pat
                                                                    "*.orig", "*.txt"))
     shutil.copytree(ROOT / "ava_graph/vcampaign/drivers", repo / "ava_graph/vcampaign/drivers",
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    # Some benchmark files have no final newline; the engine refuses to diff those (Day 18 backlog: it raises
+    # instead of declining).  Give every Verilog source one, in the scratch copy only: it changes no behaviour.
+    for f in (repo / rel).rglob("*"):
+        if f.suffix in (".v", ".sv", ".vh", ".svh"):
+            b = f.read_bytes()
+            if b and not b.endswith(b"\n"):
+                f.write_bytes(b + b"\n")
     for c in cases:                       # buggy variants are not part of the baseline tree
         bp = repo / rel / c["buggy"]
         if bp.exists() and c["buggy"] not in c["sources"]:
@@ -188,12 +195,17 @@ def project_repo(bench: Path, work: Path, s: str, name: str, cases: list) -> Pat
     for c in cases:
         br = c["bug"]
         H.sh(["git", "checkout", "-q", "-b", br, "base"], cwd=repo)
-        (repo / rel / c["original"]).write_bytes((d / c["buggy"]).read_bytes())
+        bb = (d / c["buggy"]).read_bytes()
+        (repo / rel / c["original"]).write_bytes(bb if bb.endswith(b"\n") else bb + b"\n")
         H.sh(["git", "commit", "-qam", f"{br} change"], cwd=repo)
         H.sh(["git", "checkout", "-q", "--orphan", br + "-blind"], cwd=repo)
         H.sh(["git", "commit", "-qm", f"{br} initial import"], cwd=repo)
         H.sh(["git", "checkout", "-q", "base"], cwd=repo)
     return repo
+
+
+def _nl(text: str) -> str:
+    return text if text.endswith("\n") else text + "\n"
 
 
 def campaign(repo: Path, catalog: str, branch: str, root: Path, name: str) -> dict:
@@ -239,8 +251,8 @@ def run(mode: str, bench: Path, work: Path, out: Path, only=None, force=False) -
             H.say(f"[{mode}] {cid}", flush=True)
             t0 = time.monotonic()
             rel = f"pub/{name}/"
-            ref = {rel + c["original"]: (bench / "benchmarks" / s / name / c["original"]).read_text(encoding="utf-8")}
-            bug = {rel + c["original"]: (bench / "benchmarks" / s / name / c["buggy"]).read_text(encoding="utf-8")}
+            ref = {rel + c["original"]: _nl((bench / "benchmarks" / s / name / c["original"]).read_text(encoding="utf-8"))}
+            bug = {rel + c["original"]: _nl((bench / "benchmarks" / s / name / c["buggy"]).read_text(encoding="utf-8"))}
             try:
                 fault = campaign(repo, catalog, branch, root, f"{cid}-{mode}")
                 if base["tests"].get("t_trace") != "pass":
