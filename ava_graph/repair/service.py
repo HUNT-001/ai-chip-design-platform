@@ -139,7 +139,9 @@ def _group_report(case: Path, gid: str) -> Dict[str, Any]:
 
 
 def run_experiments(case: Path, repo: Path, engineer: str, *, budget_s: float = 120.0,
-                    group_ids: Optional[List[str]] = None, executor_factory: Any = None) -> Dict[str, Any]:
+                    group_ids: Optional[List[str]] = None, executor_factory: Any = None,
+                    allow_revert: bool = True) -> Dict[str, Any]:
+    """``allow_revert=False`` plans no REVERT_REGION run, so no diagnosis rests on restoring the baseline."""
     case = Path(case)
     man = _load(case, "case.json")
     ctx = _context(Path(repo), man["catalog_path"], man["failing_revision"])
@@ -166,7 +168,7 @@ def run_experiments(case: Path, repo: Path, engineer: str, *, budget_s: float = 
             continue
         xctx = {"catalog": ctx["catalog"], "revision": man["failing_revision"], "hunks": hk, "files": ctx["files"],
                 "baseline_revision": man.get("baseline_revision"), "measured": measured,
-                "baseline_rtl_diff": brtl,
+                "baseline_rtl_diff": brtl, "allow_revert": allow_revert,
                 "ran": sorted({f["test"] for f in tri["failures"] if f.get("test")})}
         props = XP.propose(rep, fails, xctx)
         chosen = XP.choose(props, budget_s)
@@ -185,8 +187,14 @@ def run_experiments(case: Path, repo: Path, engineer: str, *, budget_s: float = 
             "groups": [{"group_id": r["group_id"], "status": r["status"], "top": r.get("top")} for r in rs["groups"]]}
 
 
+def _basis(cdir: Path) -> Dict[str, Any]:
+    rec = json.loads((Path(cdir) / "candidate.json").read_text(encoding="utf-8"))
+    return {"strategy": rec.get("strategy"), "basis": rec.get("basis")}
+
+
 def repair_group(case: Path, gid: str, repo: Path, engineer: str, *, approved_by: str, max_validations: int = 2,
-                 max_screen: int = 12, executor_factory: Any = None, full_regression: bool = False) -> Dict[str, Any]:
+                 max_screen: int = 12, executor_factory: Any = None, full_regression: bool = False,
+                 allow_restore: bool = True) -> Dict[str, Any]:
     case = Path(case)
     man = _load(case, "case.json")
     ctx = _context(Path(repo), man["catalog_path"], man["failing_revision"])
@@ -198,9 +206,10 @@ def repair_group(case: Path, gid: str, repo: Path, engineer: str, *, approved_by
         else []
     req = RP.request(rep, fails, locs, ctx["files"], man["failing_revision"], hk, ctx["catalog"], ctx["model"])
     _save(case, f"requests/{req['request_id']}.json", req)
-    gen = RP.generate(req, Path(repo), case / "candidates", ctx["files"])
+    gen = RP.generate(req, Path(repo), case / "candidates", ctx["files"], allow_restore=allow_restore)
     out = {"group_id": gid, "request_id": req["request_id"], "generation": gen["status"],
-           "reason": gen.get("reason"), "engine": RP.ENGINE, "candidates": [], "screened": 0, "validated": 0}
+           "reason": gen.get("reason"), "engine": RP.ENGINE, "candidates": [], "screened": 0, "validated": 0,
+           "restore": gen.get("restore")}
     if not gen["candidates"]:
         return out
     tests = sorted({fails[i]["test"] for i in rep["members"] if fails[i].get("test")})
@@ -211,7 +220,7 @@ def repair_group(case: Path, gid: str, repo: Path, engineer: str, *, approved_by
         if st == "GENERATED":
             fresh.append(cdir)
         else:
-            out["candidates"].append({"candidate": Path(cdir).name, "state": st,
+            out["candidates"].append({"candidate": Path(cdir).name, "state": st, **_basis(Path(cdir)),
                                       "note": "same diff already handled for another group; not re-validated"})
             if st in ("REQUIRES_HUMAN_REVIEW", "APPROVED"):
                 out["for_review"] = Path(cdir).name
@@ -222,7 +231,8 @@ def repair_group(case: Path, gid: str, repo: Path, engineer: str, *, approved_by
         s = VA.screen(Path(cdir), Path(repo), ctx["catalog"], case / "screens", engineer, tests,
                       executor_factory=executor_factory)
         out["screened"] += 1
-        out["candidates"].append({"candidate": Path(cdir).name, "screen": s["tests"], "screen_passed": s["passed"]})
+        out["candidates"].append({"candidate": Path(cdir).name, "screen": s["tests"], "screen_passed": s["passed"],
+                                  **_basis(Path(cdir))})
         if s["passed"]:
             passed.append(cdir)
             if len(passed) >= max_validations:
