@@ -82,7 +82,7 @@ DAT = ("# SystemC::Coverage-3\n"
 
 def test_coverage_dat_points_keep_their_own_type():
     pts = CV.parse_coverage_dat(DAT.encode())
-    assert [CV.point_type(p) for p in pts] == ["branch", "branch", "line", "toggle"]
+    assert [CV.point_type(p) for p in pts] == ["line", "line", "line", "toggle"]
     assert pts[0]["module"] == "mc_fifo" and pts[0]["line"] == 20 and pts[0]["count"] == 5
 
 
@@ -108,8 +108,8 @@ def test_observations_count_each_type_separately_and_never_average(tmp_path):
     cov = CV.observations(idx, INS["catalog"]["design"]["sources"], {"phase15/rtl/mc_fifo.sv": ["mc_fifo"]},
                           {"mc_fifo": ["mc.fifo.order"]})
     by = {o["coverage_type"]: o for o in cov["observations"]}
-    assert (by["branch"]["numerator"], by["branch"]["denominator"]) == (1, 2)
-    assert (by["line"]["numerator"], by["line"]["denominator"]) == (1, 1)
+    assert (by["line"]["numerator"], by["line"]["denominator"]) == (2, 3)
+    assert "branch" not in by                                 # v_branch points only; none in this file
     assert (by["toggle"]["numerator"], by["toggle"]["denominator"]) == (0, 1)
     assert "design" not in by and all(o["scope"] == "module" for o in cov["observations"])
     av = CV.availability(["mc_fifo", "mc_alu"], cov["observations"])
@@ -312,3 +312,12 @@ def test_mutation_score_excludes_invalid_and_equivalent():
     assert MT.classify({"t": {"outcome": "fail"}}, False, None) == "INVALID_MUTANT"
     assert MT.classify({"t": {"outcome": "pass"}}, True, {"verdict": "EQUIVALENT"}) == \
         "EQUIVALENT_OR_POTENTIALLY_EQUIVALENT"
+
+
+def test_verilator_absolute_paths_and_parameter_suffixes_are_normalised():
+    pts = [{"file": "/abs/checkout/phase15/rtl/mc_fifo.sv", "module": "mc_fifo__W1c"},
+           {"file": "phase15/sim/tb_mc_fifo.sv", "module": "tb_mc_fifo"}, {"file": "/x/y.sv", "module": "q__Z"}]
+    CV.normalize_points(pts, ["phase15/rtl/mc_fifo.sv"], ["mc_fifo", "tb_mc_fifo"])
+    assert pts[0]["file"] == "phase15/rtl/mc_fifo.sv" and pts[0]["module"] == "mc_fifo"
+    assert pts[0]["variant"] == "mc_fifo__W1c" and pts[0]["raw_file"].startswith("/abs/")
+    assert pts[2]["file"] == "/x/y.sv" and pts[2]["module"] == "q__Z"      # unknown: kept raw

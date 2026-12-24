@@ -149,6 +149,8 @@ def find(trace: Dict[str, Any], tests: Dict[str, Dict[str, Any]], objectives: Di
             objs = sorted(o2 for o2, ob in objectives.items() if mod in ob["modules"])
             rq = sorted({r for x in objs for r in reqs_of_obj.get(x, [])})
             c = max([crit_of(x) for x in objs] or ["normal"], key=lambda c: SEVERITY.get(c, 2))
+            if o is None and (avail.get(mod) or {}).get(t) == "NO_POINTS":
+                continue      # instrumented, but the module has no point of this type: nothing to cover
             if o is None:
                 add(_gap("COVERAGE_UNMEASURED", f"{mod}:{t}", crit=c, reqs=rq, modules=[mod],
                          why=f"policy asks for {t} coverage >= {minimum}% of {mod}; no valid fresh measurement "

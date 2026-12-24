@@ -41,6 +41,7 @@ def execution_entry(rec: Dict[str, Any], cid: str, cdir: Optional[Path], voe: Op
                         if a.get("role") in ("output", "log") and a.get("base", "run") == "run"},
             "work": str(Path(cdir) / "work" / rec["execution_id"]) if cdir else None,
             "ended_at": (rec.get("execution") or {}).get("ended_at"),
+            "upstream": [u.get("execution_id") for u in (rec.get("lineage") or {}).get("upstream") or []],
             "voe": {k: (voe or {}).get(k) for k in ("overall", "rule", "integrity", "completeness",
                                                      "reproducibility", "accepted")}}
 

@@ -45,7 +45,7 @@ def synthetic_index(repo: Path, catalog: Dict[str, Any], work: Optional[Path] = 
                 "revision": {"commit": "synthetic", "dirty": False},
                 "sources": {p: (M.sha256_file(Path(repo) / p) if (Path(repo) / p).is_file() else None) for p in srcs},
                 "tools": {"verilator": "5.020"}, "outputs": {}, "work": str(work / eid) if work else None,
-                "ended_at": "2026-12-24T00:00:00Z",
+                "ended_at": "2026-12-24T00:00:00Z", "upstream": [f"X-{r}" for r in s.get("requires") or []],
                 "voe": {"overall": "SUPPORTED", "rule": "fixture", "integrity": "INTACT", "completeness": "COMPLETE",
                         "reproducibility": "READY", "accepted": True}}
             a = s.get("args") or {}

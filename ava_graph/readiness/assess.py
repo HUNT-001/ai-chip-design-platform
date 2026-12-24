@@ -99,9 +99,13 @@ def assess(*, repo: Path, catalog: Dict[str, Any], requirements: Dict[str, Any],
     for o in catalog["objectives"]:
         for m in o.get("modules") or []:
             objs_of_mod.setdefault(m, []).append(o["id"])
-    cov = CV.observations(evidence, design_files, mof, objs_of_mod)
+    tb_mods = sorted({t.get("dut_top") for t in catalog["tests"]} | {s2.get("args", {}).get("top") for t in
+                                                                      catalog["tests"] for s2 in t["stages"]} - {None})
+    cov = CV.observations(evidence, design_files, mof, objs_of_mod, known_modules=tb_mods)
     for o in cov["observations"]:
-        o["fresh"] = all((fresh.get(e) or {}).get("state") == "FRESH" for e in o["execution_ids"])
+        cur = target["design_sources"].get(o["identity"]["file"]) if o["identity"]["file"] in design_files else \
+            FR.file_hashes(repo, [o["identity"]["file"]]).get(o["identity"]["file"])
+        o["fresh"] = cur == o["identity"]["sha256"]
         if not o["fresh"]:
             o["integrity_before_freshness"], o["integrity"] = o["integrity"], "STALE"
     modules = sorted({m for ms in mof.values() for m in ms})

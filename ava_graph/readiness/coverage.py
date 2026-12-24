@@ -6,14 +6,15 @@ measured is reported ``NOT_MEASURED`` (never 0 and never 100).
 
 Adapters (``ADAPTERS``; the table in EDA_COVERAGE_ADAPTER_MATRIX.md is this table):
 
-``verilator_coverage_dat``  ``coverage.dat`` written by a ``--coverage`` Verilator binary.  Each
-                            point is one line ``C '<key\\x02value\\x01...>' <count>``.  Pages:
-                            ``v_line/<module>`` (block points; points whose own label is an
-                            ``if``/``else``/``case`` arm are counted as branch coverage, the rest as
-                            line coverage), ``v_toggle/<module>`` (toggle), ``v_user/<module>``
-                            (``cover property``: functional coverage), ``v_expr/<module>``
-                            (expression terms: condition coverage).  Anything else is kept raw
-                            and not counted.
+``verilator_coverage_dat``  ``coverage.dat`` written by a ``--coverage`` Verilator binary (the build
+                            links drivers/vl_cov_main.cpp, which writes it).  Each point is one line
+                            ``C '<key\\x02value\\x01...>' <count>``.  Pages (Verilator 5.020):
+                            ``v_line/<module>`` (statement-block points: line coverage),
+                            ``v_branch/<module>`` (if/else arms: branch coverage),
+                            ``v_toggle/<module>`` (toggle), ``v_user/<module>`` (``cover property``:
+                            functional coverage), ``v_expr/<module>`` (expression terms, newer
+                            Verilator only: condition coverage).  Anything else is kept raw and not
+                            counted.
 Icarus, cocotb and the yosys formal flow write no code coverage: NOT_MEASURED.
 
 An observation counts points of one coverage type in one module from one or more
@@ -35,15 +36,14 @@ from ava_evidence import manifest as M
 SCHEMA = "ava-coverage-observation/1.0"
 ADAPTER_VERSION = "ava-coverage-adapters/1.0"
 TYPES = ("line", "branch", "condition", "toggle", "fsm_state", "fsm_transition", "functional")
-BRANCH_LABELS = {"if", "else", "elsif", "case", "casez", "casex", "default", "cond"}
 INTEGRITY = ("VALID", "MISSING_REPORT", "MALFORMED", "HASH_MISMATCH", "DUPLICATE", "REVISION_MISMATCH",
              "INCOMPLETE_DENOMINATOR", "TOOL_VERSION_MISMATCH", "NO_MODULE_MAPPING", "STALE")
 
 ADAPTERS: Dict[str, Dict[str, Any]] = {
     "verilator_coverage_dat": {
         "tool": "verilator", "stage_kinds": ["verilator_run"], "artifact": "coverage.dat",
-        "measures": {"line": "v_line points that are not if/else/case arms",
-                     "branch": "v_line points labelled as an if/else/case arm",
+        "measures": {"line": "v_line points (statement blocks)",
+                     "branch": "v_branch points (if/else arms)",
                      "condition": "v_expr points (only when the binary was built with expression coverage)",
                      "toggle": "v_toggle points (one per bit and direction as Verilator emits them)",
                      "functional": "v_user points (SystemVerilog cover property / covergroup)"},
@@ -96,27 +96,49 @@ def parse_coverage_dat(data: bytes) -> List[Dict[str, Any]]:
 
 
 def point_type(p: Dict[str, Any]) -> Optional[str]:
-    fam = p["family"]
-    if fam == "v_line":
-        lab = (p.get("label") or "").split("_")[0].lower()
-        return "branch" if lab in BRANCH_LABELS else "line"
-    return {"v_toggle": "toggle", "v_user": "functional", "v_expr": "condition", "v_branch": "branch"}.get(fam)
+    """Verilator 5.020 pages: v_line (block points, labels block/elsif/...), v_branch (if/else arms),
+    v_toggle, v_user (cover), v_expr (expression terms, newer Verilator only)."""
+    return {"v_line": "line", "v_branch": "branch", "v_toggle": "toggle", "v_user": "functional",
+            "v_expr": "condition"}.get(p["family"])
+
+
+def normalize_points(pts: List[Dict[str, Any]], known_files: Iterable[str], known_modules: Iterable[str]) -> None:
+    """In place: an absolute ``f`` (Verilator writes the path it was given) becomes the repository path it
+    ends with; a parameterised module name (``mc_fifo__W1c``) becomes the module it specialises, with the
+    variant kept.  Points whose file or module cannot be matched keep their raw values."""
+    files = sorted(set(known_files), key=len, reverse=True)
+    mods = set(known_modules)
+    for p in pts:
+        f = p.get("file") or ""
+        if f not in files:
+            hit = next((k for k in files if f.endswith("/" + k)), None)
+            if hit:
+                p["raw_file"], p["file"] = f, hit
+        m = p.get("module") or ""
+        if m not in mods and "__" in m and m.split("__", 1)[0] in mods:
+            p["variant"], p["module"] = m, m.split("__", 1)[0]
 
 
 def point_key(p: Dict[str, Any]) -> str:
-    return "\x1f".join(str(p.get(k)) for k in ("page", "file", "line", "column", "label", "hier"))
+    """A point of the module's source, whichever instance hit it: file, line, column, page family, label.
+    (Verilator keys points per instance; module coverage is the union over instances.)"""
+    return "\x1f".join(str(p.get(k)) for k in ("family", "file", "line", "column", "label"))
 
 
 def _oid(*parts: Any) -> str:
     return "COV-" + hashlib.sha256(json.dumps(parts, sort_keys=True, default=str).encode()).hexdigest()[:16]
 
 
-def identity_of(ex: Dict[str, Any], design_files: Iterable[str]) -> Dict[str, Any]:
-    """What must match for two runs' points to be merged: RTL bytes, tool version, instrumentation."""
-    want = set(design_files)
-    return {"rtl": sorted((p, h) for p, h in ex["sources"].items() if p in want),
-            "tool": ex["tools"].get("verilator"), "adapter": ADAPTER_VERSION,
-            "instrumentation": "verilator --coverage"}
+def sources_with_upstream(idx: Dict[str, Any], eid: str) -> Dict[str, Optional[str]]:
+    """The repository files a run read, plus those its build (lineage upstream) read: a run stage reads
+    only its driver; the RTL it simulates was read by the build that made its binary."""
+    ex = idx["executions"][eid]
+    out: Dict[str, Optional[str]] = {}
+    for u in ex.get("upstream") or []:
+        if u in idx["executions"]:
+            out.update(idx["executions"][u]["sources"])
+    out.update(ex["sources"])
+    return out
 
 
 def read_execution(ex: Dict[str, Any]) -> Tuple[str, List[Dict[str, Any]], Optional[str]]:
@@ -137,14 +159,19 @@ def read_execution(ex: Dict[str, Any]) -> Tuple[str, List[Dict[str, Any]], Optio
 
 
 def observations(idx: Dict[str, Any], design_files: List[str], module_of_file: Dict[str, List[str]],
-                 objectives_of_module: Dict[str, List[str]]) -> Dict[str, Any]:
-    """Normalized observations for every execution that carries coverage, plus integrity findings.
+                 objectives_of_module: Dict[str, List[str]], known_files: Optional[List[str]] = None,
+                 known_modules: Optional[List[str]] = None) -> Dict[str, Any]:
+    """Normalized observations, one per (module, coverage type, bytes of the module's file, tool version).
 
-    ``design_files``: the RTL files of the design (testbench points are kept but marked).
+    Two runs are merged for a module only when they read that module's file with the same sha256 and
+    used the same Verilator: that is the identity a module's coverage depends on.  A run of another
+    testbench that also instantiates the module adds its hits; a run of another revision of the file
+    lands in its own observation.
     """
     findings: List[Dict[str, Any]] = []
-    groups: Dict[str, Dict[str, Any]] = {}
+    buckets: Dict[Tuple[Any, ...], Dict[str, Any]] = {}
     seen_digests: Dict[str, str] = {}
+    mods_known = (known_modules or []) + [m for ms in module_of_file.values() for m in ms]
     for eid, ex in sorted(idx["executions"].items()):
         cfg = ex.get("config") or {}
         if cfg.get("kind") != "verilator_run" or not (cfg.get("args") or {}).get("coverage"):
@@ -159,56 +186,61 @@ def observations(idx: Dict[str, Any], design_files: List[str], module_of_file: D
                              "problem": f"same coverage.dat bytes as {seen_digests[d]}; counted once"})
             continue
         seen_digests[d] = eid
-        ident = identity_of(ex, design_files)
-        gk = hashlib.sha256(json.dumps(ident, sort_keys=True).encode()).hexdigest()[:16]
-        g = groups.setdefault(gk, {"identity": ident, "executions": [], "points": {}, "raw": []})
-        g["executions"].append(eid)
-        g["raw"].append({"execution_id": eid, "path": "coverage.dat", "sha256": d, "campaign_id": ex["campaign_id"],
-                         "revision": ex["revision"], "ended_at": ex.get("ended_at")})
+        srcs = sources_with_upstream(idx, eid)
+        normalize_points(pts, (known_files or []) + list(design_files) + sorted(srcs), mods_known)
+        tool = ex["tools"].get("verilator")
         for p in pts:
-            k = point_key(p)
-            q = g["points"].setdefault(k, dict(p, count=0, hit_by=[]))
-            q["count"] += p["count"]
-            if p["count"] > 0:
-                q["hit_by"].append(eid)
-    obs: List[Dict[str, Any]] = []
-    uncovered: List[Dict[str, Any]] = []
-    for gk, g in sorted(groups.items()):
-        per: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
-        for p in g["points"].values():
             t = point_type(p)
             if t is None or not p.get("module"):
                 continue
-            per.setdefault((p["module"], t), []).append(p)
-        rtl = dict(g["identity"]["rtl"])
-        for (mod, t), ps in sorted(per.items()):
-            files = sorted({p["file"] for p in ps if p.get("file")})
-            role = "design" if any(f in design_files for f in files) else "testbench"
-            if role == "design" and not any(mod in (module_of_file.get(f) or []) for f in files):
-                findings.append({"module": mod, "integrity": "NO_MODULE_MAPPING",
-                                 "problem": f"points name module {mod} but its file does not declare it"})
-            hit = sum(1 for p in ps if p["count"] > 0)
-            o = {"schema": SCHEMA, "observation_id": _oid(gk, mod, t), "identity_group": gk,
-                 "campaign_ids": sorted({r["campaign_id"] for r in g["raw"]}),
-                 "execution_ids": sorted(g["executions"]),
-                 "design_revisions": sorted({json.dumps(r["revision"], sort_keys=True) for r in g["raw"]}),
-                 "rtl_source_hashes": {f: rtl.get(f) for f in files if f in rtl},
-                 "tool": "verilator", "tool_version": g["identity"]["tool"], "adapter": "verilator_coverage_dat",
-                 "adapter_version": ADAPTER_VERSION, "coverage_type": t, "scope": "module", "module": mod,
-                 "module_role": role, "objectives": sorted(objectives_of_module.get(mod) or []),
-                 "numerator": hit, "denominator": len(ps), "unit": f"verilator {t} points",
-                 "percentage": round(100.0 * hit / len(ps), 2) if ps else None,
-                 "raw": g["raw"], "collected_at": max((r.get("ended_at") or "") for r in g["raw"]) or None,
-                 "integrity": "VALID" if ps else "INCOMPLETE_DENOMINATOR", "measured": True}
-            obs.append(o)
-            if role == "design":
-                for p in sorted(ps, key=lambda p: (p.get("file") or "", p.get("line") or 0, p.get("label") or "")):
-                    if p["count"] == 0:
-                        uncovered.append({"observation_id": o["observation_id"], "module": mod, "coverage_type": t,
-                                          "file": p.get("file"), "line": p.get("line"), "label": p.get("label"),
-                                          "hier": p.get("hier"), "explanation": explain_uncovered(p, t)})
-    return {"observations": obs, "uncovered": uncovered, "findings": findings,
-            "groups": {k: {"identity": g["identity"], "executions": g["executions"]} for k, g in groups.items()}}
+            fh = srcs.get(p.get("file"))
+            if fh is None:
+                findings.append({"execution_id": eid, "integrity": "REVISION_MISMATCH",
+                                 "problem": f"point in {p.get('file')} which the run's records did not read"})
+                continue
+            key = (p["module"], t, p["file"], fh, tool)
+            b = buckets.setdefault(key, {"points": {}, "raw": {}})
+            q = b["points"].setdefault(point_key(p), dict(p, count=0, hit_by=[], instances=[]))
+            q["count"] += p["count"]
+            if p.get("hier") not in q["instances"]:
+                q["instances"].append(p.get("hier"))
+            if p["count"] > 0 and eid not in q["hit_by"]:
+                q["hit_by"].append(eid)
+            b["raw"][eid] = {"execution_id": eid, "path": "coverage.dat", "sha256": d, "campaign_id": ex["campaign_id"],
+                             "revision": ex["revision"], "ended_at": ex.get("ended_at")}
+    obs: List[Dict[str, Any]] = []
+    uncovered: List[Dict[str, Any]] = []
+    seen_findings = set()
+    findings = [f for f in findings if not (json.dumps(f, sort_keys=True) in seen_findings or
+                                             seen_findings.add(json.dumps(f, sort_keys=True)))]
+    for (mod, t, f, fh, tool), b in sorted(buckets.items()):
+        ps = list(b["points"].values())
+        raw = [b["raw"][e] for e in sorted(b["raw"])]
+        role = "design" if f in design_files else "testbench"
+        if role == "design" and mod not in (module_of_file.get(f) or []):
+            findings.append({"module": mod, "integrity": "NO_MODULE_MAPPING",
+                             "problem": f"points name module {mod} but {f} does not declare it"})
+        hit = sum(1 for p in ps if p["count"] > 0)
+        o = {"schema": SCHEMA, "observation_id": _oid(mod, t, f, fh, tool), "identity": {"file": f, "sha256": fh,
+             "tool_version": tool, "instrumentation": "verilator --coverage", "adapter": ADAPTER_VERSION},
+             "campaign_ids": sorted({r["campaign_id"] for r in raw}), "execution_ids": [r["execution_id"] for r in raw],
+             "design_revisions": sorted({json.dumps(r["revision"], sort_keys=True) for r in raw}),
+             "rtl_source_hashes": {f: fh}, "tool": "verilator", "tool_version": tool,
+             "adapter": "verilator_coverage_dat", "adapter_version": ADAPTER_VERSION, "coverage_type": t,
+             "scope": "module", "module": mod, "module_role": role,
+             "objectives": sorted(objectives_of_module.get(mod) or []), "numerator": hit, "denominator": len(ps),
+             "unit": f"verilator {t} points", "percentage": round(100.0 * hit / len(ps), 2) if ps else None,
+             "instances": sorted({i for p in ps for i in p["instances"] if i}),
+             "raw": raw, "collected_at": max((r.get("ended_at") or "") for r in raw) or None,
+             "integrity": "VALID" if ps else "INCOMPLETE_DENOMINATOR", "measured": True}
+        obs.append(o)
+        if role == "design":
+            for p in sorted(ps, key=lambda p: (p.get("line") or 0, p.get("label") or "", str(p.get("column")))):
+                if p["count"] == 0:
+                    uncovered.append({"observation_id": o["observation_id"], "module": mod, "coverage_type": t,
+                                      "file": f, "line": p.get("line"), "label": p.get("label"),
+                                      "instances": p["instances"], "explanation": explain_uncovered(p, t)})
+    return {"observations": obs, "uncovered": uncovered, "findings": findings}
 
 
 def explain_uncovered(p: Dict[str, Any], t: str) -> Dict[str, str]:
@@ -225,9 +257,17 @@ def explain_uncovered(p: Dict[str, Any], t: str) -> Dict[str, str]:
 
 
 def availability(modules: List[str], obs: List[Dict[str, Any]]) -> Dict[str, Dict[str, str]]:
-    """module -> coverage type -> MEASURED | NOT_MEASURED."""
-    have = {(o["module"], o["coverage_type"]) for o in obs if o.get("measured") and o["integrity"] == "VALID"}
-    return {m: {t: "MEASURED" if (m, t) in have else "NOT_MEASURED" for t in TYPES} for m in sorted(modules)}
+    """module -> coverage type -> MEASURED | NO_POINTS | NOT_MEASURED.
+
+    NO_POINTS: the module was instrumented in a valid run (it has points of some type) but Verilator
+    emitted no point of this type for it (for example no if/else arm: no branch points).  That is a fact
+    about the module's text, not a zero."""
+    ok = [o for o in obs if o.get("measured") and o["integrity"] == "VALID"]
+    have = {(o["module"], o["coverage_type"]) for o in ok}
+    inst = {o["module"] for o in ok}
+    return {m: {t: "MEASURED" if (m, t) in have else ("NO_POINTS" if m in inst and t in
+                                                       ("line", "branch", "toggle") else "NOT_MEASURED")
+                for t in TYPES} for m in sorted(modules)}
 
 
 def compare(old: List[Dict[str, Any]], new: List[Dict[str, Any]]) -> List[Dict[str, Any]]:

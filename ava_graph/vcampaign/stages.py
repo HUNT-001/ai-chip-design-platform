@@ -76,8 +76,16 @@ def command_for(stage: Dict[str, Any]) -> Dict[str, Any]:
     kind, a = stage["kind"], stage.get("args") or {}
     py = M.PYTHON_PLACEHOLDER
     if kind == "verilator_build":
-        cov = ["--coverage"] if a.get("coverage") else []   # Day 18: line, toggle and user (cover) points
-        cmd = ["verilator", "--binary", "--timing", "-Wno-fatal", *cov, "--top-module", a["top"], "-Mdir", "obj",
+        if a.get("coverage"):
+            # Day 18: a coverage build.  Verilator 5.020's generated --main never writes coverage.dat, so the
+            # build links drivers/vl_cov_main.cpp (same run loop, then writes the database) instead.
+            main = f"{DRIVERS}/vl_cov_main.cpp"
+            cmd = ["verilator", "--cc", "--exe", "--build", "--timing", "-Wno-fatal", "--coverage", "--prefix", "Vtb",
+                   "--top-module", a["top"], "-Mdir", "obj", *_defines(a), *_repo(a["sources"]),
+                   f"{M.REPO_PREFIX}{main}", "-o", "Vtb"]
+            return {"command": cmd, "repo_sources": [*a["sources"], main], "inputs": ["build.json"],
+                    "outputs": ["obj/Vtb"], "write": {"build.json": a}}
+        cmd = ["verilator", "--binary", "--timing", "-Wno-fatal", "--top-module", a["top"], "-Mdir", "obj",
                *_defines(a), *_repo(a["sources"]), "-o", "Vtb"]
         return {"command": cmd, "repo_sources": a["sources"], "inputs": ["build.json"], "outputs": ["obj/Vtb"],
                 "write": {"build.json": a}}

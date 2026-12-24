@@ -60,10 +60,11 @@ ERROR_CLASSES = ("NONE", "TOOL_NOT_FOUND", "INVALID_CONFIG", "MISSING_SOURCE", "
                  "RECORD_TAMPERED", "UNKNOWN")
 RESULTS = ("PASS", "FAIL", "INCONCLUSIVE", "NONE")
 
-# What each kind can report.  Only what is implemented and tested is True.
+# What each kind can report.  Only what is implemented and tested is True.  Verilator coverage (Day 18) is
+# opt-in per stage (args.coverage) and checked on real runs in tests/test_day18_readiness_realtools.py.
 SUPPORTS = {
-    "verilator_build": {"build_diagnostics": True, "coverage": False, "waveform": False, "test_level_results": False},
-    "verilator_run": {"build_diagnostics": False, "coverage": False, "waveform": False, "test_level_results": False},
+    "verilator_build": {"build_diagnostics": True, "coverage": True, "waveform": False, "test_level_results": False},
+    "verilator_run": {"build_diagnostics": False, "coverage": True, "waveform": False, "test_level_results": False},
     "icarus_build": {"build_diagnostics": True, "coverage": False, "waveform": False, "test_level_results": False},
     "icarus_run": {"build_diagnostics": False, "coverage": False, "waveform": False, "test_level_results": False},
     "cocotb_build": {"build_diagnostics": True, "coverage": False, "waveform": False, "test_level_results": False},
