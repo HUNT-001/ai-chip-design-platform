@@ -40,10 +40,13 @@ import json
 import re
 import shutil
 import subprocess
+import tempfile
 import time
 import uuid
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
+
+from ava_evidence import sandbox as SBX
 
 from ..intel import patch as P
 from ..planning import engine as E
@@ -63,24 +66,45 @@ LIFECYCLE = {"PATCH_VALIDATED_FOR_REVIEW": "validation_passed", "PATCH_REJECTED"
              "PATCH_REQUIRES_ADDITIONAL_TESTING": "validation_incomplete"}
 
 
-def _run(cmd: List[str], cwd: Path, timeout: int = 300) -> Dict[str, Any]:
+def _run(cmd: List[str], cwd: Path, timeout: int = 300, sandbox: str = SBX.BWRAP) -> Dict[str, Any]:
+    """Run a tool on the candidate tree: under bwrap (the tree read-only, a scratch dir the only
+    writable place, no network, no home), or not at all when no usable bwrap is here, unless
+    ``sandbox`` is ``unsafe-no-sandbox`` (#265)."""
+    if sandbox not in SBX.MODES:
+        raise ValueError(f"unknown sandbox mode {sandbox!r}")
+    scratch = None
+    if sandbox == SBX.BWRAP:
+        pr = SBX.probe()
+        if not pr["usable"]:
+            return {"executed": False, "command": cmd, "ok": False, "sandbox": False,
+                    "reason": f"tool unavailable: no usable sandbox ({pr['reason']}); nothing was run"}
+        scratch = tempfile.mkdtemp(prefix="ava-repair-")
+        argv, iso = SBX.wrap(cmd, workdir=Path(scratch), read_only=[cwd], tools=[cmd[0]], chdir=cwd)
+    else:
+        argv, iso = list(cmd), {"sandbox": False, "unsafe_no_sandbox": True}
     t0 = time.monotonic()
     try:
-        p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, check=False)
+        p = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, timeout=timeout, check=False)
         return {"executed": True, "command": cmd, "exit_status": p.returncode, "ok": p.returncode == 0,
                 "stderr_tail": p.stderr[-1500:], "stdout_tail": p.stdout[-800:],
-                "duration_s": round(time.monotonic() - t0, 3)}
+                "duration_s": round(time.monotonic() - t0, 3), "isolation": iso}
     except subprocess.TimeoutExpired:
-        return {"executed": True, "command": cmd, "ok": False, "exit_status": None, "error": "timeout"}
+        return {"executed": True, "command": cmd, "ok": False, "exit_status": None, "error": "timeout",
+                "isolation": iso}
+    finally:
+        if scratch:
+            shutil.rmtree(scratch, ignore_errors=True)
 
 
-def lint(tree: Path, catalog: Dict[str, Any]) -> Dict[str, Any]:
+def lint(tree: Path, catalog: Dict[str, Any], sandbox: str = SBX.BWRAP) -> Dict[str, Any]:
     exe = shutil.which("verilator")
     if not exe:
         return {"executed": False, "reason": "verilator not on PATH"}
     d = catalog["design"]
     r = _run([exe, "--lint-only", "-Wno-fatal", "-Wno-DECLFILENAME", "-Wno-UNUSEDSIGNAL", "-Wno-UNUSEDPARAM",
-              "--top-module", d["top"], *d["sources"]], tree)
+              "--top-module", d["top"], *d["sources"]], tree, sandbox=sandbox)
+    if not r["executed"]:
+        return r
     r["errors"] = [ln for ln in (r.get("stderr_tail") or "").splitlines() if ln.startswith("%Error")]
     r["ok"] = r.get("ok") and not r["errors"]
     r["tool"] = T.probe("verilator").get("version")
@@ -106,13 +130,16 @@ def new_lint_errors(cand: List[str], base: List[str]) -> List[str]:
     return out
 
 
-def synth(tree: Path, catalog: Dict[str, Any], module: Optional[str], path: Optional[str]) -> Dict[str, Any]:
+def synth(tree: Path, catalog: Dict[str, Any], module: Optional[str], path: Optional[str],
+          sandbox: str = SBX.BWRAP) -> Dict[str, Any]:
     exe = shutil.which("yosys")
     if not exe or not module or not path:
         return {"executed": False, "reason": "yosys not on PATH" if not exe else "no target module"}
     heads = [s for s in catalog["design"]["sources"] if s.endswith((".svh", ".vh"))]
     files = " ".join(heads + [path])
-    r = _run([exe, "-q", "-p", f"read_verilog -sv {files}; synth -top {module}; stat"], tree)
+    r = _run([exe, "-q", "-p", f"read_verilog -sv {files}; synth -top {module}; stat"], tree, sandbox=sandbox)
+    if not r["executed"]:
+        return r
     r["tool"] = T.probe("yosys").get("version")
     r["scope"] = "generic synthesis of one module: it shows the RTL maps to logic; no timing, no target library"
     return r
@@ -147,7 +174,7 @@ def screen(cdir: Path, repo: Path, catalog: Dict[str, Any], root: Path, engineer
 def validate(cdir: Path, repo: Path, catalog_path: str, root: Path, engineer: str, failing_tests: List[str], *,
              approved_by: str, constraints: Optional[Dict[str, Any]] = None,
              probe: Optional[Callable[[str], Dict[str, Any]]] = None, executor_factory: Any = None,
-             full_regression: bool = False) -> Dict[str, Any]:
+             full_regression: bool = False, sandbox: str = SBX.BWRAP) -> Dict[str, Any]:
     cdir, repo, root = Path(cdir), Path(repo), Path(root)
     if not approved_by or approved_by.strip().lower() in ("system", "") or approved_by.lower().startswith("ava"):
         raise RP.RepairError("running a validation needs a named engineer's approval")
@@ -184,14 +211,14 @@ def validate(cdir: Path, repo: Path, catalog_path: str, root: Path, engineer: st
             return _finish(cdir, rec, "PATCH_REJECTED", steps, [f"patch does not apply: {detail[:200]}"])
         cand = detail
         catalog = json.loads((wt / catalog_path).read_text(encoding="utf-8"))
-        steps["lint"] = lint(wt, catalog)
+        steps["lint"] = lint(wt, catalog, sandbox=sandbox)
         if steps["lint"].get("executed") and not steps["lint"]["ok"] and steps["lint"]["errors"]:
             # Day 17: a design that already fails lint (a public benchmark, say) is judged on what the patch adds
             ut = work / "unpatched"
             subprocess.run(["git", "-C", str(repo), "worktree", "add", "-q", "--detach", str(ut), rec["revision"]],
                            check=True, capture_output=True)
             try:
-                ul = lint(ut, catalog)
+                ul = lint(ut, catalog, sandbox=sandbox)
             finally:
                 subprocess.run(["git", "-C", str(repo), "worktree", "remove", "--force", str(ut)],
                                check=False, capture_output=True)
@@ -204,7 +231,7 @@ def validate(cdir: Path, repo: Path, catalog_path: str, root: Path, engineer: st
             RP.transition(cdir, "system", "compile_fail", {"stage": "lint", "errors": steps["lint"]["errors"][:5]})
             return _finish(cdir, rec, "PATCH_REJECTED", steps, ["verilator lint reports errors"])
         top = req.get("top_hypothesis") or {}
-        steps["synthesis"] = synth(wt, catalog, top.get("module"), top.get("path"))
+        steps["synthesis"] = synth(wt, catalog, top.get("module"), top.get("path"), sandbox=sandbox)
         if steps["synthesis"].get("executed") and not steps["synthesis"]["ok"]:
             RP.transition(cdir, "system", "compile_fail", {"stage": "synthesis",
                                                            "stderr": steps["synthesis"].get("stderr_tail", "")[-300:]})

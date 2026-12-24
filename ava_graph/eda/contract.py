@@ -105,7 +105,7 @@ def descriptor(kind: str) -> Dict[str, Any]:
             "activity": k["activity"], "exit_semantics": k["exit"], "tools": tools,
             "consumes": list(k["consumes"]), "required_args": list(ST.REQUIRED_ARGS[kind]),
             "supports": dict(SUPPORTS[kind]),
-            "isolation": {**ST.ISOLATION, "env": "allow-list", "sandbox": False}}
+            "isolation": {**ST.ISOLATION, "env": "allow-list"}}   # sandbox: what the stages require (#265)
 
 
 def descriptors() -> List[Dict[str, Any]]:

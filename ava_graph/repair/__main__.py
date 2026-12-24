@@ -26,6 +26,16 @@ def _out(obj) -> None:
     print(json.dumps(obj, indent=1, sort_keys=True, default=str, ensure_ascii=True))
 
 
+def _unsafe_factory(a):
+    """None (the default executor, sandbox required) unless ``--unsafe-no-sandbox`` was given."""
+    if not a.unsafe_no_sandbox:
+        return None
+    from ..planning import engine as E
+    from ..vcampaign import stages as VST
+    iso = dict(VST.ISOLATION, sandbox="unsafe-no-sandbox")
+    return lambda r, w, e: E.day14_executor(r, w, e, isolation=iso)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m ava_graph.repair")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -40,12 +50,14 @@ def main(argv=None) -> int:
     e.add_argument("--repo", required=True)
     e.add_argument("--engineer", required=True)
     e.add_argument("--budget-s", type=float, default=120.0)
+    e.add_argument("--unsafe-no-sandbox", action="store_true", help="run tools without the bubblewrap sandbox; every record says so. Without it, a machine with no usable bwrap refuses to run them")
     r = sub.add_parser("repair")
     r.add_argument("--case", required=True)
     r.add_argument("--group", required=True)
     r.add_argument("--repo", required=True)
     r.add_argument("--engineer", required=True)
     r.add_argument("--approved-by", required=True)
+    r.add_argument("--unsafe-no-sandbox", action="store_true", help="run tools without the bubblewrap sandbox; every record says so. Without it, a machine with no usable bwrap refuses to run them")
     k = sub.add_parser("decide")
     k.add_argument("--case", required=True)
     k.add_argument("--candidate", required=True)
@@ -63,9 +75,12 @@ def main(argv=None) -> int:
                             baseline_cdir=Path(a.baseline) if a.baseline else None)
             _out({"case": str(c), **{k: v for k, v in SV.forge_panel(c).items() if k in ("case_id", "groups")}})
         elif a.cmd == "experiments":
-            _out(SV.run_experiments(Path(a.case), Path(a.repo), a.engineer, budget_s=a.budget_s))
+            _out(SV.run_experiments(Path(a.case), Path(a.repo), a.engineer, budget_s=a.budget_s,
+                                    executor_factory=_unsafe_factory(a)))
         elif a.cmd == "repair":
-            _out(SV.repair_group(Path(a.case), a.group, Path(a.repo), a.engineer, approved_by=a.approved_by))
+            _out(SV.repair_group(Path(a.case), a.group, Path(a.repo), a.engineer, approved_by=a.approved_by,
+                                 executor_factory=_unsafe_factory(a),
+                                 sandbox="unsafe-no-sandbox" if a.unsafe_no_sandbox else "bwrap"))
         elif a.cmd == "decide":
             _out(AS.decide(Path(a.case) / "candidates" / a.candidate, a.engineer, a.decision, a.note,
                            repo=Path(a.repo), case_dir=Path(a.case)))

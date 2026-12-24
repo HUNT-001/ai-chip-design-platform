@@ -59,6 +59,7 @@ def main(argv=None) -> int:
     r.add_argument("--no-cache", action="store_true")
     r.add_argument("--max-rounds", type=int, default=4)
     r.add_argument("--workers", type=int)
+    r.add_argument("--unsafe-no-sandbox", action="store_true", help="run tools without the bubblewrap sandbox; every record says so. Without it, a machine with no usable bwrap refuses to run them")
     x = sub.add_parser("explain")
     x.add_argument("--plan", required=True)
     args = ap.parse_args(argv)
@@ -97,7 +98,10 @@ def main(argv=None) -> int:
                  for r in cat["design"]["roots"] for p in (repo / r).rglob("*") if p.is_file()}
         hist_path = d.parent / "history.jsonl"
         model = K.build(cat, files, history=K.load_history(hist_path))
-        ex = E.day14_executor(Path(args.campaigns), repo, st["approval"]["engineer"], workers=args.workers)
+        from ..vcampaign import stages as VST
+        iso = dict(VST.ISOLATION, sandbox="unsafe-no-sandbox") if args.unsafe_no_sandbox else None
+        ex = E.day14_executor(Path(args.campaigns), repo, st["approval"]["engineer"], workers=args.workers,
+                              isolation=iso)
         rep = E.execute(d, model, cat, repo, ex, cache=None if args.no_cache else CA.Cache(Path(args.cache)),
                         probe=T.probe, max_rounds=args.max_rounds)
         imp = _load(d, "impact.json")

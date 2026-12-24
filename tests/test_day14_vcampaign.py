@@ -67,6 +67,13 @@ def repo(tmp_path):
     return r
 
 
+# These fixtures stand in for the tools with short Python commands; what they test is scheduling,
+# normalisation and lineage, not isolation.  They run without the sandbox, explicitly, so they behave
+# the same on every CI leg (Windows has no bubblewrap).  The sandbox has its own tests in
+# tests/test_tool_sandbox.py (#265).
+NO_SANDBOX = {"sandbox": "unsafe-no-sandbox"}
+
+
 def load_spec(bug=0):
     return json.loads((ROOT / "phase3" / "campaigns" / ("alu_buggy.json" if bug else "alu_good.json")).read_text(encoding="utf-8"))
 
@@ -149,7 +156,7 @@ def campaign(tmp_path, repo, spec, behaviours=None, fixture=None, probe=None, ap
 
 def run(tmp_path, repo, spec, behaviours=None, fixture=None, probe=None, **kw):
     cdir = campaign(tmp_path, repo, spec, behaviours, fixture, probe)
-    a = O.run(cdir, repo, probe=probe or fake_probe(), isolation={}, history_root=cdir.parent, **kw)
+    a = O.run(cdir, repo, probe=probe or fake_probe(), isolation=NO_SANDBOX, history_root=cdir.parent, **kw)
     assert a["assessment"]["overall"] not in NEVER
     assert a["assessment"]["claims"]["design_correctness"] == "NOT_CLAIMED"
     return cdir, a
@@ -192,7 +199,7 @@ def test_plan_is_a_dag_in_the_scheduler_format_and_nothing_runs(tmp_path, repo):
         "vl-sim": ["vl-build"], "iv-sim": ["iv-build"], "cc-test": ["cc-build"]}
     assert O.vstate(cdir) == "PLANNED" and not (cdir / "work").exists()
     with pytest.raises(O.CampaignError):
-        O.run(cdir, repo, probe=fake_probe(), isolation={})   # not approved
+        O.run(cdir, repo, probe=fake_probe(), isolation=NO_SANDBOX)   # not approved
 
 
 # ── failure injection (DAY_14_FAILURE_INJECTION_REPORT.md, scenarios 1-15) ───
@@ -330,7 +337,7 @@ def test_s12_concurrency_conflicts_are_refused(tmp_path, repo, fixture):
             return r(task)
         slow.kind, slow.external = r.kind, r.external
         return slow
-    t = threading.Thread(target=lambda: O.run(cdir, repo, probe=fake_probe(), isolation={}, runner_wrap=wrap))
+    t = threading.Thread(target=lambda: O.run(cdir, repo, probe=fake_probe(), isolation=NO_SANDBOX, runner_wrap=wrap))
     t.start()
     import time
     for _ in range(100):
@@ -338,11 +345,12 @@ def test_s12_concurrency_conflicts_are_refused(tmp_path, repo, fixture):
             break
         time.sleep(0.05)
     with pytest.raises(S.CampaignError):     # a second run of the same campaign
-        S.run(cdir, ST.make_runner(load_spec(), repo, O.run_root(cdir), cdir, probe=fake_probe()))
+        S.run(cdir, ST.make_runner(load_spec(), repo, O.run_root(cdir), cdir, probe=fake_probe(),
+                                  isolation=NO_SANDBOX))
     gate.set()
     t.join(30)
     # a work directory that already exists is never reused
-    r = ST.make_runner(load_spec(), repo, tmp_path / "w", cdir, probe=fake_probe())
+    r = ST.make_runner(load_spec(), repo, tmp_path / "w", cdir, probe=fake_probe(), isolation=NO_SANDBOX)
     (tmp_path / "w" / "X-vl-build-r1-a0").mkdir(parents=True)
     with pytest.raises(ST.StageError):
         r({"test": "vl-build", "execution_id": "X-vl-build-r1-a0", "campaign_id": "X"})
@@ -378,11 +386,11 @@ def test_s15_interrupted_campaign_resumes_and_reuses_verdicts(tmp_path, repo, fi
         run_.kind, run_.external = r.kind, r.external
         return run_
     spec = load_spec()
-    a = O.run(cdir, repo, probe=fake_probe(), isolation={}, runner_wrap=crash_after_two, workers=1)
+    a = O.run(cdir, repo, probe=fake_probe(), isolation=NO_SANDBOX, runner_wrap=crash_after_two, workers=1)
     assert a["assessment"]["overall"] != "OBJECTIVES_MET"
     assert S.state(cdir) == "FAILED"
     O.approve(cdir, "Pavan (resume)")
-    b = O.run(cdir, repo, probe=fake_probe(), isolation={}, workers=1)
+    b = O.run(cdir, repo, probe=fake_probe(), isolation=NO_SANDBOX, workers=1)
     reused = json.loads((cdir / "results.json").read_text(encoding="utf-8"))["reused_records"]
     assert len(reused) == 2 and b["assessment"]["overall"] == "OBJECTIVES_MET" and b["vstate"] == "COMPLETED"
     assert len(spec["stages"]) == len({r["stage"] for r in b["results"]})
@@ -466,3 +474,24 @@ def test_real_tools_clean_and_buggy_alu(tmp_path, repo):
     assert {"SIM_PASS_FORMAL_CEX", "TESTBENCH_DISAGREEMENT"} <= {c["type"] for c in bad["conflicts"]}
     assert any(c["type"] == "SHARED_FAILURE_INPUT" for c in bad["correlations"])
     assert any(c["type"] == "REGRESSION_CANDIDATE" for c in bad["correlations"])
+
+
+def test_by_default_every_stage_runs_in_the_sandbox_or_not_at_all(tmp_path, repo, fixture):
+    """The campaign default (no isolation given) requires the sandbox (#265).  With a usable bwrap every
+    record says it ran under bwrap and the campaign still meets its objectives; without one no stage runs
+    and none is a PASS.  The Linux CI legs set AVA_REQUIRE_BWRAP, so they cannot take the second branch."""
+    import os
+    from ava_evidence import sandbox as SBX
+    cdir = campaign(tmp_path, repo, load_spec(), fixture=fixture)
+    a = O.run(cdir, repo, probe=fake_probe(), history_root=cdir.parent)
+    recs = O.load_records(cdir)
+    assert recs
+    if SBX.probe()["usable"]:
+        assert all(r["execution"]["isolation"]["sandbox"] == "bwrap" for r in recs.values()), \
+            {k: r["execution"].get("isolation") for k, r in recs.items()}
+        assert a["assessment"]["overall"] == "OBJECTIVES_MET", a["assessment"]
+    else:
+        assert not os.environ.get("AVA_REQUIRE_BWRAP"), SBX.probe()
+        assert all(r["execution"]["exit_status"] is None and r["execution"]["error"].startswith("tool unavailable")
+                   for r in recs.values())
+        assert "PASS" not in {r["classification"] for r in a["results"]}

@@ -40,7 +40,7 @@ from ava_evidence import manifest as M
 
 HOSTILE = r'''
 import json, os, socket, sys
-secret, home, outside, port = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
+secret, home, outside, port, repo_file = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5]
 rep = {}
 def attempt(name, fn):
     try:
@@ -54,9 +54,14 @@ def conn():
     s = socket.create_connection(("127.0.0.1", port), timeout=3)
     s.sendall(b"hello from inside"); s.close(); return True
 attempt("connect", conn)
+attempt("read_input", lambda: open(repo_file).read())
+attempt("write_input", lambda: open(repo_file, "a").write("tampered"))
 attempt("write_workdir", lambda: open("inside.txt", "w").write("ok"))
 open("report.json", "w").write(json.dumps(rep))
 '''
+
+
+RTL = "module m; endmodule\n"
 
 
 class Listener:
@@ -91,17 +96,20 @@ def _run_hostile(tmp_path, mode):
     work = tmp_path / "work"
     work.mkdir()
     (work / "hostile.py").write_text(HOSTILE, encoding="utf-8")
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / "rtl.sv").write_text(RTL, encoding="utf-8")
     lis = Listener()
     try:
         rec = M.new_record(activity="simulation", test_id="hostile", execution_id="X-hostile",
                            producer="tests")
         rec = M.run_and_record(rec, ["{python}", "hostile.py", str(secret), str(Path.home()), str(outside),
-                                     str(lis.port)], work, inputs=["hostile.py"], timeout=60,
-                               isolation={"sandbox": mode})
+                                     str(lis.port), str(repo / "rtl.sv")], work, inputs=["hostile.py"],
+                               timeout=60, repo=repo, isolation={"sandbox": mode})
     finally:
         lis.close()
     rep = json.loads((work / "report.json").read_text(encoding="utf-8")) if (work / "report.json").is_file() else None
-    return rec, rep, outside, lis.got
+    return rec, rep, outside, lis.got, (repo / "rtl.sv").read_text(encoding="utf-8")
 
 
 def _sandbox_or_skip(rec):
@@ -113,27 +121,30 @@ def _sandbox_or_skip(rec):
 
 
 def test_control_unsafe_mode_lets_every_attack_through_and_says_so(tmp_path):
-    rec, rep, outside, got = _run_hostile(tmp_path, "unsafe-no-sandbox")
+    rec, rep, outside, got, rtl = _run_hostile(tmp_path, "unsafe-no-sandbox")
     assert rep is not None, rec["execution"]
-    for k in ("read_secret", "write_outside", "connect", "write_workdir"):
+    for k in ("read_secret", "write_outside", "connect", "write_workdir", "read_input", "write_input"):
         assert rep[k]["ok"], (k, rep[k])
     assert rep["read_secret"]["got"] == "TOP-SECRET"
-    assert outside.is_file() and got == [b"hello from inside"]
+    assert outside.is_file() and got == [b"hello from inside"] and rtl.endswith("tampered")
     iso = rec["execution"]["isolation"]
     assert iso["sandbox"] is False and iso["unsafe_no_sandbox"] is True
     assert rec["record_digest"] == M.record_digest(rec), "the unsafe choice must be inside the sealed record"
 
 
 def test_sandbox_blocks_reading_writing_and_connecting_outside(tmp_path):
-    rec, rep, outside, got = _run_hostile(tmp_path, "bwrap")
+    rec, rep, outside, got, rtl = _run_hostile(tmp_path, "bwrap")
     _sandbox_or_skip(rec)
     assert rep is not None, rec["execution"]
     assert rep["write_workdir"]["ok"], "the work dir must stay writable"
+    assert rep["read_input"]["ok"], "inputs must stay readable"
+    assert not rep["write_input"]["ok"], rep["write_input"]
     assert not rep["read_secret"]["ok"], rep["read_secret"]
     assert not rep["list_home"]["ok"], rep["list_home"]
     assert not rep["write_outside"]["ok"], rep["write_outside"]
     assert not rep["connect"]["ok"], rep["connect"]
     assert not outside.exists(), "a file appeared outside the work dir"
+    assert rtl == RTL, "an input was modified"
     assert got == [], "the host listener received a connection"
     iso = rec["execution"]["isolation"]
     assert iso["sandbox"] == "bwrap" and iso["network"].startswith("none") and iso["home"] == "not mounted"
@@ -142,7 +153,7 @@ def test_sandbox_blocks_reading_writing_and_connecting_outside(tmp_path):
 
 def test_without_a_usable_sandbox_the_command_does_not_run(tmp_path, monkeypatch):
     monkeypatch.setenv("AVA_BWRAP", str(tmp_path / "no-such-bwrap"))
-    rec, rep, outside, got = _run_hostile(tmp_path, "bwrap")
+    rec, rep, outside, got, rtl = _run_hostile(tmp_path, "bwrap")
     assert rep is None, "the command ran although no sandbox was available"
     assert not outside.exists() and got == []
     ex = rec["execution"]

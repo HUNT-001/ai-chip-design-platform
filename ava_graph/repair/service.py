@@ -194,7 +194,7 @@ def _basis(cdir: Path) -> Dict[str, Any]:
 
 def repair_group(case: Path, gid: str, repo: Path, engineer: str, *, approved_by: str, max_validations: int = 2,
                  max_screen: int = 12, executor_factory: Any = None, full_regression: bool = False,
-                 allow_restore: bool = True) -> Dict[str, Any]:
+                 allow_restore: bool = True, sandbox: str = "bwrap") -> Dict[str, Any]:
     case = Path(case)
     man = _load(case, "case.json")
     ctx = _context(Path(repo), man["catalog_path"], man["failing_revision"])
@@ -243,7 +243,8 @@ def repair_group(case: Path, gid: str, repo: Path, engineer: str, *, approved_by
     approved_for_review = None
     for cdir in passed:
         v = VA.validate(Path(cdir), Path(repo), man["catalog_path"], case / "validations", engineer, tests,
-                        approved_by=approved_by, executor_factory=executor_factory, full_regression=full_regression)
+                        approved_by=approved_by, executor_factory=executor_factory, full_regression=full_regression,
+                        sandbox=sandbox)
         out["validated"] += 1
         voe = AS.verify(case, Path(cdir), Path(repo))
         a = AS.assess(case, Path(cdir), voe)

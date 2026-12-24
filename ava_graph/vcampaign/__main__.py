@@ -33,6 +33,12 @@ def _out(obj) -> None:
     print(json.dumps(obj, indent=1, sort_keys=True, default=str))
 
 
+def _iso(a) -> dict:
+    """The stages' isolation; ``--unsafe-no-sandbox`` drops only the sandbox, and the records say so."""
+    from . import stages as ST
+    return dict(ST.ISOLATION, sandbox="unsafe-no-sandbox") if a.unsafe_no_sandbox else dict(ST.ISOLATION)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m ava_graph.vcampaign")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -43,6 +49,7 @@ def main(argv=None) -> int:
     p.add_argument("--reason", default="")
     p = sub.add_parser("run"); p.add_argument("cdir"); p.add_argument("--repo", required=True)
     p.add_argument("--workers", type=int)
+    p.add_argument("--unsafe-no-sandbox", action="store_true", help="run tool stages without the bubblewrap sandbox; every record says so. Without it, a machine with no usable bwrap refuses to run them")
     p = sub.add_parser("analyze"); p.add_argument("cdir"); p.add_argument("--repo", required=True)
     p = sub.add_parser("status"); p.add_argument("cdir")
     p = sub.add_parser("ingest"); p.add_argument("cdir"); p.add_argument("--repo", required=True)
@@ -54,6 +61,7 @@ def main(argv=None) -> int:
     p.add_argument("--confirm", action="store_true")
     p = sub.add_parser("demo"); p.add_argument("--root", required=True); p.add_argument("--repo", required=True)
     p.add_argument("--engineer", required=True); p.add_argument("--graph")
+    p.add_argument("--unsafe-no-sandbox", action="store_true", help="run tool stages without the bubblewrap sandbox; every record says so. Without it, a machine with no usable bwrap refuses to run them")
     a = ap.parse_args(argv)
     try:
         if a.cmd == "validate":
@@ -72,7 +80,8 @@ def main(argv=None) -> int:
             return 0
         if a.cmd in ("run", "analyze"):
             cdir = Path(a.cdir)
-            an = (O.run(cdir, Path(a.repo), workers=a.workers, history_root=cdir.parent) if a.cmd == "run"
+            an = (O.run(cdir, Path(a.repo), workers=a.workers, history_root=cdir.parent, isolation=_iso(a))
+                  if a.cmd == "run"
                   else O.analyze(cdir, Path(a.repo), history_root=cdir.parent))
             s = O.summary(an)
             _out(s)
@@ -113,7 +122,7 @@ def main(argv=None) -> int:
             for name in ("alu_good.json", "alu_buggy.json"):
                 cdir = O.create(root, O.spec_from_file(repo / "phase3" / "campaigns" / name))
                 O.approve(cdir, a.engineer)
-                an = O.run(cdir, repo, history_root=root)
+                an = O.run(cdir, repo, history_root=root, isolation=_iso(a))
                 rows.append(O.summary(an))
             for cdir in O.find(root):
                 O.analyze(cdir, repo, history_root=root)
