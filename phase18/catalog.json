@@ -1,0 +1,922 @@
+{
+ "schema": "ava-vplan-catalog/1.0",
+ "design": {
+  "name": "minicore",
+  "top": "mc_top",
+  "roots": [
+   "phase15/rtl/"
+  ],
+  "sources": [
+   "phase15/rtl/mc_defs.svh",
+   "phase15/rtl/mc_alu.sv",
+   "phase15/rtl/mc_regfile.sv",
+   "phase15/rtl/mc_fifo.sv",
+   "phase15/rtl/mc_rst_sync.sv",
+   "phase15/rtl/mc_ctrl.sv",
+   "phase15/rtl/mc_top.sv"
+  ],
+  "params": {}
+ },
+ "objectives": [
+  {
+   "id": "mc.alu.arith",
+   "category": "arithmetic_correctness",
+   "criticality": "high",
+   "claim": "the ALU result equals an independent model for random and corner inputs",
+   "modules": [
+    "mc_alu"
+   ],
+   "needs": "any_strength"
+  },
+  {
+   "id": "mc.alu.formal",
+   "category": "formal_properties",
+   "criticality": "normal",
+   "claim": "the ALU equals the golden model for every input (unbounded proof)",
+   "modules": [
+    "mc_alu"
+   ],
+   "needs": "exhaustive"
+  },
+  {
+   "id": "mc.rf.storage",
+   "category": "memory_behavior",
+   "criticality": "high",
+   "claim": "writes land in the addressed register, reads return the last write, register 0 reads zero",
+   "modules": [
+    "mc_regfile"
+   ],
+   "needs": "any_strength"
+  },
+  {
+   "id": "mc.rf.reset",
+   "category": "reset_initialization",
+   "criticality": "normal",
+   "claim": "reset clears every register",
+   "modules": [
+    "mc_regfile"
+   ],
+   "needs": "any_strength"
+  },
+  {
+   "id": "mc.fifo.order",
+   "category": "concurrency_ordering",
+   "criticality": "high",
+   "claim": "entries leave the FIFO in the order they entered, under random backpressure",
+   "modules": [
+    "mc_fifo"
+   ],
+   "needs": "any_strength"
+  },
+  {
+   "id": "mc.fifo.protocol",
+   "category": "interface_protocol",
+   "criticality": "critical",
+   "claim": "ready, valid and count follow the occupancy; nothing is lost or duplicated",
+   "modules": [
+    "mc_fifo"
+   ],
+   "needs": "any_strength"
+  },
+  {
+   "id": "mc.ctrl.fsm",
+   "category": "state_machine",
+   "criticality": "critical",
+   "claim": "the controller takes a command only when idle and writes once per command",
+   "modules": [
+    "mc_ctrl"
+   ],
+   "needs": "any_strength"
+  },
+  {
+   "id": "mc.ctrl.illegal",
+   "category": "safety_error_handling",
+   "criticality": "high",
+   "claim": "an illegal command raises err, which stays until reset, and stops writes",
+   "modules": [
+    "mc_ctrl"
+   ],
+   "needs": "any_strength"
+  },
+  {
+   "id": "mc.rst.sync",
+   "category": "reset_initialization",
+   "criticality": "critical",
+   "claim": "reset asserts asynchronously and releases on the second clock edge",
+   "modules": [
+    "mc_rst_sync"
+   ],
+   "needs": "any_strength"
+  },
+  {
+   "id": "mc.top.integration",
+   "category": "integration_correctness",
+   "criticality": "critical",
+   "claim": "commands flow through FIFO, controller, ALU and register file to the right register",
+   "modules": [
+    "mc_top"
+   ],
+   "needs": "any_strength"
+  },
+  {
+   "id": "mc.top.dataflow",
+   "category": "functional_correctness",
+   "criticality": "high",
+   "claim": "random programs leave the registers in the state a sequential model predicts",
+   "modules": [
+    "mc_top",
+    "mc_alu",
+    "mc_regfile"
+   ],
+   "needs": "any_strength"
+  }
+ ],
+ "tests": [
+  {
+   "id": "t_alu_sim",
+   "kind": "simulation",
+   "tools": [
+    "verilator"
+   ],
+   "dut_top": "mc_alu",
+   "tags": [
+    "unit"
+   ],
+   "independence_group": "tb_mc_alu",
+   "stages": [
+    {
+     "id": "alu-sim-build",
+     "kind": "verilator_build",
+     "args": {
+      "top": "tb_mc_alu",
+      "sources": [
+       "phase15/rtl/mc_defs.svh",
+       "phase15/rtl/mc_alu.sv",
+       "phase15/sim/tb_mc_alu.sv"
+      ],
+      "defines": {
+       "NVEC": 20000
+      },
+      "coverage": true
+     },
+     "timeout_s": 600,
+     "why": "compile tb_mc_alu with Verilator"
+    },
+    {
+     "id": "alu-sim-run",
+     "kind": "verilator_run",
+     "requires": [
+      "alu-sim-build"
+     ],
+     "seed": 1,
+     "check": "mc_alu.golden",
+     "objectives": [
+      "mc.alu.arith"
+     ],
+     "timeout_s": 300,
+     "why": "random and corner vectors against the SV golden",
+     "args": {
+      "coverage": true
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "module": "mc_alu"
+    }
+   ],
+   "verifies": [
+    {
+     "objective": "mc.alu.arith"
+    }
+   ],
+   "cost_hint_s": 8
+  },
+  {
+   "id": "t_alu_formal",
+   "kind": "formal",
+   "tools": [
+    "yosys",
+    "yosys-smtbmc",
+    "z3"
+   ],
+   "dut_top": "mc_alu",
+   "tags": [
+    "unit",
+    "formal"
+   ],
+   "independence_group": "fv_mc_alu",
+   "stages": [
+    {
+     "id": "alu-fv-prove",
+     "kind": "formal",
+     "check": "mc_alu.golden",
+     "objectives": [
+      "mc.alu.arith",
+      "mc.alu.formal"
+     ],
+     "args": {
+      "top": "mc_alu_fv",
+      "sources": [
+       "phase15/rtl/mc_defs.svh",
+       "phase15/rtl/mc_alu.sv",
+       "phase15/formal/mc_alu_fv.sv"
+      ],
+      "mode": "prove",
+      "depth": 2,
+      "solver": "z3",
+      "params": {}
+     },
+     "timeout_s": 600,
+     "why": "k-induction proof against the golden"
+    }
+   ],
+   "exercises": [
+    {
+     "module": "mc_alu"
+    }
+   ],
+   "verifies": [
+    {
+     "objective": "mc.alu.arith"
+    },
+    {
+     "objective": "mc.alu.formal"
+    }
+   ],
+   "properties": [
+    "mc_alu_fv.equivalence"
+   ],
+   "cost_hint_s": 6
+  },
+  {
+   "id": "t_alu_cocotb",
+   "kind": "simulation",
+   "tools": [
+    "cocotb-config",
+    "verilator"
+   ],
+   "dut_top": "mc_alu",
+   "tags": [
+    "unit"
+   ],
+   "independence_group": "cocotb_mc_alu",
+   "stages": [
+    {
+     "id": "alu-cc-build",
+     "kind": "cocotb_build",
+     "args": {
+      "top": "mc_alu",
+      "sources": [
+       "phase15/rtl/mc_defs.svh",
+       "phase15/rtl/mc_alu.sv"
+      ],
+      "params": {}
+     },
+     "timeout_s": 600,
+     "why": "build mc_alu for cocotb"
+    },
+    {
+     "id": "alu-cc-test",
+     "kind": "cocotb_test",
+     "requires": [
+      "alu-cc-build"
+     ],
+     "seed": 7,
+     "check": "mc_alu.golden",
+     "objectives": [
+      "mc.alu.arith"
+     ],
+     "args": {
+      "top": "mc_alu",
+      "test_dir": "phase15/cocotb",
+      "test_module": "cocotb_mc_alu",
+      "plusargs": {
+       "NVEC": 3000
+      }
+     },
+     "timeout_s": 600,
+     "why": "an independent Python reference model"
+    }
+   ],
+   "exercises": [
+    {
+     "module": "mc_alu"
+    }
+   ],
+   "verifies": [
+    {
+     "objective": "mc.alu.arith"
+    }
+   ],
+   "cost_hint_s": 12
+  },
+  {
+   "id": "t_regfile_sim",
+   "kind": "simulation",
+   "tools": [
+    "verilator"
+   ],
+   "dut_top": "mc_regfile",
+   "tags": [
+    "unit"
+   ],
+   "independence_group": "tb_mc_regfile",
+   "stages": [
+    {
+     "id": "rf-sim-build",
+     "kind": "verilator_build",
+     "args": {
+      "top": "tb_mc_regfile",
+      "sources": [
+       "phase15/rtl/mc_regfile.sv",
+       "phase15/sim/tb_mc_regfile.sv"
+      ],
+      "defines": {
+       "NVEC": 4000
+      },
+      "coverage": true
+     },
+     "timeout_s": 600,
+     "why": "compile tb_mc_regfile with Verilator"
+    },
+    {
+     "id": "rf-sim-run",
+     "kind": "verilator_run",
+     "requires": [
+      "rf-sim-build"
+     ],
+     "seed": 1,
+     "check": "mc_regfile.model",
+     "objectives": [
+      "mc.rf.storage",
+      "mc.rf.reset"
+     ],
+     "timeout_s": 300,
+     "why": "random writes and reads against a model, reset",
+     "args": {
+      "coverage": true
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "module": "mc_regfile"
+    }
+   ],
+   "verifies": [
+    {
+     "objective": "mc.rf.storage"
+    },
+    {
+     "objective": "mc.rf.reset"
+    }
+   ],
+   "cost_hint_s": 8
+  },
+  {
+   "id": "t_fifo_sim",
+   "kind": "simulation",
+   "tools": [
+    "verilator"
+   ],
+   "dut_top": "mc_fifo",
+   "tags": [
+    "unit"
+   ],
+   "independence_group": "tb_mc_fifo",
+   "stages": [
+    {
+     "id": "fifo-sim-build",
+     "kind": "verilator_build",
+     "args": {
+      "top": "tb_mc_fifo",
+      "sources": [
+       "phase15/rtl/mc_fifo.sv",
+       "phase15/sim/tb_mc_fifo.sv"
+      ],
+      "defines": {
+       "NVEC": 8000
+      },
+      "coverage": true
+     },
+     "timeout_s": 600,
+     "why": "compile tb_mc_fifo with Verilator"
+    },
+    {
+     "id": "fifo-sim-run",
+     "kind": "verilator_run",
+     "requires": [
+      "fifo-sim-build"
+     ],
+     "seed": 1,
+     "check": "mc_fifo.model",
+     "objectives": [
+      "mc.fifo.order",
+      "mc.fifo.protocol"
+     ],
+     "timeout_s": 300,
+     "why": "random backpressure against a queue model",
+     "args": {
+      "coverage": true
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "module": "mc_fifo"
+    }
+   ],
+   "verifies": [
+    {
+     "objective": "mc.fifo.order"
+    },
+    {
+     "objective": "mc.fifo.protocol"
+    }
+   ],
+   "cost_hint_s": 8
+  },
+  {
+   "id": "t_fifo_formal",
+   "kind": "formal",
+   "tools": [
+    "yosys",
+    "yosys-smtbmc",
+    "z3"
+   ],
+   "dut_top": "mc_fifo",
+   "tags": [
+    "unit",
+    "formal"
+   ],
+   "independence_group": "fv_mc_fifo",
+   "stages": [
+    {
+     "id": "fifo-fv-prove",
+     "kind": "formal",
+     "check": "mc_fifo.protocol",
+     "objectives": [
+      "mc.fifo.protocol"
+     ],
+     "args": {
+      "top": "mc_fifo_fv",
+      "sources": [
+       "phase15/rtl/mc_fifo.sv",
+       "phase15/formal/mc_fifo_fv.sv"
+      ],
+      "mode": "bmc",
+      "depth": 12,
+      "solver": "z3",
+      "params": {}
+     },
+     "timeout_s": 600,
+     "why": "bounded check of count and flag invariants"
+    }
+   ],
+   "exercises": [
+    {
+     "module": "mc_fifo"
+    }
+   ],
+   "verifies": [
+    {
+     "objective": "mc.fifo.protocol"
+    }
+   ],
+   "properties": [
+    "mc_fifo_fv.count_bound",
+    "mc_fifo_fv.flags",
+    "mc_fifo_fv.count_step"
+   ],
+   "cost_hint_s": 10
+  },
+  {
+   "id": "t_ctrl_sim",
+   "kind": "simulation",
+   "tools": [
+    "verilator"
+   ],
+   "dut_top": "mc_ctrl",
+   "tags": [
+    "unit"
+   ],
+   "independence_group": "tb_mc_ctrl",
+   "stages": [
+    {
+     "id": "ctrl-sim-build",
+     "kind": "verilator_build",
+     "args": {
+      "top": "tb_mc_ctrl",
+      "sources": [
+       "phase15/rtl/mc_defs.svh",
+       "phase15/rtl/mc_ctrl.sv",
+       "phase15/sim/tb_mc_ctrl.sv"
+      ],
+      "defines": {
+       "NVEC": 2000
+      },
+      "coverage": true
+     },
+     "timeout_s": 600,
+     "why": "compile tb_mc_ctrl with Verilator"
+    },
+    {
+     "id": "ctrl-sim-run",
+     "kind": "verilator_run",
+     "requires": [
+      "ctrl-sim-build"
+     ],
+     "seed": 1,
+     "check": "mc_ctrl.model",
+     "objectives": [
+      "mc.ctrl.fsm",
+      "mc.ctrl.illegal"
+     ],
+     "timeout_s": 300,
+     "why": "random commands against modelled ALU and register file; illegal op",
+     "args": {
+      "coverage": true
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "module": "mc_ctrl"
+    }
+   ],
+   "verifies": [
+    {
+     "objective": "mc.ctrl.fsm"
+    },
+    {
+     "objective": "mc.ctrl.illegal"
+    }
+   ],
+   "cost_hint_s": 8
+  },
+  {
+   "id": "t_ctrl_formal",
+   "kind": "formal",
+   "tools": [
+    "yosys",
+    "yosys-smtbmc",
+    "z3"
+   ],
+   "dut_top": "mc_ctrl",
+   "tags": [
+    "unit",
+    "formal"
+   ],
+   "independence_group": "fv_mc_ctrl",
+   "stages": [
+    {
+     "id": "ctrl-fv-prove",
+     "kind": "formal",
+     "check": "mc_ctrl.protocol",
+     "objectives": [
+      "mc.ctrl.fsm",
+      "mc.ctrl.illegal"
+     ],
+     "args": {
+      "top": "mc_ctrl_fv",
+      "sources": [
+       "phase15/rtl/mc_defs.svh",
+       "phase15/rtl/mc_ctrl.sv",
+       "phase15/formal/mc_ctrl_fv.sv"
+      ],
+      "mode": "bmc",
+      "depth": 10,
+      "solver": "z3",
+      "params": {}
+     },
+     "timeout_s": 600,
+     "why": "bounded check of handshake, single write and sticky error"
+    }
+   ],
+   "exercises": [
+    {
+     "module": "mc_ctrl"
+    }
+   ],
+   "verifies": [
+    {
+     "objective": "mc.ctrl.fsm"
+    },
+    {
+     "objective": "mc.ctrl.illegal"
+    }
+   ],
+   "properties": [
+    "mc_ctrl_fv.ready_idle",
+    "mc_ctrl_fv.single_write",
+    "mc_ctrl_fv.err_sticky"
+   ],
+   "cost_hint_s": 10
+  },
+  {
+   "id": "t_rst_sim",
+   "kind": "simulation",
+   "tools": [
+    "verilator"
+   ],
+   "dut_top": "mc_rst_sync",
+   "tags": [
+    "unit"
+   ],
+   "independence_group": "tb_mc_rst_sync",
+   "stages": [
+    {
+     "id": "rst-sim-build",
+     "kind": "verilator_build",
+     "args": {
+      "top": "tb_mc_rst_sync",
+      "sources": [
+       "phase15/rtl/mc_rst_sync.sv",
+       "phase15/sim/tb_mc_rst_sync.sv"
+      ],
+      "defines": {},
+      "coverage": true
+     },
+     "timeout_s": 600,
+     "why": "compile tb_mc_rst_sync with Verilator"
+    },
+    {
+     "id": "rst-sim-run",
+     "kind": "verilator_run",
+     "requires": [
+      "rst-sim-build"
+     ],
+     "seed": 1,
+     "check": "mc_rst_sync.timing",
+     "objectives": [
+      "mc.rst.sync"
+     ],
+     "timeout_s": 300,
+     "why": "asynchronous assert, two-edge release",
+     "args": {
+      "coverage": true
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "module": "mc_rst_sync"
+    }
+   ],
+   "verifies": [
+    {
+     "objective": "mc.rst.sync"
+    }
+   ],
+   "cost_hint_s": 6
+  },
+  {
+   "id": "t_top_smoke",
+   "kind": "simulation",
+   "tools": [
+    "verilator"
+   ],
+   "dut_top": "mc_top",
+   "tags": [
+    "integration",
+    "smoke"
+   ],
+   "independence_group": "tb_mc_top_smoke",
+   "stages": [
+    {
+     "id": "top-smoke-build",
+     "kind": "verilator_build",
+     "args": {
+      "top": "tb_mc_top_smoke",
+      "sources": [
+       "phase15/rtl/mc_defs.svh",
+       "phase15/rtl/mc_alu.sv",
+       "phase15/rtl/mc_regfile.sv",
+       "phase15/rtl/mc_fifo.sv",
+       "phase15/rtl/mc_rst_sync.sv",
+       "phase15/rtl/mc_ctrl.sv",
+       "phase15/rtl/mc_top.sv",
+       "phase15/sim/tb_mc_top_smoke.sv"
+      ],
+      "defines": {},
+      "coverage": true
+     },
+     "timeout_s": 600,
+     "why": "compile tb_mc_top_smoke with Verilator"
+    },
+    {
+     "id": "top-smoke-run",
+     "kind": "verilator_run",
+     "requires": [
+      "top-smoke-build"
+     ],
+     "seed": 1,
+     "check": "mc_top.program",
+     "objectives": [
+      "mc.top.integration",
+      "mc.ctrl.illegal"
+     ],
+     "timeout_s": 300,
+     "why": "a fixed program and an illegal command end to end",
+     "args": {
+      "coverage": true
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "module": "mc_top"
+    }
+   ],
+   "verifies": [
+    {
+     "objective": "mc.top.integration"
+    },
+    {
+     "objective": "mc.ctrl.illegal"
+    }
+   ],
+   "cost_hint_s": 10
+  },
+  {
+   "id": "t_top_random_iv",
+   "kind": "simulation",
+   "tools": [
+    "iverilog"
+   ],
+   "dut_top": "mc_top",
+   "tags": [
+    "integration"
+   ],
+   "independence_group": "tb_mc_top_random",
+   "stages": [
+    {
+     "id": "top-rand-iv-build",
+     "kind": "icarus_build",
+     "args": {
+      "top": "tb_mc_top_random",
+      "sources": [
+       "phase15/rtl/mc_defs.svh",
+       "phase15/rtl/mc_alu.sv",
+       "phase15/rtl/mc_regfile.sv",
+       "phase15/rtl/mc_fifo.sv",
+       "phase15/rtl/mc_rst_sync.sv",
+       "phase15/rtl/mc_ctrl.sv",
+       "phase15/rtl/mc_top.sv",
+       "phase15/sim/tb_mc_top_random.sv"
+      ],
+      "defines": {
+       "NPROG": 30,
+       "PLEN": 24
+      }
+     },
+     "timeout_s": 300,
+     "why": "compile tb_mc_top_random with Icarus"
+    },
+    {
+     "id": "top-rand-iv-run",
+     "kind": "icarus_run",
+     "requires": [
+      "top-rand-iv-build"
+     ],
+     "check": "mc_top.random",
+     "objectives": [
+      "mc.top.integration",
+      "mc.top.dataflow"
+     ],
+     "timeout_s": 600,
+     "why": "random programs against a sequential model, under Icarus"
+    }
+   ],
+   "exercises": [
+    {
+     "module": "mc_top"
+    }
+   ],
+   "verifies": [
+    {
+     "objective": "mc.top.integration"
+    },
+    {
+     "objective": "mc.top.dataflow"
+    }
+   ],
+   "cost_hint_s": 10
+  },
+  {
+   "id": "t_top_random_vl",
+   "kind": "simulation",
+   "tools": [
+    "verilator"
+   ],
+   "dut_top": "mc_top",
+   "tags": [
+    "integration"
+   ],
+   "independence_group": "tb_mc_top_random",
+   "stages": [
+    {
+     "id": "top-rand-vl-build",
+     "kind": "verilator_build",
+     "args": {
+      "top": "tb_mc_top_random",
+      "sources": [
+       "phase15/rtl/mc_defs.svh",
+       "phase15/rtl/mc_alu.sv",
+       "phase15/rtl/mc_regfile.sv",
+       "phase15/rtl/mc_fifo.sv",
+       "phase15/rtl/mc_rst_sync.sv",
+       "phase15/rtl/mc_ctrl.sv",
+       "phase15/rtl/mc_top.sv",
+       "phase15/sim/tb_mc_top_random.sv"
+      ],
+      "defines": {
+       "NPROG": 60,
+       "PLEN": 24
+      },
+      "coverage": true
+     },
+     "timeout_s": 600,
+     "why": "compile tb_mc_top_random with Verilator"
+    },
+    {
+     "id": "top-rand-vl-run",
+     "kind": "verilator_run",
+     "requires": [
+      "top-rand-vl-build"
+     ],
+     "seed": 3,
+     "check": "mc_top.random",
+     "objectives": [
+      "mc.top.integration",
+      "mc.top.dataflow"
+     ],
+     "timeout_s": 300,
+     "why": "the same random programs under Verilator, more of them",
+     "args": {
+      "coverage": true
+     }
+    }
+   ],
+   "exercises": [
+    {
+     "module": "mc_top"
+    }
+   ],
+   "verifies": [
+    {
+     "objective": "mc.top.integration"
+    },
+    {
+     "objective": "mc.top.dataflow"
+    }
+   ],
+   "cost_hint_s": 12
+  }
+ ],
+ "policy": {
+  "always_run": [
+   "t_top_smoke"
+  ],
+  "required_objectives": [
+   "mc.alu.arith",
+   "mc.fifo.protocol",
+   "mc.ctrl.fsm",
+   "mc.rst.sync",
+   "mc.top.integration",
+   "mc.rf.storage"
+  ],
+  "release_gate": [
+   "t_alu_formal",
+   "t_fifo_formal",
+   "t_ctrl_formal"
+  ],
+  "class_rules": {
+   "interface_modification": {
+    "tags": [
+     "integration"
+    ]
+   },
+   "parameter_modification": {
+    "tags": [
+     "integration"
+    ]
+   },
+   "reset_behavior": {
+    "tests": [
+     "t_rst_sim",
+     "t_regfile_sim"
+    ]
+   }
+  },
+  "unknown_impact": "full_regression",
+  "critical_objective_rule": "one strongest verifying test per independence group"
+ },
+ "limits": {
+  "workers": 3,
+  "cpu": 3,
+  "retries_on_error": 0
+ },
+ "notes": "Day 18: the Day 15 minicore catalog with Verilator coverage switched on for every Verilator build and run stage (args.coverage). Nothing else differs; tests/test_day18_readiness.py checks that."
+}

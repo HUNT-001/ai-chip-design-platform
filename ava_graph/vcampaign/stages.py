@@ -76,15 +76,19 @@ def command_for(stage: Dict[str, Any]) -> Dict[str, Any]:
     kind, a = stage["kind"], stage.get("args") or {}
     py = M.PYTHON_PLACEHOLDER
     if kind == "verilator_build":
-        cmd = ["verilator", "--binary", "--timing", "-Wno-fatal", "--top-module", a["top"], "-Mdir", "obj",
+        cov = ["--coverage"] if a.get("coverage") else []   # Day 18: line, toggle and user (cover) points
+        cmd = ["verilator", "--binary", "--timing", "-Wno-fatal", *cov, "--top-module", a["top"], "-Mdir", "obj",
                *_defines(a), *_repo(a["sources"]), "-o", "Vtb"]
         return {"command": cmd, "repo_sources": a["sources"], "inputs": ["build.json"], "outputs": ["obj/Vtb"],
                 "write": {"build.json": a}}
     if kind == "verilator_run":
         seed = int(stage["seed"])
         cmd = [py, f"{M.REPO_PREFIX}{DRIVERS}/sim_drive.py", "sim.log", "./Vtb", f"+verilator+seed+{seed}"]
-        return {"command": cmd, "repo_sources": [f"{DRIVERS}/sim_drive.py"], "inputs": ["Vtb"],
-                "outputs": ["sim.log"], "copy": {"verilator_build": {"obj/Vtb": "Vtb"}}}
+        out = {"command": cmd, "repo_sources": [f"{DRIVERS}/sim_drive.py"], "inputs": ["Vtb"],
+               "outputs": ["sim.log"], "copy": {"verilator_build": {"obj/Vtb": "Vtb"}}}
+        if a.get("coverage"):  # a --coverage binary writes coverage.dat in its working directory at exit
+            out["optional_outputs"] = ["coverage.dat"]
+        return out
     if kind == "icarus_build":
         cmd = ["iverilog", "-g2012", "-s", a["top"], *_defines(a), "-o", "tb.vvp", *_repo(a["sources"])]
         return {"command": cmd, "repo_sources": a["sources"], "inputs": ["build.json"], "outputs": ["tb.vvp"],
