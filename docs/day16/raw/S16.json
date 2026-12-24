@@ -1,0 +1,328 @@
+{
+ "branch": "S16",
+ "case": "/tmp/d16B/S16/cases/CASE-0d831308aea5",
+ "class": "reappear",
+ "consequences": 0,
+ "diagnose_s": 5.917,
+ "diagnoses": [
+  {
+   "group_id": "G-062185bd7e52",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:16-16",
+     "confirmed",
+     13
+    ],
+    [
+     "RTL_MODULE",
+     "mc_alu",
+     "weak",
+     1
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -8
+    ]
+   ],
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_alu.sv:16-16",
+    "kind": "RTL_REGION",
+    "score": 13,
+    "tier": "confirmed"
+   }
+  },
+  {
+   "group_id": "G-518c0dbb51a6",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:16-16",
+     "confirmed",
+     9
+    ],
+    [
+     "RTL_MODULE",
+     "mc_top",
+     "weak",
+     0
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -2
+    ]
+   ],
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_alu.sv:16-16",
+    "kind": "RTL_REGION",
+    "score": 9,
+    "tier": "confirmed"
+   }
+  },
+  {
+   "group_id": "G-c6496ca15f8a",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:16-16",
+     "confirmed",
+     9
+    ],
+    [
+     "RTL_MODULE",
+     "mc_top",
+     "weak",
+     0
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -2
+    ]
+   ],
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_alu.sv:16-16",
+    "kind": "RTL_REGION",
+    "score": 9,
+    "tier": "confirmed"
+   }
+  }
+ ],
+ "expect": {
+  "category": "DESIGN",
+  "regression": "REAPPEARED",
+  "repair": "VALIDATED"
+ },
+ "experiments": [
+  {
+   "experiment_id": "X-d9fb7e7a92",
+   "summary": "rerun: {'t_alu_cocotb': 'fail', 't_alu_formal': 'fail', 't_alu_sim': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-68e4e6bedd",
+   "summary": "region restored: {'t_alu_cocotb': 'pass', 't_alu_formal': 'pass', 't_alu_sim': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-f9171565ac": "supports"
+   }
+  },
+  {
+   "experiment_id": "X-502bb4e1bd",
+   "summary": "rerun: {'t_top_random_vl': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-28e15998a6",
+   "summary": "region restored: {'t_top_random_vl': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-d5ee5fbb38": "supports"
+   }
+  },
+  {
+   "experiment_id": "X-ec3a8063fd",
+   "summary": "rerun: {'t_top_random_iv': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-70c0fc88ec",
+   "summary": "region restored: {'t_top_random_iv': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-8b88507da9": "supports"
+   }
+  }
+ ],
+ "experiments_s": 63.194,
+ "failing_tests": [
+  "t_alu_cocotb",
+  "t_alu_formal",
+  "t_alu_sim",
+  "t_top_random_iv",
+  "t_top_random_vl"
+ ],
+ "ground_truth_full_regression": {
+  "t_alu_cocotb": "fail",
+  "t_alu_formal": "fail",
+  "t_alu_sim": "fail",
+  "t_ctrl_formal": "pass",
+  "t_ctrl_sim": "pass",
+  "t_fifo_formal": "pass",
+  "t_fifo_sim": "pass",
+  "t_regfile_sim": "pass",
+  "t_rst_sim": "pass",
+  "t_top_random_iv": "fail",
+  "t_top_random_vl": "fail",
+  "t_top_smoke": "pass"
+ },
+ "groups": [
+  {
+   "group_id": "G-062185bd7e52",
+   "members": 4,
+   "stages": [
+    "alu-cc-test",
+    "alu-fv-prove",
+    "alu-sim-run"
+   ]
+  },
+  {
+   "group_id": "G-518c0dbb51a6",
+   "members": 1,
+   "stages": [
+    "top-rand-vl-run"
+   ]
+  },
+  {
+   "group_id": "G-c6496ca15f8a",
+   "members": 1,
+   "stages": [
+    "top-rand-iv-run"
+   ]
+  }
+ ],
+ "history_campaigns": [
+  "CP-2a5367858034",
+  "CP-cede8fa7faa5",
+  "CP-bfda6367c4f3"
+ ],
+ "id": "S16",
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "repair_s": 105.721,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "candidate": "RP-7e2a925b4c33",
+     "reasons": [
+      "every original failing test passes, none newly fails, the plan met its objectives; this is evidence for review, not proof of correctness"
+     ],
+     "screen": {
+      "t_alu_cocotb": "pass",
+      "t_alu_formal": "pass",
+      "t_alu_sim": "pass"
+     },
+     "screen_passed": true,
+     "state": "REQUIRES_HUMAN_REVIEW",
+     "validation": "PATCH_VALIDATED_FOR_REVIEW",
+     "voe": "VALIDATED",
+     "voe_findings": []
+    }
+   ],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "for_review": "RP-7e2a925b4c33",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-062185bd7e52",
+   "reason": null,
+   "request_id": "RQ-7b697556fc28",
+   "screened": 1,
+   "validated": 1
+  },
+  {
+   "candidates": [
+    {
+     "candidate": "RP-7e2a925b4c33",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "REQUIRES_HUMAN_REVIEW"
+    }
+   ],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "for_review": "RP-7e2a925b4c33",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-518c0dbb51a6",
+   "reason": null,
+   "request_id": "RQ-fdfcc97f0044",
+   "screened": 0,
+   "validated": 0
+  },
+  {
+   "candidates": [
+    {
+     "candidate": "RP-7e2a925b4c33",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "REQUIRES_HUMAN_REVIEW"
+    }
+   ],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "for_review": "RP-7e2a925b4c33",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-c6496ca15f8a",
+   "reason": null,
+   "request_id": "RQ-beecf506c79a",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "reproduced": true,
+ "title": "a resolved defect reappears (SLL fault, fixed, reintroduced)",
+ "total_s": 266.597,
+ "triage": [
+  {
+   "category": "DESIGN",
+   "regression": "REAPPEARED",
+   "stage": "alu-sim-run",
+   "subcategory": "DATAPATH_MISMATCH",
+   "uncertainty": "low"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REAPPEARED",
+   "stage": "alu-fv-prove",
+   "subcategory": "FORMAL_COUNTEREXAMPLE",
+   "uncertainty": "medium"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REAPPEARED",
+   "stage": "alu-cc-test",
+   "subcategory": "DATAPATH_MISMATCH",
+   "uncertainty": "low"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REAPPEARED",
+   "stage": "alu-cc-test",
+   "subcategory": "DATAPATH_MISMATCH",
+   "uncertainty": "low"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REAPPEARED",
+   "stage": "top-rand-iv-run",
+   "subcategory": "FUNCTIONAL_MISMATCH",
+   "uncertainty": "low"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REAPPEARED",
+   "stage": "top-rand-vl-run",
+   "subcategory": "FUNCTIONAL_MISMATCH",
+   "uncertainty": "low"
+  }
+ ],
+ "verdict": {
+  "checks": {
+   "category": true,
+   "regression": true,
+   "repair": true
+  },
+  "met": true
+ }
+}

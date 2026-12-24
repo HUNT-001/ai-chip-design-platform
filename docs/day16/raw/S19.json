@@ -1,0 +1,227 @@
+{
+ "branch": "S19",
+ "case": "/tmp/d16B/S19/cases/CASE-c1939aae060c",
+ "class": "no_baseline_search",
+ "consequences": 0,
+ "diagnose_s": 2.516,
+ "diagnoses": [
+  {
+   "group_id": "G-5dca712b89f9",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:15-15",
+     "strongly_supported",
+     3
+    ],
+    [
+     "RTL_MODULE",
+     "mc_alu",
+     "weak",
+     0
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -6
+    ]
+   ],
+   "status": "STRONGLY_SUPPORTED",
+   "top": {
+    "key": "phase15/rtl/mc_alu.sv:15-15",
+    "kind": "RTL_REGION",
+    "score": 3,
+    "tier": "strongly_supported"
+   }
+  },
+  {
+   "group_id": "G-f37171863b02",
+   "hypotheses": [
+    [
+     "TOOLCHAIN",
+     "tool",
+     "strongly_supported",
+     2
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     0
+    ],
+    [
+     "RTL_MODULE",
+     "mc_top",
+     "weak",
+     -1
+    ]
+   ],
+   "status": "STRONGLY_SUPPORTED",
+   "top": {
+    "key": "tool",
+    "kind": "TOOLCHAIN",
+    "score": 2,
+    "tier": "strongly_supported"
+   }
+  }
+ ],
+ "expect": {
+  "category": "DESIGN",
+  "diagnosis": [
+   "STRONGLY_SUPPORTED",
+   "WEAK"
+  ],
+  "repair": "ANY"
+ },
+ "experiments": [
+  {
+   "experiment_id": "X-d9fb7e7a92",
+   "summary": "rerun: {'t_alu_cocotb': 'fail', 't_alu_formal': 'fail', 't_alu_sim': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-502bb4e1bd",
+   "summary": "rerun: {'t_top_random_vl': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  }
+ ],
+ "experiments_s": 23.327,
+ "failing_tests": [
+  "t_alu_cocotb",
+  "t_alu_formal",
+  "t_alu_sim",
+  "t_top_random_vl"
+ ],
+ "ground_truth_full_regression": {
+  "t_alu_cocotb": "fail",
+  "t_alu_flaky": "pass",
+  "t_alu_formal": "fail",
+  "t_alu_sim": "fail",
+  "t_ctrl_formal": "pass",
+  "t_ctrl_sim": "pass",
+  "t_fifo_formal": "pass",
+  "t_fifo_sim": "pass",
+  "t_regfile_sim": "pass",
+  "t_rst_sim": "pass",
+  "t_top_random_iv": "pass",
+  "t_top_random_vl": "fail",
+  "t_top_smoke": "pass"
+ },
+ "groups": [
+  {
+   "group_id": "G-5dca712b89f9",
+   "members": 4,
+   "stages": [
+    "alu-cc-test",
+    "alu-fv-prove",
+    "alu-sim-run"
+   ]
+  },
+  {
+   "group_id": "G-f37171863b02",
+   "members": 1,
+   "stages": [
+    "top-rand-vl-run"
+   ]
+  }
+ ],
+ "id": "S19",
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "repair_s": 109.639,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "candidate": "RP-0b28a1dd6b33",
+     "reasons": [
+      "every original failing test passes, none newly fails, the plan met its objectives; this is evidence for review, not proof of correctness"
+     ],
+     "screen": {
+      "t_alu_cocotb": "pass",
+      "t_alu_formal": "pass",
+      "t_alu_sim": "pass"
+     },
+     "screen_passed": true,
+     "state": "REQUIRES_HUMAN_REVIEW",
+     "validation": "PATCH_VALIDATED_FOR_REVIEW",
+     "voe": "VALIDATED",
+     "voe_findings": []
+    }
+   ],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "for_review": "RP-0b28a1dd6b33",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-5dca712b89f9",
+   "reason": null,
+   "request_id": "RQ-099e4c426b08",
+   "screened": 1,
+   "validated": 1
+  },
+  {
+   "candidates": [],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "generation": "NO_RTL_REPAIR",
+   "group_id": "G-f37171863b02",
+   "reason": "the diagnosis points at TOOLCHAIN, not at a source region; no RTL patch is proposed",
+   "request_id": "RQ-3ca5f0eebfe3",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "reproduced": true,
+ "title": "pre-existing defect, no passing baseline (SLTU signed): single-edit search",
+ "total_s": 171.498,
+ "triage": [
+  {
+   "category": "DESIGN",
+   "regression": "NO_BASELINE",
+   "stage": "alu-sim-run",
+   "subcategory": "DATAPATH_MISMATCH",
+   "uncertainty": "medium"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "NO_BASELINE",
+   "stage": "alu-fv-prove",
+   "subcategory": "FORMAL_COUNTEREXAMPLE",
+   "uncertainty": "medium"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "NO_BASELINE",
+   "stage": "alu-cc-test",
+   "subcategory": "DATAPATH_MISMATCH",
+   "uncertainty": "medium"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "NO_BASELINE",
+   "stage": "alu-cc-test",
+   "subcategory": "DATAPATH_MISMATCH",
+   "uncertainty": "medium"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "NO_BASELINE",
+   "stage": "top-rand-vl-run",
+   "subcategory": "FUNCTIONAL_MISMATCH",
+   "uncertainty": "medium"
+  }
+ ],
+ "verdict": {
+  "checks": {
+   "category": true,
+   "diagnosis": true
+  },
+  "met": true
+ }
+}

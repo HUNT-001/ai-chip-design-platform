@@ -1,0 +1,223 @@
+{
+ "branch": "S01",
+ "case": "/tmp/d16A/S01/cases/CASE-c746f73d0d3c",
+ "class": "logic",
+ "consequences": 0,
+ "diagnose_s": 5.514,
+ "diagnoses": [
+  {
+   "group_id": "G-089a6e279681",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_ctrl.sv:36-36",
+     "confirmed",
+     9
+    ],
+    [
+     "RTL_MODULE",
+     "mc_ctrl",
+     "weak",
+     1
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -2
+    ]
+   ],
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_ctrl.sv:36-36",
+    "kind": "RTL_REGION",
+    "score": 9,
+    "tier": "confirmed"
+   }
+  },
+  {
+   "group_id": "G-b851491b31b7",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_ctrl.sv:36-36",
+     "confirmed",
+     9
+    ],
+    [
+     "RTL_MODULE",
+     "mc_ctrl",
+     "weak",
+     1
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -2
+    ]
+   ],
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_ctrl.sv:36-36",
+    "kind": "RTL_REGION",
+    "score": 9,
+    "tier": "confirmed"
+   }
+  }
+ ],
+ "expect": {
+  "category": "DESIGN",
+  "diagnosis": [
+   "CONFIRMED",
+   "STRONGLY_SUPPORTED"
+  ],
+  "repair": "VALIDATED"
+ },
+ "experiments": [
+  {
+   "experiment_id": "X-a9916fc801",
+   "summary": "rerun: {'t_ctrl_sim': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-073b72532f",
+   "summary": "region restored: {'t_ctrl_sim': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-949377282a": "supports"
+   }
+  },
+  {
+   "experiment_id": "X-a7ab2805d5",
+   "summary": "rerun: {'t_ctrl_formal': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-8166f9dc74",
+   "summary": "region restored: {'t_ctrl_formal': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-434806bee8": "supports"
+   }
+  }
+ ],
+ "experiments_s": 18.495,
+ "failing_tests": [
+  "t_ctrl_formal",
+  "t_ctrl_sim"
+ ],
+ "ground_truth_full_regression": {
+  "t_alu_cocotb": "pass",
+  "t_alu_formal": "pass",
+  "t_alu_sim": "pass",
+  "t_ctrl_formal": "fail",
+  "t_ctrl_sim": "fail",
+  "t_fifo_formal": "pass",
+  "t_fifo_sim": "pass",
+  "t_regfile_sim": "pass",
+  "t_rst_sim": "pass",
+  "t_top_random_iv": "pass",
+  "t_top_random_vl": "pass",
+  "t_top_smoke": "pass"
+ },
+ "groups": [
+  {
+   "group_id": "G-089a6e279681",
+   "members": 1,
+   "stages": [
+    "ctrl-sim-run"
+   ]
+  },
+  {
+   "group_id": "G-b851491b31b7",
+   "members": 1,
+   "stages": [
+    "ctrl-fv-prove"
+   ]
+  }
+ ],
+ "id": "S01",
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "repair_s": 85.253,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "candidate": "RP-676c3505b83e",
+     "reasons": [
+      "every original failing test passes, none newly fails, the plan met its objectives; this is evidence for review, not proof of correctness"
+     ],
+     "screen": {
+      "t_ctrl_sim": "pass"
+     },
+     "screen_passed": true,
+     "state": "REQUIRES_HUMAN_REVIEW",
+     "validation": "PATCH_VALIDATED_FOR_REVIEW",
+     "voe": "VALIDATED",
+     "voe_findings": []
+    }
+   ],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "for_review": "RP-676c3505b83e",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-089a6e279681",
+   "reason": null,
+   "request_id": "RQ-a44b6c432762",
+   "screened": 1,
+   "validated": 1
+  },
+  {
+   "candidates": [
+    {
+     "candidate": "RP-676c3505b83e",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "REQUIRES_HUMAN_REVIEW"
+    }
+   ],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "for_review": "RP-676c3505b83e",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-b851491b31b7",
+   "reason": null,
+   "request_id": "RQ-6db6d4a10457",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "reproduced": true,
+ "title": "simple logic defect (busy flag inverted)",
+ "total_s": 147.574,
+ "triage": [
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "ctrl-sim-run",
+   "subcategory": "STATE_TRANSITION",
+   "uncertainty": "low"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "ctrl-fv-prove",
+   "subcategory": "FORMAL_COUNTEREXAMPLE",
+   "uncertainty": "medium"
+  }
+ ],
+ "verdict": {
+  "checks": {
+   "category": true,
+   "diagnosis": true,
+   "repair": true
+  },
+  "met": true
+ }
+}

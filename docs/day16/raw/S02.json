@@ -1,0 +1,455 @@
+{
+ "branch": "S02",
+ "case": "/tmp/d16A/S02/cases/CASE-e198ccfd9225",
+ "class": "arithmetic",
+ "consequences": 0,
+ "diagnose_s": 4.963,
+ "diagnoses": [
+  {
+   "group_id": "G-04eb33011b29",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:11-11",
+     "confirmed",
+     9
+    ],
+    [
+     "RTL_MODULE",
+     "mc_top",
+     "weak",
+     1
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -2
+    ],
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:14-14",
+     "weak",
+     -3
+    ]
+   ],
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_alu.sv:11-11",
+    "kind": "RTL_REGION",
+    "score": 9,
+    "tier": "confirmed"
+   }
+  },
+  {
+   "group_id": "G-203178b71e89",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:11-11",
+     "confirmed",
+     13
+    ],
+    [
+     "RTL_MODULE",
+     "mc_alu",
+     "weak",
+     1
+    ],
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:14-14",
+     "weak",
+     -2
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -8
+    ]
+   ],
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_alu.sv:11-11",
+    "kind": "RTL_REGION",
+    "score": 13,
+    "tier": "confirmed"
+   }
+  },
+  {
+   "group_id": "G-7731edb65601",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:11-11",
+     "confirmed",
+     9
+    ],
+    [
+     "RTL_MODULE",
+     "mc_top",
+     "weak",
+     1
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -2
+    ],
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:14-14",
+     "weak",
+     -3
+    ]
+   ],
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_alu.sv:11-11",
+    "kind": "RTL_REGION",
+    "score": 9,
+    "tier": "confirmed"
+   }
+  },
+  {
+   "group_id": "G-e80d48416d14",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:11-11",
+     "confirmed",
+     9
+    ],
+    [
+     "RTL_MODULE",
+     "mc_top",
+     "weak",
+     1
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -2
+    ],
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:14-14",
+     "weak",
+     -3
+    ]
+   ],
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_alu.sv:11-11",
+    "kind": "RTL_REGION",
+    "score": 9,
+    "tier": "confirmed"
+   }
+  }
+ ],
+ "expect": {
+  "category": "DESIGN",
+  "diagnosis": [
+   "CONFIRMED"
+  ],
+  "repair": "VALIDATED"
+ },
+ "experiments": [
+  {
+   "experiment_id": "X-b122e17315",
+   "summary": "rerun: {'t_top_smoke': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-70b71ebbe2",
+   "summary": "region restored: {'t_top_smoke': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-5d98d5469e": "supports"
+   }
+  },
+  {
+   "experiment_id": "X-72ecd8b832",
+   "summary": "region restored: {'t_top_smoke': 'fail'}; still failing",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-a397a38215": "weakens"
+   }
+  },
+  {
+   "experiment_id": "X-d9fb7e7a92",
+   "summary": "rerun: {'t_alu_cocotb': 'fail', 't_alu_formal': 'fail', 't_alu_sim': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-640d261e72",
+   "summary": "region restored: {'t_alu_cocotb': 'fail', 't_alu_formal': 'fail', 't_alu_sim': 'fail'}; still failing",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-e41372332e": "weakens"
+   }
+  },
+  {
+   "experiment_id": "X-87b1033fca",
+   "summary": "region restored: {'t_alu_cocotb': 'pass', 't_alu_formal': 'pass', 't_alu_sim': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-507e62ca73": "supports"
+   }
+  },
+  {
+   "experiment_id": "X-ec3a8063fd",
+   "summary": "rerun: {'t_top_random_iv': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-9e9c66b243",
+   "summary": "region restored: {'t_top_random_iv': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-3fb205ed78": "supports"
+   }
+  },
+  {
+   "experiment_id": "X-a2c3022002",
+   "summary": "region restored: {'t_top_random_iv': 'fail'}; still failing",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-7a5772ac2a": "weakens"
+   }
+  },
+  {
+   "experiment_id": "X-502bb4e1bd",
+   "summary": "rerun: {'t_top_random_vl': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-5e53e7e84d",
+   "summary": "region restored: {'t_top_random_vl': 'fail'}; still failing",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-e8b6b3b51f": "weakens"
+   }
+  },
+  {
+   "experiment_id": "X-6565e74a14",
+   "summary": "region restored: {'t_top_random_vl': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-f396a65656": "supports"
+   }
+  }
+ ],
+ "experiments_s": 92.523,
+ "failing_tests": [
+  "t_alu_cocotb",
+  "t_alu_formal",
+  "t_alu_sim",
+  "t_top_random_iv",
+  "t_top_random_vl",
+  "t_top_smoke"
+ ],
+ "ground_truth_full_regression": {
+  "t_alu_cocotb": "fail",
+  "t_alu_formal": "fail",
+  "t_alu_sim": "fail",
+  "t_ctrl_formal": "pass",
+  "t_ctrl_sim": "pass",
+  "t_fifo_formal": "pass",
+  "t_fifo_sim": "pass",
+  "t_regfile_sim": "pass",
+  "t_rst_sim": "pass",
+  "t_top_random_iv": "fail",
+  "t_top_random_vl": "fail",
+  "t_top_smoke": "fail"
+ },
+ "groups": [
+  {
+   "group_id": "G-04eb33011b29",
+   "members": 1,
+   "stages": [
+    "top-smoke-run"
+   ]
+  },
+  {
+   "group_id": "G-203178b71e89",
+   "members": 4,
+   "stages": [
+    "alu-cc-test",
+    "alu-fv-prove",
+    "alu-sim-run"
+   ]
+  },
+  {
+   "group_id": "G-7731edb65601",
+   "members": 1,
+   "stages": [
+    "top-rand-iv-run"
+   ]
+  },
+  {
+   "group_id": "G-e80d48416d14",
+   "members": 1,
+   "stages": [
+    "top-rand-vl-run"
+   ]
+  }
+ ],
+ "id": "S02",
+ "localisation": {
+  "candidates": 2,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "repair_s": 105.205,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "candidate": "RP-d785711e084b",
+     "reasons": [
+      "every original failing test passes, none newly fails, the plan met its objectives; this is evidence for review, not proof of correctness"
+     ],
+     "screen": {
+      "t_top_smoke": "pass"
+     },
+     "screen_passed": true,
+     "state": "REQUIRES_HUMAN_REVIEW",
+     "validation": "PATCH_VALIDATED_FOR_REVIEW",
+     "voe": "VALIDATED",
+     "voe_findings": []
+    }
+   ],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "for_review": "RP-d785711e084b",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-04eb33011b29",
+   "reason": null,
+   "request_id": "RQ-8c2966e69e6e",
+   "screened": 1,
+   "validated": 1
+  },
+  {
+   "candidates": [
+    {
+     "candidate": "RP-d785711e084b",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "REQUIRES_HUMAN_REVIEW"
+    }
+   ],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "for_review": "RP-d785711e084b",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-203178b71e89",
+   "reason": null,
+   "request_id": "RQ-a2dab7de5089",
+   "screened": 0,
+   "validated": 0
+  },
+  {
+   "candidates": [
+    {
+     "candidate": "RP-d785711e084b",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "REQUIRES_HUMAN_REVIEW"
+    }
+   ],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "for_review": "RP-d785711e084b",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-7731edb65601",
+   "reason": null,
+   "request_id": "RQ-7fd04a99bfe7",
+   "screened": 0,
+   "validated": 0
+  },
+  {
+   "candidates": [
+    {
+     "candidate": "RP-d785711e084b",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "REQUIRES_HUMAN_REVIEW"
+    }
+   ],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "for_review": "RP-d785711e084b",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-e80d48416d14",
+   "reason": null,
+   "request_id": "RQ-55af72cbb260",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "reproduced": true,
+ "title": "arithmetic defect (SUB adds), with a neutral decoy edit",
+ "total_s": 236.227,
+ "triage": [
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "alu-sim-run",
+   "subcategory": "DATAPATH_MISMATCH",
+   "uncertainty": "low"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "alu-fv-prove",
+   "subcategory": "FORMAL_COUNTEREXAMPLE",
+   "uncertainty": "medium"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "alu-cc-test",
+   "subcategory": "DATAPATH_MISMATCH",
+   "uncertainty": "low"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "alu-cc-test",
+   "subcategory": "DATAPATH_MISMATCH",
+   "uncertainty": "low"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "top-smoke-run",
+   "subcategory": "FUNCTIONAL_MISMATCH",
+   "uncertainty": "medium"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "top-rand-iv-run",
+   "subcategory": "FUNCTIONAL_MISMATCH",
+   "uncertainty": "low"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "top-rand-vl-run",
+   "subcategory": "FUNCTIONAL_MISMATCH",
+   "uncertainty": "low"
+  }
+ ],
+ "verdict": {
+  "checks": {
+   "category": true,
+   "diagnosis": true,
+   "repair": true
+  },
+  "met": true
+ }
+}

@@ -633,6 +633,61 @@ def op_vplan_decision(svc, a, b):
             "note": "approval records the decision; the plan is run outside this service"}
 
 
+# ── Day 16: closed-loop debugging and guarded repair (reads case directories; no op runs anything) ──
+CASE_ID = r"CASE-[0-9a-f]{12}"
+CANDIDATE_ID = r"RP-[0-9a-f]{12}"
+
+
+def _case_dir(svc, a):
+    if svc.campaign_root is None:
+        raise ApiError("forbidden", "this service has no campaign root", 403)
+    d = svc.campaign_root / "repairs" / _s(a, "case_id", True, CASE_ID)
+    if not (d / "case.json").is_file():
+        raise ApiError("not_found", "no such case", 404)
+    return d
+
+
+def op_repair_case(svc, a, b):
+    from .repair import service as RS
+    return RS.forge_panel(_case_dir(svc, a))
+
+
+def op_repair_candidate(svc, a, b):
+    from .intel import patch as LOG
+    from .repair import assess as RA, repair as RR
+    case = _case_dir(svc, a)
+    d = case / "candidates" / _s(a, "candidate_id", True, CANDIDATE_ID)
+    if not (d / "candidate.json").is_file():
+        raise ApiError("not_found", "no such candidate", 404)
+    try:
+        rec = RR.load(d)
+    except RR.RepairError as exc:
+        return {"candidate_id": d.name, "state": "UNTRUSTED", "problem": str(exc)}
+    ld = lambda n: json.loads((d / n).read_text(encoding="utf-8")) if (d / n).exists() else None  # noqa: E731
+    voe = RA.verify(case, d, svc.repo) if svc.repo is not None else {"vstate": "NOT_CHECKED",
+                                                                     "findings": ["no repository"]}
+    return {"candidate_id": d.name, "state": rec["state"], "candidate": rec,
+            "diff": (d / "patch.diff").read_text(encoding="utf-8"), "request": ld("request.json"),
+            "validation": ld("validation.json"), "assessment": ld("assessment.json"), "voe": voe,
+            "audit": LOG.read_log(d / "audit.jsonl"), "audit_chain": LOG.verify_log(d / "audit.jsonl")}
+
+
+def op_repair_decision(svc, a, b):
+    from .repair import assess as RA, repair as RR
+    case = _case_dir(svc, a)
+    d = case / "candidates" / _s(a, "candidate_id", True, CANDIDATE_ID)
+    if not (d / "candidate.json").is_file():
+        raise ApiError("not_found", "no such candidate", 404)
+    decision = _s(a, "decision", True, r"approve|reject")
+    engineer = _s(a, "engineer", True, r"[\w .@'-]{1,80}")
+    with svc._lock:
+        try:
+            out = RA.decide(d, engineer, decision, _s(a, "note", False) or "", repo=svc.repo, case_dir=case)
+        except RR.RepairError as exc:
+            raise ApiError("conflict", str(exc), 409)
+    return out
+
+
 OPS: Dict[str, Tuple[str, Op, Optional[str]]] = {
     "health": ("reader", op_health, None),
     # name: (role, function, list key that is paginated)
@@ -673,6 +728,9 @@ OPS: Dict[str, Tuple[str, Op, Optional[str]]] = {
     "vplan_status": ("reader", op_vplan_status, None),
     "vplan_explain": ("reader", op_vplan_explain, None),
     "vplan_decision": ("admin", op_vplan_decision, None),
+    "repair_case": ("reader", op_repair_case, None),
+    "repair_candidate": ("reader", op_repair_candidate, None),
+    "repair_decision": ("admin", op_repair_decision, None),
     "save": ("admin", op_save, None),
 }
 

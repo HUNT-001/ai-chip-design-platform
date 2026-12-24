@@ -1,0 +1,121 @@
+{
+ "branch": "S10",
+ "case": "/tmp/d16A/S10/cases/CASE-4073e994ec01",
+ "class": "infrastructure",
+ "consequences": 4,
+ "diagnose_s": 5.879,
+ "diagnoses": [
+  {
+   "group_id": "G-02056b5563ba",
+   "hypotheses": [],
+   "status": "NOT_APPLICABLE",
+   "top": null
+  },
+  {
+   "group_id": "G-2eb6907dcbf5",
+   "hypotheses": [],
+   "status": "NOT_APPLICABLE",
+   "top": null
+  }
+ ],
+ "expect": {
+  "category": "INFRASTRUCTURE",
+  "diagnosis": [
+   "NOT_APPLICABLE"
+  ],
+  "repair": "NONE"
+ },
+ "experiments": [],
+ "experiments_s": 1.527,
+ "failing_tests": [
+  "t_rst_sim",
+  "t_top_random_iv",
+  "t_top_random_vl",
+  "t_top_smoke"
+ ],
+ "ground_truth_full_regression": {
+  "t_alu_cocotb": "pass",
+  "t_alu_formal": "pass",
+  "t_alu_sim": "pass",
+  "t_ctrl_formal": "pass",
+  "t_ctrl_sim": "pass",
+  "t_fifo_formal": "pass",
+  "t_fifo_sim": "pass",
+  "t_regfile_sim": "pass",
+  "t_rst_sim": "fail",
+  "t_top_random_iv": "fail",
+  "t_top_random_vl": "fail",
+  "t_top_smoke": "fail"
+ },
+ "groups": [
+  {
+   "group_id": "G-02056b5563ba",
+   "members": 3,
+   "stages": [
+    "rst-sim-build",
+    "top-rand-vl-build",
+    "top-smoke-build"
+   ]
+  },
+  {
+   "group_id": "G-2eb6907dcbf5",
+   "members": 1,
+   "stages": [
+    "top-rand-iv-build"
+   ]
+  }
+ ],
+ "id": "S10",
+ "repair_s": 0.0,
+ "repairs": [
+  {
+   "generation": "NOT_APPLICABLE",
+   "group_id": "G-02056b5563ba"
+  },
+  {
+   "generation": "NOT_APPLICABLE",
+   "group_id": "G-2eb6907dcbf5"
+  }
+ ],
+ "reproduced": false,
+ "title": "tool/infrastructure failure (syntax error in rst_sync)",
+ "total_s": 29.804,
+ "triage": [
+  {
+   "category": "INFRASTRUCTURE",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "rst-sim-build",
+   "subcategory": "COMPILATION_FAILURE",
+   "uncertainty": "medium"
+  },
+  {
+   "category": "INFRASTRUCTURE",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "top-smoke-build",
+   "subcategory": "COMPILATION_FAILURE",
+   "uncertainty": "medium"
+  },
+  {
+   "category": "INFRASTRUCTURE",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "top-rand-iv-build",
+   "subcategory": "COMPILATION_FAILURE",
+   "uncertainty": "medium"
+  },
+  {
+   "category": "INFRASTRUCTURE",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "top-rand-vl-build",
+   "subcategory": "COMPILATION_FAILURE",
+   "uncertainty": "medium"
+  }
+ ],
+ "verdict": {
+  "checks": {
+   "category": true,
+   "diagnosis": true,
+   "repair": true
+  },
+  "met": true
+ }
+}

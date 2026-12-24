@@ -1,0 +1,33 @@
+{
+ "campaign_id": "CP-2a5367858034",
+ "cdir": "/tmp/d16A/campaigns/CP-2a5367858034",
+ "durations": {
+  "t_alu_cocotb": 18.4043,
+  "t_alu_formal": 0.3271,
+  "t_alu_sim": 12.4388,
+  "t_ctrl_formal": 0.2249,
+  "t_ctrl_sim": 8.9058,
+  "t_fifo_formal": 0.5801,
+  "t_fifo_sim": 9.2204,
+  "t_regfile_sim": 11.4967,
+  "t_rst_sim": 12.019,
+  "t_top_random_iv": 0.2052,
+  "t_top_random_vl": 9.7777,
+  "t_top_smoke": 9.5088
+ },
+ "tests": {
+  "t_alu_cocotb": "pass",
+  "t_alu_formal": "pass",
+  "t_alu_sim": "pass",
+  "t_ctrl_formal": "pass",
+  "t_ctrl_sim": "pass",
+  "t_fifo_formal": "pass",
+  "t_fifo_sim": "pass",
+  "t_regfile_sim": "pass",
+  "t_rst_sim": "pass",
+  "t_top_random_iv": "pass",
+  "t_top_random_vl": "pass",
+  "t_top_smoke": "pass"
+ },
+ "wall_s": 37.05
+}

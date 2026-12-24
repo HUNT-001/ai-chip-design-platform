@@ -1,0 +1,425 @@
+{
+ "diagnosis_status": {
+  "S01": [
+   "CONFIRMED",
+   "CONFIRMED"
+  ],
+  "S02": [
+   "CONFIRMED",
+   "CONFIRMED",
+   "CONFIRMED",
+   "CONFIRMED"
+  ],
+  "S03": [
+   "CONFIRMED",
+   "CONFIRMED"
+  ],
+  "S04": [
+   "CONFIRMED",
+   "CONFIRMED",
+   "CONFIRMED"
+  ],
+  "S05": [
+   "CONFIRMED",
+   "CONFIRMED",
+   "CONFIRMED"
+  ],
+  "S06": [
+   "CONFIRMED",
+   "CONFIRMED"
+  ],
+  "S07": [
+   "CONFIRMED",
+   "CONFIRMED",
+   "CONFIRMED",
+   "CONFIRMED"
+  ],
+  "S08": [
+   "WEAK",
+   "WEAK"
+  ],
+  "S09": [
+   "STRONGLY_SUPPORTED"
+  ],
+  "S10": [
+   "NOT_APPLICABLE",
+   "NOT_APPLICABLE"
+  ],
+  "S11": [
+   "WEAK",
+   "WEAK",
+   "WEAK"
+  ],
+  "S12": [
+   "CONFIRMED",
+   "MULTIPLE_PLAUSIBLE",
+   "WEAK",
+   "WEAK"
+  ],
+  "S13": [
+   "CONFIRMED",
+   "CONFIRMED",
+   "CONFIRMED"
+  ],
+  "S14": [
+   "CONFIRMED",
+   "CONFIRMED"
+  ],
+  "S15": [
+   "CONFIRMED",
+   "CONFIRMED"
+  ],
+  "S16": [
+   "CONFIRMED",
+   "CONFIRMED",
+   "CONFIRMED"
+  ],
+  "S17": [
+   "STRONGLY_SUPPORTED"
+  ],
+  "S18": [
+   "CONFIRMED",
+   "CONFIRMED",
+   "CONFIRMED",
+   "CONFIRMED"
+  ],
+  "S19": [
+   "STRONGLY_SUPPORTED",
+   "STRONGLY_SUPPORTED"
+  ]
+ },
+ "errors": [],
+ "expectations_met": [
+  "S01",
+  "S02",
+  "S03",
+  "S04",
+  "S05",
+  "S06",
+  "S07",
+  "S08",
+  "S09",
+  "S10",
+  "S11",
+  "S12",
+  "S13",
+  "S14",
+  "S15",
+  "S16",
+  "S17",
+  "S18",
+  "S19"
+ ],
+ "expectations_not_met": [],
+ "localisation": {
+  "decoy_top": [],
+  "scored": [
+   "S01",
+   "S02",
+   "S03",
+   "S04",
+   "S05",
+   "S06",
+   "S07",
+   "S08",
+   "S12",
+   "S16",
+   "S19"
+  ],
+  "top1": [
+   "S01",
+   "S02",
+   "S03",
+   "S04",
+   "S05",
+   "S06",
+   "S07",
+   "S08",
+   "S12",
+   "S16",
+   "S19"
+  ],
+  "top3": [
+   "S01",
+   "S02",
+   "S03",
+   "S04",
+   "S05",
+   "S06",
+   "S07",
+   "S08",
+   "S12",
+   "S16",
+   "S19"
+  ]
+ },
+ "repair": {
+  "candidates_listed": 29,
+  "engineer_diffs": {
+   "RP-2556fd8eaaa3": "REJECTED_BY_STATIC_CHECK",
+   "RP-69ef7fc1065e": "PATCH_REJECTED",
+   "RP-a7bdf70fa502": "PATCH_REJECTED"
+  },
+  "generation": {
+   "S01": [
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED"
+   ],
+   "S02": [
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED"
+   ],
+   "S03": [
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED"
+   ],
+   "S04": [
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED"
+   ],
+   "S05": [
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED"
+   ],
+   "S06": [
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED"
+   ],
+   "S07": [
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED"
+   ],
+   "S08": [
+    "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+    "INSUFFICIENT_EVIDENCE_FOR_REPAIR"
+   ],
+   "S09": [
+    "NO_RTL_REPAIR"
+   ],
+   "S10": [
+    "NOT_APPLICABLE",
+    "NOT_APPLICABLE"
+   ],
+   "S11": [
+    "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+    "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+    "INSUFFICIENT_EVIDENCE_FOR_REPAIR"
+   ],
+   "S12": [
+    "CANDIDATES_GENERATED",
+    "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+    "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+    "INSUFFICIENT_EVIDENCE_FOR_REPAIR"
+   ],
+   "S13": [],
+   "S14": [],
+   "S15": [],
+   "S16": [
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED"
+   ],
+   "S17": [
+    "NO_RTL_REPAIR"
+   ],
+   "S18": [
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED",
+    "CANDIDATES_GENERATED"
+   ],
+   "S19": [
+    "CANDIDATES_GENERATED",
+    "NO_RTL_REPAIR"
+   ]
+  },
+  "incomplete_or_more_testing": 1,
+  "rejected": 1,
+  "validated": 11,
+  "validated_but_full_regression_fails": [],
+  "validated_for_review": 9
+ },
+ "scenarios": 19,
+ "times_s": {
+  "S01": {
+   "diagnose": 5.514,
+   "experiments": 18.495,
+   "repair": 85.253,
+   "total": 147.574
+  },
+  "S02": {
+   "diagnose": 4.963,
+   "experiments": 92.523,
+   "repair": 105.205,
+   "total": 236.227
+  },
+  "S03": {
+   "diagnose": 5.411,
+   "experiments": 62.182,
+   "repair": 103.352,
+   "total": 205.602
+  },
+  "S04": {
+   "diagnose": 5.655,
+   "experiments": 88.912,
+   "repair": 107.201,
+   "total": 235.583
+  },
+  "S05": {
+   "diagnose": 7.921,
+   "experiments": 40.99,
+   "repair": 75.504,
+   "total": 163.651
+  },
+  "S06": {
+   "diagnose": 5.222,
+   "experiments": 4.659,
+   "repair": 76.051,
+   "total": 124.755
+  },
+  "S07": {
+   "diagnose": 7.108,
+   "experiments": 46.273,
+   "repair": 96.756,
+   "total": 191.663
+  },
+  "S08": {
+   "diagnose": 4.997,
+   "experiments": 19.528,
+   "repair": 2.068,
+   "total": 59.842
+  },
+  "S09": {
+   "diagnose": 5.505,
+   "experiments": 27.906,
+   "repair": 1.01,
+   "total": 73.739
+  },
+  "S10": {
+   "diagnose": 5.879,
+   "experiments": 1.527,
+   "repair": 0.0,
+   "total": 29.804
+  },
+  "S11": {
+   "diagnose": 2.61,
+   "experiments": 17.592,
+   "repair": 3.112,
+   "total": 61.925
+  },
+  "S12": {
+   "diagnose": 5.303,
+   "experiments": 90.65,
+   "repair": 119.947,
+   "total": 255.144
+  },
+  "S13": {
+   "diagnose": 5.843,
+   "experiments": 71.193,
+   "repair": 46.292,
+   "total": 123.391
+  },
+  "S14": {
+   "diagnose": 5.636,
+   "experiments": 63.947,
+   "repair": 61.194,
+   "total": 163.244
+  },
+  "S15": {
+   "diagnose": 8.18,
+   "experiments": 79.452,
+   "repair": 1.343,
+   "total": 89.029
+  },
+  "S16": {
+   "diagnose": 5.917,
+   "experiments": 63.194,
+   "repair": 105.721,
+   "total": 266.597
+  },
+  "S17": {
+   "diagnose": 11.704,
+   "experiments": 15.357,
+   "repair": 1.285,
+   "total": 69.652
+  },
+  "S18": {
+   "diagnose": 5.501,
+   "experiments": 40.563,
+   "repair": 116.254,
+   "total": 204.502
+  },
+  "S19": {
+   "diagnose": 2.516,
+   "experiments": 23.327,
+   "repair": 109.639,
+   "total": 171.498
+  }
+ },
+ "triage": {
+  "S01": [
+   "DESIGN"
+  ],
+  "S02": [
+   "DESIGN"
+  ],
+  "S03": [
+   "DESIGN"
+  ],
+  "S04": [
+   "DESIGN"
+  ],
+  "S05": [
+   "DESIGN"
+  ],
+  "S06": [
+   "DESIGN"
+  ],
+  "S07": [
+   "DESIGN"
+  ],
+  "S08": [
+   "DESIGN"
+  ],
+  "S09": [
+   "VERIFICATION"
+  ],
+  "S10": [
+   "INFRASTRUCTURE"
+  ],
+  "S11": [
+   "DESIGN"
+  ],
+  "S12": [
+   "DESIGN"
+  ],
+  "S13": [
+   "DESIGN"
+  ],
+  "S14": [
+   "DESIGN"
+  ],
+  "S15": [
+   "DESIGN"
+  ],
+  "S16": [
+   "DESIGN"
+  ],
+  "S17": [
+   "INCONCLUSIVE"
+  ],
+  "S18": [
+   "DESIGN"
+  ],
+  "S19": [
+   "DESIGN"
+  ]
+ },
+ "unsupported_strong_diagnoses": []
+}

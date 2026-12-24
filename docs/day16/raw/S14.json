@@ -1,0 +1,255 @@
+{
+ "branch": "S03",
+ "case": "/tmp/d16B/S14/cases/CASE-3ad9eb400592",
+ "class": "fix_one_break_another",
+ "consequences": 0,
+ "diagnose_s": 5.636,
+ "diagnoses": [
+  {
+   "group_id": "G-3670fbf62fd3",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:15-15",
+     "confirmed",
+     13
+    ],
+    [
+     "RTL_MODULE",
+     "mc_alu",
+     "weak",
+     1
+    ],
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:14-14",
+     "weak",
+     -2
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -8
+    ]
+   ],
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_alu.sv:15-15",
+    "kind": "RTL_REGION",
+    "score": 13,
+    "tier": "confirmed"
+   }
+  },
+  {
+   "group_id": "G-da15e8786b18",
+   "hypotheses": [
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:15-15",
+     "confirmed",
+     9
+    ],
+    [
+     "TOOLCHAIN",
+     "tool",
+     "weak",
+     2
+    ],
+    [
+     "RTL_MODULE",
+     "mc_top",
+     "weak",
+     -1
+    ],
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "insufficient_evidence",
+     -2
+    ],
+    [
+     "RTL_REGION",
+     "phase15/rtl/mc_alu.sv:14-14",
+     "weak",
+     -3
+    ]
+   ],
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_alu.sv:15-15",
+    "kind": "RTL_REGION",
+    "score": 9,
+    "tier": "confirmed"
+   }
+  }
+ ],
+ "expect": {
+  "newly_failing": true,
+  "repair": "PATCH_REJECTED"
+ },
+ "experiments": [
+  {
+   "experiment_id": "X-d9fb7e7a92",
+   "summary": "rerun: {'t_alu_cocotb': 'fail', 't_alu_formal': 'fail', 't_alu_sim': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-8e3be45ec9",
+   "summary": "region restored: {'t_alu_cocotb': 'pass', 't_alu_formal': 'pass', 't_alu_sim': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-3daa0fff18": "supports"
+   }
+  },
+  {
+   "experiment_id": "X-938a4ea911",
+   "summary": "region restored: {'t_alu_cocotb': 'fail', 't_alu_formal': 'fail', 't_alu_sim': 'fail'}; still failing",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-d3c252ec88": "weakens"
+   }
+  },
+  {
+   "experiment_id": "X-502bb4e1bd",
+   "summary": "rerun: {'t_top_random_vl': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  },
+  {
+   "experiment_id": "X-19d328c94d",
+   "summary": "region restored: {'t_top_random_vl': 'fail'}; still failing",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-6143247d95": "weakens"
+   }
+  },
+  {
+   "experiment_id": "X-6c7cfe49b0",
+   "summary": "region restored: {'t_top_random_vl': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION",
+   "verdicts": {
+    "H-07959a7d6f": "supports"
+   }
+  }
+ ],
+ "experiments_s": 63.947,
+ "failing_tests": [
+  "t_alu_cocotb",
+  "t_alu_formal",
+  "t_alu_sim",
+  "t_top_random_vl"
+ ],
+ "ground_truth_full_regression": {
+  "t_alu_cocotb": "fail",
+  "t_alu_formal": "fail",
+  "t_alu_sim": "fail",
+  "t_ctrl_formal": "pass",
+  "t_ctrl_sim": "pass",
+  "t_fifo_formal": "pass",
+  "t_fifo_sim": "pass",
+  "t_regfile_sim": "pass",
+  "t_rst_sim": "pass",
+  "t_top_random_iv": "pass",
+  "t_top_random_vl": "fail",
+  "t_top_smoke": "pass"
+ },
+ "groups": [
+  {
+   "group_id": "G-3670fbf62fd3",
+   "members": 4,
+   "stages": [
+    "alu-cc-test",
+    "alu-fv-prove",
+    "alu-sim-run"
+   ]
+  },
+  {
+   "group_id": "G-da15e8786b18",
+   "members": 1,
+   "stages": [
+    "top-rand-vl-run"
+   ]
+  }
+ ],
+ "id": "S14",
+ "localisation": {
+  "candidates": 2,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "repair_s": 61.194,
+ "repairs": [
+  {
+   "candidate": "RP-a7bdf70fa502",
+   "comparison": {
+    "t_alu_cocotb": "still_failing",
+    "t_alu_formal": "still_failing",
+    "t_alu_sim": "still_failing",
+    "t_ctrl_formal": "unchanged_pass",
+    "t_ctrl_sim": "unchanged_pass",
+    "t_top_random_iv": "newly_failing",
+    "t_top_random_vl": "still_failing",
+    "t_top_smoke": "newly_failing"
+   },
+   "reasons": [
+    "original failing test(s) not fixed: {'t_alu_cocotb': 'still_failing', 't_alu_formal': 'still_failing', 't_alu_sim': 'still_failing'}",
+    "newly failing on the candidate: ['t_top_random_iv', 't_top_smoke']"
+   ],
+   "state": "VALIDATION_FAILED",
+   "static_problems": [],
+   "strategy": "ENGINEER_DIFF",
+   "validation": "PATCH_REJECTED"
+  }
+ ],
+ "reproduced": true,
+ "title": "engineer repair that fixes SLTU but breaks SUB",
+ "total_s": 163.244,
+ "triage": [
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "alu-sim-run",
+   "subcategory": "DATAPATH_MISMATCH",
+   "uncertainty": "low"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "alu-fv-prove",
+   "subcategory": "FORMAL_COUNTEREXAMPLE",
+   "uncertainty": "medium"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "alu-cc-test",
+   "subcategory": "DATAPATH_MISMATCH",
+   "uncertainty": "low"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "alu-cc-test",
+   "subcategory": "DATAPATH_MISMATCH",
+   "uncertainty": "low"
+  },
+  {
+   "category": "DESIGN",
+   "regression": "REGRESSION_CANDIDATE",
+   "stage": "top-rand-vl-run",
+   "subcategory": "FUNCTIONAL_MISMATCH",
+   "uncertainty": "low"
+  }
+ ],
+ "verdict": {
+  "checks": {
+   "newly_failing": true,
+   "repair": true
+  },
+  "met": true
+ }
+}

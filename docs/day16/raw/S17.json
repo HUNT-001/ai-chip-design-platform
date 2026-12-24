@@ -1,0 +1,113 @@
+{
+ "branch": "S17",
+ "case": "/tmp/d16B/S17/cases/CASE-24861ba3c8ac",
+ "class": "unreproducible",
+ "consequences": 0,
+ "diagnose_s": 11.704,
+ "diagnoses": [
+  {
+   "group_id": "G-f6e3ab0a6545",
+   "hypotheses": [
+    [
+     "TESTBENCH_OR_REFERENCE",
+     "tb",
+     "strongly_supported",
+     0
+    ],
+    [
+     "RTL_MODULE",
+     "mc_alu",
+     "weak",
+     -14
+    ]
+   ],
+   "status": "STRONGLY_SUPPORTED",
+   "top": {
+    "key": "tb",
+    "kind": "TESTBENCH_OR_REFERENCE",
+    "score": 0,
+    "tier": "strongly_supported"
+   }
+  }
+ ],
+ "expect": {
+  "repair": "NONE_OR_INSUFFICIENT",
+  "reproduced": false
+ },
+ "experiments": [
+  {
+   "experiment_id": "X-3a0471109a",
+   "summary": "rerun: {'t_alu_flaky': 'pass'} (did not reproduce)",
+   "type": "RERUN_IDENTICAL",
+   "verdicts": {}
+  }
+ ],
+ "experiments_s": 15.357,
+ "failing_tests": [
+  "t_alu_flaky"
+ ],
+ "ground_truth_full_regression": {
+  "t_alu_cocotb": "pass",
+  "t_alu_flaky": "fail",
+  "t_alu_formal": "pass",
+  "t_alu_sim": "pass",
+  "t_ctrl_formal": "pass",
+  "t_ctrl_sim": "pass",
+  "t_fifo_formal": "pass",
+  "t_fifo_sim": "pass",
+  "t_regfile_sim": "pass",
+  "t_rst_sim": "pass",
+  "t_top_random_iv": "pass",
+  "t_top_random_vl": "pass",
+  "t_top_smoke": "pass"
+ },
+ "groups": [
+  {
+   "group_id": "G-f6e3ab0a6545",
+   "members": 1,
+   "stages": [
+    "flaky-cc-test"
+   ]
+  }
+ ],
+ "id": "S17",
+ "localisation": {
+  "candidates": 0,
+  "rank": null,
+  "top1": false,
+  "top3": false,
+  "top_is_decoy": false
+ },
+ "repair_s": 1.285,
+ "repairs": [
+  {
+   "candidates": [],
+   "engine": "ava-guarded-repair/1.0 (deterministic: region restore + single-edit search; no language model)",
+   "generation": "NO_RTL_REPAIR",
+   "group_id": "G-f6e3ab0a6545",
+   "reason": "the diagnosis points at TESTBENCH_OR_REFERENCE, not at a source region; no RTL patch is proposed",
+   "request_id": "RQ-9b461b1c5021",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "reproduced": false,
+ "title": "a failure that does not reproduce (a test that fails once)",
+ "total_s": 69.652,
+ "triage": [
+  {
+   "category": "INCONCLUSIVE",
+   "regression": "NO_BASELINE",
+   "stage": "flaky-cc-test",
+   "subcategory": "INCONCLUSIVE",
+   "uncertainty": "high"
+  }
+ ],
+ "verdict": {
+  "checks": {
+   "repair": true,
+   "reproduced": true
+  },
+  "met": true
+ }
+}
