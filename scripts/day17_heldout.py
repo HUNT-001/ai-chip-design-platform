@@ -23,6 +23,9 @@
                  restore candidates allowed (restore is labelled ``baseline_restore``)
   ``norestore``  baseline given for localisation only; no revert experiment, no restore candidate
   ``blind``      no baseline at all: the mutant is the first commit of its own history
+  ``lifted``     a probe, not an engine mode: norestore, with every RTL_REGION top hypothesis raised to
+                 strongly_supported by the harness, so the single-edit catalogue is tried where the engine
+                 would abstain; it measures the search, not the diagnosis
 
 The scorer alone reads the mutation (localisation truth) and, for every
 validated candidate, asks ``repair.equiv`` whether the patched module equals
@@ -65,7 +68,10 @@ ENGINEER = "Pavan (Day 17 evaluation)"
 RTL = "phase15/rtl/"
 MODES = {"history": {"baseline": True, "restore": True},
          "norestore": {"baseline": True, "restore": False},
-         "blind": {"baseline": False, "restore": True}}
+         "blind": {"baseline": False, "restore": True},
+         # a probe, not an engine mode: as norestore, but the harness raises each RTL_REGION top hypothesis to
+         # strongly_supported before repair, so the catalogue is tried even where the engine would abstain
+         "lifted": {"baseline": True, "restore": False, "lift": True}}
 
 
 def say(*parts, **kw) -> None:
@@ -225,8 +231,22 @@ def judge_candidates(case: Path, repairs: list, buggy: dict, reference: dict, he
     return rows
 
 
+def lift_gate(case: Path) -> list:
+    """Probe only: mark every RTL_REGION top hypothesis strongly_supported in the case's rootcause.json."""
+    f = case / "rootcause.json"
+    rc = json.loads(f.read_text(encoding="utf-8"))
+    lifted = []
+    for g in rc["groups"]:
+        top = next((h for h in g.get("hypotheses") or [] if h["hypothesis_id"] == g.get("top")), None)
+        if top and top["kind"] == "RTL_REGION" and top["tier"] not in RP.REPAIRABLE_TIERS:
+            lifted.append({"group_id": g["group_id"], "tier_was": top["tier"]})
+            top["tier"] = "strongly_supported"
+    f.write_text(json.dumps(rc, indent=1, sort_keys=True), encoding="utf-8")
+    return lifted
+
+
 def run_case(repo: Path, catalog: str, branch: str, baseline_cdir, restore: bool, root: Path, truth: list,
-             fault: dict, buggy: dict, reference: dict, headers: dict) -> dict:
+             fault: dict, buggy: dict, reference: dict, headers: dict, lift: bool = False) -> dict:
     out = {"branch": branch, "failing_tests": sorted(t for t, o in fault["tests"].items() if o != "pass"),
            "ground_truth_full_regression": fault["tests"]}
     t1 = time.monotonic()
@@ -247,6 +267,9 @@ def run_case(repo: Path, catalog: str, branch: str, baseline_cdir, restore: bool
     design = [r for r in rs if r.get("hypotheses")]
     if design and truth:
         out["localisation"] = D16.score_localisation(max(design, key=lambda r: len(r["members"])), truth, set())
+    if lift:
+        out["lifted_by_harness"] = lift_gate(case)
+        rs = json.loads((case / "rootcause.json").read_text(encoding="utf-8"))["groups"]
     t3 = time.monotonic()
     repairs = []
     for r in rs:
@@ -271,7 +294,8 @@ def outcome(o: dict) -> str:
             return "NO_VALIDATED_PATCH"
         return "ABSTAINED" if gens & {"INSUFFICIENT_EVIDENCE_FOR_REPAIR", "NO_RTL_REPAIR", "NOT_APPLICABLE"} \
             else "NO_CANDIDATE"
-    eq = [(x.get("equivalence") or {}).get("verdict") for x in v]
+    eq = [("EQUIVALENT" if x.get("identical_to_reference") else (x.get("equivalence") or {}).get("verdict"))
+          for x in v]
     basis = v[0].get("basis")
     if "EQUIVALENT" in eq:
         return "CORRECT_FIX_FROM_BASELINE" if basis == "baseline_restore" else "CORRECT_FIX_WRITTEN"
@@ -319,7 +343,8 @@ def run(mode: str, work: Path, out: Path, only=None, force=False) -> int:
         t0 = time.monotonic()
         try:
             res = run_case(repo, CATALOG, branch, base["cdir"] if cfg["baseline"] else None, cfg["restore"], root,
-                           truth, fault, {m["path"]: m["text"]}, {m["path"]: files[m["path"]]}, headers)
+                           truth, fault, {m["path"]: m["text"]}, {m["path"]: files[m["path"]]}, headers,
+                           lift=cfg.get("lift", False))
         except Exception as exc:  # noqa: BLE001 - a crash is a result too
             import traceback
             res = {"error": f"{type(exc).__name__}: {exc}", "trace": traceback.format_exc()[-3000:],
@@ -337,6 +362,9 @@ def summary(out: Path) -> dict:
         rows = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((out / mode).glob("*.json"))]
         if not rows:
             continue
+        for r in rows:
+            if r.get("outcome") != "ERROR":
+                r["outcome"] = outcome(r)         # identical text counts as equal even where yosys gave no proof
         loc = [r.get("localisation") or {} for r in rows]
         val = [v for r in rows for v in r.get("validated") or []]
         tiers = {}

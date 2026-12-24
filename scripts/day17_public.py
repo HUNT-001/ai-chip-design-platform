@@ -260,7 +260,7 @@ def run(mode: str, bench: Path, work: Path, out: Path, only=None, force=False) -
                 truth = [(h["path"], h["new_start"], h["new_start"] + max(h["new_len"], 1) - 1, h)
                          for h in LO.hunks(repo, "base", c["bug"])]
                 res = H.run_case(repo, catalog, branch, base["cdir"] if cfg["baseline"] else None, cfg["restore"],
-                                 root, truth, fault, bug, ref, {})
+                                 root, truth, fault, bug, ref, {}, lift=cfg.get("lift", False))
             except Exception as exc:  # noqa: BLE001
                 import traceback
                 res = {"error": f"{type(exc).__name__}: {exc}", "trace": traceback.format_exc()[-3000:],
