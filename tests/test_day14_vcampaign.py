@@ -91,8 +91,9 @@ def script(kind: str, behave: str) -> list:
         line = {"pass": "SIM_RESULT PASS n=20000 fails=0",
                 "fail": "MISMATCH op=0 a=deadbeef b=00000001 y=deadbef1 g=deadbef0\\nSIM_RESULT FAIL n=20000 fails=1",
                 "exit0_fail_line": "SIM_RESULT FAIL n=20000 fails=1",
+                "zero_vectors": "SIM_RESULT PASS n=0 fails=0",
                 "no_line": "garbage"}[behave]
-        code = 0 if behave in ("pass", "exit0_fail_line") else (1 if behave == "fail" else 3)
+        code = 0 if behave in ("pass", "exit0_fail_line", "zero_vectors") else (1 if behave == "fail" else 3)
         return _py(f"import sys; open('sim.log','w').write('{line}\\n'); sys.exit({code})")
     if kind == "cocotb_test":
         if behave == "exit0_no_output":
@@ -466,3 +467,19 @@ def test_real_tools_clean_and_buggy_alu(tmp_path, repo):
     assert {"SIM_PASS_FORMAL_CEX", "TESTBENCH_DISAGREEMENT"} <= {c["type"] for c in bad["conflicts"]}
     assert any(c["type"] == "SHARED_FAILURE_INPUT" for c in bad["correlations"])
     assert any(c["type"] == "REGRESSION_CANDIDATE" for c in bad["correlations"])
+
+
+def test_a_testbench_that_checked_zero_vectors_is_not_a_pass(tmp_path, repo, fixture):
+    """`SIM_RESULT PASS n=0 fails=0` is a testbench reporting that it compared nothing.  It
+    ran and exited 0, so exit status and output agree; that agreement is about nothing.
+    A verdict needs at least one check, so this is INCOMPLETE, never PASS (nor FAIL:
+    nothing was found wrong either)."""
+    _, a = run(tmp_path, repo, load_spec(), {"vl-sim": "zero_vectors", "iv-sim": "zero_vectors"},
+               fixture=fixture)
+    for stage in ("vl-sim", "iv-sim"):
+        assert cls(a, stage) == ["INCOMPLETE"], (stage, cls(a, stage))
+    r = next(r for r in a["results"] if r["stage"] == "vl-sim")
+    assert "0" in r["reason"] and "vector" in r["reason"], r["reason"]
+    # the control: the same stages with vectors are still PASS
+    _, ok = run(tmp_path / "ok", repo, load_spec(), fixture=fixture)
+    assert cls(ok, "vl-sim") == ["PASS"] and cls(ok, "iv-sim") == ["PASS"]
