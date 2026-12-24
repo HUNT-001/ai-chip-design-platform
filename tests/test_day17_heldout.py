@@ -164,3 +164,17 @@ def test_mutant_manifest_entry_is_json_and_hashes_its_text():
     e = MU.manifest_entry(m, FILES[m["path"]])
     json.dumps(e)
     assert e["mutant_sha256"] == LO.sha(m["text"]) and e["diff"].startswith("diff --git")
+
+
+# ── lint judges what the patch adds, not what the design already had ─────────
+
+def test_lint_only_rejects_errors_the_patch_introduced():
+    from ava_graph.repair import validate as VA
+    base = ["%Error-NEEDTIMINGOPT: pub/fsm/fsm_full.v:81:14: Use --timing or --no-timing",
+            "%Error-NEEDTIMINGOPT: pub/fsm/fsm_full.v:82:14: Use --timing or --no-timing"]
+    shifted = ["%Error-NEEDTIMINGOPT: pub/fsm/fsm_full.v:82:14: Use --timing or --no-timing",
+               "%Error-NEEDTIMINGOPT: pub/fsm/fsm_full.v:83:14: Use --timing or --no-timing"]
+    assert VA.new_lint_errors(shifted, base) == []
+    extra = shifted + ["%Error: pub/fsm/fsm_full.v:40:3: syntax error, unexpected ';'"]
+    assert VA.new_lint_errors(extra, base) == [extra[-1]]
+    assert VA.new_lint_errors(base + base[:1], base) == [base[0]]        # one more of the same kind is new
