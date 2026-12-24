@@ -76,6 +76,15 @@ def command_for(stage: Dict[str, Any]) -> Dict[str, Any]:
     kind, a = stage["kind"], stage.get("args") or {}
     py = M.PYTHON_PLACEHOLDER
     if kind == "verilator_build":
+        if a.get("coverage"):
+            # Day 18: a coverage build.  Verilator 5.020's generated --main never writes coverage.dat, so the
+            # build links drivers/vl_cov_main.cpp (same run loop, then writes the database) instead.
+            main = f"{DRIVERS}/vl_cov_main.cpp"
+            cmd = ["verilator", "--cc", "--exe", "--build", "--timing", "-Wno-fatal", "--coverage", "--prefix", "Vtb",
+                   "--top-module", a["top"], "-Mdir", "obj", *_defines(a), *_repo(a["sources"]),
+                   f"{M.REPO_PREFIX}{main}", "-o", "Vtb"]
+            return {"command": cmd, "repo_sources": [*a["sources"], main], "inputs": ["build.json"],
+                    "outputs": ["obj/Vtb"], "write": {"build.json": a}}
         cmd = ["verilator", "--binary", "--timing", "-Wno-fatal", "--top-module", a["top"], "-Mdir", "obj",
                *_defines(a), *_repo(a["sources"]), "-o", "Vtb"]
         return {"command": cmd, "repo_sources": a["sources"], "inputs": ["build.json"], "outputs": ["obj/Vtb"],
@@ -83,8 +92,11 @@ def command_for(stage: Dict[str, Any]) -> Dict[str, Any]:
     if kind == "verilator_run":
         seed = int(stage["seed"])
         cmd = [py, f"{M.REPO_PREFIX}{DRIVERS}/sim_drive.py", "sim.log", "./Vtb", f"+verilator+seed+{seed}"]
-        return {"command": cmd, "repo_sources": [f"{DRIVERS}/sim_drive.py"], "inputs": ["Vtb"],
-                "outputs": ["sim.log"], "copy": {"verilator_build": {"obj/Vtb": "Vtb"}}}
+        out = {"command": cmd, "repo_sources": [f"{DRIVERS}/sim_drive.py"], "inputs": ["Vtb"],
+               "outputs": ["sim.log"], "copy": {"verilator_build": {"obj/Vtb": "Vtb"}}}
+        if a.get("coverage"):  # a --coverage binary writes coverage.dat in its working directory at exit
+            out["optional_outputs"] = ["coverage.dat"]
+        return out
     if kind == "icarus_build":
         cmd = ["iverilog", "-g2012", "-s", a["top"], *_defines(a), "-o", "tb.vvp", *_repo(a["sources"])]
         return {"command": cmd, "repo_sources": a["sources"], "inputs": ["build.json"], "outputs": ["tb.vvp"],

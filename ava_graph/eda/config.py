@@ -65,6 +65,8 @@ def check_args(kind: str, args: Dict[str, Any], where: str = "args") -> List[str
                 why = _path_problem(p)
                 if why:
                     errs.append(f"{where}.{k} entry {p!r} {why}")
+    if "coverage" in args and not isinstance(args["coverage"], bool):
+        errs.append(f"{where}.coverage must be true or false")
     for k in ("defines", "params", "plusargs"):
         v = args.get(k)
         if v is None:

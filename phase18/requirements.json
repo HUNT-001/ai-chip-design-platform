@@ -1,0 +1,137 @@
+{
+ "schema": "ava-requirements/1.0",
+ "design": "minicore",
+ "catalog": "phase18/catalog.json",
+ "source": "Authored on Day 18 from the Day 15 catalog's objective claims. minicore is a fixture design with no external specification; spec_section names the section of this file's own numbering.",
+ "requirements": [
+  {
+   "id": "REQ-ALU-01",
+   "title": "ALU arithmetic",
+   "statement": "The ALU result equals the reference model for every opcode and every operand pair.",
+   "spec_section": "minicore-req 2.1",
+   "criticality": "high",
+   "mandatory": true,
+   "objectives": [
+    "mc.alu.arith",
+    "mc.alu.formal"
+   ],
+   "modules": [
+    "mc_alu"
+   ]
+  },
+  {
+   "id": "REQ-RF-01",
+   "title": "Register storage",
+   "statement": "A write lands in the addressed register, a read returns the last write, and register 0 reads zero.",
+   "spec_section": "minicore-req 2.2",
+   "criticality": "high",
+   "mandatory": true,
+   "objectives": [
+    "mc.rf.storage"
+   ],
+   "modules": [
+    "mc_regfile"
+   ]
+  },
+  {
+   "id": "REQ-RF-02",
+   "title": "Register reset",
+   "statement": "Reset clears every register.",
+   "spec_section": "minicore-req 2.2",
+   "criticality": "normal",
+   "mandatory": false,
+   "objectives": [
+    "mc.rf.reset"
+   ],
+   "modules": [
+    "mc_regfile"
+   ]
+  },
+  {
+   "id": "REQ-FIFO-01",
+   "title": "FIFO ordering and flow control",
+   "statement": "Entries leave in the order they entered; ready, valid and count follow the occupancy; nothing is lost or duplicated.",
+   "spec_section": "minicore-req 2.3",
+   "criticality": "critical",
+   "mandatory": true,
+   "objectives": [
+    "mc.fifo.order",
+    "mc.fifo.protocol"
+   ],
+   "modules": [
+    "mc_fifo"
+   ]
+  },
+  {
+   "id": "REQ-CTRL-01",
+   "title": "Command handshake",
+   "statement": "The controller accepts a command only when idle and writes once per command.",
+   "spec_section": "minicore-req 2.4",
+   "criticality": "critical",
+   "mandatory": true,
+   "objectives": [
+    "mc.ctrl.fsm"
+   ],
+   "modules": [
+    "mc_ctrl"
+   ]
+  },
+  {
+   "id": "REQ-CTRL-02",
+   "title": "Illegal commands",
+   "statement": "An illegal command raises err, which stays until reset and stops writes.",
+   "spec_section": "minicore-req 2.4",
+   "criticality": "high",
+   "mandatory": true,
+   "objectives": [
+    "mc.ctrl.illegal"
+   ],
+   "modules": [
+    "mc_ctrl"
+   ]
+  },
+  {
+   "id": "REQ-RST-01",
+   "title": "Reset synchroniser",
+   "statement": "Reset asserts asynchronously and releases on the second clock edge after the input releases.",
+   "spec_section": "minicore-req 2.5",
+   "criticality": "critical",
+   "mandatory": true,
+   "objectives": [
+    "mc.rst.sync"
+   ],
+   "modules": [
+    "mc_rst_sync"
+   ]
+  },
+  {
+   "id": "REQ-TOP-01",
+   "title": "End-to-end dataflow",
+   "statement": "Commands flow through FIFO, controller, ALU and register file to the right register, as a sequential model predicts.",
+   "spec_section": "minicore-req 3.1",
+   "criticality": "critical",
+   "mandatory": true,
+   "objectives": [
+    "mc.top.integration",
+    "mc.top.dataflow"
+   ],
+   "modules": [
+    "mc_top"
+   ]
+  },
+  {
+   "id": "REQ-TOP-02",
+   "title": "Back-pressure throughput",
+   "statement": "With the register file always ready, the core retires one command every four cycles at most.",
+   "spec_section": "minicore-req 3.2",
+   "criticality": "normal",
+   "mandatory": false,
+   "objectives": [
+    "mc.top.throughput"
+   ],
+   "modules": [
+    "mc_top"
+   ]
+  }
+ ]
+}

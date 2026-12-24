@@ -138,7 +138,8 @@ def test_descriptors_cover_every_kind_and_validate():
     for d in ds:
         assert C.check_descriptor(d) == [], d["kind"]
         assert d["isolation"]["sandbox"] is False  # no claim of a sandbox
-    assert not any(d["supports"]["coverage"] for d in ds)  # not implemented, so not claimed
+    # Day 18: Verilator coverage is implemented (opt-in per stage); no other kind claims it
+    assert {d["kind"] for d in ds if d["supports"]["coverage"]} == {"verilator_build", "verilator_run"}
 
 
 def test_discover_reports_missing_tool():

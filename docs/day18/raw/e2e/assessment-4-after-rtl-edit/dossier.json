@@ -1,0 +1,4534 @@
+{
+ "assessment": {
+  "approvals": [],
+  "gates": [
+   {
+    "evidence": [],
+    "gate_id": "G01-trace",
+    "kind": "traceability",
+    "measured": {
+     "REQ-ALU-01": "MAPPED",
+     "REQ-CTRL-01": "MAPPED",
+     "REQ-CTRL-02": "MAPPED",
+     "REQ-FIFO-01": "MAPPED",
+     "REQ-RF-01": "MAPPED",
+     "REQ-RF-02": "MAPPED",
+     "REQ-RST-01": "MAPPED",
+     "REQ-TOP-01": "MAPPED",
+     "REQ-TOP-02": "UNMAPPED"
+    },
+    "outcome": "PASS",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "every requirement in scope maps to objectives that have tests",
+    "required": "mandatory requirements MAPPED",
+    "violations": [],
+    "waivers": []
+   },
+   {
+    "evidence": [
+     "CP-0f48faa79f0f-alu-sim-build-r1-a0",
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-build-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-build-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-alu-cc-build-r1-a0",
+     "CP-6d8541d8c5ff-alu-cc-test-r1-a0",
+     "CP-6d8541d8c5ff-alu-fv-prove-r1-a0",
+     "CP-6d8541d8c5ff-ctrl-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-fifo-fv-prove-r1-a0",
+     "CP-6d8541d8c5ff-rf-sim-build-r1-a0",
+     "CP-6d8541d8c5ff-rf-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-iv-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "gate_id": "G02-requirements",
+    "kind": "requirement_verification",
+    "measured": {
+     "REQ-ALU-01": "VERIFIED_WITH_EVIDENCE",
+     "REQ-CTRL-01": "INCOMPLETELY_VERIFIED",
+     "REQ-CTRL-02": "INCOMPLETELY_VERIFIED",
+     "REQ-FIFO-01": "VERIFIED_WITH_EVIDENCE",
+     "REQ-RF-01": "VERIFIED_WITH_EVIDENCE",
+     "REQ-RST-01": "VERIFIED_WITH_EVIDENCE",
+     "REQ-TOP-01": "INCOMPLETELY_VERIFIED"
+    },
+    "outcome": "INCOMPLETE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "requirements in scope are not all verified",
+    "required": "mandatory requirements VERIFIED_WITH_EVIDENCE",
+    "violations": [
+     {
+      "requirement": "REQ-CTRL-01",
+      "state": "INCOMPLETELY_VERIFIED"
+     },
+     {
+      "requirement": "REQ-CTRL-02",
+      "state": "INCOMPLETELY_VERIFIED"
+     },
+     {
+      "requirement": "REQ-TOP-01",
+      "state": "INCOMPLETELY_VERIFIED"
+     }
+    ],
+    "waivers": []
+   },
+   {
+    "evidence": [
+     "CP-0f48faa79f0f-rst-sim-build-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-alu-fv-prove-r1-a0",
+     "CP-6d8541d8c5ff-fifo-fv-prove-r1-a0"
+    ],
+    "gate_id": "G03-mandatory-tests",
+    "kind": "mandatory_tests",
+    "measured": {
+     "t_alu_formal": "PASS",
+     "t_ctrl_formal": "STALE",
+     "t_fifo_formal": "PASS",
+     "t_rst_sim": "PASS",
+     "t_top_smoke": "STALE"
+    },
+    "outcome": "INCOMPLETE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "mandatory tests are protected from optimisation: each must be run on the target",
+    "required": "every mandatory test has a fresh, valid PASS",
+    "violations": [
+     {
+      "state": "STALE",
+      "test": "t_ctrl_formal",
+      "waived": false
+     },
+     {
+      "state": "STALE",
+      "test": "t_top_smoke",
+      "waived": false
+     }
+    ],
+    "waivers": []
+   },
+   {
+    "evidence": [
+     "CP-0f48faa79f0f-alu-sim-build-r1-a0",
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-build-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-build-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-alu-cc-build-r1-a0",
+     "CP-6d8541d8c5ff-alu-cc-test-r1-a0",
+     "CP-6d8541d8c5ff-alu-fv-prove-r1-a0",
+     "CP-6d8541d8c5ff-ctrl-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-fifo-fv-prove-r1-a0",
+     "CP-6d8541d8c5ff-rf-sim-build-r1-a0",
+     "CP-6d8541d8c5ff-rf-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-iv-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "gate_id": "G04-regression",
+    "kind": "regression",
+    "measured": {
+     "failing_tests": []
+    },
+    "outcome": "PASS",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "no test fails on the target",
+    "required": "no fresh FAIL verdict",
+    "violations": [],
+    "waivers": []
+   },
+   {
+    "evidence": [
+     "CP-0f48faa79f0f-alu-sim-build-r1-a0",
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-build-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-build-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-alu-cc-build-r1-a0",
+     "CP-6d8541d8c5ff-alu-cc-test-r1-a0",
+     "CP-6d8541d8c5ff-alu-fv-prove-r1-a0",
+     "CP-6d8541d8c5ff-ctrl-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-fifo-fv-prove-r1-a0",
+     "CP-6d8541d8c5ff-rf-sim-build-r1-a0",
+     "CP-6d8541d8c5ff-rf-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-iv-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "gate_id": "G05-evidence-complete",
+    "kind": "evidence_completeness",
+    "measured": null,
+    "outcome": "PASS",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "every verdict used has complete VOE evidence",
+    "required": "every verdict's VOE evidence complete",
+    "violations": [],
+    "waivers": []
+   },
+   {
+    "evidence": [
+     "CP-0f48faa79f0f-alu-sim-build-r1-a0",
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-build-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-build-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-alu-cc-build-r1-a0",
+     "CP-6d8541d8c5ff-alu-cc-test-r1-a0",
+     "CP-6d8541d8c5ff-alu-fv-prove-r1-a0",
+     "CP-6d8541d8c5ff-ctrl-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-fifo-fv-prove-r1-a0",
+     "CP-6d8541d8c5ff-rf-sim-build-r1-a0",
+     "CP-6d8541d8c5ff-rf-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-iv-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "gate_id": "G06-evidence-integrity",
+    "kind": "evidence_integrity",
+    "measured": {
+     "problems": []
+    },
+    "outcome": "PASS",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "records and artifacts check out",
+    "required": "no invalid evidence; every record matches its digest; every cited artifact present and hash-equal",
+    "violations": [],
+    "waivers": []
+   },
+   {
+    "evidence": [],
+    "gate_id": "G07-freshness",
+    "kind": "evidence_freshness",
+    "measured": {
+     "freshness": {
+      "FRESH": 16,
+      "MISSING_SOURCE": 0,
+      "NO_SOURCE_RECORD": 0,
+      "STALE_RTL": 5,
+      "STALE_TESTBENCH": 0,
+      "STALE_TOOL": 0
+     },
+     "stale_mandatory_tests": [
+      "t_ctrl_formal",
+      "t_top_smoke"
+     ]
+    },
+    "outcome": "INCOMPLETE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "stale evidence is not reused",
+    "required": "mandatory evidence is fresh",
+    "violations": [
+     "t_ctrl_formal",
+     "t_top_smoke"
+    ],
+    "waivers": []
+   },
+   {
+    "evidence": [
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-ctrl-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-rf-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "gate_id": "G08-code-coverage",
+    "kind": "code_coverage",
+    "measured": {
+     "mc_alu:line": "10/10",
+     "mc_fifo:branch": "8/8",
+     "mc_fifo:line": "2/2",
+     "mc_regfile:branch": "2/2",
+     "mc_regfile:line": "3/3",
+     "mc_rst_sync:branch": "2/2",
+     "mc_rst_sync:line": "1/1"
+    },
+    "outcome": "INCOMPLETE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "required coverage was not measured (unknown)",
+    "required": {
+     "mc_alu": {
+      "branch": 80.0,
+      "line": 90.0
+     },
+     "mc_ctrl": {
+      "branch": 80.0,
+      "line": 90.0
+     },
+     "mc_fifo": {
+      "branch": 80.0,
+      "line": 90.0
+     },
+     "mc_regfile": {
+      "branch": 80.0,
+      "line": 90.0
+     },
+     "mc_rst_sync": {
+      "branch": 80.0,
+      "line": 90.0
+     },
+     "mc_top": {
+      "branch": 80.0,
+      "line": 90.0
+     }
+    },
+    "violations": [
+     "policy asks for branch coverage >= 80.0% of mc_ctrl; no valid fresh measurement (NOT_MEASURED)",
+     "policy asks for line coverage >= 90.0% of mc_ctrl; no valid fresh measurement (NOT_MEASURED)"
+    ],
+    "waivers": []
+   },
+   {
+    "evidence": [],
+    "gate_id": "G09-functional-coverage",
+    "kind": "functional_coverage",
+    "measured": {},
+    "outcome": "NOT_APPLICABLE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "this policy sets no minimum for this coverage kind",
+    "required": "no minimum configured",
+    "violations": [],
+    "waivers": []
+   },
+   {
+    "evidence": [],
+    "gate_id": "G10-assertions",
+    "kind": "assertions",
+    "measured": {
+     "phase15/formal/mc_alu_fv.sv:24": "PROVEN",
+     "phase15/formal/mc_ctrl_fv.sv:29": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:30": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:31": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:34": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:35": "NOT_RUN",
+     "phase15/formal/mc_fifo_fv.sv:29": "BOUNDED_PROVEN",
+     "phase15/formal/mc_fifo_fv.sv:30": "BOUNDED_PROVEN",
+     "phase15/formal/mc_fifo_fv.sv:31": "BOUNDED_PROVEN",
+     "phase15/formal/mc_fifo_fv.sv:34": "BOUNDED_PROVEN"
+    },
+    "outcome": "INCOMPLETE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "assertions not evaluated or disabled",
+    "required": "every assertion evaluated",
+    "violations": [
+     {
+      "class": "ASSERTION_NOT_EVALUATED",
+      "gap_id": "GAP-18cf22f249d4",
+      "subject": "phase15/formal/mc_ctrl_fv.sv:29",
+      "why": "no fresh, valid result of the stage that checks this harness"
+     },
+     {
+      "class": "ASSERTION_NOT_EVALUATED",
+      "gap_id": "GAP-9c1cf3925564",
+      "subject": "phase15/formal/mc_ctrl_fv.sv:30",
+      "why": "no fresh, valid result of the stage that checks this harness"
+     },
+     {
+      "class": "ASSERTION_NOT_EVALUATED",
+      "gap_id": "GAP-fab11532bfcb",
+      "subject": "phase15/formal/mc_ctrl_fv.sv:31",
+      "why": "no fresh, valid result of the stage that checks this harness"
+     },
+     {
+      "class": "ASSERTION_NOT_EVALUATED",
+      "gap_id": "GAP-177e3a05d0fe",
+      "subject": "phase15/formal/mc_ctrl_fv.sv:34",
+      "why": "no fresh, valid result of the stage that checks this harness"
+     },
+     {
+      "class": "ASSERTION_NOT_EVALUATED",
+      "gap_id": "GAP-3f504ae69873",
+      "subject": "phase15/formal/mc_ctrl_fv.sv:35",
+      "why": "no fresh, valid result of the stage that checks this harness"
+     }
+    ],
+    "waivers": []
+   },
+   {
+    "evidence": [],
+    "gate_id": "G11-formal",
+    "kind": "formal",
+    "measured": {
+     "phase15/formal/mc_alu_fv.sv:24": "PROVEN",
+     "phase15/formal/mc_ctrl_fv.sv:29": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:30": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:31": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:34": "NOT_RUN",
+     "phase15/formal/mc_ctrl_fv.sv:35": "NOT_RUN",
+     "phase15/formal/mc_fifo_fv.sv:29": "BOUNDED_PROVEN@12",
+     "phase15/formal/mc_fifo_fv.sv:30": "BOUNDED_PROVEN@12",
+     "phase15/formal/mc_fifo_fv.sv:31": "BOUNDED_PROVEN@12",
+     "phase15/formal/mc_fifo_fv.sv:34": "BOUNDED_PROVEN@12"
+    },
+    "outcome": "INCOMPLETE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "some properties do not reach the result the policy requires (bounded results are not counted as proofs)",
+    "required": {
+     "default": "PROVEN",
+     "min_bound": {
+      "t_ctrl_formal": 10,
+      "t_fifo_formal": 12
+     },
+     "per_test": {
+      "t_alu_formal": "PROVEN",
+      "t_ctrl_formal": "BOUNDED_PROVEN",
+      "t_fifo_formal": "BOUNDED_PROVEN"
+     }
+    },
+    "violations": [
+     {
+      "property": "phase15/formal/mc_ctrl_fv.sv:29",
+      "required": "BOUNDED_PROVEN",
+      "result": "NOT_RUN"
+     },
+     {
+      "property": "phase15/formal/mc_ctrl_fv.sv:30",
+      "required": "BOUNDED_PROVEN",
+      "result": "NOT_RUN"
+     },
+     {
+      "property": "phase15/formal/mc_ctrl_fv.sv:31",
+      "required": "BOUNDED_PROVEN",
+      "result": "NOT_RUN"
+     },
+     {
+      "property": "phase15/formal/mc_ctrl_fv.sv:34",
+      "required": "BOUNDED_PROVEN",
+      "result": "NOT_RUN"
+     },
+     {
+      "property": "phase15/formal/mc_ctrl_fv.sv:35",
+      "required": "BOUNDED_PROVEN",
+      "result": "NOT_RUN"
+     }
+    ],
+    "waivers": []
+   },
+   {
+    "evidence": [
+     "CP-0f48faa79f0f-alu-sim-build-r1-a0",
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-build-r1-a0",
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-build-r1-a0",
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-alu-cc-build-r1-a0",
+     "CP-6d8541d8c5ff-alu-cc-test-r1-a0",
+     "CP-6d8541d8c5ff-alu-fv-prove-r1-a0",
+     "CP-6d8541d8c5ff-ctrl-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-fifo-fv-prove-r1-a0",
+     "CP-6d8541d8c5ff-rf-sim-build-r1-a0",
+     "CP-6d8541d8c5ff-rf-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-iv-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "gate_id": "G12-critical-defects",
+    "kind": "critical_defects",
+    "measured": {
+     "failed_requirements": []
+    },
+    "outcome": "PASS",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "no open failure on a critical or high requirement",
+    "required": "no open failure at ['critical', 'high']",
+    "violations": [],
+    "waivers": []
+   },
+   {
+    "evidence": [],
+    "gate_id": "G13-gap-closure",
+    "kind": "gap_closure",
+    "measured": {
+     "open": 5,
+     "waived": 0
+    },
+    "outcome": "INCOMPLETE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "open verification gaps",
+    "required": "no open gap at ['critical', 'high']",
+    "violations": [
+     {
+      "class": "STALE_EVIDENCE",
+      "gap_id": "GAP-66f77cecb4f0",
+      "subject": "t_ctrl_formal",
+      "why": "t_ctrl_formal has results only from changed inputs"
+     },
+     {
+      "class": "STALE_EVIDENCE",
+      "gap_id": "GAP-f8fa59011c03",
+      "subject": "t_ctrl_sim",
+      "why": "t_ctrl_sim has results only from changed inputs"
+     },
+     {
+      "class": "STALE_EVIDENCE",
+      "gap_id": "GAP-45f534ea5985",
+      "subject": "t_top_random_iv",
+      "why": "t_top_random_iv has results only from changed inputs"
+     },
+     {
+      "class": "STALE_EVIDENCE",
+      "gap_id": "GAP-635c1c8531b3",
+      "subject": "t_top_random_vl",
+      "why": "t_top_random_vl has results only from changed inputs"
+     },
+     {
+      "class": "STALE_EVIDENCE",
+      "gap_id": "GAP-c029e0f1413a",
+      "subject": "t_top_smoke",
+      "why": "t_top_smoke has results only from changed inputs"
+     }
+    ],
+    "waivers": []
+   },
+   {
+    "evidence": [],
+    "gate_id": "G14-mutation",
+    "kind": "mutation",
+    "measured": {
+     "score": 1.0
+    },
+    "outcome": "INCOMPLETE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "the mutation run is not of this revision's design files",
+    "required": {
+     "min_score": 0.8
+    },
+    "violations": [
+     "phase15/rtl/mc_ctrl.sv"
+    ],
+    "waivers": []
+   },
+   {
+    "evidence": [],
+    "gate_id": "G15-reproducibility",
+    "kind": "reproducibility",
+    "measured": null,
+    "outcome": "NOT_APPLICABLE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "reproduction is not part of this policy version",
+    "required": "not required by this policy",
+    "violations": [],
+    "waivers": []
+   },
+   {
+    "evidence": [],
+    "gate_id": "G16-human-review",
+    "kind": "human_review",
+    "measured": null,
+    "outcome": "NOT_APPLICABLE",
+    "policy_id": "minicore-readiness",
+    "policy_version": "1.0.0",
+    "rationale": "engineering review comes after this assessment",
+    "required": "not required",
+    "violations": [],
+    "waivers": []
+   }
+  ],
+  "limitations": [
+   "Not claimed: tapeout or silicon signoff readiness, timing closure, DRC/LVS or physical verification, complete formal verification, design correctness.",
+   "Coverage types not measured for at least one module: branch, condition, fsm_state, fsm_transition, functional, line, toggle.",
+   "Formal: vacuity detection, assumption consistency analysis, cover-property reachability are not implemented.",
+   "Waiver names are recorded claims; no identity provider authenticates them.",
+   "Requirements and objectives are what the requirement file and catalog state; the engine cannot tell whether they are the right ones for the design."
+  ],
+  "not_implemented": [
+   "vacuity detection",
+   "assumption consistency analysis",
+   "cover-property reachability"
+  ],
+  "policy": {
+   "id": "minicore-readiness",
+   "sha256": "e55bd7fed17a753bf3a1cb6fc2413805931d301ceb70ec01e9464be866da7592",
+   "version": "1.0.0"
+  },
+  "property_findings": [
+   {
+    "finding": "NO_COVER_PROPERTIES",
+    "harness": "phase15/formal/mc_alu_fv.sv",
+    "why": "no cover statement, so reachability of the asserted behaviour is not checked"
+   },
+   {
+    "finding": "NO_COVER_PROPERTIES",
+    "harness": "phase15/formal/mc_ctrl_fv.sv",
+    "why": "no cover statement, so reachability of the asserted behaviour is not checked"
+   },
+   {
+    "finding": "CATALOG_NAMES_DO_NOT_MATCH_STATEMENTS",
+    "harness": "phase15/formal/mc_ctrl_fv.sv",
+    "why": "catalog names 3 properties, the harness has 5 assert statements"
+   },
+   {
+    "finding": "NO_COVER_PROPERTIES",
+    "harness": "phase15/formal/mc_fifo_fv.sv",
+    "why": "no cover statement, so reachability of the asserted behaviour is not checked"
+   },
+   {
+    "finding": "CATALOG_NAMES_DO_NOT_MATCH_STATEMENTS",
+    "harness": "phase15/formal/mc_fifo_fv.sv",
+    "why": "catalog names 3 properties, the harness has 4 assert statements"
+   }
+  ],
+  "readiness": {
+   "gates": {
+    "G01-trace": "PASS",
+    "G02-requirements": "INCOMPLETE",
+    "G03-mandatory-tests": "INCOMPLETE",
+    "G04-regression": "PASS",
+    "G05-evidence-complete": "PASS",
+    "G06-evidence-integrity": "PASS",
+    "G07-freshness": "INCOMPLETE",
+    "G08-code-coverage": "INCOMPLETE",
+    "G09-functional-coverage": "NOT_APPLICABLE",
+    "G10-assertions": "INCOMPLETE",
+    "G11-formal": "INCOMPLETE",
+    "G12-critical-defects": "PASS",
+    "G13-gap-closure": "INCOMPLETE",
+    "G14-mutation": "INCOMPLETE",
+    "G15-reproducibility": "NOT_APPLICABLE",
+    "G16-human-review": "NOT_APPLICABLE"
+   },
+   "means": null,
+   "not_claimed": [
+    "tapeout or silicon signoff readiness",
+    "timing closure",
+    "DRC/LVS or physical verification",
+    "complete formal verification",
+    "design correctness"
+   ],
+   "rationale": "a gate is incomplete or unknown",
+   "state": "INCOMPLETE"
+  }
+ },
+ "assessment_digest": "aeea4ccd1814a3ef80b7f894369cef80c79f42bf23fdfbf9b4f0c83d2ce0eac6",
+ "closure": {
+  "blocked_objectives": [],
+  "open_gaps": [
+   {
+    "class": "STALE_EVIDENCE",
+    "confidence_limits": "stale results are shown, not counted",
+    "gap_id": "GAP-66f77cecb4f0",
+    "mandatory": true,
+    "modules": [
+     "mc_ctrl"
+    ],
+    "objective": "mc.ctrl.fsm",
+    "recommended_action": "execute_existing_test",
+    "records": [],
+    "requirements": [
+     "REQ-CTRL-01"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "t_ctrl_formal",
+    "tests": [
+     "t_ctrl_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "t_ctrl_formal has results only from changed inputs",
+    "workflow": "Day 14 campaign (re-run on the target)"
+   },
+   {
+    "class": "STALE_EVIDENCE",
+    "confidence_limits": "stale results are shown, not counted",
+    "gap_id": "GAP-f8fa59011c03",
+    "mandatory": true,
+    "modules": [
+     "mc_ctrl"
+    ],
+    "objective": "mc.ctrl.fsm",
+    "recommended_action": "execute_existing_test",
+    "records": [
+     "CP-6d8541d8c5ff-ctrl-sim-run-r1-a0"
+    ],
+    "requirements": [
+     "REQ-CTRL-01"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "t_ctrl_sim",
+    "tests": [
+     "t_ctrl_sim"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "t_ctrl_sim has results only from changed inputs",
+    "workflow": "Day 14 campaign (re-run on the target)"
+   },
+   {
+    "class": "STALE_EVIDENCE",
+    "confidence_limits": "stale results are shown, not counted",
+    "gap_id": "GAP-45f534ea5985",
+    "mandatory": true,
+    "modules": [
+     "mc_alu",
+     "mc_regfile",
+     "mc_top"
+    ],
+    "objective": "mc.top.dataflow",
+    "recommended_action": "execute_existing_test",
+    "records": [
+     "CP-6d8541d8c5ff-top-rand-iv-run-r1-a0"
+    ],
+    "requirements": [
+     "REQ-TOP-01"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "t_top_random_iv",
+    "tests": [
+     "t_top_random_iv"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "t_top_random_iv has results only from changed inputs",
+    "workflow": "Day 14 campaign (re-run on the target)"
+   },
+   {
+    "class": "STALE_EVIDENCE",
+    "confidence_limits": "stale results are shown, not counted",
+    "gap_id": "GAP-635c1c8531b3",
+    "mandatory": true,
+    "modules": [
+     "mc_alu",
+     "mc_regfile",
+     "mc_top"
+    ],
+    "objective": "mc.top.dataflow",
+    "recommended_action": "execute_existing_test",
+    "records": [
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "requirements": [
+     "REQ-TOP-01"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "t_top_random_vl",
+    "tests": [
+     "t_top_random_vl"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "t_top_random_vl has results only from changed inputs",
+    "workflow": "Day 14 campaign (re-run on the target)"
+   },
+   {
+    "class": "ASSERTION_NOT_EVALUATED",
+    "confidence_limits": "",
+    "gap_id": "GAP-18cf22f249d4",
+    "mandatory": false,
+    "modules": [],
+    "objective": "mc.ctrl.fsm",
+    "recommended_action": "execute_missing_assertion",
+    "records": [],
+    "requirements": [
+     "REQ-CTRL-01",
+     "REQ-CTRL-02"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "phase15/formal/mc_ctrl_fv.sv:29",
+    "tests": [
+     "t_ctrl_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "no fresh, valid result of the stage that checks this harness",
+    "workflow": "enable and run the harness"
+   },
+   {
+    "class": "ASSERTION_NOT_EVALUATED",
+    "confidence_limits": "",
+    "gap_id": "GAP-9c1cf3925564",
+    "mandatory": false,
+    "modules": [],
+    "objective": "mc.ctrl.fsm",
+    "recommended_action": "execute_missing_assertion",
+    "records": [],
+    "requirements": [
+     "REQ-CTRL-01",
+     "REQ-CTRL-02"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "phase15/formal/mc_ctrl_fv.sv:30",
+    "tests": [
+     "t_ctrl_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "no fresh, valid result of the stage that checks this harness",
+    "workflow": "enable and run the harness"
+   },
+   {
+    "class": "ASSERTION_NOT_EVALUATED",
+    "confidence_limits": "",
+    "gap_id": "GAP-fab11532bfcb",
+    "mandatory": false,
+    "modules": [],
+    "objective": "mc.ctrl.fsm",
+    "recommended_action": "execute_missing_assertion",
+    "records": [],
+    "requirements": [
+     "REQ-CTRL-01",
+     "REQ-CTRL-02"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "phase15/formal/mc_ctrl_fv.sv:31",
+    "tests": [
+     "t_ctrl_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "no fresh, valid result of the stage that checks this harness",
+    "workflow": "enable and run the harness"
+   },
+   {
+    "class": "ASSERTION_NOT_EVALUATED",
+    "confidence_limits": "",
+    "gap_id": "GAP-177e3a05d0fe",
+    "mandatory": false,
+    "modules": [],
+    "objective": "mc.ctrl.fsm",
+    "recommended_action": "execute_missing_assertion",
+    "records": [],
+    "requirements": [
+     "REQ-CTRL-01",
+     "REQ-CTRL-02"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "phase15/formal/mc_ctrl_fv.sv:34",
+    "tests": [
+     "t_ctrl_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "no fresh, valid result of the stage that checks this harness",
+    "workflow": "enable and run the harness"
+   },
+   {
+    "class": "ASSERTION_NOT_EVALUATED",
+    "confidence_limits": "",
+    "gap_id": "GAP-3f504ae69873",
+    "mandatory": false,
+    "modules": [],
+    "objective": "mc.ctrl.fsm",
+    "recommended_action": "execute_missing_assertion",
+    "records": [],
+    "requirements": [
+     "REQ-CTRL-01",
+     "REQ-CTRL-02"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "phase15/formal/mc_ctrl_fv.sv:35",
+    "tests": [
+     "t_ctrl_formal"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "no fresh, valid result of the stage that checks this harness",
+    "workflow": "enable and run the harness"
+   },
+   {
+    "class": "COVERAGE_UNMEASURED",
+    "confidence_limits": "an unmeasured metric is unknown, not zero",
+    "gap_id": "GAP-169730e861fd",
+    "mandatory": false,
+    "modules": [
+     "mc_ctrl"
+    ],
+    "objective": null,
+    "recommended_action": "collect_missing_coverage",
+    "records": [],
+    "requirements": [
+     "REQ-CTRL-01",
+     "REQ-CTRL-02"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "mc_ctrl:branch",
+    "tests": [],
+    "waived": false,
+    "waivers": [],
+    "why": "policy asks for branch coverage >= 80.0% of mc_ctrl; no valid fresh measurement (NOT_MEASURED)",
+    "workflow": "Verilator run with --coverage"
+   },
+   {
+    "class": "COVERAGE_UNMEASURED",
+    "confidence_limits": "an unmeasured metric is unknown, not zero",
+    "gap_id": "GAP-49d837b6173a",
+    "mandatory": false,
+    "modules": [
+     "mc_ctrl"
+    ],
+    "objective": null,
+    "recommended_action": "collect_missing_coverage",
+    "records": [],
+    "requirements": [
+     "REQ-CTRL-01",
+     "REQ-CTRL-02"
+    ],
+    "severity": "critical",
+    "severity_rank": 4,
+    "subject": "mc_ctrl:line",
+    "tests": [],
+    "waived": false,
+    "waivers": [],
+    "why": "policy asks for line coverage >= 90.0% of mc_ctrl; no valid fresh measurement (NOT_MEASURED)",
+    "workflow": "Verilator run with --coverage"
+   },
+   {
+    "class": "STALE_EVIDENCE",
+    "confidence_limits": "stale results are shown, not counted",
+    "gap_id": "GAP-c029e0f1413a",
+    "mandatory": true,
+    "modules": [
+     "mc_ctrl"
+    ],
+    "objective": "mc.ctrl.illegal",
+    "recommended_action": "execute_existing_test",
+    "records": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "requirements": [
+     "REQ-CTRL-02"
+    ],
+    "severity": "high",
+    "severity_rank": 3,
+    "subject": "t_top_smoke",
+    "tests": [
+     "t_top_smoke"
+    ],
+    "waived": false,
+    "waivers": [],
+    "why": "t_top_smoke has results only from changed inputs",
+    "workflow": "Day 14 campaign (re-run on the target)"
+   },
+   {
+    "class": "REQUIREMENT_UNMAPPED",
+    "confidence_limits": "mapping is read from the requirement file and the catalog only",
+    "gap_id": "GAP-5a8419368933",
+    "mandatory": false,
+    "modules": [
+     "mc_top"
+    ],
+    "objective": null,
+    "recommended_action": "correct_objective_mapping",
+    "records": [],
+    "requirements": [
+     "REQ-TOP-02"
+    ],
+    "severity": "normal",
+    "severity_rank": 2,
+    "subject": "REQ-TOP-02",
+    "tests": [],
+    "waived": false,
+    "waivers": [],
+    "why": "no catalog objective",
+    "workflow": "requirements review"
+   }
+  ],
+  "plan": {
+   "actions": [
+    {
+     "action_id": "CA-039fad814498",
+     "closes": [
+      "GAP-f8fa59011c03"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 8.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "STALE_EVIDENCE"
+     ],
+     "notes": [],
+     "protected": true,
+     "requirements": [
+      "REQ-CTRL-01"
+     ],
+     "runnable": true,
+     "severity_rank": 4,
+     "target": "t_ctrl_sim",
+     "test": "t_ctrl_sim",
+     "type": "execute_existing_test",
+     "value": 4
+    },
+    {
+     "action_id": "CA-5090ad8cce8c",
+     "closes": [
+      "GAP-45f534ea5985"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 10.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "STALE_EVIDENCE"
+     ],
+     "notes": [],
+     "protected": true,
+     "requirements": [
+      "REQ-TOP-01"
+     ],
+     "runnable": true,
+     "severity_rank": 4,
+     "target": "t_top_random_iv",
+     "test": "t_top_random_iv",
+     "type": "execute_existing_test",
+     "value": 4
+    },
+    {
+     "action_id": "CA-d29a226abb34",
+     "closes": [
+      "GAP-66f77cecb4f0"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 10.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "STALE_EVIDENCE"
+     ],
+     "notes": [],
+     "protected": true,
+     "requirements": [
+      "REQ-CTRL-01"
+     ],
+     "runnable": true,
+     "severity_rank": 4,
+     "target": "t_ctrl_formal",
+     "test": "t_ctrl_formal",
+     "type": "execute_existing_test",
+     "value": 4
+    },
+    {
+     "action_id": "CA-83f56a8f70f0",
+     "closes": [
+      "GAP-635c1c8531b3"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 12.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "STALE_EVIDENCE"
+     ],
+     "notes": [],
+     "protected": true,
+     "requirements": [
+      "REQ-TOP-01"
+     ],
+     "runnable": true,
+     "severity_rank": 4,
+     "target": "t_top_random_vl",
+     "test": "t_top_random_vl",
+     "type": "execute_existing_test",
+     "value": 4
+    },
+    {
+     "action_id": "CA-9f722eaec0b4",
+     "closes": [
+      "GAP-177e3a05d0fe",
+      "GAP-18cf22f249d4",
+      "GAP-3f504ae69873",
+      "GAP-9c1cf3925564",
+      "GAP-fab11532bfcb"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 10.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "ASSERTION_NOT_EVALUATED"
+     ],
+     "notes": [
+      "enable the assertion if it is disabled, then run",
+      "enable the assertion if it is disabled, then run",
+      "enable the assertion if it is disabled, then run",
+      "enable the assertion if it is disabled, then run",
+      "enable the assertion if it is disabled, then run"
+     ],
+     "protected": true,
+     "requirements": [
+      "REQ-CTRL-01",
+      "REQ-CTRL-02"
+     ],
+     "runnable": true,
+     "severity_rank": 4,
+     "target": "t_ctrl_formal",
+     "test": "t_ctrl_formal",
+     "type": "execute_missing_assertion",
+     "value": 20
+    },
+    {
+     "action_id": "CA-cf573de7d33c",
+     "closes": [
+      "GAP-c029e0f1413a"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 10.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "STALE_EVIDENCE"
+     ],
+     "notes": [],
+     "protected": true,
+     "requirements": [
+      "REQ-CTRL-02"
+     ],
+     "runnable": true,
+     "severity_rank": 3,
+     "target": "t_top_smoke",
+     "test": "t_top_smoke",
+     "type": "execute_existing_test",
+     "value": 3
+    },
+    {
+     "action_id": "CA-1237a28f0e2e",
+     "closes": [
+      "GAP-169730e861fd",
+      "GAP-49d837b6173a"
+     ],
+     "cost": {
+      "basis": "catalog cost hint",
+      "estimate_s": 8.0
+     },
+     "evidence_required": "a fresh Day 14 record with an intact VOE assessment",
+     "gap_classes": [
+      "COVERAGE_UNMEASURED"
+     ],
+     "notes": [],
+     "protected": false,
+     "requirements": [
+      "REQ-CTRL-01",
+      "REQ-CTRL-02"
+     ],
+     "runnable": true,
+     "severity_rank": 4,
+     "target": "t_ctrl_sim",
+     "test": "t_ctrl_sim",
+     "type": "collect_missing_coverage",
+     "value": 8
+    },
+    {
+     "action_id": "CA-d90799e11bc0",
+     "closes": [
+      "GAP-5a8419368933"
+     ],
+     "cost": {
+      "basis": "manual work",
+      "estimate_s": null
+     },
+     "evidence_required": "a recorded engineer decision",
+     "gap_classes": [
+      "REQUIREMENT_UNMAPPED"
+     ],
+     "notes": [],
+     "protected": false,
+     "requirements": [
+      "REQ-TOP-02"
+     ],
+     "runnable": false,
+     "severity_rank": 2,
+     "target": "REQ-TOP-02",
+     "test": null,
+     "type": "correct_objective_mapping",
+     "value": 2
+    }
+   ],
+   "budget_s": null,
+   "deferred": [],
+   "estimated_s": 50.0,
+   "expected_closures": [
+    "GAP-169730e861fd",
+    "GAP-177e3a05d0fe",
+    "GAP-18cf22f249d4",
+    "GAP-3f504ae69873",
+    "GAP-45f534ea5985",
+    "GAP-49d837b6173a",
+    "GAP-635c1c8531b3",
+    "GAP-66f77cecb4f0",
+    "GAP-9c1cf3925564",
+    "GAP-c029e0f1413a",
+    "GAP-f8fa59011c03",
+    "GAP-fab11532bfcb"
+   ],
+   "manual_actions": [
+    "CA-d90799e11bc0"
+   ],
+   "plan_id": "CPL-35ec7d93d904",
+   "protected_actions": [
+    "CA-039fad814498",
+    "CA-5090ad8cce8c",
+    "CA-d29a226abb34",
+    "CA-83f56a8f70f0",
+    "CA-9f722eaec0b4",
+    "CA-cf573de7d33c"
+   ],
+   "rules": [
+    "mandatory first, never dropped for budget",
+    "severity, then gap class, then value per second",
+    "no RTL changes",
+    "runnable actions run as one Day 14 campaign"
+   ],
+   "run_tests": [
+    "t_ctrl_formal",
+    "t_ctrl_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "schema": "ava-closure-plan/1.0"
+  },
+  "waived_gaps": [],
+  "waivers": {}
+ },
+ "design": "minicore",
+ "dossier_digest": "2814f953794f313f8b61262fc7f9c88f714225def10dc5fae28386f4f6a6a4ac",
+ "evidence": {
+  "executions": {
+   "CP-0f48faa79f0f-alu-sim-build-r1-a0": {
+    "campaign_id": "CP-0f48faa79f0f",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "f5ef8dff59efd71a699fa11c32c505263993668dccb4d45d32d847c2ac2b2ecf",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "alu-sim-build",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-0f48faa79f0f-alu-sim-run-r1-a0": {
+    "campaign_id": "CP-0f48faa79f0f",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "810790f0e4df6d3c10c891c3c3deb95ec577b02b69e332aa1c541a258572c399",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "alu-sim-run",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-0f48faa79f0f-fifo-sim-build-r1-a0": {
+    "campaign_id": "CP-0f48faa79f0f",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "2511a0f9fa181a5484788d9acb29225884996169384193b685c36492bc23f0d8",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "fifo-sim-build",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-0f48faa79f0f-fifo-sim-run-r1-a0": {
+    "campaign_id": "CP-0f48faa79f0f",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "94c94bd2350cde207035fb1d50085a9e12b2e9049ef5f06d4f3ae60902ef5988",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "fifo-sim-run",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-0f48faa79f0f-rst-sim-build-r1-a0": {
+    "campaign_id": "CP-0f48faa79f0f",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "e5820270a9a4ee5f1540a4f76bf984e7050a7b2f05e9cbf9e283a1271b2a2f75",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "rst-sim-build",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-0f48faa79f0f-rst-sim-run-r1-a0": {
+    "campaign_id": "CP-0f48faa79f0f",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "07209195ef2197eb7bd778325297782f1dd26d2ce14cca4099602dbcbe44925b",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "rst-sim-run",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-0f48faa79f0f-top-smoke-run-r1-a0": {
+    "campaign_id": "CP-0f48faa79f0f",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "719621dc72258a6ee68f866b09f2014d5f240ebb4eb7c70c7ab49b13865815a1",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "top-smoke-run",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-6d8541d8c5ff-alu-cc-build-r1-a0": {
+    "campaign_id": "CP-6d8541d8c5ff",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "67f688cfbd2586d36055c910a9dc667f9fa8071ccb7348300cfe9bc98d12d2a0",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "alu-cc-build",
+    "tools": {
+     "cocotb-config": "1.9.2",
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-6d8541d8c5ff-alu-cc-test-r1-a0": {
+    "campaign_id": "CP-6d8541d8c5ff",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "ede51cc4610a11d1f74741e70096cf0f9dc9323c52081a0e64766531449af81e",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "alu-cc-test",
+    "tools": {
+     "cocotb-config": "1.9.2",
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-6d8541d8c5ff-alu-fv-prove-r1-a0": {
+    "campaign_id": "CP-6d8541d8c5ff",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "3cebc1467cfac7dc2f8369543748626e1de476111e7bf2d94ce1f347ba1c0107",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "alu-fv-prove",
+    "tools": {
+     "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+     "z3": "Z3 version 4.8.12 - 64 bit"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-6d8541d8c5ff-ctrl-sim-run-r1-a0": {
+    "campaign_id": "CP-6d8541d8c5ff",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "49d32ebf00c913662e445cd6e753b7b00c928dfe314a8bb8c363f1cc218331af",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "ctrl-sim-run",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-6d8541d8c5ff-fifo-fv-prove-r1-a0": {
+    "campaign_id": "CP-6d8541d8c5ff",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "dfb7dba78cf0ddcf6537b6b4ffa98df6df04408b7ef2dbe59da3be97a201f4fe",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "fifo-fv-prove",
+    "tools": {
+     "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+     "z3": "Z3 version 4.8.12 - 64 bit"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-6d8541d8c5ff-rf-sim-build-r1-a0": {
+    "campaign_id": "CP-6d8541d8c5ff",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "c858013a7051b2fb839177fc660baa6920090b007516b012811dfa37eee0d7d3",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "rf-sim-build",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-6d8541d8c5ff-rf-sim-run-r1-a0": {
+    "campaign_id": "CP-6d8541d8c5ff",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "c469b57f5d92062e71e9347f4db9e6096aaa4fdfe33d8ab508d02175dfbae36a",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "rf-sim-run",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-6d8541d8c5ff-top-rand-iv-run-r1-a0": {
+    "campaign_id": "CP-6d8541d8c5ff",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "757faef09a9305564e9460a923cbd83dc7b16f1d4dd99d01871c82ca227c203e",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "top-rand-iv-run",
+    "tools": {
+     "iverilog": "Icarus Verilog version 12.0 (stable) ()"
+    },
+    "voe": "SUPPORTED"
+   },
+   "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0": {
+    "campaign_id": "CP-6d8541d8c5ff",
+    "command": null,
+    "freshness": "FRESH",
+    "record_digest": "8b97b4aacb7da9f36044fd7b8bba7b9a635e9359d1bf01de112ca48d306d2e23",
+    "revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "stage": "top-rand-vl-run",
+    "tools": {
+     "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    "voe": "SUPPORTED"
+   }
+  },
+  "problems": [],
+  "reproduce": [
+   "python -m ava_graph.readiness assess --repo . --catalog phase18/catalog.json --requirements phase18/requirements.json --policy phase18/policy.json --campaigns <dir> --as-of 2026-12-24 --mutation <mutation.json>",
+   "python -m ava_graph.readiness verify --dossier <dossier.json> (same inputs)"
+  ],
+  "stale": {
+   "CP-0f48faa79f0f-top-smoke-build-r1-a0": {
+    "changed": [
+     "phase15/rtl/mc_ctrl.sv"
+    ],
+    "missing": [],
+    "recorded_revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "state": "STALE_RTL",
+    "tool_differences": []
+   },
+   "CP-6d8541d8c5ff-ctrl-fv-prove-r1-a0": {
+    "changed": [
+     "phase15/rtl/mc_ctrl.sv"
+    ],
+    "missing": [],
+    "recorded_revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "state": "STALE_RTL",
+    "tool_differences": []
+   },
+   "CP-6d8541d8c5ff-ctrl-sim-build-r1-a0": {
+    "changed": [
+     "phase15/rtl/mc_ctrl.sv"
+    ],
+    "missing": [],
+    "recorded_revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "state": "STALE_RTL",
+    "tool_differences": []
+   },
+   "CP-6d8541d8c5ff-top-rand-iv-build-r1-a0": {
+    "changed": [
+     "phase15/rtl/mc_ctrl.sv"
+    ],
+    "missing": [],
+    "recorded_revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "state": "STALE_RTL",
+    "tool_differences": []
+   },
+   "CP-6d8541d8c5ff-top-rand-vl-build-r1-a0": {
+    "changed": [
+     "phase15/rtl/mc_ctrl.sv"
+    ],
+    "missing": [],
+    "recorded_revision": {
+     "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+     "dirty": false
+    },
+    "state": "STALE_RTL",
+    "tool_differences": []
+   }
+  }
+ },
+ "identity": {
+  "commit": "dab4ad78df90ec79669040c243c8ff6b6e5b0f7e",
+  "design_sources": {
+   "phase15/rtl/mc_alu.sv": "ae56e5f41f46197ab9eb8829e18e566b06acab5523abb16bc9e0e98ebd71e27d",
+   "phase15/rtl/mc_ctrl.sv": "d4290f3d453808e512b33b472ab56351c29d30c27d2436ed3871bedb493a5282",
+   "phase15/rtl/mc_defs.svh": "b287044498b199a37dbc391df296ae9307230080c9ee0e630bd0842e8490c662",
+   "phase15/rtl/mc_fifo.sv": "ccc090bf6b5c56362f31b08d0691c50920e254d3ae146ed64638d6fcba2e2e2d",
+   "phase15/rtl/mc_regfile.sv": "da8fb57446fc3da8d9f43451bf791723cf8700c6021f50a4e184bd403879b24a",
+   "phase15/rtl/mc_rst_sync.sv": "1f4b2f70ddeaae8f1243d5525c5b71eb8a0fa43e78e7afac0a18434169573070",
+   "phase15/rtl/mc_top.sv": "3b99bf4e1b7c39244f05f05b6a07057553100116cee28c42b6657535d4ca4585"
+  },
+  "dirty_design_files": true,
+  "dirty_paths": [
+   "hase15/rtl/mc_ctrl.sv"
+  ],
+  "policy": {
+   "id": "minicore-readiness",
+   "sha256": "e55bd7fed17a753bf3a1cb6fc2413805931d301ceb70ec01e9464be866da7592",
+   "version": "1.0.0"
+  },
+  "toolchain": {
+   "python": "3.13.18",
+   "tools": [
+    {
+     "name": "cocotb-config",
+     "version": "1.9.2"
+    },
+    {
+     "name": "iverilog",
+     "version": "Icarus Verilog version 12.0 (stable) ()"
+    },
+    {
+     "name": "verilator",
+     "version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+    },
+    {
+     "name": "yosys",
+     "version": "Yosys 0.33 (git sha1 2584903a060)"
+    },
+    {
+     "name": "z3",
+     "version": "Z3 version 4.8.12 - 64 bit"
+    }
+   ]
+  }
+ },
+ "inputs_digest": "936b284998b625944990c3cb9d3604cd51c54d124d8a32e23d2288204623b146",
+ "plan": {
+  "campaigns": {
+   "CP-0f48faa79f0f": {
+    "design": "minicore",
+    "dir": "/tmp/d18/e2e2/campaigns/CP-0f48faa79f0f",
+    "overall": "OBJECTIVES_MET",
+    "spec_sha256": "d10da75a5bfcb0a0e8adbe12bb691b0f918608229b32518741f88f8b6523418a",
+    "vstate": "COMPLETED"
+   },
+   "CP-6d8541d8c5ff": {
+    "design": "minicore",
+    "dir": "/tmp/d18/e2e2/campaigns/CP-6d8541d8c5ff",
+    "overall": "OBJECTIVES_MET",
+    "spec_sha256": "e70393fe3f5d015d3ca0997a46779c5a3643186e92c3124713fc92f0264e1957",
+    "vstate": "COMPLETED"
+   }
+  },
+  "mandatory_tests": [
+   "t_alu_formal",
+   "t_ctrl_formal",
+   "t_fifo_formal",
+   "t_rst_sim",
+   "t_top_smoke"
+  ],
+  "properties": [
+   "phase15/formal/mc_alu_fv.sv:24",
+   "phase15/formal/mc_ctrl_fv.sv:29",
+   "phase15/formal/mc_ctrl_fv.sv:30",
+   "phase15/formal/mc_ctrl_fv.sv:31",
+   "phase15/formal/mc_ctrl_fv.sv:34",
+   "phase15/formal/mc_ctrl_fv.sv:35",
+   "phase15/formal/mc_fifo_fv.sv:29",
+   "phase15/formal/mc_fifo_fv.sv:30",
+   "phase15/formal/mc_fifo_fv.sv:31",
+   "phase15/formal/mc_fifo_fv.sv:34"
+  ],
+  "requirements": {
+   "REQ-ALU-01": {
+    "criticality": "high",
+    "mandatory": true,
+    "mapping": "MAPPED",
+    "objectives": [
+     "mc.alu.arith",
+     "mc.alu.formal"
+    ]
+   },
+   "REQ-CTRL-01": {
+    "criticality": "critical",
+    "mandatory": true,
+    "mapping": "MAPPED",
+    "objectives": [
+     "mc.ctrl.fsm"
+    ]
+   },
+   "REQ-CTRL-02": {
+    "criticality": "high",
+    "mandatory": true,
+    "mapping": "MAPPED",
+    "objectives": [
+     "mc.ctrl.illegal"
+    ]
+   },
+   "REQ-FIFO-01": {
+    "criticality": "critical",
+    "mandatory": true,
+    "mapping": "MAPPED",
+    "objectives": [
+     "mc.fifo.order",
+     "mc.fifo.protocol"
+    ]
+   },
+   "REQ-RF-01": {
+    "criticality": "high",
+    "mandatory": true,
+    "mapping": "MAPPED",
+    "objectives": [
+     "mc.rf.storage"
+    ]
+   },
+   "REQ-RF-02": {
+    "criticality": "normal",
+    "mandatory": false,
+    "mapping": "MAPPED",
+    "objectives": [
+     "mc.rf.reset"
+    ]
+   },
+   "REQ-RST-01": {
+    "criticality": "critical",
+    "mandatory": true,
+    "mapping": "MAPPED",
+    "objectives": [
+     "mc.rst.sync"
+    ]
+   },
+   "REQ-TOP-01": {
+    "criticality": "critical",
+    "mandatory": true,
+    "mapping": "MAPPED",
+    "objectives": [
+     "mc.top.integration",
+     "mc.top.dataflow"
+    ]
+   },
+   "REQ-TOP-02": {
+    "criticality": "normal",
+    "mandatory": false,
+    "mapping": "UNMAPPED",
+    "objectives": []
+   }
+  },
+  "tests": [
+   "t_alu_cocotb",
+   "t_alu_formal",
+   "t_alu_sim",
+   "t_ctrl_formal",
+   "t_ctrl_sim",
+   "t_fifo_formal",
+   "t_fifo_sim",
+   "t_regfile_sim",
+   "t_rst_sim",
+   "t_top_random_iv",
+   "t_top_random_vl",
+   "t_top_smoke"
+  ]
+ },
+ "results": {
+  "coverage": [
+   {
+    "coverage_type": "line",
+    "denominator": 10,
+    "execution_ids": [
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_alu",
+    "numerator": 10,
+    "observation_id": "COV-94f4983ff8d83df7",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 100,
+    "execution_ids": [
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_alu",
+    "numerator": 100,
+    "observation_id": "COV-e992d1358e60c403",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 8,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-ctrl-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": false,
+    "integrity": "STALE",
+    "module": "mc_ctrl",
+    "numerator": 8,
+    "observation_id": "COV-6148863657da21b3",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 10,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-ctrl-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": false,
+    "integrity": "STALE",
+    "module": "mc_ctrl",
+    "numerator": 9,
+    "observation_id": "COV-57f50ce0d3174774",
+    "percentage": 90.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 312,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-ctrl-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": false,
+    "integrity": "STALE",
+    "module": "mc_ctrl",
+    "numerator": 312,
+    "observation_id": "COV-802e50f4c0ff2169",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 8,
+    "execution_ids": [
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_fifo",
+    "numerator": 8,
+    "observation_id": "COV-7fdc9835d9293e4b",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 2,
+    "execution_ids": [
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_fifo",
+    "numerator": 2,
+    "observation_id": "COV-98a504bd0023796e",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 186,
+    "execution_ids": [
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_fifo",
+    "numerator": 186,
+    "observation_id": "COV-6ec673860738796b",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 2,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-rf-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_regfile",
+    "numerator": 2,
+    "observation_id": "COV-5e28f6d8d78b2dec",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 3,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-rf-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_regfile",
+    "numerator": 3,
+    "observation_id": "COV-2fb95d83716c0270",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 399,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-rf-sim-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_regfile",
+    "numerator": 367,
+    "observation_id": "COV-737da56a03387bdf",
+    "percentage": 91.98,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 2,
+    "execution_ids": [
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_rst_sync",
+    "numerator": 2,
+    "observation_id": "COV-1edf38c002f42369",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 1,
+    "execution_ids": [
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_rst_sync",
+    "numerator": 1,
+    "observation_id": "COV-8ac85bfcb9e52e84",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 5,
+    "execution_ids": [
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0",
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_rst_sync",
+    "numerator": 5,
+    "observation_id": "COV-024b7bbe5db68c8f",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 310,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0",
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "mc_top",
+    "numerator": 310,
+    "observation_id": "COV-60e06de8ff43c2a2",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 6,
+    "execution_ids": [
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_alu",
+    "numerator": 2,
+    "observation_id": "COV-b1032b8007aa6545",
+    "percentage": 33.33,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 19,
+    "execution_ids": [
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_alu",
+    "numerator": 19,
+    "observation_id": "COV-ae1b68412d67d7fd",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 132,
+    "execution_ids": [
+     "CP-0f48faa79f0f-alu-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_alu",
+    "numerator": 132,
+    "observation_id": "COV-e4ea0ecd824e23d9",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 10,
+    "execution_ids": [
+     "CP-6d8541d8c5ff-ctrl-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_ctrl",
+    "numerator": 6,
+    "observation_id": "COV-469c7fd4a73a3271",
+    "percentage": 60.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 26,
+    "execution_ids": [
+     "CP-6d8541d8c5ff-ctrl-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_ctrl",
+    "numerator": 26,
+    "observation_id": "COV-4f9c961fed66dffb",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 753,
+    "execution_ids": [
+     "CP-6d8541d8c5ff-ctrl-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_ctrl",
+    "numerator": 465,
+    "observation_id": "COV-ffe7c142868c894e",
+    "percentage": 61.75,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 12,
+    "execution_ids": [
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_fifo",
+    "numerator": 8,
+    "observation_id": "COV-652ef3011efed911",
+    "percentage": 66.67,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 11,
+    "execution_ids": [
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_fifo",
+    "numerator": 11,
+    "observation_id": "COV-e03fe1830c4cba77",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 67,
+    "execution_ids": [
+     "CP-0f48faa79f0f-fifo-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_fifo",
+    "numerator": 67,
+    "observation_id": "COV-6192cee9e2ee9082",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 8,
+    "execution_ids": [
+     "CP-6d8541d8c5ff-rf-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_regfile",
+    "numerator": 4,
+    "observation_id": "COV-2596999f2d8a6e1e",
+    "percentage": 50.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 18,
+    "execution_ids": [
+     "CP-6d8541d8c5ff-rf-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_regfile",
+    "numerator": 18,
+    "observation_id": "COV-81585fdf1c536fb3",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 399,
+    "execution_ids": [
+     "CP-6d8541d8c5ff-rf-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_regfile",
+    "numerator": 143,
+    "observation_id": "COV-5c7429c07c418bfa",
+    "percentage": 35.84,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 6,
+    "execution_ids": [
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_rst_sync",
+    "numerator": 2,
+    "observation_id": "COV-510de76aa8f4ef44",
+    "percentage": 33.33,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 10,
+    "execution_ids": [
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_rst_sync",
+    "numerator": 10,
+    "observation_id": "COV-2077c7591c1708c4",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 3,
+    "execution_ids": [
+     "CP-0f48faa79f0f-rst-sim-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_rst_sync",
+    "numerator": 3,
+    "observation_id": "COV-2286eb0f91c1991b",
+    "percentage": 100.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 12,
+    "execution_ids": [
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_top_random",
+    "numerator": 7,
+    "observation_id": "COV-8eb17cbf4bf3d493",
+    "percentage": 58.33,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 28,
+    "execution_ids": [
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_top_random",
+    "numerator": 26,
+    "observation_id": "COV-730f31981aa98e2d",
+    "percentage": 92.86,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 386,
+    "execution_ids": [
+     "CP-6d8541d8c5ff-top-rand-vl-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_top_random",
+    "numerator": 129,
+    "observation_id": "COV-1dab4c7c98d9c14a",
+    "percentage": 33.42,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   },
+   {
+    "coverage_type": "branch",
+    "denominator": 10,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_top_smoke",
+    "numerator": 4,
+    "observation_id": "COV-2c85b1ed08198009",
+    "percentage": 40.0,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator branch points"
+   },
+   {
+    "coverage_type": "line",
+    "denominator": 17,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_top_smoke",
+    "numerator": 16,
+    "observation_id": "COV-8549c02c2f816670",
+    "percentage": 94.12,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator line points"
+   },
+   {
+    "coverage_type": "toggle",
+    "denominator": 70,
+    "execution_ids": [
+     "CP-0f48faa79f0f-top-smoke-run-r1-a0"
+    ],
+    "fresh": true,
+    "integrity": "VALID",
+    "module": "tb_mc_top_smoke",
+    "numerator": 58,
+    "observation_id": "COV-bbaf318e36c3f3c3",
+    "percentage": 82.86,
+    "tool_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "unit": "verilator toggle points"
+   }
+  ],
+  "coverage_availability": {
+   "mc_alu": {
+    "branch": "NO_POINTS",
+    "condition": "NOT_MEASURED",
+    "fsm_state": "NOT_MEASURED",
+    "fsm_transition": "NOT_MEASURED",
+    "functional": "NOT_MEASURED",
+    "line": "MEASURED",
+    "toggle": "MEASURED"
+   },
+   "mc_ctrl": {
+    "branch": "NOT_MEASURED",
+    "condition": "NOT_MEASURED",
+    "fsm_state": "NOT_MEASURED",
+    "fsm_transition": "NOT_MEASURED",
+    "functional": "NOT_MEASURED",
+    "line": "NOT_MEASURED",
+    "toggle": "NOT_MEASURED"
+   },
+   "mc_fifo": {
+    "branch": "MEASURED",
+    "condition": "NOT_MEASURED",
+    "fsm_state": "NOT_MEASURED",
+    "fsm_transition": "NOT_MEASURED",
+    "functional": "NOT_MEASURED",
+    "line": "MEASURED",
+    "toggle": "MEASURED"
+   },
+   "mc_regfile": {
+    "branch": "MEASURED",
+    "condition": "NOT_MEASURED",
+    "fsm_state": "NOT_MEASURED",
+    "fsm_transition": "NOT_MEASURED",
+    "functional": "NOT_MEASURED",
+    "line": "MEASURED",
+    "toggle": "MEASURED"
+   },
+   "mc_rst_sync": {
+    "branch": "MEASURED",
+    "condition": "NOT_MEASURED",
+    "fsm_state": "NOT_MEASURED",
+    "fsm_transition": "NOT_MEASURED",
+    "functional": "NOT_MEASURED",
+    "line": "MEASURED",
+    "toggle": "MEASURED"
+   },
+   "mc_top": {
+    "branch": "NO_POINTS",
+    "condition": "NOT_MEASURED",
+    "fsm_state": "NOT_MEASURED",
+    "fsm_transition": "NOT_MEASURED",
+    "functional": "NOT_MEASURED",
+    "line": "NO_POINTS",
+    "toggle": "MEASURED"
+   }
+  },
+  "executed": [
+   "t_alu_cocotb",
+   "t_alu_formal",
+   "t_alu_sim",
+   "t_fifo_formal",
+   "t_fifo_sim",
+   "t_regfile_sim",
+   "t_rst_sim"
+  ],
+  "failed": [],
+  "formal": {
+   "phase15/formal/mc_alu_fv.sv:24": "PROVEN",
+   "phase15/formal/mc_ctrl_fv.sv:29": "NOT_RUN",
+   "phase15/formal/mc_ctrl_fv.sv:30": "NOT_RUN",
+   "phase15/formal/mc_ctrl_fv.sv:31": "NOT_RUN",
+   "phase15/formal/mc_ctrl_fv.sv:34": "NOT_RUN",
+   "phase15/formal/mc_ctrl_fv.sv:35": "NOT_RUN",
+   "phase15/formal/mc_fifo_fv.sv:29": "BOUNDED_PROVEN",
+   "phase15/formal/mc_fifo_fv.sv:30": "BOUNDED_PROVEN",
+   "phase15/formal/mc_fifo_fv.sv:31": "BOUNDED_PROVEN",
+   "phase15/formal/mc_fifo_fv.sv:34": "BOUNDED_PROVEN"
+  },
+  "incomplete": [],
+  "mutation": {
+   "campaigns": [
+    "CP-001fd6530928",
+    "CP-0b5bec29ffc3",
+    "CP-1059f0705738",
+    "CP-2b9884776210",
+    "CP-2d0470e49da1",
+    "CP-34f84e9ad3e1",
+    "CP-3591860e032e",
+    "CP-463cc35b5b61",
+    "CP-4ad47812ec9c",
+    "CP-6cc09529d492",
+    "CP-6d367f43ed1c",
+    "CP-842d9e9c919f",
+    "CP-8d69b5f672f5",
+    "CP-972206d11030",
+    "CP-a2a9ab1375f7",
+    "CP-a82eb65bbe21",
+    "CP-a9309d52f39f",
+    "CP-b1f03de2306c",
+    "CP-b645aa647dec",
+    "CP-c6728bdc89c4",
+    "CP-cc36347bddb7",
+    "CP-df6f30a92d05",
+    "CP-e737375d26e2",
+    "CP-e907db7cfbc1",
+    "CP-f4b1a6da9034",
+    "CP-f849a659e785",
+    "CP-fc4a97708a04"
+   ],
+   "counts": {
+    "EQUIVALENT_OR_POTENTIALLY_EQUIVALENT": 0,
+    "EXECUTION_INCOMPLETE": 0,
+    "INVALID_MUTANT": 3,
+    "UNKNOWN": 0,
+    "VALID_AND_KILLED": 27,
+    "VALID_AND_SURVIVED": 0
+   },
+   "design": "minicore",
+   "design_sources": {
+    "phase15/rtl/mc_alu.sv": "ae56e5f41f46197ab9eb8829e18e566b06acab5523abb16bc9e0e98ebd71e27d",
+    "phase15/rtl/mc_ctrl.sv": "adab011303b5ad94370aa79c14f8810c4bd6b6f19e1da429d4ac789cd0f069a1",
+    "phase15/rtl/mc_defs.svh": "b287044498b199a37dbc391df296ae9307230080c9ee0e630bd0842e8490c662",
+    "phase15/rtl/mc_fifo.sv": "ccc090bf6b5c56362f31b08d0691c50920e254d3ae146ed64638d6fcba2e2e2d",
+    "phase15/rtl/mc_regfile.sv": "da8fb57446fc3da8d9f43451bf791723cf8700c6021f50a4e184bd403879b24a",
+    "phase15/rtl/mc_rst_sync.sv": "1f4b2f70ddeaae8f1243d5525c5b71eb8a0fa43e78e7afac0a18434169573070",
+    "phase15/rtl/mc_top.sv": "3b99bf4e1b7c39244f05f05b6a07057553100116cee28c42b6657535d4ca4585"
+   },
+   "evaluated": 30,
+   "excluded": {
+    "EQUIVALENT_OR_POTENTIALLY_EQUIVALENT": [],
+    "EXECUTION_INCOMPLETE": [],
+    "INVALID_MUTANT": [
+     "MUT-59f910d7db",
+     "MUT-0d3f4b3a4e",
+     "MUT-45d8286826"
+    ],
+    "UNKNOWN": []
+   },
+   "generated": 363,
+   "killed": 27,
+   "mutants": [
+    {
+     "after": "      `MC_OP_SUB:  y_o = a_i & b_i;",
+     "before": "      `MC_OP_SUB:  y_o = a_i - b_i;",
+     "campaign_id": "CP-463cc35b5b61",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_alu.sv b/phase15/rtl/mc_alu.sv\n--- a/phase15/rtl/mc_alu.sv\n+++ b/phase15/rtl/mc_alu.sv\n@@ -8,8 +8,8 @@\n   always_comb begin\n     case (op_i)\n       `MC_OP_ADD:  y_o = a_i + b_i;\n-      `MC_OP_SUB:  y_o = a_i - b_i;\n-      `MC_OP_AND:  y_o = a_i & b_i;\n+      `MC_OP_SUB:  y_o = a_i & b_i;\n+      `MC_OP_AND:  y_o = a_i - b_i;\n       `MC_OP_OR:   y_o = a_i | b_i;\n       `MC_OP_XOR:  y_o = a_i ^ b_i;\n       `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_alu_cocotb",
+      "t_alu_formal",
+      "t_alu_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 11,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_alu",
+     "mutant_id": "MUT-f1bcd7d4d2",
+     "mutant_sha256": "ef0b434c0921239dcd2114786e1c2ea33a59de75e404c96a7662122b889d7f1d",
+     "operator": "case_body_swap",
+     "original_file_sha256": "ae56e5f41f46197ab9eb8829e18e566b06acab5523abb16bc9e0e98ebd71e27d",
+     "outcomes": {
+      "t_alu_cocotb": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-cc-build": "PASS",
+        "alu-cc-test": "FAIL"
+       }
+      },
+      "t_alu_formal": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-fv-prove": "FAIL"
+       }
+      },
+      "t_alu_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-sim-build": "PASS",
+        "alu-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_alu.sv",
+     "tests": [
+      "t_alu_cocotb",
+      "t_alu_formal",
+      "t_alu_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "swap the bodies of '`MC_OP_SUB:' and '`MC_OP_AND:'"
+    },
+    {
+     "after": "      `MC_OP_SLTU: y_o = {(a_i < b_i), 31'b0};",
+     "before": "      `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};",
+     "campaign_id": "CP-b645aa647dec",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_alu.sv b/phase15/rtl/mc_alu.sv\n--- a/phase15/rtl/mc_alu.sv\n+++ b/phase15/rtl/mc_alu.sv\n@@ -12,7 +12,7 @@\n       `MC_OP_AND:  y_o = a_i & b_i;\n       `MC_OP_OR:   y_o = a_i | b_i;\n       `MC_OP_XOR:  y_o = a_i ^ b_i;\n-      `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};\n+      `MC_OP_SLTU: y_o = {(a_i < b_i), 31'b0};\n       `MC_OP_SLL:  y_o = a_i << b_i[4:0];\n       `MC_OP_SRL:  y_o = a_i >> b_i[4:0];\n       default:     y_o = 32'b0;\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_alu_cocotb",
+      "t_alu_formal",
+      "t_alu_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 15,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_alu",
+     "mutant_id": "MUT-a9a8dc6033",
+     "mutant_sha256": "a867c98d0567b00ab685bf4a402f21802593a350240a80f9fc3ec28b3eaca119",
+     "operator": "concat_swap",
+     "original_file_sha256": "ae56e5f41f46197ab9eb8829e18e566b06acab5523abb16bc9e0e98ebd71e27d",
+     "outcomes": {
+      "t_alu_cocotb": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-cc-build": "PASS",
+        "alu-cc-test": "FAIL"
+       }
+      },
+      "t_alu_formal": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-fv-prove": "FAIL"
+       }
+      },
+      "t_alu_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-sim-build": "PASS",
+        "alu-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_alu.sv",
+     "tests": [
+      "t_alu_cocotb",
+      "t_alu_formal",
+      "t_alu_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "'{31'b0, (a_i < b_i)}' -> '{(a_i < b_i), 31'b0}'"
+    },
+    {
+     "after": "      `MC_OP_SLTU: y_o = {31'b1, (a_i < b_i)};",
+     "before": "      `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};",
+     "campaign_id": "CP-f849a659e785",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_alu.sv b/phase15/rtl/mc_alu.sv\n--- a/phase15/rtl/mc_alu.sv\n+++ b/phase15/rtl/mc_alu.sv\n@@ -12,7 +12,7 @@\n       `MC_OP_AND:  y_o = a_i & b_i;\n       `MC_OP_OR:   y_o = a_i | b_i;\n       `MC_OP_XOR:  y_o = a_i ^ b_i;\n-      `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};\n+      `MC_OP_SLTU: y_o = {31'b1, (a_i < b_i)};\n       `MC_OP_SLL:  y_o = a_i << b_i[4:0];\n       `MC_OP_SRL:  y_o = a_i >> b_i[4:0];\n       default:     y_o = 32'b0;\n",
+     "generator": "repair.single_edits",
+     "killed_by": [
+      "t_alu_cocotb",
+      "t_alu_formal",
+      "t_alu_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 15,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_alu",
+     "mutant_id": "MUT-b0c4b6a360",
+     "mutant_sha256": "bd73954290305be3ce0b6fa473d3b86ce2c5582c0d27ba9e2423feb36e0f0da4",
+     "operator": "constant",
+     "original_file_sha256": "ae56e5f41f46197ab9eb8829e18e566b06acab5523abb16bc9e0e98ebd71e27d",
+     "outcomes": {
+      "t_alu_cocotb": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-cc-build": "PASS",
+        "alu-cc-test": "FAIL"
+       }
+      },
+      "t_alu_formal": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-fv-prove": "FAIL"
+       }
+      },
+      "t_alu_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-sim-build": "PASS",
+        "alu-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_alu.sv",
+     "tests": [
+      "t_alu_cocotb",
+      "t_alu_formal",
+      "t_alu_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "constant 0 -> 1"
+    },
+    {
+     "after": "      `MC_OP_SLL:  y_o = b_i[4:0] << a_i;",
+     "before": "      `MC_OP_SLL:  y_o = a_i << b_i[4:0];",
+     "campaign_id": "CP-8d69b5f672f5",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_alu.sv b/phase15/rtl/mc_alu.sv\n--- a/phase15/rtl/mc_alu.sv\n+++ b/phase15/rtl/mc_alu.sv\n@@ -13,7 +13,7 @@\n       `MC_OP_OR:   y_o = a_i | b_i;\n       `MC_OP_XOR:  y_o = a_i ^ b_i;\n       `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};\n-      `MC_OP_SLL:  y_o = a_i << b_i[4:0];\n+      `MC_OP_SLL:  y_o = b_i[4:0] << a_i;\n       `MC_OP_SRL:  y_o = a_i >> b_i[4:0];\n       default:     y_o = 32'b0;\n     endcase\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_alu_cocotb",
+      "t_alu_formal",
+      "t_alu_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 16,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_alu",
+     "mutant_id": "MUT-3246bc1f2d",
+     "mutant_sha256": "f2db1c57f04421262642422e21224a7fba673e01d4de0af728fb3cf744b700b1",
+     "operator": "operand_swap",
+     "original_file_sha256": "ae56e5f41f46197ab9eb8829e18e566b06acab5523abb16bc9e0e98ebd71e27d",
+     "outcomes": {
+      "t_alu_cocotb": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-cc-build": "PASS",
+        "alu-cc-test": "FAIL"
+       }
+      },
+      "t_alu_formal": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-fv-prove": "FAIL"
+       }
+      },
+      "t_alu_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-sim-build": "PASS",
+        "alu-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_alu.sv",
+     "tests": [
+      "t_alu_cocotb",
+      "t_alu_formal",
+      "t_alu_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "'a_i << b_i[4:0]' -> 'b_i[4:0] << a_i'"
+    },
+    {
+     "after": "      `MC_OP_SRL:  y_o = a_i << b_i[4:0];",
+     "before": "      `MC_OP_SRL:  y_o = a_i >> b_i[4:0];",
+     "campaign_id": "CP-e907db7cfbc1",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_alu.sv b/phase15/rtl/mc_alu.sv\n--- a/phase15/rtl/mc_alu.sv\n+++ b/phase15/rtl/mc_alu.sv\n@@ -14,7 +14,7 @@\n       `MC_OP_XOR:  y_o = a_i ^ b_i;\n       `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};\n       `MC_OP_SLL:  y_o = a_i << b_i[4:0];\n-      `MC_OP_SRL:  y_o = a_i >> b_i[4:0];\n+      `MC_OP_SRL:  y_o = a_i << b_i[4:0];\n       default:     y_o = 32'b0;\n     endcase\n   end\n",
+     "generator": "repair.single_edits",
+     "killed_by": [
+      "t_alu_cocotb",
+      "t_alu_formal",
+      "t_alu_sim",
+      "t_top_random_iv",
+      "t_top_random_vl"
+     ],
+     "line": 17,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_alu",
+     "mutant_id": "MUT-40d7dbe065",
+     "mutant_sha256": "e25b6575c5f13dfedcadd280d6f5ed2b8942c4ab706ee03c00b701b61de17f0f",
+     "operator": "operator",
+     "original_file_sha256": "ae56e5f41f46197ab9eb8829e18e566b06acab5523abb16bc9e0e98ebd71e27d",
+     "outcomes": {
+      "t_alu_cocotb": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-cc-build": "PASS",
+        "alu-cc-test": "FAIL"
+       }
+      },
+      "t_alu_formal": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-fv-prove": "FAIL"
+       }
+      },
+      "t_alu_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-sim-build": "PASS",
+        "alu-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "pass",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "PASS"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_alu.sv",
+     "tests": [
+      "t_alu_cocotb",
+      "t_alu_formal",
+      "t_alu_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "'>>' -> '<<'"
+    },
+    {
+     "after": "      `MC_OP_XOR:  y_o = a_i ^ a_i;",
+     "before": "      `MC_OP_XOR:  y_o = a_i ^ b_i;",
+     "campaign_id": "CP-c6728bdc89c4",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_alu.sv b/phase15/rtl/mc_alu.sv\n--- a/phase15/rtl/mc_alu.sv\n+++ b/phase15/rtl/mc_alu.sv\n@@ -11,7 +11,7 @@\n       `MC_OP_SUB:  y_o = a_i - b_i;\n       `MC_OP_AND:  y_o = a_i & b_i;\n       `MC_OP_OR:   y_o = a_i | b_i;\n-      `MC_OP_XOR:  y_o = a_i ^ b_i;\n+      `MC_OP_XOR:  y_o = a_i ^ a_i;\n       `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};\n       `MC_OP_SLL:  y_o = a_i << b_i[4:0];\n       `MC_OP_SRL:  y_o = a_i >> b_i[4:0];\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_alu_cocotb",
+      "t_alu_formal",
+      "t_alu_sim",
+      "t_top_random_iv",
+      "t_top_random_vl"
+     ],
+     "line": 14,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_alu",
+     "mutant_id": "MUT-1f963d2aa2",
+     "mutant_sha256": "7630c9d48b18843e02984b4ac963d72da6d97b4688a7de88f7a67596483ed2d0",
+     "operator": "signal_substitute",
+     "original_file_sha256": "ae56e5f41f46197ab9eb8829e18e566b06acab5523abb16bc9e0e98ebd71e27d",
+     "outcomes": {
+      "t_alu_cocotb": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-cc-build": "PASS",
+        "alu-cc-test": "FAIL"
+       }
+      },
+      "t_alu_formal": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-fv-prove": "FAIL"
+       }
+      },
+      "t_alu_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "alu-sim-build": "PASS",
+        "alu-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "pass",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "PASS"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_alu.sv",
+     "tests": [
+      "t_alu_cocotb",
+      "t_alu_formal",
+      "t_alu_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "'b_i' -> 'a_i'"
+    },
+    {
+     "after": "      WB:   state_d = ERR;",
+     "before": "      WB:   state_d = IDLE;",
+     "campaign_id": "CP-df6f30a92d05",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_ctrl.sv b/phase15/rtl/mc_ctrl.sv\n--- a/phase15/rtl/mc_ctrl.sv\n+++ b/phase15/rtl/mc_ctrl.sv\n@@ -54,8 +54,8 @@\n               else                                 state_d = EXEC;\n             end\n       EXEC: state_d = WB;\n-      WB:   state_d = IDLE;\n-      ERR:  state_d = ERR;\n+      WB:   state_d = ERR;\n+      ERR:  state_d = IDLE;\n       default: state_d = IDLE;\n     endcase\n   end\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_ctrl_formal",
+      "t_ctrl_sim",
+      "t_top_smoke"
+     ],
+     "line": 57,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_ctrl",
+     "mutant_id": "MUT-846c71ec4f",
+     "mutant_sha256": "625acfaf3c32050ccd6c6e24e82c8b7bc7bb6bee3244587b37b6f7ae8b903496",
+     "operator": "case_body_swap",
+     "original_file_sha256": "adab011303b5ad94370aa79c14f8810c4bd6b6f19e1da429d4ac789cd0f069a1",
+     "outcomes": {
+      "t_ctrl_formal": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "ctrl-fv-prove": "FAIL"
+       }
+      },
+      "t_ctrl_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "ctrl-sim-build": "PASS",
+        "ctrl-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "pass",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "PASS"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "pass",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "PASS"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_ctrl.sv",
+     "tests": [
+      "t_ctrl_formal",
+      "t_ctrl_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "swap the bodies of 'WB:' and 'ERR:'"
+    },
+    {
+     "after": "  assign rf_wdata_o   = (op == `MC_OP_LDI) ? {cmd_q[14:0], 17'b0} : res_q;",
+     "before": "  assign rf_wdata_o   = (op == `MC_OP_LDI) ? {17'b0, cmd_q[14:0]} : res_q;",
+     "campaign_id": "CP-001fd6530928",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_ctrl.sv b/phase15/rtl/mc_ctrl.sv\n--- a/phase15/rtl/mc_ctrl.sv\n+++ b/phase15/rtl/mc_ctrl.sv\n@@ -42,7 +42,7 @@\n   assign alu_b_o      = rf_rdata_b_i;\n   assign rf_we_o      = (state_q == WB);\n   assign rf_waddr_o   = rd;\n-  assign rf_wdata_o   = (op == `MC_OP_LDI) ? {17'b0, cmd_q[14:0]} : res_q;\n+  assign rf_wdata_o   = (op == `MC_OP_LDI) ? {cmd_q[14:0], 17'b0} : res_q;\n   assign done_o       = (state_q == WB);\n \n   always_comb begin\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_ctrl_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 45,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_ctrl",
+     "mutant_id": "MUT-c6e6e29e25",
+     "mutant_sha256": "c7ce2f7e332f9317c7f204f2142d2f4da733434e2e4c8ad8746d8e61a1c67b6b",
+     "operator": "concat_swap",
+     "original_file_sha256": "adab011303b5ad94370aa79c14f8810c4bd6b6f19e1da429d4ac789cd0f069a1",
+     "outcomes": {
+      "t_ctrl_formal": {
+       "build_failed": false,
+       "outcome": "pass",
+       "stages": {
+        "ctrl-fv-prove": "PASS"
+       }
+      },
+      "t_ctrl_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "ctrl-sim-build": "PASS",
+        "ctrl-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_ctrl.sv",
+     "tests": [
+      "t_ctrl_formal",
+      "t_ctrl_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "'{17'b0, cmd_q[14:0]}' -> '{cmd_q[14:0], 17'b0}'"
+    },
+    {
+     "after": "  assign rf_wdata_o   = (op == `MC_OP_LDI) ? {17'b1, cmd_q[14:0]} : res_q;",
+     "before": "  assign rf_wdata_o   = (op == `MC_OP_LDI) ? {17'b0, cmd_q[14:0]} : res_q;",
+     "campaign_id": "CP-fc4a97708a04",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_ctrl.sv b/phase15/rtl/mc_ctrl.sv\n--- a/phase15/rtl/mc_ctrl.sv\n+++ b/phase15/rtl/mc_ctrl.sv\n@@ -42,7 +42,7 @@\n   assign alu_b_o      = rf_rdata_b_i;\n   assign rf_we_o      = (state_q == WB);\n   assign rf_waddr_o   = rd;\n-  assign rf_wdata_o   = (op == `MC_OP_LDI) ? {17'b0, cmd_q[14:0]} : res_q;\n+  assign rf_wdata_o   = (op == `MC_OP_LDI) ? {17'b1, cmd_q[14:0]} : res_q;\n   assign done_o       = (state_q == WB);\n \n   always_comb begin\n",
+     "generator": "repair.single_edits",
+     "killed_by": [
+      "t_ctrl_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 45,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_ctrl",
+     "mutant_id": "MUT-504ca74c0f",
+     "mutant_sha256": "a4a08dc59362eee1bd546b53ccdfd339bad53ca13427ae636c2d039cd8cd810b",
+     "operator": "constant",
+     "original_file_sha256": "adab011303b5ad94370aa79c14f8810c4bd6b6f19e1da429d4ac789cd0f069a1",
+     "outcomes": {
+      "t_ctrl_formal": {
+       "build_failed": false,
+       "outcome": "pass",
+       "stages": {
+        "ctrl-fv-prove": "PASS"
+       }
+      },
+      "t_ctrl_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "ctrl-sim-build": "PASS",
+        "ctrl-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_ctrl.sv",
+     "tests": [
+      "t_ctrl_formal",
+      "t_ctrl_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "constant 0 -> 1"
+    },
+    {
+     "after": "      if (state_q == ERR && cmd_valid_i) cmd_q <= cmd_i;",
+     "before": "      if (state_q == IDLE && cmd_valid_i) cmd_q <= cmd_i;",
+     "campaign_id": "CP-842d9e9c919f",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_ctrl.sv b/phase15/rtl/mc_ctrl.sv\n--- a/phase15/rtl/mc_ctrl.sv\n+++ b/phase15/rtl/mc_ctrl.sv\n@@ -67,7 +67,7 @@\n       res_q   <= '0;\n     end else begin\n       state_q <= state_d;\n-      if (state_q == IDLE && cmd_valid_i) cmd_q <= cmd_i;\n+      if (state_q == ERR && cmd_valid_i) cmd_q <= cmd_i;\n       if (state_q == EXEC) res_q <= alu_y_i;\n     end\n   end\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_ctrl_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 70,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_ctrl",
+     "mutant_id": "MUT-7830791fa5",
+     "mutant_sha256": "d2b31ad38e125079dcdbe4e63b332582de86594740aaeede85a3d18583451df1",
+     "operator": "enum_compare",
+     "original_file_sha256": "adab011303b5ad94370aa79c14f8810c4bd6b6f19e1da429d4ac789cd0f069a1",
+     "outcomes": {
+      "t_ctrl_formal": {
+       "build_failed": false,
+       "outcome": "pass",
+       "stages": {
+        "ctrl-fv-prove": "PASS"
+       }
+      },
+      "t_ctrl_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "ctrl-sim-build": "PASS",
+        "ctrl-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_ctrl.sv",
+     "tests": [
+      "t_ctrl_formal",
+      "t_ctrl_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "compare against ERR instead of IDLE"
+    },
+    {
+     "after": "              else if (!(cmd_i[27:24] == `MC_OP_LDI)) state_d = WB;",
+     "before": "              else if (cmd_i[27:24] == `MC_OP_LDI) state_d = WB;",
+     "campaign_id": "CP-34f84e9ad3e1",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_ctrl.sv b/phase15/rtl/mc_ctrl.sv\n--- a/phase15/rtl/mc_ctrl.sv\n+++ b/phase15/rtl/mc_ctrl.sv\n@@ -50,7 +50,7 @@\n     unique case (state_q)\n       IDLE: if (cmd_valid_i) begin\n               if (cmd_i[27:24] > `MC_OP_LDI)       state_d = ERR;\n-              else if (cmd_i[27:24] == `MC_OP_LDI) state_d = WB;\n+              else if (!(cmd_i[27:24] == `MC_OP_LDI)) state_d = WB;\n               else                                 state_d = EXEC;\n             end\n       EXEC: state_d = WB;\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_ctrl_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 53,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_ctrl",
+     "mutant_id": "MUT-38993a1ce7",
+     "mutant_sha256": "3feb644551fd0ec109075167eaca91f929b33ddc5507df35b4e2f79df322699d",
+     "operator": "negation_add",
+     "original_file_sha256": "adab011303b5ad94370aa79c14f8810c4bd6b6f19e1da429d4ac789cd0f069a1",
+     "outcomes": {
+      "t_ctrl_formal": {
+       "build_failed": false,
+       "outcome": "pass",
+       "stages": {
+        "ctrl-fv-prove": "PASS"
+       }
+      },
+      "t_ctrl_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "ctrl-sim-build": "PASS",
+        "ctrl-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_ctrl.sv",
+     "tests": [
+      "t_ctrl_formal",
+      "t_ctrl_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "negate the whole condition"
+    },
+    {
+     "after": "    if (rst_ni) begin",
+     "before": "    if (!rst_ni) begin",
+     "campaign_id": "CP-4ad47812ec9c",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_ctrl.sv b/phase15/rtl/mc_ctrl.sv\n--- a/phase15/rtl/mc_ctrl.sv\n+++ b/phase15/rtl/mc_ctrl.sv\n@@ -61,7 +61,7 @@\n   end\n \n   always_ff @(posedge clk_i) begin\n-    if (!rst_ni) begin\n+    if (rst_ni) begin\n       state_q <= IDLE;\n       cmd_q   <= '0;\n       res_q   <= '0;\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_ctrl_formal",
+      "t_ctrl_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 64,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_ctrl",
+     "mutant_id": "MUT-38bfcf1030",
+     "mutant_sha256": "dec374872b7e5e9c77bef23dc3a587b757aad0d62d0b4c06d96f68c5aae5174d",
+     "operator": "negation_drop",
+     "original_file_sha256": "adab011303b5ad94370aa79c14f8810c4bd6b6f19e1da429d4ac789cd0f069a1",
+     "outcomes": {
+      "t_ctrl_formal": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "ctrl-fv-prove": "FAIL"
+       }
+      },
+      "t_ctrl_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "ctrl-sim-build": "PASS",
+        "ctrl-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_ctrl.sv",
+     "tests": [
+      "t_ctrl_formal",
+      "t_ctrl_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "drop '!'"
+    },
+    {
+     "after": "        wptr <= wptr + 1'b0;",
+     "before": "        wptr <= wptr + 1'b1;",
+     "campaign_id": "CP-0b5bec29ffc3",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_fifo.sv b/phase15/rtl/mc_fifo.sv\n--- a/phase15/rtl/mc_fifo.sv\n+++ b/phase15/rtl/mc_fifo.sv\n@@ -35,7 +35,7 @@\n     end else begin\n       if (push) begin\n         mem[wptr] <= in_data_i;\n-        wptr <= wptr + 1'b1;\n+        wptr <= wptr + 1'b0;\n       end\n       if (pop) rptr <= rptr + 1'b1;\n       if (push && !pop)      count <= count + 1'b1;\n",
+     "generator": "repair.single_edits",
+     "killed_by": [
+      "t_fifo_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 38,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_fifo",
+     "mutant_id": "MUT-3bb0b70468",
+     "mutant_sha256": "f94d753df7cf521c9a2999fb9f98975cfbc1b9d0911768f8b50aef131797e406",
+     "operator": "constant",
+     "original_file_sha256": "ccc090bf6b5c56362f31b08d0691c50920e254d3ae146ed64638d6fcba2e2e2d",
+     "outcomes": {
+      "t_fifo_formal": {
+       "build_failed": false,
+       "outcome": "pass",
+       "stages": {
+        "fifo-fv-prove": "PASS"
+       }
+      },
+      "t_fifo_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "fifo-sim-build": "PASS",
+        "fifo-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_fifo.sv",
+     "tests": [
+      "t_fifo_formal",
+      "t_fifo_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "constant 1 -> 0"
+    },
+    {
+     "after": "      else if (!(pop && !push)) count <= count - 1'b1;",
+     "before": "      else if (pop && !push) count <= count - 1'b1;",
+     "campaign_id": "CP-1059f0705738",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_fifo.sv b/phase15/rtl/mc_fifo.sv\n--- a/phase15/rtl/mc_fifo.sv\n+++ b/phase15/rtl/mc_fifo.sv\n@@ -39,7 +39,7 @@\n       end\n       if (pop) rptr <= rptr + 1'b1;\n       if (push && !pop)      count <= count + 1'b1;\n-      else if (pop && !push) count <= count - 1'b1;\n+      else if (!(pop && !push)) count <= count - 1'b1;\n     end\n   end\n endmodule\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_fifo_formal",
+      "t_fifo_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 42,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_fifo",
+     "mutant_id": "MUT-c2be6b89c3",
+     "mutant_sha256": "d440b76dc9a0e2e6a4409732c4736101241e8cf1bf4148296754fa95258819c7",
+     "operator": "negation_add",
+     "original_file_sha256": "ccc090bf6b5c56362f31b08d0691c50920e254d3ae146ed64638d6fcba2e2e2d",
+     "outcomes": {
+      "t_fifo_formal": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "fifo-fv-prove": "FAIL"
+       }
+      },
+      "t_fifo_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "fifo-sim-build": "PASS",
+        "fifo-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_fifo.sv",
+     "tests": [
+      "t_fifo_formal",
+      "t_fifo_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "negate the whole condition"
+    },
+    {
+     "after": "      else if (pop && push) count <= count - 1'b1;",
+     "before": "      else if (pop && !push) count <= count - 1'b1;",
+     "campaign_id": "CP-f4b1a6da9034",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_fifo.sv b/phase15/rtl/mc_fifo.sv\n--- a/phase15/rtl/mc_fifo.sv\n+++ b/phase15/rtl/mc_fifo.sv\n@@ -39,7 +39,7 @@\n       end\n       if (pop) rptr <= rptr + 1'b1;\n       if (push && !pop)      count <= count + 1'b1;\n-      else if (pop && !push) count <= count - 1'b1;\n+      else if (pop && push) count <= count - 1'b1;\n     end\n   end\n endmodule\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_fifo_formal",
+      "t_fifo_sim"
+     ],
+     "line": 42,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_fifo",
+     "mutant_id": "MUT-22622ccf0d",
+     "mutant_sha256": "10e1e479901078c93d6d5b4e6b499ce12cbfd4eaa9229a410de1a5dfd72230cf",
+     "operator": "negation_drop",
+     "original_file_sha256": "ccc090bf6b5c56362f31b08d0691c50920e254d3ae146ed64638d6fcba2e2e2d",
+     "outcomes": {
+      "t_fifo_formal": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "fifo-fv-prove": "FAIL"
+       }
+      },
+      "t_fifo_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "fifo-sim-build": "PASS",
+        "fifo-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "no_verdict",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "TIMEOUT"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "no_verdict",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "TIMEOUT"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "no_verdict",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "TIMEOUT"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_fifo.sv",
+     "tests": [
+      "t_fifo_formal",
+      "t_fifo_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "drop '!'"
+    },
+    {
+     "after": "      else if (pop && !push) count <= 1'b1 - count;",
+     "before": "      else if (pop && !push) count <= count - 1'b1;",
+     "campaign_id": "CP-a2a9ab1375f7",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_fifo.sv b/phase15/rtl/mc_fifo.sv\n--- a/phase15/rtl/mc_fifo.sv\n+++ b/phase15/rtl/mc_fifo.sv\n@@ -39,7 +39,7 @@\n       end\n       if (pop) rptr <= rptr + 1'b1;\n       if (push && !pop)      count <= count + 1'b1;\n-      else if (pop && !push) count <= count - 1'b1;\n+      else if (pop && !push) count <= 1'b1 - count;\n     end\n   end\n endmodule\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_fifo_formal",
+      "t_fifo_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 42,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_fifo",
+     "mutant_id": "MUT-b601199ad0",
+     "mutant_sha256": "2ad8c7e1f92008c23ecddbe41fbd573849c785df94d985d0d2883efe310c207f",
+     "operator": "operand_swap",
+     "original_file_sha256": "ccc090bf6b5c56362f31b08d0691c50920e254d3ae146ed64638d6fcba2e2e2d",
+     "outcomes": {
+      "t_fifo_formal": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "fifo-fv-prove": "FAIL"
+       }
+      },
+      "t_fifo_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "fifo-sim-build": "PASS",
+        "fifo-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_fifo.sv",
+     "tests": [
+      "t_fifo_formal",
+      "t_fifo_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "'count - 1'b1' -> '1'b1 - count'"
+    },
+    {
+     "after": "      if (push && !pop)      count <= count - 1'b1;",
+     "before": "      if (push && !pop)      count <= count + 1'b1;",
+     "campaign_id": "CP-e737375d26e2",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_fifo.sv b/phase15/rtl/mc_fifo.sv\n--- a/phase15/rtl/mc_fifo.sv\n+++ b/phase15/rtl/mc_fifo.sv\n@@ -38,7 +38,7 @@\n         wptr <= wptr + 1'b1;\n       end\n       if (pop) rptr <= rptr + 1'b1;\n-      if (push && !pop)      count <= count + 1'b1;\n+      if (push && !pop)      count <= count - 1'b1;\n       else if (pop && !push) count <= count - 1'b1;\n     end\n   end\n",
+     "generator": "repair.single_edits",
+     "killed_by": [
+      "t_fifo_formal",
+      "t_fifo_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 41,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_fifo",
+     "mutant_id": "MUT-cb25926d22",
+     "mutant_sha256": "68a99d1352ea6d7f084b1692111c741513436fb59c0d0ea08cb09f9ab0baeb77",
+     "operator": "operator",
+     "original_file_sha256": "ccc090bf6b5c56362f31b08d0691c50920e254d3ae146ed64638d6fcba2e2e2d",
+     "outcomes": {
+      "t_fifo_formal": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "fifo-fv-prove": "FAIL"
+       }
+      },
+      "t_fifo_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "fifo-sim-build": "PASS",
+        "fifo-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_fifo.sv",
+     "tests": [
+      "t_fifo_formal",
+      "t_fifo_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "'+' -> '-'"
+    },
+    {
+     "after": "  assign push = clk_i && in_ready_o;",
+     "before": "  assign push = in_valid_i && in_ready_o;",
+     "campaign_id": "CP-2b9884776210",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_fifo.sv b/phase15/rtl/mc_fifo.sv\n--- a/phase15/rtl/mc_fifo.sv\n+++ b/phase15/rtl/mc_fifo.sv\n@@ -22,7 +22,7 @@\n \n   assign in_ready_o  = (count != DEPTH);\n   assign out_valid_o = (count != '0);\n-  assign push = in_valid_i && in_ready_o;\n+  assign push = clk_i && in_ready_o;\n   assign pop  = out_valid_o && out_ready_i;\n   assign out_data_o = mem[rptr];\n   assign count_o = count;\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_fifo_formal",
+      "t_fifo_sim",
+      "t_top_random_iv",
+      "t_top_random_vl"
+     ],
+     "line": 25,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_fifo",
+     "mutant_id": "MUT-3237f94066",
+     "mutant_sha256": "de9617a3bdd537c6c0ae4b84bfc391ab9be662b6e7124af883de5ea17e98daae",
+     "operator": "signal_substitute",
+     "original_file_sha256": "ccc090bf6b5c56362f31b08d0691c50920e254d3ae146ed64638d6fcba2e2e2d",
+     "outcomes": {
+      "t_fifo_formal": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "fifo-fv-prove": "FAIL"
+       }
+      },
+      "t_fifo_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "fifo-sim-build": "PASS",
+        "fifo-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "pass",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "PASS"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_fifo.sv",
+     "tests": [
+      "t_fifo_formal",
+      "t_fifo_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "'in_valid_i' -> 'clk_i'"
+    },
+    {
+     "after": "  assign rdata_a_o = (raddr_a_i == 3'd1) ? 32'b0 : regs[raddr_a_i];",
+     "before": "  assign rdata_a_o = (raddr_a_i == 3'd0) ? 32'b0 : regs[raddr_a_i];",
+     "campaign_id": "CP-cc36347bddb7",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_regfile.sv b/phase15/rtl/mc_regfile.sv\n--- a/phase15/rtl/mc_regfile.sv\n+++ b/phase15/rtl/mc_regfile.sv\n@@ -23,7 +23,7 @@\n     end\n   end\n \n-  assign rdata_a_o = (raddr_a_i == 3'd0) ? 32'b0 : regs[raddr_a_i];\n+  assign rdata_a_o = (raddr_a_i == 3'd1) ? 32'b0 : regs[raddr_a_i];\n   assign rdata_b_o = (raddr_b_i == 3'd0) ? 32'b0 : regs[raddr_b_i];\n   assign rdata_c_o = (raddr_c_i == 3'd0) ? 32'b0 : regs[raddr_c_i];\n endmodule\n",
+     "generator": "repair.single_edits",
+     "killed_by": [
+      "t_regfile_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 26,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_regfile",
+     "mutant_id": "MUT-b3ef5327e4",
+     "mutant_sha256": "e26eed06eecf8f3ab74a30b94849cf9c0e7ff044e3274a2bf7e3ac97d35b5b9b",
+     "operator": "constant",
+     "original_file_sha256": "da8fb57446fc3da8d9f43451bf791723cf8700c6021f50a4e184bd403879b24a",
+     "outcomes": {
+      "t_regfile_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "rf-sim-build": "PASS",
+        "rf-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_regfile.sv",
+     "tests": [
+      "t_regfile_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "constant 0 -> 1"
+    },
+    {
+     "after": "    end else if (!(we_i && waddr_i != 3'd0)) begin",
+     "before": "    end else if (we_i && waddr_i != 3'd0) begin",
+     "campaign_id": "CP-b1f03de2306c",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_regfile.sv b/phase15/rtl/mc_regfile.sv\n--- a/phase15/rtl/mc_regfile.sv\n+++ b/phase15/rtl/mc_regfile.sv\n@@ -18,7 +18,7 @@\n   always_ff @(posedge clk_i) begin\n     if (!rst_ni) begin\n       for (int i = 0; i < 8; i++) regs[i] <= 32'b0;\n-    end else if (we_i && waddr_i != 3'd0) begin\n+    end else if (!(we_i && waddr_i != 3'd0)) begin\n       regs[waddr_i] <= wdata_i;\n     end\n   end\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_regfile_sim",
+      "t_top_smoke"
+     ],
+     "line": 21,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_regfile",
+     "mutant_id": "MUT-4c7efbb8bc",
+     "mutant_sha256": "4ec23d18b0cb8a765a62671e4a08a4b6fae21fffd4580d1154d225d873a15b10",
+     "operator": "negation_add",
+     "original_file_sha256": "da8fb57446fc3da8d9f43451bf791723cf8700c6021f50a4e184bd403879b24a",
+     "outcomes": {
+      "t_regfile_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "rf-sim-build": "PASS",
+        "rf-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "pass",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "PASS"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "pass",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "PASS"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_regfile.sv",
+     "tests": [
+      "t_regfile_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "negate the whole condition"
+    },
+    {
+     "after": "    if (rst_ni) begin",
+     "before": "    if (!rst_ni) begin",
+     "campaign_id": "CP-a9309d52f39f",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_regfile.sv b/phase15/rtl/mc_regfile.sv\n--- a/phase15/rtl/mc_regfile.sv\n+++ b/phase15/rtl/mc_regfile.sv\n@@ -16,7 +16,7 @@\n   logic [31:0] regs [0:7];\n \n   always_ff @(posedge clk_i) begin\n-    if (!rst_ni) begin\n+    if (rst_ni) begin\n       for (int i = 0; i < 8; i++) regs[i] <= 32'b0;\n     end else if (we_i && waddr_i != 3'd0) begin\n       regs[waddr_i] <= wdata_i;\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_regfile_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 19,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_regfile",
+     "mutant_id": "MUT-6bc91a167b",
+     "mutant_sha256": "396193e2919ad698cde016a67b488f8672db11db67ee45ee46927223cb227bbb",
+     "operator": "negation_drop",
+     "original_file_sha256": "da8fb57446fc3da8d9f43451bf791723cf8700c6021f50a4e184bd403879b24a",
+     "outcomes": {
+      "t_regfile_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "rf-sim-build": "PASS",
+        "rf-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_regfile.sv",
+     "tests": [
+      "t_regfile_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "drop '!'"
+    },
+    {
+     "after": "      for (int i = 0; i < 8; i+-) regs[i] <= 32'b0;",
+     "before": "      for (int i = 0; i < 8; i++) regs[i] <= 32'b0;",
+     "campaign_id": null,
+     "class": "INVALID_MUTANT",
+     "diff": "diff --git a/phase15/rtl/mc_regfile.sv b/phase15/rtl/mc_regfile.sv\n--- a/phase15/rtl/mc_regfile.sv\n+++ b/phase15/rtl/mc_regfile.sv\n@@ -17,7 +17,7 @@\n \n   always_ff @(posedge clk_i) begin\n     if (!rst_ni) begin\n-      for (int i = 0; i < 8; i++) regs[i] <= 32'b0;\n+      for (int i = 0; i < 8; i+-) regs[i] <= 32'b0;\n     end else if (we_i && waddr_i != 3'd0) begin\n       regs[waddr_i] <= wdata_i;\n     end\n",
+     "generator": "repair.single_edits",
+     "killed_by": [],
+     "line": 20,
+     "lint": {
+      "ok": false,
+      "why": [
+       "%Error: /tmp/d18/mutation/MUT-59f910d7db/repo/phase15/rtl/mc_regfile.sv:20:33: syntax error, unexpected ')', expecting TYPE-IDENTIFIER",
+       "   20 |       for (int i = 0; i < 8; i+-) regs[i] <= 32'b0;",
+       "      |                                 ^"
+      ]
+     },
+     "module": "mc_regfile",
+     "mutant_id": "MUT-59f910d7db",
+     "mutant_sha256": "b5e852e5983f454631c472db1c915be8f6a872b11a2087c280a4a8b1d8dd82b0",
+     "operator": "operator",
+     "original_file_sha256": "da8fb57446fc3da8d9f43451bf791723cf8700c6021f50a4e184bd403879b24a",
+     "outcomes": {},
+     "path": "phase15/rtl/mc_regfile.sv",
+     "tests": [
+      "t_regfile_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "'+' -> '-'"
+    },
+    {
+     "after": "  assign rdata_a_o = (raddr_a_i == 3'd0) ? 32'b0 : regs[raddr_b_i];",
+     "before": "  assign rdata_a_o = (raddr_a_i == 3'd0) ? 32'b0 : regs[raddr_a_i];",
+     "campaign_id": "CP-3591860e032e",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_regfile.sv b/phase15/rtl/mc_regfile.sv\n--- a/phase15/rtl/mc_regfile.sv\n+++ b/phase15/rtl/mc_regfile.sv\n@@ -23,7 +23,7 @@\n     end\n   end\n \n-  assign rdata_a_o = (raddr_a_i == 3'd0) ? 32'b0 : regs[raddr_a_i];\n+  assign rdata_a_o = (raddr_a_i == 3'd0) ? 32'b0 : regs[raddr_b_i];\n   assign rdata_b_o = (raddr_b_i == 3'd0) ? 32'b0 : regs[raddr_b_i];\n   assign rdata_c_o = (raddr_c_i == 3'd0) ? 32'b0 : regs[raddr_c_i];\n endmodule\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_regfile_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 26,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_regfile",
+     "mutant_id": "MUT-2b8a1f0def",
+     "mutant_sha256": "c57098c62b19d52ce4168a026ac2121c700ea82c495e404d13c43269150f648b",
+     "operator": "signal_substitute",
+     "original_file_sha256": "da8fb57446fc3da8d9f43451bf791723cf8700c6021f50a4e184bd403879b24a",
+     "outcomes": {
+      "t_regfile_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "rf-sim-build": "PASS",
+        "rf-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_regfile.sv",
+     "tests": [
+      "t_regfile_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "'raddr_a_i' -> 'raddr_b_i'"
+    },
+    {
+     "after": "  assign rdata_a_o = (raddr_a_i == 3'd0) ? regs[raddr_a_i] : 32'b0;",
+     "before": "  assign rdata_a_o = (raddr_a_i == 3'd0) ? 32'b0 : regs[raddr_a_i];",
+     "campaign_id": "CP-6d367f43ed1c",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_regfile.sv b/phase15/rtl/mc_regfile.sv\n--- a/phase15/rtl/mc_regfile.sv\n+++ b/phase15/rtl/mc_regfile.sv\n@@ -23,7 +23,7 @@\n     end\n   end\n \n-  assign rdata_a_o = (raddr_a_i == 3'd0) ? 32'b0 : regs[raddr_a_i];\n+  assign rdata_a_o = (raddr_a_i == 3'd0) ? regs[raddr_a_i] : 32'b0;\n   assign rdata_b_o = (raddr_b_i == 3'd0) ? 32'b0 : regs[raddr_b_i];\n   assign rdata_c_o = (raddr_c_i == 3'd0) ? 32'b0 : regs[raddr_c_i];\n endmodule\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_regfile_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 26,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_regfile",
+     "mutant_id": "MUT-c545f63874",
+     "mutant_sha256": "400d315b93cd426a71190d9eb00b1fe789eb5e1151e6c97a6d24e10cc5315c67",
+     "operator": "ternary_swap",
+     "original_file_sha256": "da8fb57446fc3da8d9f43451bf791723cf8700c6021f50a4e184bd403879b24a",
+     "outcomes": {
+      "t_regfile_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "rf-sim-build": "PASS",
+        "rf-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_regfile.sv",
+     "tests": [
+      "t_regfile_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "swap the two results of '?:'"
+    },
+    {
+     "after": "    else               sync_q <= {1'b1, sync_q[0]};",
+     "before": "    else               sync_q <= {sync_q[0], 1'b1};",
+     "campaign_id": "CP-972206d11030",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_rst_sync.sv b/phase15/rtl/mc_rst_sync.sv\n--- a/phase15/rtl/mc_rst_sync.sv\n+++ b/phase15/rtl/mc_rst_sync.sv\n@@ -8,7 +8,7 @@\n   logic [1:0] sync_q;\n   always_ff @(posedge clk_i or negedge rst_async_ni) begin\n     if (!rst_async_ni) sync_q <= 2'b00;\n-    else               sync_q <= {sync_q[0], 1'b1};\n+    else               sync_q <= {1'b1, sync_q[0]};\n   end\n   assign rst_sync_no = sync_q[1];\n endmodule\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_rst_sim"
+     ],
+     "line": 11,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_rst_sync",
+     "mutant_id": "MUT-b189e848d0",
+     "mutant_sha256": "042d4032517292534a2156ea0729403a3faad017facc6d5e98a7cecd2b78fc9f",
+     "operator": "concat_swap",
+     "original_file_sha256": "1f4b2f70ddeaae8f1243d5525c5b71eb8a0fa43e78e7afac0a18434169573070",
+     "outcomes": {
+      "t_rst_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "rst-sim-build": "PASS",
+        "rst-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "pass",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "PASS"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "pass",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "PASS"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "pass",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "PASS"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_rst_sync.sv",
+     "tests": [
+      "t_rst_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "'{sync_q[0], 1'b1}' -> '{1'b1, sync_q[0]}'"
+    },
+    {
+     "after": "    else               sync_q <= {sync_q[0], 1'b10};",
+     "before": "    else               sync_q <= {sync_q[0], 1'b1};",
+     "campaign_id": null,
+     "class": "INVALID_MUTANT",
+     "diff": "diff --git a/phase15/rtl/mc_rst_sync.sv b/phase15/rtl/mc_rst_sync.sv\n--- a/phase15/rtl/mc_rst_sync.sv\n+++ b/phase15/rtl/mc_rst_sync.sv\n@@ -8,7 +8,7 @@\n   logic [1:0] sync_q;\n   always_ff @(posedge clk_i or negedge rst_async_ni) begin\n     if (!rst_async_ni) sync_q <= 2'b00;\n-    else               sync_q <= {sync_q[0], 1'b1};\n+    else               sync_q <= {sync_q[0], 1'b10};\n   end\n   assign rst_sync_no = sync_q[1];\n endmodule\n",
+     "generator": "repair.single_edits",
+     "killed_by": [],
+     "line": 11,
+     "lint": {
+      "ok": false,
+      "why": [
+       "%Error: /tmp/d18/mutation/MUT-0d3f4b3a4e/repo/phase15/rtl/mc_rst_sync.sv:11:46: Too many digits for 1 bit number: 1'b10",
+       "   11 |     else               sync_q <= {sync_q[0], 1'b10};",
+       "      |                                              ^~~~~"
+      ]
+     },
+     "module": "mc_rst_sync",
+     "mutant_id": "MUT-0d3f4b3a4e",
+     "mutant_sha256": "27370eba9eb9dafc7091d3f75fbcc2452ede506c08b827ff41abf4c0787a936a",
+     "operator": "constant",
+     "original_file_sha256": "1f4b2f70ddeaae8f1243d5525c5b71eb8a0fa43e78e7afac0a18434169573070",
+     "outcomes": {},
+     "path": "phase15/rtl/mc_rst_sync.sv",
+     "tests": [
+      "t_rst_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "constant 1 -> 2"
+    },
+    {
+     "after": "  assign rst_sync_no = sync_q[2];",
+     "before": "  assign rst_sync_no = sync_q[1];",
+     "campaign_id": "CP-6cc09529d492",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_rst_sync.sv b/phase15/rtl/mc_rst_sync.sv\n--- a/phase15/rtl/mc_rst_sync.sv\n+++ b/phase15/rtl/mc_rst_sync.sv\n@@ -10,5 +10,5 @@\n     if (!rst_async_ni) sync_q <= 2'b00;\n     else               sync_q <= {sync_q[0], 1'b1};\n   end\n-  assign rst_sync_no = sync_q[1];\n+  assign rst_sync_no = sync_q[2];\n endmodule\n",
+     "generator": "repair.single_edits",
+     "killed_by": [
+      "t_rst_sim",
+      "t_top_random_iv"
+     ],
+     "line": 13,
+     "lint": {
+      "ok": true,
+      "why": [
+       "%Warning-SELRANGE: /tmp/d18/mutation/MUT-56da56d9e6/repo/phase15/rtl/mc_rst_sync.sv:13:30: Selection index out of range: 2:2 outside 1:0",
+       "                                                                                         : ... note: In instance 'mc_top.u_rst'",
+       "   13 |   assign rst_sync_no = sync_q[2];"
+      ]
+     },
+     "module": "mc_rst_sync",
+     "mutant_id": "MUT-56da56d9e6",
+     "mutant_sha256": "e63fb5942f9be697336e3db7f731c2a11a21444b0778692743361b6a7d19d68f",
+     "operator": "index",
+     "original_file_sha256": "1f4b2f70ddeaae8f1243d5525c5b71eb8a0fa43e78e7afac0a18434169573070",
+     "outcomes": {
+      "t_rst_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "rst-sim-build": "PASS",
+        "rst-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "pass",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "PASS"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "pass",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "PASS"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_rst_sync.sv",
+     "tests": [
+      "t_rst_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "index 1 -> 2"
+    },
+    {
+     "after": "    if (!(!rst_async_ni)) sync_q <= 2'b00;",
+     "before": "    if (!rst_async_ni) sync_q <= 2'b00;",
+     "campaign_id": "CP-a82eb65bbe21",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_rst_sync.sv b/phase15/rtl/mc_rst_sync.sv\n--- a/phase15/rtl/mc_rst_sync.sv\n+++ b/phase15/rtl/mc_rst_sync.sv\n@@ -7,7 +7,7 @@\n );\n   logic [1:0] sync_q;\n   always_ff @(posedge clk_i or negedge rst_async_ni) begin\n-    if (!rst_async_ni) sync_q <= 2'b00;\n+    if (!(!rst_async_ni)) sync_q <= 2'b00;\n     else               sync_q <= {sync_q[0], 1'b1};\n   end\n   assign rst_sync_no = sync_q[1];\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_rst_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 10,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_rst_sync",
+     "mutant_id": "MUT-f357f92197",
+     "mutant_sha256": "30b2f90d9afc9bd92e205624741ab29c4d49758e9993ec8f5a79cd251650da37",
+     "operator": "negation_add",
+     "original_file_sha256": "1f4b2f70ddeaae8f1243d5525c5b71eb8a0fa43e78e7afac0a18434169573070",
+     "outcomes": {
+      "t_rst_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "rst-sim-build": "PASS",
+        "rst-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_rst_sync.sv",
+     "tests": [
+      "t_rst_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "negate the whole condition"
+    },
+    {
+     "after": "    if (rst_async_ni) sync_q <= 2'b00;",
+     "before": "    if (!rst_async_ni) sync_q <= 2'b00;",
+     "campaign_id": "CP-2d0470e49da1",
+     "class": "VALID_AND_KILLED",
+     "diff": "diff --git a/phase15/rtl/mc_rst_sync.sv b/phase15/rtl/mc_rst_sync.sv\n--- a/phase15/rtl/mc_rst_sync.sv\n+++ b/phase15/rtl/mc_rst_sync.sv\n@@ -7,7 +7,7 @@\n );\n   logic [1:0] sync_q;\n   always_ff @(posedge clk_i or negedge rst_async_ni) begin\n-    if (!rst_async_ni) sync_q <= 2'b00;\n+    if (rst_async_ni) sync_q <= 2'b00;\n     else               sync_q <= {sync_q[0], 1'b1};\n   end\n   assign rst_sync_no = sync_q[1];\n",
+     "generator": "repair.mutate",
+     "killed_by": [
+      "t_rst_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "line": 10,
+     "lint": {
+      "ok": true,
+      "why": []
+     },
+     "module": "mc_rst_sync",
+     "mutant_id": "MUT-4934245566",
+     "mutant_sha256": "b52dc4d568525d2445ebbe28e903a3ee09665a9050fe0077c11535e938985a0e",
+     "operator": "negation_drop",
+     "original_file_sha256": "1f4b2f70ddeaae8f1243d5525c5b71eb8a0fa43e78e7afac0a18434169573070",
+     "outcomes": {
+      "t_rst_sim": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "rst-sim-build": "PASS",
+        "rst-sim-run": "FAIL"
+       }
+      },
+      "t_top_random_iv": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-iv-build": "PASS",
+        "top-rand-iv-run": "FAIL"
+       }
+      },
+      "t_top_random_vl": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-rand-vl-build": "PASS",
+        "top-rand-vl-run": "FAIL"
+       }
+      },
+      "t_top_smoke": {
+       "build_failed": false,
+       "outcome": "fail",
+       "stages": {
+        "top-smoke-build": "PASS",
+        "top-smoke-run": "FAIL"
+       }
+      }
+     },
+     "path": "phase15/rtl/mc_rst_sync.sv",
+     "tests": [
+      "t_rst_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "drop '!'"
+    },
+    {
+     "after": "    if (!rst_async_ni) sync_q < 2'b00;",
+     "before": "    if (!rst_async_ni) sync_q <= 2'b00;",
+     "campaign_id": null,
+     "class": "INVALID_MUTANT",
+     "diff": "diff --git a/phase15/rtl/mc_rst_sync.sv b/phase15/rtl/mc_rst_sync.sv\n--- a/phase15/rtl/mc_rst_sync.sv\n+++ b/phase15/rtl/mc_rst_sync.sv\n@@ -7,7 +7,7 @@\n );\n   logic [1:0] sync_q;\n   always_ff @(posedge clk_i or negedge rst_async_ni) begin\n-    if (!rst_async_ni) sync_q <= 2'b00;\n+    if (!rst_async_ni) sync_q < 2'b00;\n     else               sync_q <= {sync_q[0], 1'b1};\n   end\n   assign rst_sync_no = sync_q[1];\n",
+     "generator": "repair.single_edits",
+     "killed_by": [],
+     "line": 10,
+     "lint": {
+      "ok": false,
+      "why": [
+       "%Error: /tmp/d18/mutation/MUT-45d8286826/repo/phase15/rtl/mc_rst_sync.sv:10:38: syntax error, unexpected ';'",
+       "   10 |     if (!rst_async_ni) sync_q < 2'b00;",
+       "      |                                      ^"
+      ]
+     },
+     "module": "mc_rst_sync",
+     "mutant_id": "MUT-45d8286826",
+     "mutant_sha256": "1d825c92ee8b6c1aa29e36dc887a39579c6c9879485d67f7e1a73923c984c1b7",
+     "operator": "operator",
+     "original_file_sha256": "1f4b2f70ddeaae8f1243d5525c5b71eb8a0fa43e78e7afac0a18434169573070",
+     "outcomes": {},
+     "path": "phase15/rtl/mc_rst_sync.sv",
+     "tests": [
+      "t_rst_sim",
+      "t_top_random_iv",
+      "t_top_random_vl",
+      "t_top_smoke"
+     ],
+     "why": "'<=' -> '<'"
+    }
+   ],
+   "per_module": 6,
+   "sampled": 30,
+   "schema": "ava-mutation-run/1.0",
+   "score": 1.0,
+   "seed": 18,
+   "survived": 0,
+   "survivors": [],
+   "valid": 27
+  },
+  "not_executed": [],
+  "tests": {
+   "t_alu_cocotb": "PASS",
+   "t_alu_formal": "PASS",
+   "t_alu_sim": "PASS",
+   "t_ctrl_formal": "STALE",
+   "t_ctrl_sim": "STALE",
+   "t_fifo_formal": "PASS",
+   "t_fifo_sim": "PASS",
+   "t_regfile_sim": "PASS",
+   "t_rst_sim": "PASS",
+   "t_top_random_iv": "STALE",
+   "t_top_random_vl": "STALE",
+   "t_top_smoke": "STALE"
+  }
+ },
+ "schema": "ava-readiness-dossier/1.0"
+}

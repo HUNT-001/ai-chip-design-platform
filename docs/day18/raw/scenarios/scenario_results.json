@@ -1,0 +1,1029 @@
+[
+ {
+  "assessment_digest": "8ffd6a3ee8a5ffbc5e0721a9772373d32935e033401cc1006d0127708fd5dfc7",
+  "expected": {
+   "state": "READY_FOR_ENGINEERING_REVIEW"
+  },
+  "gap_classes": [
+   "REQUIREMENT_UNMAPPED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "PASS",
+   "G03-mandatory-tests": "PASS",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G10-assertions": "PASS",
+   "G11-formal": "PASS",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "PASS"
+  },
+  "got": {
+   "state": "READY_FOR_ENGINEERING_REVIEW"
+  },
+  "id": "S01",
+  "name": "all mandatory requirements have complete valid evidence",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "f5b6874d259a8d37f32ca845d65a8df993aa1792d9f3f72d2a24597f5e10f6a8",
+  "expected": {
+   "gap": "REQUIREMENT_UNMAPPED",
+   "gate": {
+    "G01-trace": "FAIL"
+   },
+   "requirement": {
+    "REQ-RF-01": "UNMAPPED"
+   },
+   "state": "NOT_READY"
+  },
+  "gap_classes": [
+   "REQUIREMENT_UNMAPPED"
+  ],
+  "gates": {
+   "G01-trace": "FAIL",
+   "G02-requirements": "INCOMPLETE",
+   "G03-mandatory-tests": "PASS",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G10-assertions": "PASS",
+   "G11-formal": "PASS",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "INCOMPLETE"
+  },
+  "got": {
+   "gap_classes": [
+    "REQUIREMENT_UNMAPPED"
+   ],
+   "gate": {
+    "G01-trace": "FAIL"
+   },
+   "requirement": {
+    "REQ-RF-01": "UNMAPPED"
+   },
+   "state": "NOT_READY"
+  },
+  "id": "S02",
+  "name": "a mandatory requirement has no test mapping",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "6b1215e96902d490b210836e79e870443cfb415ddcc4b8d6f30377622131e815",
+  "expected": {
+   "gap": "TEST_NOT_EXECUTED",
+   "gate": {
+    "G03-mandatory-tests": "INCOMPLETE"
+   },
+   "state": "INCOMPLETE"
+  },
+  "gap_classes": [
+   "REQUIREMENT_UNMAPPED",
+   "TEST_NOT_EXECUTED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "INCOMPLETE",
+   "G03-mandatory-tests": "INCOMPLETE",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G10-assertions": "PASS",
+   "G11-formal": "PASS",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "INCOMPLETE"
+  },
+  "got": {
+   "gap_classes": [
+    "REQUIREMENT_UNMAPPED",
+    "TEST_NOT_EXECUTED"
+   ],
+   "gate": {
+    "G03-mandatory-tests": "INCOMPLETE"
+   },
+   "state": "INCOMPLETE"
+  },
+  "id": "S03",
+  "name": "a mapped test was never executed",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "3c81305d7d7e9ede1678156cc47ca570c96cd41fb921d7059d4e511f7da891bb",
+  "expected": {
+   "gap": "TEST_FAILED",
+   "gate": {
+    "G03-mandatory-tests": "FAIL",
+    "G04-regression": "FAIL"
+   },
+   "state": "NOT_READY"
+  },
+  "gap_classes": [
+   "CONTRADICTORY_RESULTS",
+   "REQUIREMENT_UNMAPPED",
+   "TEST_FAILED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "FAIL",
+   "G03-mandatory-tests": "FAIL",
+   "G04-regression": "FAIL",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G10-assertions": "PASS",
+   "G11-formal": "PASS",
+   "G12-critical-defects": "FAIL",
+   "G13-gap-closure": "INCOMPLETE"
+  },
+  "got": {
+   "gap_classes": [
+    "CONTRADICTORY_RESULTS",
+    "REQUIREMENT_UNMAPPED",
+    "TEST_FAILED"
+   ],
+   "gate": {
+    "G03-mandatory-tests": "FAIL",
+    "G04-regression": "FAIL"
+   },
+   "state": "NOT_READY"
+  },
+  "id": "S04",
+  "name": "a mandatory test fails",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "4d2f2c67e8ceda1363715ad2184265954c6f792f7a80b6e94eb7e5ba99933e12",
+  "expected": {
+   "gap": "EVIDENCE_INCOMPLETE",
+   "gate": {
+    "G05-evidence-complete": "INCOMPLETE"
+   },
+   "state": "INCOMPLETE"
+  },
+  "gap_classes": [
+   "EVIDENCE_INCOMPLETE",
+   "REQUIREMENT_UNMAPPED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "INCOMPLETE",
+   "G03-mandatory-tests": "PASS",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "INCOMPLETE",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G10-assertions": "PASS",
+   "G11-formal": "PASS",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "PASS"
+  },
+  "got": {
+   "gap_classes": [
+    "EVIDENCE_INCOMPLETE",
+    "REQUIREMENT_UNMAPPED"
+   ],
+   "gate": {
+    "G05-evidence-complete": "INCOMPLETE"
+   },
+   "state": "INCOMPLETE"
+  },
+  "id": "S05",
+  "name": "a test passes but its evidence is incomplete",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "81081d47dcb21dee80c0931b45d3854544a88aa6fc163507ef7231ba5539818e",
+  "expected": {
+   "gap": "COVERAGE_UNMEASURED",
+   "gate": {
+    "G08-code-coverage": "INCOMPLETE"
+   },
+   "state": "INCOMPLETE"
+  },
+  "gap_classes": [
+   "COVERAGE_UNMEASURED",
+   "REQUIREMENT_UNMAPPED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "PASS",
+   "G03-mandatory-tests": "PASS",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G08-code-coverage": "INCOMPLETE",
+   "G10-assertions": "PASS",
+   "G11-formal": "PASS",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "PASS"
+  },
+  "got": {
+   "gap_classes": [
+    "COVERAGE_UNMEASURED",
+    "REQUIREMENT_UNMAPPED"
+   ],
+   "gate": {
+    "G08-code-coverage": "INCOMPLETE"
+   },
+   "state": "INCOMPLETE"
+  },
+  "id": "S06",
+  "name": "required coverage data is missing",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "5e3cfaeefda2faa67e4254b37d7b6cb20e55f8a688d534204f0a209ec068c956",
+  "expected": {
+   "coverage_integrity": "STALE",
+   "gap": "COVERAGE_UNMEASURED",
+   "gate": {
+    "G08-code-coverage": "INCOMPLETE"
+   },
+   "state": "INCOMPLETE"
+  },
+  "gap_classes": [
+   "COVERAGE_UNMEASURED",
+   "REQUIREMENT_UNMAPPED",
+   "STALE_EVIDENCE"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "INCOMPLETE",
+   "G03-mandatory-tests": "PASS",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G08-code-coverage": "INCOMPLETE",
+   "G10-assertions": "PASS",
+   "G11-formal": "PASS",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "INCOMPLETE"
+  },
+  "got": {
+   "coverage_integrity": [
+    "STALE"
+   ],
+   "gap_classes": [
+    "COVERAGE_UNMEASURED",
+    "REQUIREMENT_UNMAPPED",
+    "STALE_EVIDENCE"
+   ],
+   "gate": {
+    "G08-code-coverage": "INCOMPLETE"
+   },
+   "state": "INCOMPLETE"
+  },
+  "id": "S07",
+  "name": "coverage data belongs to an older RTL revision",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "554b7acab71d5d4f5fad7dc1219ddb8b847288e60e4f4b437fe230dc44d84442",
+  "expected": {
+   "coverage_finding": "MALFORMED",
+   "gate": {
+    "G08-code-coverage": "INCOMPLETE"
+   },
+   "state": "INCOMPLETE"
+  },
+  "gap_classes": [
+   "COVERAGE_UNMEASURED",
+   "REQUIREMENT_UNMAPPED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "PASS",
+   "G03-mandatory-tests": "PASS",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G08-code-coverage": "INCOMPLETE",
+   "G10-assertions": "PASS",
+   "G11-formal": "PASS",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "PASS"
+  },
+  "got": {
+   "coverage_findings": [
+    "MALFORMED",
+    "MISSING_REPORT"
+   ],
+   "gate": {
+    "G08-code-coverage": "INCOMPLETE"
+   },
+   "state": "INCOMPLETE"
+  },
+  "id": "S08",
+  "name": "a coverage report has an incorrect (unknowable) denominator: the tool's file is cut short",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "0ab7721ca52da7c7216efc36793cd9ff79a4ce8522a585013d43d319ff045c7f",
+  "expected": {
+   "gap": "CONTRADICTORY_RESULTS",
+   "gate": {
+    "G04-regression": "FAIL"
+   },
+   "state": "NOT_READY"
+  },
+  "gap_classes": [
+   "CONTRADICTORY_RESULTS",
+   "REQUIREMENT_UNMAPPED",
+   "TEST_FAILED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "FAIL",
+   "G03-mandatory-tests": "PASS",
+   "G04-regression": "FAIL",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G10-assertions": "PASS",
+   "G11-formal": "PASS",
+   "G12-critical-defects": "FAIL",
+   "G13-gap-closure": "INCOMPLETE"
+  },
+  "got": {
+   "gap_classes": [
+    "CONTRADICTORY_RESULTS",
+    "REQUIREMENT_UNMAPPED",
+    "TEST_FAILED"
+   ],
+   "gate": {
+    "G04-regression": "FAIL"
+   },
+   "state": "NOT_READY"
+  },
+  "id": "S09",
+  "name": "two tools report contradictory outcomes",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "d9658c6210944ab9905b51e90c30e94c93f3cbadf49c24ea5658be1d0d158f5f",
+  "expected": {
+   "gap": "PROPERTY_UNPROVEN",
+   "gate": {
+    "G11-formal": "INCOMPLETE"
+   },
+   "property_result": "BOUNDED_PROVEN",
+   "state": "INCOMPLETE"
+  },
+  "gap_classes": [
+   "PROPERTY_UNPROVEN",
+   "REQUIREMENT_UNMAPPED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "INCOMPLETE",
+   "G03-mandatory-tests": "PASS",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G10-assertions": "PASS",
+   "G11-formal": "INCOMPLETE",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "INCOMPLETE"
+  },
+  "got": {
+   "gap_classes": [
+    "PROPERTY_UNPROVEN",
+    "REQUIREMENT_UNMAPPED"
+   ],
+   "gate": {
+    "G11-formal": "INCOMPLETE"
+   },
+   "property_results": [
+    "BOUNDED_PROVEN"
+   ],
+   "state": "INCOMPLETE"
+  },
+  "id": "S10",
+  "name": "a formal property is bounded-proven where a proof is required",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "e2107808ef93a3e4817f735580acd71165672c1ced9d81a637ce2f2d95d78741",
+  "expected": {
+   "gap": "PROPERTY_UNPROVEN",
+   "gate": {
+    "G11-formal": "INCOMPLETE"
+   },
+   "property_result": "UNPROVEN",
+   "state": "INCOMPLETE"
+  },
+  "gap_classes": [
+   "EVIDENCE_INCOMPLETE",
+   "PROPERTY_UNPROVEN",
+   "REQUIREMENT_UNMAPPED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "INCOMPLETE",
+   "G03-mandatory-tests": "INCOMPLETE",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "INCOMPLETE",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G10-assertions": "PASS",
+   "G11-formal": "INCOMPLETE",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "INCOMPLETE"
+  },
+  "got": {
+   "gap_classes": [
+    "EVIDENCE_INCOMPLETE",
+    "PROPERTY_UNPROVEN",
+    "REQUIREMENT_UNMAPPED"
+   ],
+   "gate": {
+    "G11-formal": "INCOMPLETE"
+   },
+   "property_results": [
+    "BOUNDED_PROVEN",
+    "PROVEN",
+    "UNPROVEN"
+   ],
+   "state": "INCOMPLETE"
+  },
+  "id": "S11",
+  "name": "a formal property is inconclusive (induction did not close)",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "2163c6cfdff52bc57a5a6ccf22152f5095f405de6a17a7694214419e3377c969",
+  "expected": {
+   "gap": "ASSERTION_NOT_EVALUATED",
+   "gate": {
+    "G10-assertions": "INCOMPLETE"
+   },
+   "property_result": "DISABLED",
+   "state": "INCOMPLETE"
+  },
+  "gap_classes": [
+   "ASSERTION_NOT_EVALUATED",
+   "REQUIREMENT_UNMAPPED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "PASS",
+   "G03-mandatory-tests": "PASS",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G10-assertions": "INCOMPLETE",
+   "G11-formal": "INCOMPLETE",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "PASS"
+  },
+  "got": {
+   "gap_classes": [
+    "ASSERTION_NOT_EVALUATED",
+    "REQUIREMENT_UNMAPPED"
+   ],
+   "gate": {
+    "G10-assertions": "INCOMPLETE"
+   },
+   "property_results": [
+    "BOUNDED_PROVEN",
+    "DISABLED",
+    "PROVEN"
+   ],
+   "state": "INCOMPLETE"
+  },
+  "id": "S12",
+  "name": "an assertion is disabled by configuration",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "9c3324a09a8dbd4ee206ecfb6b2609b8ab44a208046a67495759a228f6d7e037",
+  "expected": {
+   "objective": {
+    "mc.fifo.protocol": "PARTIALLY_VERIFIED"
+   },
+   "state": "INCOMPLETE"
+  },
+  "gap_classes": [
+   "ASSERTION_NOT_EVALUATED",
+   "REQUIREMENT_UNMAPPED",
+   "TEST_NOT_EXECUTED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "INCOMPLETE",
+   "G03-mandatory-tests": "INCOMPLETE",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G10-assertions": "INCOMPLETE",
+   "G11-formal": "INCOMPLETE",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "INCOMPLETE"
+  },
+  "got": {
+   "objective": {
+    "mc.fifo.protocol": "PARTIALLY_VERIFIED"
+   },
+   "state": "INCOMPLETE"
+  },
+  "id": "S13",
+  "name": "an objective is only partially verified (a mandatory verifying test missing)",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "6a6937f350305b6e6310f6a5c58dedce4466b5ae3314b192d7d75f9102ac39f6",
+  "expected": {
+   "requirement": {
+    "REQ-RST-01": "WAIVED"
+   },
+   "state": "CONDITIONALLY_READY",
+   "waived_gap": "TEST_FAILED"
+  },
+  "gap_classes": [
+   "REQUIREMENT_UNMAPPED",
+   "TEST_FAILED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "WAIVED",
+   "G03-mandatory-tests": "WAIVED",
+   "G04-regression": "WAIVED",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G10-assertions": "PASS",
+   "G11-formal": "PASS",
+   "G12-critical-defects": "WAIVED",
+   "G13-gap-closure": "WAIVED"
+  },
+  "got": {
+   "requirement": {
+    "REQ-RST-01": "WAIVED"
+   },
+   "state": "CONDITIONALLY_READY"
+  },
+  "id": "S14",
+  "name": "a critical gap has an approved waiver",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "67420c281cdb16be572f626d709c417edd8d05112347c52fb1f6d1e48390c23e",
+  "expected": {
+   "gap": "WAIVER_REQUIRED",
+   "requirement": {
+    "REQ-RST-01": "FAILED"
+   },
+   "state": "NOT_READY"
+  },
+  "gap_classes": [
+   "REQUIREMENT_UNMAPPED",
+   "TEST_FAILED",
+   "WAIVER_REQUIRED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "FAIL",
+   "G03-mandatory-tests": "FAIL",
+   "G04-regression": "FAIL",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G10-assertions": "PASS",
+   "G11-formal": "PASS",
+   "G12-critical-defects": "FAIL",
+   "G13-gap-closure": "INCOMPLETE"
+  },
+  "got": {
+   "gap_classes": [
+    "REQUIREMENT_UNMAPPED",
+    "TEST_FAILED",
+    "WAIVER_REQUIRED"
+   ],
+   "requirement": {
+    "REQ-RST-01": "FAILED"
+   },
+   "state": "NOT_READY"
+  },
+  "id": "S15",
+  "name": "the waiver has expired",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "137705618a77be5443c469f6d7c1285add7f0afb2d695dd7418272d2b620cf77",
+  "expected": {
+   "gap": "WAIVER_REQUIRED",
+   "requirement": {
+    "REQ-RST-01": "FAILED"
+   },
+   "state": "NOT_READY"
+  },
+  "gap_classes": [
+   "REQUIREMENT_UNMAPPED",
+   "TEST_FAILED",
+   "WAIVER_REQUIRED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "FAIL",
+   "G03-mandatory-tests": "FAIL",
+   "G04-regression": "FAIL",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G10-assertions": "PASS",
+   "G11-formal": "PASS",
+   "G12-critical-defects": "FAIL",
+   "G13-gap-closure": "INCOMPLETE"
+  },
+  "got": {
+   "gap_classes": [
+    "REQUIREMENT_UNMAPPED",
+    "TEST_FAILED",
+    "WAIVER_REQUIRED"
+   ],
+   "requirement": {
+    "REQ-RST-01": "FAILED"
+   },
+   "state": "NOT_READY"
+  },
+  "id": "S16",
+  "name": "the waiver is missing approval information",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "baf6b47c9181e3710e52c3853181b00128675537eb2c3b350428658cf678a154",
+  "expected": {
+   "gap": "STALE_EVIDENCE",
+   "state": "INCOMPLETE",
+   "test": {
+    "t_alu_formal": "STALE",
+    "t_alu_sim": "STALE"
+   }
+  },
+  "gap_classes": [
+   "ASSERTION_NOT_EVALUATED",
+   "REQUIREMENT_UNMAPPED",
+   "STALE_EVIDENCE",
+   "TEST_NOT_EXECUTED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "INCOMPLETE",
+   "G03-mandatory-tests": "INCOMPLETE",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "INCOMPLETE",
+   "G10-assertions": "INCOMPLETE",
+   "G11-formal": "INCOMPLETE",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "INCOMPLETE"
+  },
+  "got": {
+   "gap_classes": [
+    "ASSERTION_NOT_EVALUATED",
+    "REQUIREMENT_UNMAPPED",
+    "STALE_EVIDENCE",
+    "TEST_NOT_EXECUTED"
+   ],
+   "state": "INCOMPLETE",
+   "test": {
+    "t_alu_formal": "STALE",
+    "t_alu_sim": "STALE"
+   }
+  },
+  "id": "S17",
+  "name": "an RTL change invalidates previously valid evidence",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "095b679c6f3055073111bc85174278779f1764635490009a567a701c06900f02",
+  "expected": {
+   "test": {
+    "t_alu_sim": "PASS",
+    "t_fifo_formal": "PASS",
+    "t_rst_sim": "STALE"
+   }
+  },
+  "gap_classes": [
+   "REQUIREMENT_UNMAPPED",
+   "STALE_EVIDENCE",
+   "TEST_NOT_EXECUTED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "INCOMPLETE",
+   "G03-mandatory-tests": "INCOMPLETE",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "INCOMPLETE",
+   "G10-assertions": "PASS",
+   "G11-formal": "PASS",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "INCOMPLETE"
+  },
+  "got": {
+   "state": "INCOMPLETE",
+   "test": {
+    "t_alu_sim": "PASS",
+    "t_fifo_formal": "PASS",
+    "t_rst_sim": "STALE"
+   }
+  },
+  "id": "S18",
+  "name": "an unrelated RTL change leaves independent evidence fresh",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "bc32b83e6bc6c7154915ad8bb0fa3ad890dbf1d4ceab0499320c9026d82e8943",
+  "expected": {
+   "gate": {
+    "G14-mutation": "FAIL"
+   },
+   "state": "NOT_READY"
+  },
+  "gap_classes": [
+   "REQUIREMENT_UNMAPPED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "PASS",
+   "G03-mandatory-tests": "PASS",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G10-assertions": "PASS",
+   "G11-formal": "PASS",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "PASS",
+   "G14-mutation": "FAIL"
+  },
+  "got": {
+   "gate": {
+    "G14-mutation": "FAIL"
+   },
+   "state": "NOT_READY"
+  },
+  "id": "S19",
+  "name": "a mutant survives every selected test",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "9d2305be48277ab0868a1b576b6a20a1ebe9400abab29282c7fbaa5e89753766",
+  "expected": {
+   "gate": {
+    "G14-mutation": "PASS"
+   },
+   "state": "READY_FOR_ENGINEERING_REVIEW"
+  },
+  "gap_classes": [
+   "REQUIREMENT_UNMAPPED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "PASS",
+   "G03-mandatory-tests": "PASS",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G10-assertions": "PASS",
+   "G11-formal": "PASS",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "PASS",
+   "G14-mutation": "PASS"
+  },
+  "got": {
+   "gate": {
+    "G14-mutation": "PASS"
+   },
+   "state": "READY_FOR_ENGINEERING_REVIEW"
+  },
+  "id": "S20",
+  "name": "an invalid mutant is excluded from the score",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "144cd38f80e318e7977922cf89cc9eabd54ec385596e247511db4394fe1586bb",
+  "expected": {
+   "gate": {
+    "G06-evidence-integrity": "FAIL"
+   },
+   "state": "NOT_READY"
+  },
+  "gap_classes": [
+   "REQUIREMENT_UNMAPPED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "PASS",
+   "G03-mandatory-tests": "PASS",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "FAIL",
+   "G07-freshness": "PASS",
+   "G10-assertions": "PASS",
+   "G11-formal": "PASS",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "PASS"
+  },
+  "got": {
+   "gate": {
+    "G06-evidence-integrity": "FAIL"
+   },
+   "state": "NOT_READY"
+  },
+  "id": "S21",
+  "name": "the dossier references a missing artifact",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "3030c16835f18151806c1806650148f1daebaf5247d65770d04334250698cfcb",
+  "expected": {
+   "gate": {
+    "G03-mandatory-tests": "INCOMPLETE"
+   },
+   "state": "INCOMPLETE"
+  },
+  "gap_classes": [
+   "ASSERTION_NOT_EVALUATED",
+   "REQUIREMENT_UNMAPPED",
+   "TEST_NOT_EXECUTED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "INCOMPLETE",
+   "G03-mandatory-tests": "INCOMPLETE",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G10-assertions": "INCOMPLETE",
+   "G11-formal": "INCOMPLETE",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "INCOMPLETE"
+  },
+  "got": {
+   "gate": {
+    "G03-mandatory-tests": "INCOMPLETE"
+   },
+   "state": "INCOMPLETE"
+  },
+  "id": "S22",
+  "name": "a campaign completed while mandatory verification is incomplete",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "expected": {
+   "new": "INCOMPLETE",
+   "old": "READY_FOR_ENGINEERING_REVIEW",
+   "tests_changed": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ]
+  },
+  "got": {
+   "new": "INCOMPLETE",
+   "old": "READY_FOR_ENGINEERING_REVIEW",
+   "tests_changed": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ]
+  },
+  "id": "S23",
+  "name": "a historical assessment is compared with a newer revision",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "568095d60c10da073c75d4e8d14002dd48468c22139699612b7fb359f3749746",
+  "expected": {
+   "gate": {
+    "G11-formal": "INCOMPLETE"
+   },
+   "policy_version": "1.1.0",
+   "state": "INCOMPLETE"
+  },
+  "gap_classes": [
+   "REQUIREMENT_UNMAPPED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "PASS",
+   "G03-mandatory-tests": "PASS",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "PASS",
+   "G07-freshness": "PASS",
+   "G10-assertions": "PASS",
+   "G11-formal": "INCOMPLETE",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "PASS"
+  },
+  "got": {
+   "gate": {
+    "G11-formal": "INCOMPLETE"
+   },
+   "state": "INCOMPLETE"
+  },
+  "id": "S24",
+  "name": "the gate policy changes between assessments (1.0.0 -> 1.1.0)",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "assessment_digest": "5329564c31e41f8e84f801497b1ef65fe42128ccdc9172fcc67f82000ad2fb36",
+  "expected": {
+   "coverage_finding": "HASH_MISMATCH",
+   "gate": {
+    "G06-evidence-integrity": "FAIL"
+   },
+   "state": "NOT_READY"
+  },
+  "gap_classes": [
+   "COVERAGE_UNMEASURED",
+   "REQUIREMENT_UNMAPPED"
+  ],
+  "gates": {
+   "G01-trace": "PASS",
+   "G02-requirements": "PASS",
+   "G03-mandatory-tests": "PASS",
+   "G04-regression": "PASS",
+   "G05-evidence-complete": "PASS",
+   "G06-evidence-integrity": "FAIL",
+   "G07-freshness": "PASS",
+   "G08-code-coverage": "INCOMPLETE",
+   "G10-assertions": "PASS",
+   "G11-formal": "PASS",
+   "G12-critical-defects": "PASS",
+   "G13-gap-closure": "PASS"
+  },
+  "got": {
+   "coverage_findings": [
+    "HASH_MISMATCH",
+    "MISSING_REPORT"
+   ],
+   "gate": {
+    "G06-evidence-integrity": "FAIL"
+   },
+   "state": "NOT_READY"
+  },
+  "id": "S25",
+  "name": "a sealed coverage report was edited after the run",
+  "ok": true,
+  "problems": []
+ },
+ {
+  "expected": "equal",
+  "got": {
+   "a": "8ffd6a3ee8a5ffbc5e0721a9772373d32935e033401cc1006d0127708fd5dfc7",
+   "b": "8ffd6a3ee8a5ffbc5e0721a9772373d32935e033401cc1006d0127708fd5dfc7"
+  },
+  "id": "R01",
+  "name": "same inputs, same assessment digest (S01 run twice)",
+  "ok": true,
+  "problems": []
+ }
+]
