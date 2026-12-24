@@ -329,9 +329,40 @@ def run(mode: str, work: Path, out: Path, only=None, force=False) -> int:
     return 0
 
 
+def summary(out: Path) -> dict:
+    """Counts per mode from the result files in ``out/<mode>/`` (held-out or public: same record shape)."""
+    res = {}
+    for mode in MODES:
+        rows = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((out / mode).glob("*.json"))]
+        if not rows:
+            continue
+        loc = [r.get("localisation") or {} for r in rows]
+        val = [v for r in rows for v in r.get("validated") or []]
+        tiers = {}
+        for r in rows:
+            for d in r.get("diagnoses") or []:
+                tiers[d["status"]] = tiers.get(d["status"], 0) + 1
+        res[mode] = {"cases": len(rows),
+                     "outcomes": {k: sum(1 for r in rows if r.get("outcome") == k) for k in sorted(
+                         {r.get("outcome") for r in rows})},
+                     "localisation_top1": sum(1 for x in loc if x.get("top1")),
+                     "localisation_top3": sum(1 for x in loc if x.get("top3")),
+                     "no_rtl_hypothesis": sum(1 for x in loc if not x.get("candidates")),
+                     "diagnosis_status": tiers,
+                     "validated_candidates": len(val),
+                     "validated_by_basis": {b: sum(1 for v in val if v.get("basis") == b) for b in sorted(
+                         {v.get("basis") for v in val})},
+                     "validated_equivalence": {e: sum(1 for v in val if (v.get("equivalence") or {}).get("verdict") == e)
+                                               for e in sorted({(v.get("equivalence") or {}).get("verdict") for v in val})},
+                     "errors": [r.get("mutant_id") or r.get("case") for r in rows if r.get("outcome") == "ERROR"],
+                     "seconds": round(sum(r.get("total_s") or 0 for r in rows), 1)}
+    (out / "summary.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return res
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=("freeze", "run"))
+    ap.add_argument("action", choices=("freeze", "run", "summary"))
     ap.add_argument("--mode", choices=sorted(MODES), default="history")
     ap.add_argument("--work", default="/tmp/d17")
     ap.add_argument("--out", default=str(ROOT / "docs/day17/heldout"))
@@ -341,6 +372,9 @@ def main(argv=None) -> int:
     os.environ.setdefault("PYTHONIOENCODING", "utf-8")
     if a.action == "freeze":
         return freeze(Path(a.work), Path(a.out))
+    if a.action == "summary":
+        say(json.dumps(summary(Path(a.out)), sort_keys=True))
+        return 0
     return run(a.mode, Path(a.work), Path(a.out), set(a.only.split(",")) if a.only else None, a.force)
 
 

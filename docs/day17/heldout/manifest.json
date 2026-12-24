@@ -1,0 +1,432 @@
+{
+ "baseline_tests": {
+  "t_alu_cocotb": "pass",
+  "t_alu_formal": "pass",
+  "t_alu_sim": "pass",
+  "t_ctrl_formal": "pass",
+  "t_ctrl_sim": "pass",
+  "t_fifo_formal": "pass",
+  "t_fifo_sim": "pass",
+  "t_regfile_sim": "pass",
+  "t_rst_sim": "pass",
+  "t_top_random_iv": "pass",
+  "t_top_random_vl": "pass",
+  "t_top_smoke": "pass"
+ },
+ "engine_commit": "d640c451f3e98616416a71d6b60e8be9652f4a7f",
+ "n": 12,
+ "per_file": 4,
+ "per_operator": 2,
+ "pool_by_operator": {
+  "case_body_swap": 8,
+  "concat_swap": 3,
+  "enum_compare": 21,
+  "negation_add": 9,
+  "negation_drop": 3,
+  "operand_swap": 3,
+  "port_swap": 0,
+  "signal_substitute": 108,
+  "statement_delete": 3,
+  "term_drop": 0,
+  "ternary_swap": 4
+ },
+ "pool_size": 162,
+ "rule": "selected before any engine run; the engine is not changed after this manifest is committed",
+ "schema": "ava-heldout-manifest/1.0",
+ "seed": 17,
+ "selected": [
+  {
+   "after": "  assign done_o       = (state_q == EXEC);",
+   "before": "  assign done_o       = (state_q == WB);",
+   "diff": "diff --git a/phase15/rtl/mc_ctrl.sv b/phase15/rtl/mc_ctrl.sv\n--- a/phase15/rtl/mc_ctrl.sv\n+++ b/phase15/rtl/mc_ctrl.sv\n@@ -43,7 +43,7 @@\n   assign rf_we_o      = (state_q == WB);\n   assign rf_waddr_o   = rd;\n   assign rf_wdata_o   = (op == `MC_OP_LDI) ? {17'b0, cmd_q[14:0]} : res_q;\n-  assign done_o       = (state_q == WB);\n+  assign done_o       = (state_q == EXEC);\n \n   always_comb begin\n     state_d = state_q;\n",
+   "failing": [
+    "t_ctrl_formal",
+    "t_ctrl_sim"
+   ],
+   "line": 46,
+   "module": "mc_ctrl",
+   "mutant_id": "H-2ea86d7a82",
+   "mutant_sha256": "d22a423f36cc3987fa1ed678d0d9f4c7c6bcfde70ff1a30b06c1dd46fa99eb67",
+   "operator": "enum_compare",
+   "original_sha256": "adab011303b5ad94370aa79c14f8810c4bd6b6f19e1da429d4ac789cd0f069a1",
+   "path": "phase15/rtl/mc_ctrl.sv",
+   "why": "compare against EXEC instead of WB"
+  },
+  {
+   "after": "  assign alu_b_o      = alu_a_o;",
+   "before": "  assign alu_b_o      = rf_rdata_b_i;",
+   "diff": "diff --git a/phase15/rtl/mc_ctrl.sv b/phase15/rtl/mc_ctrl.sv\n--- a/phase15/rtl/mc_ctrl.sv\n+++ b/phase15/rtl/mc_ctrl.sv\n@@ -39,7 +39,7 @@\n   assign rf_raddr_b_o = cmd_q[17:15];\n   assign alu_op_o     = op;\n   assign alu_a_o      = rf_rdata_a_i;\n-  assign alu_b_o      = rf_rdata_b_i;\n+  assign alu_b_o      = alu_a_o;\n   assign rf_we_o      = (state_q == WB);\n   assign rf_waddr_o   = rd;\n   assign rf_wdata_o   = (op == `MC_OP_LDI) ? {17'b0, cmd_q[14:0]} : res_q;\n",
+   "failing": [
+    "t_ctrl_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "line": 42,
+   "module": "mc_ctrl",
+   "mutant_id": "H-86645f64ab",
+   "mutant_sha256": "61a51a571d70e31d0156f68a43a5b5db903333ccf7aaa24bf5cd057a002013ad",
+   "operator": "signal_substitute",
+   "original_sha256": "adab011303b5ad94370aa79c14f8810c4bd6b6f19e1da429d4ac789cd0f069a1",
+   "path": "phase15/rtl/mc_ctrl.sv",
+   "why": "'rf_rdata_b_i' -> 'alu_a_o'"
+  },
+  {
+   "after": "    if (!clk_i) begin",
+   "before": "    if (!rst_ni) begin",
+   "diff": "diff --git a/phase15/rtl/mc_ctrl.sv b/phase15/rtl/mc_ctrl.sv\n--- a/phase15/rtl/mc_ctrl.sv\n+++ b/phase15/rtl/mc_ctrl.sv\n@@ -61,7 +61,7 @@\n   end\n \n   always_ff @(posedge clk_i) begin\n-    if (!rst_ni) begin\n+    if (!clk_i) begin\n       state_q <= IDLE;\n       cmd_q   <= '0;\n       res_q   <= '0;\n",
+   "failing": [
+    "t_ctrl_sim"
+   ],
+   "line": 64,
+   "module": "mc_ctrl",
+   "mutant_id": "H-a62806cdf9",
+   "mutant_sha256": "9886e9812650ead0ad71a43cce1ee7370ce4d59faf0e42bf71d094ee99841794",
+   "operator": "signal_substitute",
+   "original_sha256": "adab011303b5ad94370aa79c14f8810c4bd6b6f19e1da429d4ac789cd0f069a1",
+   "path": "phase15/rtl/mc_ctrl.sv",
+   "why": "'rst_ni' -> 'clk_i'"
+  },
+  {
+   "after": "",
+   "before": "      state_q <= state_d;",
+   "diff": "diff --git a/phase15/rtl/mc_ctrl.sv b/phase15/rtl/mc_ctrl.sv\n--- a/phase15/rtl/mc_ctrl.sv\n+++ b/phase15/rtl/mc_ctrl.sv\n@@ -66,7 +66,6 @@\n       cmd_q   <= '0;\n       res_q   <= '0;\n     end else begin\n-      state_q <= state_d;\n       if (state_q == IDLE && cmd_valid_i) cmd_q <= cmd_i;\n       if (state_q == EXEC) res_q <= alu_y_i;\n     end\n",
+   "failing": [
+    "t_ctrl_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "line": 69,
+   "module": "mc_ctrl",
+   "mutant_id": "H-476045ea0f",
+   "mutant_sha256": "c220eb980df576390ee4b1f063fbd30c81d58b4112ec1996e2b57fe30b8850ab",
+   "operator": "statement_delete",
+   "original_sha256": "adab011303b5ad94370aa79c14f8810c4bd6b6f19e1da429d4ac789cd0f069a1",
+   "path": "phase15/rtl/mc_ctrl.sv",
+   "why": "delete 'state_q <= state_d;'"
+  },
+  {
+   "after": "  assign rdata_b_o = (raddr_b_i == 3'd0) ? regs[raddr_b_i] : 32'b0;",
+   "before": "  assign rdata_b_o = (raddr_b_i == 3'd0) ? 32'b0 : regs[raddr_b_i];",
+   "diff": "diff --git a/phase15/rtl/mc_regfile.sv b/phase15/rtl/mc_regfile.sv\n--- a/phase15/rtl/mc_regfile.sv\n+++ b/phase15/rtl/mc_regfile.sv\n@@ -24,6 +24,6 @@\n   end\n \n   assign rdata_a_o = (raddr_a_i == 3'd0) ? 32'b0 : regs[raddr_a_i];\n-  assign rdata_b_o = (raddr_b_i == 3'd0) ? 32'b0 : regs[raddr_b_i];\n+  assign rdata_b_o = (raddr_b_i == 3'd0) ? regs[raddr_b_i] : 32'b0;\n   assign rdata_c_o = (raddr_c_i == 3'd0) ? 32'b0 : regs[raddr_c_i];\n endmodule\n",
+   "failing": [
+    "t_regfile_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "line": 27,
+   "module": "mc_regfile",
+   "mutant_id": "H-061f8ccca9",
+   "mutant_sha256": "3357b435ce1c50d087c0454f1bd7ca84b12635384e834d8a6b96688f512de119",
+   "operator": "ternary_swap",
+   "original_sha256": "da8fb57446fc3da8d9f43451bf791723cf8700c6021f50a4e184bd403879b24a",
+   "path": "phase15/rtl/mc_regfile.sv",
+   "why": "swap the two results of '?:'"
+  },
+  {
+   "after": "    end else if (!(we_i && waddr_i != 3'd0)) begin",
+   "before": "    end else if (we_i && waddr_i != 3'd0) begin",
+   "diff": "diff --git a/phase15/rtl/mc_regfile.sv b/phase15/rtl/mc_regfile.sv\n--- a/phase15/rtl/mc_regfile.sv\n+++ b/phase15/rtl/mc_regfile.sv\n@@ -18,7 +18,7 @@\n   always_ff @(posedge clk_i) begin\n     if (!rst_ni) begin\n       for (int i = 0; i < 8; i++) regs[i] <= 32'b0;\n-    end else if (we_i && waddr_i != 3'd0) begin\n+    end else if (!(we_i && waddr_i != 3'd0)) begin\n       regs[waddr_i] <= wdata_i;\n     end\n   end\n",
+   "failing": [
+    "t_regfile_sim",
+    "t_top_smoke"
+   ],
+   "line": 21,
+   "module": "mc_regfile",
+   "mutant_id": "H-3d1b69a7b9",
+   "mutant_sha256": "4ec23d18b0cb8a765a62671e4a08a4b6fae21fffd4580d1154d225d873a15b10",
+   "operator": "negation_add",
+   "original_sha256": "da8fb57446fc3da8d9f43451bf791723cf8700c6021f50a4e184bd403879b24a",
+   "path": "phase15/rtl/mc_regfile.sv",
+   "why": "negate the whole condition"
+  },
+  {
+   "after": "  assign rdata_a_o = (raddr_a_i == 3'd0) ? regs[raddr_a_i] : 32'b0;",
+   "before": "  assign rdata_a_o = (raddr_a_i == 3'd0) ? 32'b0 : regs[raddr_a_i];",
+   "diff": "diff --git a/phase15/rtl/mc_regfile.sv b/phase15/rtl/mc_regfile.sv\n--- a/phase15/rtl/mc_regfile.sv\n+++ b/phase15/rtl/mc_regfile.sv\n@@ -23,7 +23,7 @@\n     end\n   end\n \n-  assign rdata_a_o = (raddr_a_i == 3'd0) ? 32'b0 : regs[raddr_a_i];\n+  assign rdata_a_o = (raddr_a_i == 3'd0) ? regs[raddr_a_i] : 32'b0;\n   assign rdata_b_o = (raddr_b_i == 3'd0) ? 32'b0 : regs[raddr_b_i];\n   assign rdata_c_o = (raddr_c_i == 3'd0) ? 32'b0 : regs[raddr_c_i];\n endmodule\n",
+   "failing": [
+    "t_regfile_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "line": 26,
+   "module": "mc_regfile",
+   "mutant_id": "H-0680d59790",
+   "mutant_sha256": "400d315b93cd426a71190d9eb00b1fe789eb5e1151e6c97a6d24e10cc5315c67",
+   "operator": "ternary_swap",
+   "original_sha256": "da8fb57446fc3da8d9f43451bf791723cf8700c6021f50a4e184bd403879b24a",
+   "path": "phase15/rtl/mc_regfile.sv",
+   "why": "swap the two results of '?:'"
+  },
+  {
+   "after": "      `MC_OP_SUB:  y_o = a_i & b_i;",
+   "before": "      `MC_OP_SUB:  y_o = a_i - b_i;",
+   "diff": "diff --git a/phase15/rtl/mc_alu.sv b/phase15/rtl/mc_alu.sv\n--- a/phase15/rtl/mc_alu.sv\n+++ b/phase15/rtl/mc_alu.sv\n@@ -8,8 +8,8 @@\n   always_comb begin\n     case (op_i)\n       `MC_OP_ADD:  y_o = a_i + b_i;\n-      `MC_OP_SUB:  y_o = a_i - b_i;\n-      `MC_OP_AND:  y_o = a_i & b_i;\n+      `MC_OP_SUB:  y_o = a_i & b_i;\n+      `MC_OP_AND:  y_o = a_i - b_i;\n       `MC_OP_OR:   y_o = a_i | b_i;\n       `MC_OP_XOR:  y_o = a_i ^ b_i;\n       `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};\n",
+   "failing": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "line": 11,
+   "module": "mc_alu",
+   "mutant_id": "H-7704ff0deb",
+   "mutant_sha256": "ef0b434c0921239dcd2114786e1c2ea33a59de75e404c96a7662122b889d7f1d",
+   "operator": "case_body_swap",
+   "original_sha256": "ae56e5f41f46197ab9eb8829e18e566b06acab5523abb16bc9e0e98ebd71e27d",
+   "path": "phase15/rtl/mc_alu.sv",
+   "why": "swap the bodies of '`MC_OP_SUB:' and '`MC_OP_AND:'"
+  },
+  {
+   "after": "      `MC_OP_SLTU: y_o = {(a_i < b_i), 31'b0};",
+   "before": "      `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};",
+   "diff": "diff --git a/phase15/rtl/mc_alu.sv b/phase15/rtl/mc_alu.sv\n--- a/phase15/rtl/mc_alu.sv\n+++ b/phase15/rtl/mc_alu.sv\n@@ -12,7 +12,7 @@\n       `MC_OP_AND:  y_o = a_i & b_i;\n       `MC_OP_OR:   y_o = a_i | b_i;\n       `MC_OP_XOR:  y_o = a_i ^ b_i;\n-      `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};\n+      `MC_OP_SLTU: y_o = {(a_i < b_i), 31'b0};\n       `MC_OP_SLL:  y_o = a_i << b_i[4:0];\n       `MC_OP_SRL:  y_o = a_i >> b_i[4:0];\n       default:     y_o = 32'b0;\n",
+   "failing": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "line": 15,
+   "module": "mc_alu",
+   "mutant_id": "H-f189a81430",
+   "mutant_sha256": "a867c98d0567b00ab685bf4a402f21802593a350240a80f9fc3ec28b3eaca119",
+   "operator": "concat_swap",
+   "original_sha256": "ae56e5f41f46197ab9eb8829e18e566b06acab5523abb16bc9e0e98ebd71e27d",
+   "path": "phase15/rtl/mc_alu.sv",
+   "why": "'{31'b0, (a_i < b_i)}' -> '{(a_i < b_i), 31'b0}'"
+  },
+  {
+   "after": "    if (rst_async_ni) sync_q <= 2'b00;",
+   "before": "    if (!rst_async_ni) sync_q <= 2'b00;",
+   "diff": "diff --git a/phase15/rtl/mc_rst_sync.sv b/phase15/rtl/mc_rst_sync.sv\n--- a/phase15/rtl/mc_rst_sync.sv\n+++ b/phase15/rtl/mc_rst_sync.sv\n@@ -7,7 +7,7 @@\n );\n   logic [1:0] sync_q;\n   always_ff @(posedge clk_i or negedge rst_async_ni) begin\n-    if (!rst_async_ni) sync_q <= 2'b00;\n+    if (rst_async_ni) sync_q <= 2'b00;\n     else               sync_q <= {sync_q[0], 1'b1};\n   end\n   assign rst_sync_no = sync_q[1];\n",
+   "failing": [
+    "t_rst_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "line": 10,
+   "module": "mc_rst_sync",
+   "mutant_id": "H-5db497c1f7",
+   "mutant_sha256": "b52dc4d568525d2445ebbe28e903a3ee09665a9050fe0077c11535e938985a0e",
+   "operator": "negation_drop",
+   "original_sha256": "1f4b2f70ddeaae8f1243d5525c5b71eb8a0fa43e78e7afac0a18434169573070",
+   "path": "phase15/rtl/mc_rst_sync.sv",
+   "why": "drop '!'"
+  },
+  {
+   "after": "      `MC_OP_SRL:  y_o = b_i[4:0] >> a_i;",
+   "before": "      `MC_OP_SRL:  y_o = a_i >> b_i[4:0];",
+   "diff": "diff --git a/phase15/rtl/mc_alu.sv b/phase15/rtl/mc_alu.sv\n--- a/phase15/rtl/mc_alu.sv\n+++ b/phase15/rtl/mc_alu.sv\n@@ -14,7 +14,7 @@\n       `MC_OP_XOR:  y_o = a_i ^ b_i;\n       `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};\n       `MC_OP_SLL:  y_o = a_i << b_i[4:0];\n-      `MC_OP_SRL:  y_o = a_i >> b_i[4:0];\n+      `MC_OP_SRL:  y_o = b_i[4:0] >> a_i;\n       default:     y_o = 32'b0;\n     endcase\n   end\n",
+   "failing": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_top_random_iv",
+    "t_top_random_vl"
+   ],
+   "line": 17,
+   "module": "mc_alu",
+   "mutant_id": "H-29fc451089",
+   "mutant_sha256": "0549bdfe1f9a7d4dc113dde1ef4f178704166ba741e3d7f9d3f8d188b48238e5",
+   "operator": "operand_swap",
+   "original_sha256": "ae56e5f41f46197ab9eb8829e18e566b06acab5523abb16bc9e0e98ebd71e27d",
+   "path": "phase15/rtl/mc_alu.sv",
+   "why": "'a_i >> b_i[4:0]' -> 'b_i[4:0] >> a_i'"
+  },
+  {
+   "after": "      `MC_OP_SLTU: y_o = a_i << b_i[4:0];",
+   "before": "      `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};",
+   "diff": "diff --git a/phase15/rtl/mc_alu.sv b/phase15/rtl/mc_alu.sv\n--- a/phase15/rtl/mc_alu.sv\n+++ b/phase15/rtl/mc_alu.sv\n@@ -12,8 +12,8 @@\n       `MC_OP_AND:  y_o = a_i & b_i;\n       `MC_OP_OR:   y_o = a_i | b_i;\n       `MC_OP_XOR:  y_o = a_i ^ b_i;\n-      `MC_OP_SLTU: y_o = {31'b0, (a_i < b_i)};\n-      `MC_OP_SLL:  y_o = a_i << b_i[4:0];\n+      `MC_OP_SLTU: y_o = a_i << b_i[4:0];\n+      `MC_OP_SLL:  y_o = {31'b0, (a_i < b_i)};\n       `MC_OP_SRL:  y_o = a_i >> b_i[4:0];\n       default:     y_o = 32'b0;\n     endcase\n",
+   "failing": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "line": 15,
+   "module": "mc_alu",
+   "mutant_id": "H-9e614c3184",
+   "mutant_sha256": "34bdd0c5ca9084f845b624d40d4b5acf95d429dde71e84e79ca0849f4d2588fd",
+   "operator": "case_body_swap",
+   "original_sha256": "ae56e5f41f46197ab9eb8829e18e566b06acab5523abb16bc9e0e98ebd71e27d",
+   "path": "phase15/rtl/mc_alu.sv",
+   "why": "swap the bodies of '`MC_OP_SLTU:' and '`MC_OP_SLL:'"
+  }
+ ],
+ "tools": {
+  "cocotb-config": "1.9.2",
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+  "z3": "Z3 version 4.8.12 - 64 bit"
+ },
+ "walk": [
+  {
+   "failing": [
+    "t_ctrl_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "mutant_id": "H-126304ee8a",
+   "operator": "negation_add",
+   "status": "timed_out",
+   "wall_s": 149.48
+  },
+  {
+   "failing": [
+    "t_ctrl_formal",
+    "t_ctrl_sim"
+   ],
+   "mutant_id": "H-2ea86d7a82",
+   "operator": "enum_compare",
+   "status": "killed",
+   "wall_s": 25.37
+  },
+  {
+   "failing": [
+    "t_ctrl_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "mutant_id": "H-86645f64ab",
+   "operator": "signal_substitute",
+   "status": "killed",
+   "wall_s": 23.94
+  },
+  {
+   "failing": [
+    "t_ctrl_sim"
+   ],
+   "mutant_id": "H-a62806cdf9",
+   "operator": "signal_substitute",
+   "status": "killed",
+   "wall_s": 22.14
+  },
+  {
+   "failing": [
+    "t_ctrl_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "mutant_id": "H-476045ea0f",
+   "operator": "statement_delete",
+   "status": "killed",
+   "wall_s": 22.7
+  },
+  {
+   "failing": [
+    "t_regfile_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "mutant_id": "H-061f8ccca9",
+   "operator": "ternary_swap",
+   "status": "killed",
+   "wall_s": 21.72
+  },
+  {
+   "failing": [
+    "t_regfile_sim",
+    "t_top_smoke"
+   ],
+   "mutant_id": "H-3d1b69a7b9",
+   "operator": "negation_add",
+   "status": "killed",
+   "wall_s": 23.25
+  },
+  {
+   "failing": [
+    "t_regfile_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "mutant_id": "H-0680d59790",
+   "operator": "ternary_swap",
+   "status": "killed",
+   "wall_s": 24.89
+  },
+  {
+   "failing": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "mutant_id": "H-7704ff0deb",
+   "operator": "case_body_swap",
+   "status": "killed",
+   "wall_s": 23.53
+  },
+  {
+   "failing": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "mutant_id": "H-f189a81430",
+   "operator": "concat_swap",
+   "status": "killed",
+   "wall_s": 25.07
+  },
+  {
+   "failing": [
+    "t_rst_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "mutant_id": "H-5db497c1f7",
+   "operator": "negation_drop",
+   "status": "killed",
+   "wall_s": 23.62
+  },
+  {
+   "failing": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_top_random_iv",
+    "t_top_random_vl"
+   ],
+   "mutant_id": "H-29fc451089",
+   "operator": "operand_swap",
+   "status": "killed",
+   "wall_s": 22.85
+  },
+  {
+   "failing": [
+    "t_alu_cocotb",
+    "t_alu_formal",
+    "t_alu_sim",
+    "t_top_random_iv",
+    "t_top_random_vl",
+    "t_top_smoke"
+   ],
+   "mutant_id": "H-9e614c3184",
+   "operator": "case_body_swap",
+   "status": "killed",
+   "wall_s": 22.38
+  }
+ ]
+}
