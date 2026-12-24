@@ -1,0 +1,102 @@
+{
+ "branch": "c4",
+ "case": "axis-async-fifo-c4__c4",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.36,
+ "diagnoses": [
+  {
+   "group_id": "G-da8e2c1e4e79",
+   "members": 1,
+   "status": "CONFIRMED",
+   "top": {
+    "key": "pub/axis-async-fifo-c4/axis_async_fifo.v:105-105",
+    "kind": "RTL_REGION",
+    "tier": "confirmed"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "region restored: {'t_trace': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION"
+  }
+ ],
+ "experiments_s": 1.99,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "history",
+ "outcome": "VALIDATED_EQUIVALENCE_UNKNOWN",
+ "repair_s": 31.19,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "basis": "baseline_restore",
+     "candidate": "RP-6d26051ee626",
+     "reasons": [
+      "every original failing test passes, none newly fails, the plan met its objectives; this is evidence for review, not proof of correctness"
+     ],
+     "screen": {
+      "t_trace": "pass"
+     },
+     "screen_passed": true,
+     "state": "REQUIRES_HUMAN_REVIEW",
+     "strategy": "RESTORE_REGION",
+     "validation": "PATCH_VALIDATED_FOR_REVIEW",
+     "voe": "VALIDATED",
+     "voe_findings": []
+    }
+   ],
+   "for_review": "RP-6d26051ee626",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-da8e2c1e4e79",
+   "reason": null,
+   "request_id": "RQ-fc518f464776",
+   "restore": "allowed",
+   "screened": 1,
+   "validated": 1
+  }
+ ],
+ "set": "fpga-debugging",
+ "total_s": 415.9,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": [
+  {
+   "basis": "baseline_restore",
+   "candidate": "RP-6d26051ee626",
+   "changed_files": [
+    "pub/axis-async-fifo-c4/axis_async_fifo.v"
+   ],
+   "edit": {
+    "after": "assign input_axis_tready = ~full  & ~input_rst_sync3;",
+    "before": "assign input_axis_tready = ~full;",
+    "edit": "restore_region",
+    "line": 105,
+    "why": "restore the bytes this region had at the passing baseline"
+   },
+   "equivalence": {
+    "reason": "no proof, and no difference within 30 steps",
+    "verdict": "UNKNOWN"
+   },
+   "identical_to_reference": true,
+   "strategy": "RESTORE_REGION"
+  }
+ ]
+}

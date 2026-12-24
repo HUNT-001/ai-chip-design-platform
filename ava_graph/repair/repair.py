@@ -64,6 +64,15 @@ STATES = ("PROPOSED", "GENERATED", "REJECTED_BY_STATIC_CHECK", "COMPILE_FAILED",
           "VALIDATION_INCOMPLETE", "VALIDATION_PASSED", "REQUIRES_HUMAN_REVIEW", "APPROVED", "REJECTED",
           "SUPERSEDED")
 TERMINAL = {"APPROVED", "REJECTED", "SUPERSEDED", "REJECTED_BY_STATIC_CHECK"}
+# What a candidate's bytes come from.  A restore is the passing baseline's own text for the region, so its
+# validation compares the baseline with itself on the failing tests: report it apart from the other two.
+BASIS = {"RESTORE_REGION": "baseline_restore", "SINGLE_EDIT": "catalogue_edit", "ENGINEER_DIFF": "engineer"}
+BASIS_NOTE = {
+    "baseline_restore": "the patch is the passing baseline's own text for this region; validating it is close to "
+                        "a direct test of the answer, not evidence that the engine can write a fix",
+    "catalogue_edit": "one edit from the fixed generic catalogue (repair.single_edits); not taken from any baseline",
+    "engineer": "written by a named engineer; the engine only checks and validates it",
+}
 SYSTEM_ACTIONS = {
     ("PROPOSED", "generate"): "GENERATED",
     ("GENERATED", "static_reject"): "REJECTED_BY_STATIC_CHECK",
@@ -384,6 +393,7 @@ def _write(root: Path, req: Dict[str, Any], c: Dict[str, Any], diff: str, strate
            "hypothesis_id": (req.get("top_hypothesis") or {}).get("hypothesis_id"),
            "diagnosis_tier": (req.get("top_hypothesis") or {}).get("tier"),
            "changed_files": sorted({x["path"] for x in changed}), "changed_lines": changed,
+           "basis": BASIS[strategy], "basis_note": BASIS_NOTE[BASIS[strategy]],
            "edit": {k: c.get(k) for k in ("edit", "line", "before", "after", "why")},
            "rationale": c.get("rationale"), "assumptions": c.get("assumptions"),
            "expected_side_effects": c.get("side_effects"), "base_source_hashes": req["source_hashes"],
@@ -427,7 +437,17 @@ def _classify(d: Path, diff: str, repo: Path, req: Dict[str, Any], files: Dict[s
 
 
 def generate(req: Dict[str, Any], repo: Path, root: Path, files: Dict[str, str], *,
-             max_candidates: int = 40) -> Dict[str, Any]:
+             max_candidates: int = 40, allow_restore: bool = True) -> Dict[str, Any]:
+    """``allow_restore=False`` never proposes RESTORE_REGION, even with a passing baseline, so a run can be
+    scored on what the engine writes itself (Day 17)."""
+    out = _generate(req, repo, root, files, max_candidates, allow_restore)
+    out["restore"] = ("disabled" if not allow_restore else
+                      "allowed" if req.get("baseline_hunks") else "no_baseline")
+    return out
+
+
+def _generate(req: Dict[str, Any], repo: Path, root: Path, files: Dict[str, str], max_candidates: int,
+              allow_restore: bool) -> Dict[str, Any]:
     top = req.get("top_hypothesis")
     if not top or top.get("tier") not in REPAIRABLE_TIERS:
         return {"status": "INSUFFICIENT_EVIDENCE_FOR_REPAIR", "candidates": [],
@@ -442,7 +462,7 @@ def generate(req: Dict[str, Any], repo: Path, root: Path, files: Dict[str, str],
         return {"status": "INSUFFICIENT_EVIDENCE_FOR_REPAIR", "candidates": [],
                 "reason": "the localised file changed since the diagnosis (hash differs)"}
     dirs, rejected = [], []
-    touching = [h for h in req.get("baseline_hunks") or [] if LO.touches(h, region)]
+    touching = [h for h in req.get("baseline_hunks") or [] if LO.touches(h, region)] if allow_restore else []
     if touching:
         new = revert_hunks(text, touching)
         diff = unified(path, text, new)

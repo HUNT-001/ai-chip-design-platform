@@ -1,0 +1,65 @@
+{
+ "branch": "d13",
+ "case": "axis-frame-len-d13__d13",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.22,
+ "diagnoses": [
+  {
+   "group_id": "G-b759fd6513d5",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "pub/axis-frame-len-d13/axis_frame_len.v:90-90",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 1.07,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "lifted_by_harness": [
+  {
+   "group_id": "G-b759fd6513d5",
+   "tier_was": "weak"
+  }
+ ],
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "lifted",
+ "outcome": "NO_CANDIDATE",
+ "repair_s": 0.39,
+ "repairs": [
+  {
+   "candidates": [],
+   "generation": "NO_CANDIDATE",
+   "group_id": "G-b759fd6513d5",
+   "reason": null,
+   "request_id": "RQ-9fe8800b79b0",
+   "restore": "disabled",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "set": "fpga-debugging",
+ "total_s": 3.2,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

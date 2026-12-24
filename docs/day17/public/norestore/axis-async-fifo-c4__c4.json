@@ -1,0 +1,59 @@
+{
+ "branch": "c4",
+ "case": "axis-async-fifo-c4__c4",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.36,
+ "diagnoses": [
+  {
+   "group_id": "G-56a62f70cee9",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "pub/axis-async-fifo-c4/axis_async_fifo.v:105-105",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 1.12,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "norestore",
+ "outcome": "ABSTAINED",
+ "repair_s": 0.39,
+ "repairs": [
+  {
+   "candidates": [],
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-56a62f70cee9",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-7c223c36e2bc",
+   "restore": "disabled",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "set": "fpga-debugging",
+ "total_s": 3.4,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

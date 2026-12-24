@@ -1,0 +1,65 @@
+{
+ "branch": "wadden_buggy1",
+ "case": "mux_4_1__wadden_buggy1",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.15,
+ "diagnoses": [
+  {
+   "group_id": "G-398bddb2bd49",
+   "members": 1,
+   "status": "MULTIPLE_PLAUSIBLE",
+   "top": {
+    "key": "pub/mux_4_1/mux_4_1.v:13-13",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 1.04,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "lifted_by_harness": [
+  {
+   "group_id": "G-398bddb2bd49",
+   "tier_was": "weak"
+  }
+ ],
+ "localisation": {
+  "candidates": 3,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "lifted",
+ "outcome": "NO_CANDIDATE",
+ "repair_s": 0.34,
+ "repairs": [
+  {
+   "candidates": [],
+   "generation": "NO_CANDIDATE",
+   "group_id": "G-398bddb2bd49",
+   "reason": null,
+   "request_id": "RQ-79a4b82edcca",
+   "restore": "disabled",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 3.0,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

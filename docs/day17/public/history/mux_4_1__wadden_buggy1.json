@@ -1,0 +1,71 @@
+{
+ "branch": "wadden_buggy1",
+ "case": "mux_4_1__wadden_buggy1",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.12,
+ "diagnoses": [
+  {
+   "group_id": "G-89712bb33114",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "mux_4to1_case",
+    "kind": "RTL_MODULE",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "region restored: {'t_trace': 'fail'}; still failing",
+   "type": "REVERT_REGION"
+  },
+  {
+   "summary": "region restored: {'t_trace': 'fail'}; still failing",
+   "type": "REVERT_REGION"
+  },
+  {
+   "summary": "region restored: {'t_trace': 'fail'}; still failing",
+   "type": "REVERT_REGION"
+  }
+ ],
+ "experiments_s": 3.49,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "localisation": {
+  "candidates": 3,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "history",
+ "outcome": "ABSTAINED",
+ "repair_s": 0.34,
+ "repairs": [
+  {
+   "candidates": [],
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-89712bb33114",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-abb77d2af4ee",
+   "restore": "allowed",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 5.4,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

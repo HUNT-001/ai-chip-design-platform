@@ -1,0 +1,903 @@
+{
+ "benchmark": "https://github.com/ekiwi/rtl-repair",
+ "commit": "846e58473d61111af5b8d626e2246be920567c39",
+ "included": 33,
+ "rows": [
+  {
+   "bug": "kgoliya_buggy1",
+   "buggy": "decoder_3_to_8_kgoliya_buggy1.v",
+   "buggy_fails": null,
+   "buggy_result": "COMPILE_ERROR",
+   "checks": 216,
+   "included": false,
+   "original": "decoder_3_to_8.v",
+   "original_result": "PASS",
+   "project": "decoder_3_to_8",
+   "reason": "the bug is not caught by the trace (COMPILE_ERROR)",
+   "set": "cirfix",
+   "sources": [
+    "decoder_3_to_8.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "decoder_3to8"
+  },
+  {
+   "bug": "wadden_buggy1",
+   "buggy": "decoder_3_to_8_wadden_buggy1.v",
+   "buggy_fails": 20,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 4,
+   "checks": 216,
+   "included": true,
+   "module": "decoder_3to8",
+   "original": "decoder_3_to_8.v",
+   "original_result": "PASS",
+   "project": "decoder_3_to_8",
+   "set": "cirfix",
+   "sources": [
+    "decoder_3_to_8.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "decoder_3to8"
+  },
+  {
+   "bug": "wadden_buggy2",
+   "buggy": "decoder_3_to_8_wadden_buggy2.v",
+   "buggy_fails": 27,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 18,
+   "checks": 216,
+   "included": true,
+   "module": "decoder_3to8",
+   "original": "decoder_3_to_8.v",
+   "original_result": "PASS",
+   "project": "decoder_3_to_8",
+   "set": "cirfix",
+   "sources": [
+    "decoder_3_to_8.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "decoder_3to8"
+  },
+  {
+   "bug": "buggy_num",
+   "buggy": "decoder_3_to_8_buggy_num.v",
+   "buggy_fails": 5,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 2,
+   "checks": 216,
+   "included": true,
+   "module": "decoder_3to8",
+   "original": "decoder_3_to_8.v",
+   "original_result": "PASS",
+   "project": "decoder_3_to_8",
+   "set": "cirfix",
+   "sources": [
+    "decoder_3_to_8.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "decoder_3to8"
+  },
+  {
+   "bug": "buggy_var",
+   "buggy": "decoder_3_to_8_buggy_var.v",
+   "buggy_fails": 5,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 2,
+   "checks": 216,
+   "included": true,
+   "module": "decoder_3to8",
+   "original": "decoder_3_to_8.v",
+   "original_result": "PASS",
+   "project": "decoder_3_to_8",
+   "set": "cirfix",
+   "sources": [
+    "decoder_3_to_8.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "decoder_3to8"
+  },
+  {
+   "bug": "super_buggy",
+   "buggy": "decoder_3_to_8_super_buggy.v",
+   "buggy_fails": 24,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 12,
+   "checks": 216,
+   "included": true,
+   "module": "decoder_3to8",
+   "original": "decoder_3_to_8.v",
+   "original_result": "PASS",
+   "project": "decoder_3_to_8",
+   "set": "cirfix",
+   "sources": [
+    "decoder_3_to_8.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "decoder_3to8"
+  },
+  {
+   "bug": "kgoliya_buggy1",
+   "buggy": "first_counter_overflow_kgoliya_buggy1.v",
+   "buggy_fails": 29,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 4,
+   "checks": 46,
+   "included": true,
+   "module": "first_counter",
+   "original": "first_counter_overflow.v",
+   "original_result": "PASS",
+   "project": "first_counter_overflow",
+   "set": "cirfix",
+   "sources": [
+    "first_counter_overflow.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "first_counter"
+  },
+  {
+   "bug": "wadden_buggy1",
+   "buggy": "first_counter_overflow_wadden_buggy1.v",
+   "buggy_fails": 0,
+   "buggy_result": "PASS",
+   "checks": 46,
+   "included": false,
+   "original": "first_counter_overflow.v",
+   "original_result": "PASS",
+   "project": "first_counter_overflow",
+   "reason": "the bug is not caught by the trace (PASS)",
+   "set": "cirfix",
+   "sources": [
+    "first_counter_overflow.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "first_counter"
+  },
+  {
+   "bug": "wadden_buggy2",
+   "buggy": "first_counter_overflow_wadden_buggy2.v",
+   "buggy_fails": 6,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 4,
+   "checks": 46,
+   "included": true,
+   "module": "first_counter",
+   "original": "first_counter_overflow.v",
+   "original_result": "PASS",
+   "project": "first_counter_overflow",
+   "set": "cirfix",
+   "sources": [
+    "first_counter_overflow.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "first_counter"
+  },
+  {
+   "bug": "buggy_all",
+   "buggy": "first_counter_buggy_all.v",
+   "buggy_fails": 37,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 7,
+   "checks": 46,
+   "included": true,
+   "module": "first_counter",
+   "original": "first_counter_overflow.v",
+   "original_result": "PASS",
+   "project": "first_counter_overflow",
+   "set": "cirfix",
+   "sources": [
+    "first_counter_overflow.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "first_counter"
+  },
+  {
+   "bug": "buggy_counter",
+   "buggy": "first_counter_buggy_counter.v",
+   "buggy_fails": 28,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 5,
+   "checks": 46,
+   "included": true,
+   "module": "first_counter",
+   "original": "first_counter_overflow.v",
+   "original_result": "PASS",
+   "project": "first_counter_overflow",
+   "set": "cirfix",
+   "sources": [
+    "first_counter_overflow.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "first_counter"
+  },
+  {
+   "bug": "buggy_overflow",
+   "buggy": "first_counter_buggy_overflow.v",
+   "buggy_fails": 6,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": true,
+   "changed_lines": 2,
+   "checks": 46,
+   "included": true,
+   "module": "first_counter",
+   "original": "first_counter_overflow.v",
+   "original_result": "PASS",
+   "project": "first_counter_overflow",
+   "set": "cirfix",
+   "sources": [
+    "first_counter_overflow.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "first_counter"
+  },
+  {
+   "bug": "wadden_buggy1",
+   "buggy": "tff_wadden_buggy1.v",
+   "buggy_fails": 6,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 25,
+   "checks": 10,
+   "included": true,
+   "module": "tff",
+   "original": "tff.v",
+   "original_result": "PASS",
+   "project": "flip_flop",
+   "set": "cirfix",
+   "sources": [
+    "tff.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "tff"
+  },
+  {
+   "bug": "wadden_buggy2",
+   "buggy": "tff_wadden_buggy2.v",
+   "buggy_fails": 6,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 18,
+   "checks": 10,
+   "included": true,
+   "module": "tff",
+   "original": "tff.v",
+   "original_result": "PASS",
+   "project": "flip_flop",
+   "set": "cirfix",
+   "sources": [
+    "tff.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "tff"
+  },
+  {
+   "bug": "wadden_buggy1",
+   "buggy": "fsm_full_wadden_buggy1.v",
+   "buggy_fails": 5,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 6,
+   "checks": 144,
+   "included": true,
+   "module": "fsm_full",
+   "original": "fsm_full.v",
+   "original_result": "PASS",
+   "project": "fsm_full",
+   "set": "cirfix",
+   "sources": [
+    "fsm_full.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "fsm_full"
+  },
+  {
+   "bug": "wadden_buggy2",
+   "buggy": "fsm_full_wadden_buggy2.v",
+   "buggy_fails": 8,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 5,
+   "checks": 144,
+   "included": true,
+   "module": "fsm_full",
+   "original": "fsm_full.v",
+   "original_result": "PASS",
+   "project": "fsm_full",
+   "set": "cirfix",
+   "sources": [
+    "fsm_full.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "fsm_full"
+  },
+  {
+   "bug": "ssscrazy_buggy1",
+   "buggy": "fsm_full_ssscrazy_buggy1.v",
+   "buggy_fails": 1,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 4,
+   "checks": 144,
+   "included": true,
+   "module": "fsm_full",
+   "original": "fsm_full.v",
+   "original_result": "PASS",
+   "project": "fsm_full",
+   "set": "cirfix",
+   "sources": [
+    "fsm_full.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "fsm_full"
+  },
+  {
+   "bug": "ssscrazy_buggy2",
+   "buggy": "fsm_full_ssscrazy_buggy2.v",
+   "buggy_fails": 6,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 36,
+   "checks": 144,
+   "included": true,
+   "module": "fsm_full",
+   "original": "fsm_full.v",
+   "original_result": "PASS",
+   "project": "fsm_full",
+   "set": "cirfix",
+   "sources": [
+    "fsm_full.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "fsm_full"
+  },
+  {
+   "bug": "buggy_num",
+   "buggy": "fsm_full_buggy_num.v",
+   "buggy_fails": 40,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": true,
+   "changed_lines": 2,
+   "checks": 144,
+   "included": true,
+   "module": "fsm_full",
+   "original": "fsm_full.v",
+   "original_result": "PASS",
+   "project": "fsm_full",
+   "set": "cirfix",
+   "sources": [
+    "fsm_full.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "fsm_full"
+  },
+  {
+   "bug": "buggy_var",
+   "buggy": "fsm_full_buggy_var.v",
+   "buggy_fails": 2,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 2,
+   "checks": 144,
+   "included": true,
+   "module": "fsm_full",
+   "original": "fsm_full.v",
+   "original_result": "PASS",
+   "project": "fsm_full",
+   "set": "cirfix",
+   "sources": [
+    "fsm_full.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "fsm_full"
+  },
+  {
+   "bug": "super_buggy",
+   "buggy": "fsm_full_super_buggy.v",
+   "buggy_fails": 32,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 14,
+   "checks": 144,
+   "included": true,
+   "module": "fsm_full",
+   "original": "fsm_full.v",
+   "original_result": "PASS",
+   "project": "fsm_full",
+   "set": "cirfix",
+   "sources": [
+    "fsm_full.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "fsm_full"
+  },
+  {
+   "bug": "wadden_buggy1",
+   "buggy": "lshift_reg_wadden_buggy1.v",
+   "buggy_fails": 21,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 8,
+   "checks": 27,
+   "included": true,
+   "module": "lshift_reg",
+   "original": "lshift_reg.v",
+   "original_result": "PASS",
+   "project": "lshift_reg",
+   "set": "cirfix",
+   "sources": [
+    "lshift_reg.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "lshift_reg"
+  },
+  {
+   "bug": "wadden_buggy2",
+   "buggy": "lshift_reg_wadden_buggy2.v",
+   "buggy_fails": 22,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 2,
+   "checks": 27,
+   "included": true,
+   "module": "lshift_reg",
+   "original": "lshift_reg.v",
+   "original_result": "PASS",
+   "project": "lshift_reg",
+   "set": "cirfix",
+   "sources": [
+    "lshift_reg.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "lshift_reg"
+  },
+  {
+   "bug": "kgoliya_buggy1",
+   "buggy": "lshift_reg_kgoliya_buggy1.v",
+   "buggy_fails": 21,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 2,
+   "checks": 27,
+   "included": true,
+   "module": "lshift_reg",
+   "original": "lshift_reg.v",
+   "original_result": "PASS",
+   "project": "lshift_reg",
+   "set": "cirfix",
+   "sources": [
+    "lshift_reg.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "lshift_reg"
+  },
+  {
+   "bug": "buggy_num",
+   "buggy": "lshift_reg_buggy_num.v",
+   "buggy_fails": 19,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 2,
+   "checks": 27,
+   "included": true,
+   "module": "lshift_reg",
+   "original": "lshift_reg.v",
+   "original_result": "PASS",
+   "project": "lshift_reg",
+   "set": "cirfix",
+   "sources": [
+    "lshift_reg.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "lshift_reg"
+  },
+  {
+   "bug": "buggy_var",
+   "buggy": "lshift_reg_buggy_var.v",
+   "buggy_fails": 22,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 2,
+   "checks": 27,
+   "included": true,
+   "module": "lshift_reg",
+   "original": "lshift_reg.v",
+   "original_result": "PASS",
+   "project": "lshift_reg",
+   "set": "cirfix",
+   "sources": [
+    "lshift_reg.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "lshift_reg"
+  },
+  {
+   "bug": "wadden_buggy1",
+   "buggy": "mux_4_1_wadden_buggy1.v",
+   "buggy_fails": 130,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 6,
+   "checks": 150,
+   "included": true,
+   "module": "mux_4to1_case",
+   "original": "mux_4_1.v",
+   "original_result": "PASS",
+   "project": "mux_4_1",
+   "set": "cirfix",
+   "sources": [
+    "mux_4_1.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "mux_4to1_case"
+  },
+  {
+   "bug": "wadden_buggy2",
+   "buggy": "mux_4_1_wadden_buggy2.v",
+   "buggy_fails": 110,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 8,
+   "checks": 150,
+   "included": true,
+   "module": "mux_4to1_case",
+   "original": "mux_4_1.v",
+   "original_result": "PASS",
+   "project": "mux_4_1",
+   "set": "cirfix",
+   "sources": [
+    "mux_4_1.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "mux_4to1_case"
+  },
+  {
+   "bug": "kgoliya_buggy1",
+   "buggy": "mux_4_1_kgoliya_buggy1.v",
+   "buggy_fails": 60,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 2,
+   "checks": 150,
+   "included": true,
+   "module": "mux_4to1_case",
+   "original": "mux_4_1.v",
+   "original_result": "PASS",
+   "project": "mux_4_1",
+   "set": "cirfix",
+   "sources": [
+    "mux_4_1.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "mux_4to1_case"
+  },
+  {
+   "bug": "buggy_var",
+   "buggy": "mux_4_1_buggy_var.v",
+   "buggy_fails": 20,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 2,
+   "checks": 150,
+   "included": true,
+   "module": "mux_4to1_case",
+   "original": "mux_4_1.v",
+   "original_result": "PASS",
+   "project": "mux_4_1",
+   "set": "cirfix",
+   "sources": [
+    "mux_4_1.v"
+   ],
+   "table": "orig_tb.csv",
+   "top": "mux_4to1_case"
+  },
+  {
+   "bug": "wadden_buggy1",
+   "buggy": "sdram_controller_wadden_buggy1.v",
+   "included": false,
+   "original": "sdram_controller.v",
+   "project": "sdram_controller",
+   "reason": "no I/O-table testbench for this bug",
+   "set": "cirfix",
+   "sources": [
+    "sdram_controller.v"
+   ],
+   "top": "sdram_controller"
+  },
+  {
+   "bug": "wadden_buggy2",
+   "buggy": "sdram_controller_wadden_buggy2.v",
+   "included": false,
+   "original": "sdram_controller.v",
+   "project": "sdram_controller",
+   "reason": "no I/O-table testbench for this bug",
+   "set": "cirfix",
+   "sources": [
+    "sdram_controller.v"
+   ],
+   "top": "sdram_controller"
+  },
+  {
+   "bug": "kgoliya_buggy2",
+   "buggy": "sdram_controller_kgoliya_buggy2.v",
+   "included": false,
+   "original": "sdram_controller.v",
+   "project": "sdram_controller",
+   "reason": "no I/O-table testbench for this bug",
+   "set": "cirfix",
+   "sources": [
+    "sdram_controller.v"
+   ],
+   "top": "sdram_controller"
+  },
+  {
+   "bug": "buggy_num",
+   "buggy": "sdram_controller_buggy_num.v",
+   "included": false,
+   "original": "sdram_controller.v",
+   "project": "sdram_controller",
+   "reason": "no I/O-table testbench for this bug",
+   "set": "cirfix",
+   "sources": [
+    "sdram_controller.v"
+   ],
+   "top": "sdram_controller"
+  },
+  {
+   "bug": "buggy_v2",
+   "buggy": "sdram_controller_buggy_v2.v",
+   "included": false,
+   "original": "sdram_controller.v",
+   "project": "sdram_controller",
+   "reason": "no I/O-table testbench for this bug",
+   "set": "cirfix",
+   "sources": [
+    "sdram_controller.v"
+   ],
+   "top": "sdram_controller"
+  },
+  {
+   "bug": "buggy_var",
+   "buggy": "sdram_controller_buggy_var.v",
+   "included": false,
+   "original": "sdram_controller.v",
+   "project": "sdram_controller",
+   "reason": "no I/O-table testbench for this bug",
+   "set": "cirfix",
+   "sources": [
+    "sdram_controller.v"
+   ],
+   "top": "sdram_controller"
+  },
+  {
+   "bug": "buggy_githubbug",
+   "buggy": "sdram_controller_githubbug.v",
+   "included": false,
+   "original": "sdram_controller.v",
+   "project": "sdram_controller",
+   "reason": "no I/O-table testbench for this bug",
+   "set": "cirfix",
+   "sources": [
+    "sdram_controller.v"
+   ],
+   "top": "sdram_controller"
+  },
+  {
+   "bug": "s1b",
+   "buggy": "xlnxdemo_bug_s1b.v",
+   "buggy_fails": 10,
+   "buggy_result": "FAIL",
+   "checks": 80,
+   "included": false,
+   "original": "xlnxdemo.v",
+   "original_result": "FAIL",
+   "project": "axi-lite-s1",
+   "reason": "the original design does not pass the generated testbench (FAIL)",
+   "set": "fpga-debugging",
+   "sources": [
+    "xlnxdemo.v"
+   ],
+   "table": "tb0.csv",
+   "top": "xlnxdemo"
+  },
+  {
+   "bug": "s1r",
+   "buggy": "xlnxdemo_bug_s1r.v",
+   "buggy_fails": 10,
+   "buggy_result": "FAIL",
+   "checks": 80,
+   "included": false,
+   "original": "xlnxdemo.v",
+   "original_result": "FAIL",
+   "project": "axi-lite-s1",
+   "reason": "the original design does not pass the generated testbench (FAIL)",
+   "set": "fpga-debugging",
+   "sources": [
+    "xlnxdemo.v"
+   ],
+   "table": "tb1.csv",
+   "top": "xlnxdemo"
+  },
+  {
+   "bug": "s2",
+   "buggy": "xlnxstream_2018_3_bug_s2.v",
+   "buggy_fails": 5,
+   "buggy_result": "FAIL",
+   "checks": 180,
+   "included": false,
+   "original": "xlnxstream_2018_3.v",
+   "original_result": "FAIL",
+   "project": "axi-stream-s2",
+   "reason": "the original design does not pass the generated testbench (FAIL)",
+   "set": "fpga-debugging",
+   "sources": [
+    "xlnxstream_2018_3.v"
+   ],
+   "table": "tb.csv",
+   "top": "xlnxstream_2018_3"
+  },
+  {
+   "bug": "s3",
+   "buggy": "axis_adapter_bug_s3.v",
+   "buggy_fails": 5,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 60,
+   "checks": 78,
+   "included": true,
+   "module": "axis_adapter",
+   "original": "axis_adapter.v",
+   "original_result": "PASS",
+   "project": "axis-adapter-s3",
+   "set": "fpga-debugging",
+   "sources": [
+    "axis_adapter.v"
+   ],
+   "table": "tb.csv",
+   "top": "axis_adapter"
+  },
+  {
+   "bug": "c4",
+   "buggy": "axis_async_fifo_bug_c4.v",
+   "buggy_fails": 3,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 2,
+   "checks": 50,
+   "included": true,
+   "module": "axis_async_fifo",
+   "original": "axis_async_fifo.v",
+   "original_result": "PASS",
+   "project": "axis-async-fifo-c4",
+   "set": "fpga-debugging",
+   "sources": [
+    "axis_async_fifo.v",
+    "axis_fifo_wrapper.v",
+    "axis_register.v"
+   ],
+   "table": "tb.csv",
+   "top": "axis_fifo_wrapper"
+  },
+  {
+   "bug": "d12",
+   "buggy": "axis_fifo_bug_d12.v",
+   "buggy_fails": 29,
+   "buggy_result": "FAIL",
+   "checks": 128,
+   "included": false,
+   "original": "axis_fifo.v",
+   "original_result": "FAIL",
+   "project": "axis-fifo-d12",
+   "reason": "the original design does not pass the generated testbench (FAIL)",
+   "set": "fpga-debugging",
+   "sources": [
+    "axis_fifo.v"
+   ],
+   "table": "tb.csv",
+   "top": "axis_fifo"
+  },
+  {
+   "bug": "d4",
+   "buggy": "axis_fifo_bug_d4.v",
+   "buggy_fails": 209,
+   "buggy_result": "FAIL",
+   "checks": 1480,
+   "included": false,
+   "original": "axis_fifo.v",
+   "original_result": "FAIL",
+   "project": "axis-fifo-d4",
+   "reason": "the original design does not pass the generated testbench (FAIL)",
+   "set": "fpga-debugging",
+   "sources": [
+    "axis_fifo.v",
+    "axis_fifo_wrapper.v"
+   ],
+   "table": "tb.csv",
+   "top": "axis_fifo_wrapper"
+  },
+  {
+   "bug": "d11",
+   "buggy": "axis_frame_fifo_bug_d11.v",
+   "buggy_fails": 14,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 2,
+   "checks": 84,
+   "included": true,
+   "module": "axis_frame_fifo",
+   "original": "axis_frame_fifo.v",
+   "original_result": "PASS",
+   "project": "axis-frame-fifo-d11",
+   "set": "fpga-debugging",
+   "sources": [
+    "axis_frame_fifo.v"
+   ],
+   "table": "tb.csv",
+   "top": "axis_frame_fifo"
+  },
+  {
+   "bug": "d13",
+   "buggy": "axis_frame_len_bug_d13.v",
+   "buggy_fails": 1,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 5,
+   "checks": 12,
+   "included": true,
+   "module": "axis_frame_len",
+   "original": "axis_frame_len.v",
+   "original_result": "PASS",
+   "project": "axis-frame-len-d13",
+   "set": "fpga-debugging",
+   "sources": [
+    "axis_frame_len.v"
+   ],
+   "table": "tb.csv",
+   "top": "axis_frame_len"
+  },
+  {
+   "bug": "d8",
+   "buggy": "axis_switch_bug_d8.v",
+   "buggy_fails": 2,
+   "buggy_result": "FAIL",
+   "catalogue_reaches_fix": false,
+   "changed_lines": 4,
+   "checks": 112,
+   "included": true,
+   "module": "axis_switch",
+   "original": "axis_switch.v",
+   "original_result": "PASS",
+   "project": "axis-switch-d8",
+   "set": "fpga-debugging",
+   "sources": [
+    "arbiter.v",
+    "axis_register.v",
+    "axis_switch.v",
+    "priority_encoder.v"
+   ],
+   "table": "tb.csv",
+   "top": "axis_switch"
+  },
+  {
+   "bug": "*",
+   "included": false,
+   "project": "zipcpu-spi-c1-c3-d9",
+   "reason": "522k-row trace; beyond the generator's 5,000-row limit",
+   "set": "fpga-debugging"
+  }
+ ],
+ "schema": "ava-public-cases/1.0",
+ "tools": {
+  "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+  "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+ }
+}

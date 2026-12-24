@@ -1,0 +1,148 @@
+{
+ "branch": "H-9e614c3184-blind",
+ "case": "/tmp/d17/blind/H-9e614c3184/cases/CASE-83fc2003ca5b",
+ "diagnose_s": 2.39,
+ "diagnoses": [
+  {
+   "group_id": "G-08d216e58d02",
+   "members": 4,
+   "status": "MULTIPLE_PLAUSIBLE",
+   "top": {
+    "key": "phase15/rtl/mc_alu.sv:15-15",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  },
+  {
+   "group_id": "G-36e95c7b7902",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "mc_top",
+    "kind": "RTL_MODULE",
+    "tier": "weak"
+   }
+  },
+  {
+   "group_id": "G-72f907803907",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "mc_top",
+    "kind": "RTL_MODULE",
+    "tier": "weak"
+   }
+  },
+  {
+   "group_id": "G-8d907bb089ae",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "mc_top",
+    "kind": "RTL_MODULE",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_alu_cocotb': 'fail', 't_alu_formal': 'fail', 't_alu_sim': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "rerun: {'t_top_random_iv': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "rerun: {'t_top_smoke': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "rerun: {'t_top_random_vl': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 26.29,
+ "failing_tests": [
+  "t_alu_cocotb",
+  "t_alu_formal",
+  "t_alu_sim",
+  "t_top_random_iv",
+  "t_top_random_vl",
+  "t_top_smoke"
+ ],
+ "ground_truth_full_regression": {
+  "t_alu_cocotb": "fail",
+  "t_alu_formal": "fail",
+  "t_alu_sim": "fail",
+  "t_ctrl_formal": "pass",
+  "t_ctrl_sim": "pass",
+  "t_fifo_formal": "pass",
+  "t_fifo_sim": "pass",
+  "t_regfile_sim": "pass",
+  "t_rst_sim": "pass",
+  "t_top_random_iv": "fail",
+  "t_top_random_vl": "fail",
+  "t_top_smoke": "fail"
+ },
+ "localisation": {
+  "candidates": 2,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "blind",
+ "mutant_id": "H-9e614c3184",
+ "operator": "case_body_swap",
+ "outcome": "ABSTAINED",
+ "repair_s": 4.08,
+ "repairs": [
+  {
+   "candidates": [],
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-08d216e58d02",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-822b779e1cae",
+   "restore": "no_baseline",
+   "screened": 0,
+   "validated": 0
+  },
+  {
+   "candidates": [],
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-36e95c7b7902",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-ceb4fe4abb52",
+   "restore": "no_baseline",
+   "screened": 0,
+   "validated": 0
+  },
+  {
+   "candidates": [],
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-72f907803907",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-56f1e2ff582a",
+   "restore": "no_baseline",
+   "screened": 0,
+   "validated": 0
+  },
+  {
+   "candidates": [],
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-8d907bb089ae",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-eed68f69856e",
+   "restore": "no_baseline",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "total_s": 32.8,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": [],
+ "why": "swap the bodies of '`MC_OP_SLTU:' and '`MC_OP_SLL:'"
+}

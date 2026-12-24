@@ -1,0 +1,59 @@
+{
+ "branch": "d13",
+ "case": "axis-frame-len-d13__d13",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.09,
+ "diagnoses": [
+  {
+   "group_id": "G-0c89747028c5",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "pub/axis-frame-len-d13/axis_frame_len.v:90-90",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 0.99,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "norestore",
+ "outcome": "ABSTAINED",
+ "repair_s": 0.33,
+ "repairs": [
+  {
+   "candidates": [],
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-0c89747028c5",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-4f3d17efd84d",
+   "restore": "disabled",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "set": "fpga-debugging",
+ "total_s": 2.9,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

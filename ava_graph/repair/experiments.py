@@ -61,7 +61,7 @@ def propose(report: Dict[str, Any], failures: Dict[str, Dict[str, Any]], ctx: Di
                                    "any cause)",
                     "weakens_if": "a test passes: the outcome varies; NONDETERMINISM gains, every cause weakens",
                     "adds": "a second observation of every failing check"})
-    for h in rtl[:3]:
+    for h in (rtl[:3] if ctx.get("allow_revert", True) else []):   # Day 17: revert can be switched off
         hs = [x for x in ctx.get("hunks") or [] if x["path"] == h["path"] and
               RP.LO.touches(x, {**h["region"], "path": h["path"]})]
         if not hs:

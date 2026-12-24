@@ -1,0 +1,71 @@
+{
+ "branch": "super_buggy",
+ "case": "fsm_full__super_buggy",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.44,
+ "diagnoses": [
+  {
+   "group_id": "G-209a3f3812d7",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "pub/fsm_full/fsm_full.v:69-73",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "region restored: {'t_trace': 'fail'}; still failing",
+   "type": "REVERT_REGION"
+  },
+  {
+   "summary": "region restored: {'t_trace': 'fail'}; still failing",
+   "type": "REVERT_REGION"
+  },
+  {
+   "summary": "region restored: {'t_trace': 'fail'}; still failing",
+   "type": "REVERT_REGION"
+  }
+ ],
+ "experiments_s": 3.63,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "localisation": {
+  "candidates": 4,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "history",
+ "outcome": "ABSTAINED",
+ "repair_s": 0.52,
+ "repairs": [
+  {
+   "candidates": [],
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-209a3f3812d7",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-90d25f7dd0ac",
+   "restore": "allowed",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 6.1,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

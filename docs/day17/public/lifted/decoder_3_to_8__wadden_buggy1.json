@@ -1,0 +1,175 @@
+{
+ "branch": "wadden_buggy1",
+ "case": "decoder_3_to_8__wadden_buggy1",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.42,
+ "diagnoses": [
+  {
+   "group_id": "G-eabbcbe7dd5a",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "pub/decoder_3_to_8/decoder_3_to_8.v:15-23",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 1.08,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "lifted_by_harness": [
+  {
+   "group_id": "G-eabbcbe7dd5a",
+   "tier_was": "weak"
+  }
+ ],
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "lifted",
+ "outcome": "NO_VALIDATED_PATCH",
+ "repair_s": 12.3,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-fa8f6bd316a7",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-068d36e1780b",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-6021ce396c98",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-501c7dea6ef8",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-721f22e7d0a2",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-26073f792088",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-4dc6a9476c1a",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-3e061f580d8a",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-725e3894e585",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-6c72a10e2c1b",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-48569672755d",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-ffa00b7e9fc8",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    }
+   ],
+   "for_review": null,
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-eabbcbe7dd5a",
+   "reason": null,
+   "request_id": "RQ-904fbb48e210",
+   "restore": "disabled",
+   "screened": 12,
+   "validated": 0
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 15.3,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

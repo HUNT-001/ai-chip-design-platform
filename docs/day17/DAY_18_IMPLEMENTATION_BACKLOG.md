@@ -1,0 +1,12 @@
+# Day 18 implementation backlog
+
+Ordered by what the Day 17 evidence says blocks most.
+
+1. **Ibex repair round.** An Ibex catalogue for `ava_graph/vcampaign` (Verilator build, one run stage per program, Spike-RVFI comparison as the check) so the seven #217 bugs produce Day 14 records, plus a localisation hint from the first diverging retired instruction. Then the Day 17 modes on them, on the laptop. See `DAY_17_LAPTOP_RUNBOOK.md`.
+2. **Diagnosis without the baseline.** In `norestore` and `blind` only one held-out case (H-f189a81430) and no public case reached a repairable tier on an RTL region; with one failing trace test and no region revert, the evidence rules stop at WEAK. Candidate evidence that needs no baseline: dataflow from the first mismatching output back to the statements that drive it (Verilator's XML or yosys), and per-cycle divergence time from the trace. Acceptance: a `blind` top-3 rate measured on the frozen sets, not tuned on them.
+3. **Validation is weaker than it looks.** With the gate lifted, 2 of 4 catalogue patches that passed validation on public bugs were not equal to the reference. Add an equivalence or bounded-difference check against the pre-change design where one exists, and more independent tests where none does, before a patch is called "validated for review". Never against the hidden reference.
+4. **Simulators disagreeing is not always the toolchain.** H-0c419c9c47 (a controller input swapped for its own ready output) made Icarus pass and Verilator fail on the same RTL; triage called it TOOLCHAIN at strongly_supported. A design-dependent difference between simulators (most likely a race) shows the same symptom. Rule change needs a red test and a fresh held-out set.
+5. **Hangs are design failures too.** A mutant that sends the controller to ERR hangs every testbench; Day 16 triage files a timeout under infrastructure. Treat a timeout whose baseline run finished as a design symptom.
+6. **Files without a final newline.** `run_experiments` raises `RepairError` from `repair.unified` and the whole case stops; it should skip the file for diffing and say so.
+7. **A new held-out set before any rule change.** Day 17's set is spent once items 2 to 5 are tuned against it. Generate a fresh one with a new seed (the generator and freeze step are ready) and a second design.
+8. **Carried from Day 16**: multi-region interventions (S08, S12), Day 13 VOE at the record's own commit, evidence reuse in validation, the Forge panel, coverage in the comparison.

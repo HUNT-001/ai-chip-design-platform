@@ -1,0 +1,102 @@
+{
+ "branch": "d11",
+ "case": "axis-frame-fifo-d11__d11",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.09,
+ "diagnoses": [
+  {
+   "group_id": "G-f99456cfe514",
+   "members": 1,
+   "status": "CONFIRMED",
+   "top": {
+    "key": "pub/axis-frame-fifo-d11/axis_frame_fifo.v:97-99",
+    "kind": "RTL_REGION",
+    "tier": "confirmed"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "region restored: {'t_trace': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION"
+  }
+ ],
+ "experiments_s": 1.96,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "history",
+ "outcome": "CORRECT_FIX_FROM_BASELINE",
+ "repair_s": 5.52,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "basis": "baseline_restore",
+     "candidate": "RP-5fe7ed53e57f",
+     "reasons": [
+      "every original failing test passes, none newly fails, the plan met its objectives; this is evidence for review, not proof of correctness"
+     ],
+     "screen": {
+      "t_trace": "pass"
+     },
+     "screen_passed": true,
+     "state": "REQUIRES_HUMAN_REVIEW",
+     "strategy": "RESTORE_REGION",
+     "validation": "PATCH_VALIDATED_FOR_REVIEW",
+     "voe": "VALIDATED",
+     "voe_findings": []
+    }
+   ],
+   "for_review": "RP-5fe7ed53e57f",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-f99456cfe514",
+   "reason": null,
+   "request_id": "RQ-1f2fcf3a7454",
+   "restore": "allowed",
+   "screened": 1,
+   "validated": 1
+  }
+ ],
+ "set": "fpga-debugging",
+ "total_s": 9.2,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": [
+  {
+   "basis": "baseline_restore",
+   "candidate": "RP-5fe7ed53e57f",
+   "changed_files": [
+    "pub/axis-frame-fifo-d11/axis_frame_fifo.v"
+   ],
+   "edit": {
+    "after": "        wr_ptr_cur <= 0;\n        drop_frame <= 0;",
+    "before": "",
+    "edit": "restore_region",
+    "line": 97,
+    "why": "restore the bytes this region had at the passing baseline"
+   },
+   "equivalence": {
+    "method": "equiv_make + equiv_simple + equiv_induct (proof)",
+    "verdict": "EQUIVALENT"
+   },
+   "identical_to_reference": true,
+   "strategy": "RESTORE_REGION"
+  }
+ ]
+}

@@ -1,0 +1,266 @@
+{
+ "branch": "H-1fb9dd01df",
+ "case": "/tmp/d17/history/H-1fb9dd01df/cases/CASE-69d9e6be4e0e",
+ "diagnose_s": 4.97,
+ "diagnoses": [
+  {
+   "group_id": "G-1504aa52f9da",
+   "members": 1,
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_fifo.sv:41-41",
+    "kind": "RTL_REGION",
+    "tier": "confirmed"
+   }
+  },
+  {
+   "group_id": "G-38ea7f024a81",
+   "members": 1,
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_fifo.sv:41-41",
+    "kind": "RTL_REGION",
+    "tier": "confirmed"
+   }
+  },
+  {
+   "group_id": "G-47c125d31d71",
+   "members": 1,
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_fifo.sv:41-41",
+    "kind": "RTL_REGION",
+    "tier": "confirmed"
+   }
+  },
+  {
+   "group_id": "G-62601ab95629",
+   "members": 1,
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_fifo.sv:41-41",
+    "kind": "RTL_REGION",
+    "tier": "confirmed"
+   }
+  },
+  {
+   "group_id": "G-6db867556fe1",
+   "members": 1,
+   "status": "CONFIRMED",
+   "top": {
+    "key": "phase15/rtl/mc_fifo.sv:41-41",
+    "kind": "RTL_REGION",
+    "tier": "confirmed"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_fifo_formal': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "region restored: {'t_fifo_formal': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION"
+  },
+  {
+   "summary": "rerun: {'t_fifo_sim': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "region restored: {'t_fifo_sim': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION"
+  },
+  {
+   "summary": "rerun: {'t_top_random_vl': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "region restored: {'t_top_random_vl': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION"
+  },
+  {
+   "summary": "rerun: {'t_top_smoke': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "region restored: {'t_top_smoke': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION"
+  },
+  {
+   "summary": "rerun: {'t_top_random_iv': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "region restored: {'t_top_random_iv': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION"
+  }
+ ],
+ "experiments_s": 46.36,
+ "failing_tests": [
+  "t_fifo_formal",
+  "t_fifo_sim",
+  "t_top_random_iv",
+  "t_top_random_vl",
+  "t_top_smoke"
+ ],
+ "ground_truth_full_regression": {
+  "t_alu_cocotb": "pass",
+  "t_alu_formal": "pass",
+  "t_alu_sim": "pass",
+  "t_ctrl_formal": "pass",
+  "t_ctrl_sim": "pass",
+  "t_fifo_formal": "fail",
+  "t_fifo_sim": "fail",
+  "t_regfile_sim": "pass",
+  "t_rst_sim": "pass",
+  "t_top_random_iv": "fail",
+  "t_top_random_vl": "fail",
+  "t_top_smoke": "fail"
+ },
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "history",
+ "mutant_id": "H-1fb9dd01df",
+ "operator": "term_drop",
+ "outcome": "CORRECT_FIX_FROM_BASELINE",
+ "repair_s": 72.66,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "basis": "baseline_restore",
+     "candidate": "RP-f21c15c32ea4",
+     "reasons": [
+      "every original failing test passes, none newly fails, the plan met its objectives; this is evidence for review, not proof of correctness"
+     ],
+     "screen": {
+      "t_fifo_formal": "pass"
+     },
+     "screen_passed": true,
+     "state": "REQUIRES_HUMAN_REVIEW",
+     "strategy": "RESTORE_REGION",
+     "validation": "PATCH_VALIDATED_FOR_REVIEW",
+     "voe": "VALIDATED",
+     "voe_findings": []
+    }
+   ],
+   "for_review": "RP-f21c15c32ea4",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-1504aa52f9da",
+   "reason": null,
+   "request_id": "RQ-801aca955e80",
+   "restore": "allowed",
+   "screened": 1,
+   "validated": 1
+  },
+  {
+   "candidates": [
+    {
+     "basis": "baseline_restore",
+     "candidate": "RP-f21c15c32ea4",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "REQUIRES_HUMAN_REVIEW",
+     "strategy": "RESTORE_REGION"
+    }
+   ],
+   "for_review": "RP-f21c15c32ea4",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-38ea7f024a81",
+   "reason": null,
+   "request_id": "RQ-b6d1a3bcf854",
+   "restore": "allowed",
+   "screened": 0,
+   "validated": 0
+  },
+  {
+   "candidates": [
+    {
+     "basis": "baseline_restore",
+     "candidate": "RP-f21c15c32ea4",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "REQUIRES_HUMAN_REVIEW",
+     "strategy": "RESTORE_REGION"
+    }
+   ],
+   "for_review": "RP-f21c15c32ea4",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-47c125d31d71",
+   "reason": null,
+   "request_id": "RQ-13d248a2ecff",
+   "restore": "allowed",
+   "screened": 0,
+   "validated": 0
+  },
+  {
+   "candidates": [
+    {
+     "basis": "baseline_restore",
+     "candidate": "RP-f21c15c32ea4",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "REQUIRES_HUMAN_REVIEW",
+     "strategy": "RESTORE_REGION"
+    }
+   ],
+   "for_review": "RP-f21c15c32ea4",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-62601ab95629",
+   "reason": null,
+   "request_id": "RQ-2c24585b258b",
+   "restore": "allowed",
+   "screened": 0,
+   "validated": 0
+  },
+  {
+   "candidates": [
+    {
+     "basis": "baseline_restore",
+     "candidate": "RP-f21c15c32ea4",
+     "note": "same diff already handled for another group; not re-validated",
+     "state": "REQUIRES_HUMAN_REVIEW",
+     "strategy": "RESTORE_REGION"
+    }
+   ],
+   "for_review": "RP-f21c15c32ea4",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-6db867556fe1",
+   "reason": null,
+   "request_id": "RQ-da108e85ca51",
+   "restore": "allowed",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "total_s": 124.2,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": [
+  {
+   "basis": "baseline_restore",
+   "candidate": "RP-f21c15c32ea4",
+   "changed_files": [
+    "phase15/rtl/mc_fifo.sv"
+   ],
+   "edit": {
+    "after": "      if (push && !pop)      count <= count + 1'b1;",
+    "before": "      if (push)      count <= count + 1'b1;",
+    "edit": "restore_region",
+    "line": 41,
+    "why": "restore the bytes this region had at the passing baseline"
+   },
+   "equivalence": {
+    "method": "equiv_make + equiv_simple + equiv_induct (proof)",
+    "verdict": "EQUIVALENT"
+   },
+   "identical_to_reference": true,
+   "strategy": "RESTORE_REGION"
+  }
+ ],
+ "why": "drop '&& !pop'"
+}

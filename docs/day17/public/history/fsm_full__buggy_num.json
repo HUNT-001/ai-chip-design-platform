@@ -1,0 +1,102 @@
+{
+ "branch": "buggy_num",
+ "case": "fsm_full__buggy_num",
+ "catalogue_reaches_fix": true,
+ "diagnose_s": 1.43,
+ "diagnoses": [
+  {
+   "group_id": "G-c01c7310997a",
+   "members": 1,
+   "status": "CONFIRMED",
+   "top": {
+    "key": "pub/fsm_full/fsm_full.v:54-58",
+    "kind": "RTL_REGION",
+    "tier": "confirmed"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "region restored: {'t_trace': 'pass'}; every failing test passes",
+   "type": "REVERT_REGION"
+  }
+ ],
+ "experiments_s": 1.96,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "history",
+ "outcome": "CORRECT_FIX_FROM_BASELINE",
+ "repair_s": 6.1,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "basis": "baseline_restore",
+     "candidate": "RP-3997dfd24649",
+     "reasons": [
+      "every original failing test passes, none newly fails, the plan met its objectives; this is evidence for review, not proof of correctness"
+     ],
+     "screen": {
+      "t_trace": "pass"
+     },
+     "screen_passed": true,
+     "state": "REQUIRES_HUMAN_REVIEW",
+     "strategy": "RESTORE_REGION",
+     "validation": "PATCH_VALIDATED_FOR_REVIEW",
+     "voe": "VALIDATED",
+     "voe_findings": []
+    }
+   ],
+   "for_review": "RP-3997dfd24649",
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-c01c7310997a",
+   "reason": null,
+   "request_id": "RQ-4fd4c7a2e1a6",
+   "restore": "allowed",
+   "screened": 1,
+   "validated": 1
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 10.0,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": [
+  {
+   "basis": "baseline_restore",
+   "candidate": "RP-3997dfd24649",
+   "changed_files": [
+    "pub/fsm_full/fsm_full.v"
+   ],
+   "edit": {
+    "after": "    GNT0 : if (req_0 == 1'b0) begin",
+    "before": "    GNT0 : if (req_0 == 1'b1) begin",
+    "edit": "restore_region",
+    "line": 54,
+    "why": "restore the bytes this region had at the passing baseline"
+   },
+   "equivalence": {
+    "method": "equiv_make + equiv_simple + equiv_induct (proof)",
+    "verdict": "EQUIVALENT"
+   },
+   "identical_to_reference": true,
+   "strategy": "RESTORE_REGION"
+  }
+ ]
+}

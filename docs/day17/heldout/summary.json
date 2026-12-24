@@ -1,0 +1,86 @@
+{
+ "blind": {
+  "cases": 12,
+  "diagnosis_status": {
+   "MULTIPLE_PLAUSIBLE": 2,
+   "STRONGLY_SUPPORTED": 2,
+   "WEAK": 46
+  },
+  "errors": [],
+  "localisation_top1": 3,
+  "localisation_top3": 3,
+  "no_rtl_hypothesis": 9,
+  "outcomes": {
+   "ABSTAINED": 11,
+   "NO_VALIDATED_PATCH": 1
+  },
+  "seconds": 381.6,
+  "validated_by_basis": {},
+  "validated_candidates": 0,
+  "validated_equivalence": {}
+ },
+ "history": {
+  "cases": 12,
+  "diagnosis_status": {
+   "CONFIRMED": 18,
+   "MULTIPLE_PLAUSIBLE": 3,
+   "WEAK": 29
+  },
+  "errors": [],
+  "localisation_top1": 8,
+  "localisation_top3": 8,
+  "no_rtl_hypothesis": 3,
+  "outcomes": {
+   "ABSTAINED": 8,
+   "CORRECT_FIX_FROM_BASELINE": 4
+  },
+  "seconds": 877.8,
+  "validated_by_basis": {
+   "baseline_restore": 4
+  },
+  "validated_candidates": 4,
+  "validated_equivalence": {
+   "EQUIVALENT": 4
+  }
+ },
+ "lifted": {
+  "cases": 12,
+  "diagnosis_status": {
+   "MULTIPLE_PLAUSIBLE": 8,
+   "STRONGLY_SUPPORTED": 2,
+   "WEAK": 40
+  },
+  "errors": [],
+  "localisation_top1": 8,
+  "localisation_top3": 8,
+  "no_rtl_hypothesis": 3,
+  "outcomes": {
+   "ABSTAINED": 6,
+   "NO_VALIDATED_PATCH": 6
+  },
+  "seconds": 483.1,
+  "validated_by_basis": {},
+  "validated_candidates": 0,
+  "validated_equivalence": {}
+ },
+ "norestore": {
+  "cases": 12,
+  "diagnosis_status": {
+   "MULTIPLE_PLAUSIBLE": 8,
+   "STRONGLY_SUPPORTED": 2,
+   "WEAK": 40
+  },
+  "errors": [],
+  "localisation_top1": 8,
+  "localisation_top3": 8,
+  "no_rtl_hypothesis": 3,
+  "outcomes": {
+   "ABSTAINED": 11,
+   "NO_VALIDATED_PATCH": 1
+  },
+  "seconds": 399.5,
+  "validated_by_basis": {},
+  "validated_candidates": 0,
+  "validated_equivalence": {}
+ }
+}

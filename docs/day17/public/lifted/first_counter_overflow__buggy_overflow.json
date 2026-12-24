@@ -1,0 +1,106 @@
+{
+ "branch": "buggy_overflow",
+ "case": "first_counter_overflow__buggy_overflow",
+ "catalogue_reaches_fix": true,
+ "diagnose_s": 1.35,
+ "diagnoses": [
+  {
+   "group_id": "G-43b1b3f58981",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "pub/first_counter_overflow/first_counter_overflow.v:50-50",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 1.09,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "lifted_by_harness": [
+  {
+   "group_id": "G-43b1b3f58981",
+   "tier_was": "weak"
+  }
+ ],
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "lifted",
+ "outcome": "CORRECT_FIX_WRITTEN",
+ "repair_s": 5.68,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-9405585046c0",
+     "reasons": [
+      "every original failing test passes, none newly fails, the plan met its objectives; this is evidence for review, not proof of correctness"
+     ],
+     "screen": {
+      "t_trace": "pass"
+     },
+     "screen_passed": true,
+     "state": "VALIDATION_PASSED",
+     "strategy": "SINGLE_EDIT",
+     "validation": "PATCH_VALIDATED_FOR_REVIEW",
+     "voe": "INVALID",
+     "voe_findings": [
+      "case artifact rootcause.json missing or changed"
+     ]
+    }
+   ],
+   "for_review": null,
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-43b1b3f58981",
+   "reason": null,
+   "request_id": "RQ-712c7a1fbb50",
+   "restore": "disabled",
+   "screened": 1,
+   "validated": 1
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 8.6,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": [
+  {
+   "basis": "catalogue_edit",
+   "candidate": "RP-9405585046c0",
+   "changed_files": [
+    "pub/first_counter_overflow/first_counter_overflow.v"
+   ],
+   "edit": {
+    "after": "        overflow_out <= 1'b1;",
+    "before": "        overflow_out <= 1'b0;",
+    "edit": "constant",
+    "line": 50,
+    "why": "constant 0 -> 1"
+   },
+   "equivalence": {
+    "method": "equiv_make + equiv_simple + equiv_induct (proof)",
+    "verdict": "EQUIVALENT"
+   },
+   "identical_to_reference": true,
+   "strategy": "SINGLE_EDIT"
+  }
+ ]
+}

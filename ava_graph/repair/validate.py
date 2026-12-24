@@ -37,6 +37,7 @@ candidate met the tested conditions; it is not a proof the design is correct.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import time
@@ -84,6 +85,25 @@ def lint(tree: Path, catalog: Dict[str, Any]) -> Dict[str, Any]:
     r["ok"] = r.get("ok") and not r["errors"]
     r["tool"] = T.probe("verilator").get("version")
     return r
+
+
+def _lint_key(line: str) -> str:
+    return re.sub(r":\d+:\d+:", ":", line).strip()
+
+
+def new_lint_errors(cand: List[str], base: List[str]) -> List[str]:
+    """Errors in ``cand`` that the unpatched tree did not have (positions ignored, counted as a multiset)."""
+    left: Dict[str, int] = {}
+    for ln in base:
+        left[_lint_key(ln)] = left.get(_lint_key(ln), 0) + 1
+    out = []
+    for ln in cand:
+        k = _lint_key(ln)
+        if left.get(k, 0) > 0:
+            left[k] -= 1
+        else:
+            out.append(ln)
+    return out
 
 
 def synth(tree: Path, catalog: Dict[str, Any], module: Optional[str], path: Optional[str]) -> Dict[str, Any]:
@@ -165,6 +185,21 @@ def validate(cdir: Path, repo: Path, catalog_path: str, root: Path, engineer: st
         cand = detail
         catalog = json.loads((wt / catalog_path).read_text(encoding="utf-8"))
         steps["lint"] = lint(wt, catalog)
+        if steps["lint"].get("executed") and not steps["lint"]["ok"] and steps["lint"]["errors"]:
+            # Day 17: a design that already fails lint (a public benchmark, say) is judged on what the patch adds
+            ut = work / "unpatched"
+            subprocess.run(["git", "-C", str(repo), "worktree", "add", "-q", "--detach", str(ut), rec["revision"]],
+                           check=True, capture_output=True)
+            try:
+                ul = lint(ut, catalog)
+            finally:
+                subprocess.run(["git", "-C", str(repo), "worktree", "remove", "--force", str(ut)],
+                               check=False, capture_output=True)
+            new = new_lint_errors(steps["lint"]["errors"], ul.get("errors") or [])
+            steps["lint"].update(unpatched_errors=len(ul.get("errors") or []), new_errors=new)
+            if not new and ul.get("errors"):
+                steps["lint"]["ok"] = True
+                steps["lint"]["note"] = "every lint error is already in the unpatched tree; none is new"
         if steps["lint"].get("executed") and not steps["lint"]["ok"]:
             RP.transition(cdir, "system", "compile_fail", {"stage": "lint", "errors": steps["lint"]["errors"][:5]})
             return _finish(cdir, rec, "PATCH_REJECTED", steps, ["verilator lint reports errors"])

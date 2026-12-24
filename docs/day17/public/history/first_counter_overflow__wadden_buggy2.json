@@ -1,0 +1,63 @@
+{
+ "branch": "wadden_buggy2",
+ "case": "first_counter_overflow__wadden_buggy2",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.4,
+ "diagnoses": [
+  {
+   "group_id": "G-80f9cded25f1",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "first_counter",
+    "kind": "RTL_MODULE",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  },
+  {
+   "summary": "region restored: {'t_trace': 'fail'}; still failing",
+   "type": "REVERT_REGION"
+  }
+ ],
+ "experiments_s": 1.94,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "history",
+ "outcome": "ABSTAINED",
+ "repair_s": 0.42,
+ "repairs": [
+  {
+   "candidates": [],
+   "generation": "INSUFFICIENT_EVIDENCE_FOR_REPAIR",
+   "group_id": "G-80f9cded25f1",
+   "reason": "top hypothesis tier is weak; a repair needs confirmed or strongly_supported",
+   "request_id": "RQ-c8f773747f13",
+   "restore": "allowed",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 4.2,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

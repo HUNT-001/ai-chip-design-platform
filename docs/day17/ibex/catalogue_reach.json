@@ -1,0 +1,68 @@
+{
+ "ibex_commit": "041098fe2380124dea536a0985cb85469fb206c4",
+ "rows": [
+  {
+   "after": "assign shift_arith  = (operator_i == ALU_SRL);",
+   "before": "assign shift_arith  = (operator_i == ALU_SRA);",
+   "bug": "alu_shift_arith_on_srl",
+   "catalogue_reaches_fix": false,
+   "file": "rtl/ibex_alu.sv",
+   "line": 250,
+   "module": "ibex_alu"
+  },
+  {
+   "after": "ALU_SLT,  ALU_SLTU,",
+   "before": "ALU_SLT,",
+   "bug": "alu_sltu_compares_signed",
+   "catalogue_reaches_fix": false,
+   "file": "rtl/ibex_alu.sv",
+   "line": 117,
+   "module": "ibex_alu"
+  },
+  {
+   "after": "CSR_OP_CLEAR: csr_wdata_int =  csr_wdata_i | csr_rdata_o;",
+   "before": "CSR_OP_CLEAR: csr_wdata_int = ~csr_wdata_i & csr_rdata_o;",
+   "bug": "csr_clear_sets_bits",
+   "catalogue_reaches_fix": false,
+   "file": "rtl/ibex_cs_registers.sv",
+   "line": 1003,
+   "module": "ibex_cs_registers"
+  },
+  {
+   "after": "op_remainder_d = '0;",
+   "before": "op_remainder_d = '1;",
+   "bug": "div_by_zero_returns_zero",
+   "catalogue_reaches_fix": false,
+   "file": "rtl/ibex_multdiv_fast.sv",
+   "line": 432,
+   "module": "ibex_multdiv_fast"
+  },
+  {
+   "after": "rdata_b_ext = {24'h00_0000, data_rdata_i[31:24]};",
+   "before": "rdata_b_ext = {{24{data_rdata_i[31]}}, data_rdata_i[31:24]};",
+   "bug": "lsu_lb_byte3_zero_extends",
+   "catalogue_reaches_fix": false,
+   "file": "rtl/ibex_load_store_unit.sv",
+   "line": 355,
+   "module": "ibex_load_store_unit"
+  },
+  {
+   "after": "2'b01:   wdata_int = {lsu_wdata_i[15:0], lsu_wdata_i[31:16]};",
+   "before": "2'b01:   wdata_int = {lsu_wdata_i[23:0], lsu_wdata_i[31:24]};",
+   "bug": "lsu_sb_offset1_wrong_lane",
+   "catalogue_reaches_fix": false,
+   "file": "rtl/ibex_load_store_unit.sv",
+   "line": 205,
+   "module": "ibex_load_store_unit"
+  },
+  {
+   "after": "mepc_d         = exception_pc + 32'd4;",
+   "before": "mepc_d         = exception_pc;",
+   "bug": "trap_mepc_saves_next_pc",
+   "catalogue_reaches_fix": false,
+   "file": "rtl/ibex_cs_registers.sv",
+   "line": 927,
+   "module": "ibex_cs_registers"
+  }
+ ]
+}

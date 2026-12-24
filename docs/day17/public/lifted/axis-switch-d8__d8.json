@@ -1,0 +1,76 @@
+{
+ "branch": "d8",
+ "case": "axis-switch-d8__d8",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.47,
+ "diagnoses": [
+  {
+   "group_id": "G-f0ae749890f4",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "pub/axis-switch-d8/axis_switch.v:233-233",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 1.36,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "lifted_by_harness": [
+  {
+   "group_id": "G-f0ae749890f4",
+   "tier_was": "weak"
+  }
+ ],
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "lifted",
+ "outcome": "NO_VALIDATED_PATCH",
+ "repair_s": 1.41,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-9800b9ada9b8",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    }
+   ],
+   "for_review": null,
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-f0ae749890f4",
+   "reason": null,
+   "request_id": "RQ-b4e60c9fc61d",
+   "restore": "disabled",
+   "screened": 1,
+   "validated": 0
+  }
+ ],
+ "set": "fpga-debugging",
+ "total_s": 4.8,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

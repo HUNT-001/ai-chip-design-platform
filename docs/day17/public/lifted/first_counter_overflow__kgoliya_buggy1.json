@@ -1,0 +1,85 @@
+{
+ "branch": "kgoliya_buggy1",
+ "case": "first_counter_overflow__kgoliya_buggy1",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.24,
+ "diagnoses": [
+  {
+   "group_id": "G-872224eb7b69",
+   "members": 1,
+   "status": "WEAK",
+   "top": {
+    "key": "pub/first_counter_overflow/first_counter_overflow.v:50-50",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 1.06,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "lifted_by_harness": [
+  {
+   "group_id": "G-872224eb7b69",
+   "tier_was": "weak"
+  }
+ ],
+ "localisation": {
+  "candidates": 1,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "lifted",
+ "outcome": "NO_VALIDATED_PATCH",
+ "repair_s": 2.12,
+ "repairs": [
+  {
+   "candidates": [
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-906192420f24",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    },
+    {
+     "basis": "catalogue_edit",
+     "candidate": "RP-3fe3f4d8a033",
+     "screen": {
+      "t_trace": "fail"
+     },
+     "screen_passed": false,
+     "strategy": "SINGLE_EDIT"
+    }
+   ],
+   "for_review": null,
+   "generation": "CANDIDATES_GENERATED",
+   "group_id": "G-872224eb7b69",
+   "reason": null,
+   "request_id": "RQ-ccbe5dfa5c8f",
+   "restore": "disabled",
+   "screened": 2,
+   "validated": 0
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 4.9,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}

@@ -1,0 +1,65 @@
+{
+ "branch": "wadden_buggy2",
+ "case": "flip_flop__wadden_buggy2",
+ "catalogue_reaches_fix": false,
+ "diagnose_s": 1.1,
+ "diagnoses": [
+  {
+   "group_id": "G-2df5111f8c81",
+   "members": 1,
+   "status": "MULTIPLE_PLAUSIBLE",
+   "top": {
+    "key": "pub/flip_flop/tff.v:11-11",
+    "kind": "RTL_REGION",
+    "tier": "weak"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "summary": "rerun: {'t_trace': 'fail'} (reproduced)",
+   "type": "RERUN_IDENTICAL"
+  }
+ ],
+ "experiments_s": 0.97,
+ "failing_tests": [
+  "t_trace"
+ ],
+ "ground_truth_full_regression": {
+  "t_trace": "fail"
+ },
+ "lifted_by_harness": [
+  {
+   "group_id": "G-2df5111f8c81",
+   "tier_was": "weak"
+  }
+ ],
+ "localisation": {
+  "candidates": 3,
+  "rank": 0,
+  "top1": true,
+  "top3": true,
+  "top_is_decoy": false
+ },
+ "mode": "lifted",
+ "outcome": "NO_CANDIDATE",
+ "repair_s": 0.33,
+ "repairs": [
+  {
+   "candidates": [],
+   "generation": "NO_CANDIDATE",
+   "group_id": "G-2df5111f8c81",
+   "reason": null,
+   "request_id": "RQ-49c69417c933",
+   "restore": "disabled",
+   "screened": 0,
+   "validated": 0
+  }
+ ],
+ "set": "cirfix",
+ "total_s": 2.9,
+ "triage": [
+  "DESIGN"
+ ],
+ "validated": []
+}
