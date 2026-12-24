@@ -11,7 +11,9 @@ that edge every output with a value other than ``x`` is compared with ``!==``
 (so an X output fails), the same sampling point as RTL-Repair's own
 testbench generator (``demo/run_tb.py``), which writes the values at each
 rising edge.  The clock is the one-bit input named ``clk`` or ``clock`` (any
-case), toggling every time unit.  Output is the Day 14 driver's contract:
+case), or the only one-bit input ending in ``clk`` that the table leaves out,
+toggling every time unit; a design with none gets each row applied and
+checked one time unit later.  A leading ``time`` column is ignored.  Output is the Day 14 driver's contract:
 ``SIM_RESULT PASS n=<checks> fails=0`` or ``SIM_RESULT FAIL n=.. fails=..``.
 """
 from __future__ import annotations
@@ -43,20 +45,30 @@ def _cell(s: str) -> str:
     return s[1:-1].strip() if len(s) > 1 and s[0] == s[-1] == '"' else s
 
 
-def find_clock(ps: Sequence[Tuple[str, str, int]]) -> str:
-    for d, n, w in ps:
-        if d == "in" and w == 1 and n.lower() in ("clk", "clock"):
+def find_clock(ps: Sequence[Tuple[str, str, int]], columns: Sequence[str] = ()) -> Optional[str]:
+    """The one-bit input named clk or clock (any case), else the only one-bit input ending in clk that the
+    table does not drive; None for a design with no clock (each row is then applied and checked after #1)."""
+    ins = [n for d, n, w in ps if d == "in" and w == 1]
+    for n in ins:
+        if n.lower() in ("clk", "clock"):
             return n
-    raise ValueError(f"no one-bit clock input named clk or clock among {[p[1] for p in ps]}")
+    ends = [n for n in ins if n.lower().endswith("clk") and n not in columns]
+    if len(ends) == 1:
+        return ends[0]
+    if len(ends) > 1:
+        raise ValueError(f"more than one clock-like input: {ends}")
+    return None
 
 
 def testbench(csv_text: str, top: str, ps: Sequence[Tuple[str, str, int]], name: str) -> str:
     rows = [ln for ln in csv_text.splitlines() if ln.strip()]
     header = [_cell(c) for c in rows[0].split(",")]
     body = [[_cell(c) for c in ln.split(",")] for ln in rows[1:]]
+    if header and header[0].lower() == "time":        # a time column, as in the CirFix traces: not a port
+        header, body = header[1:], [r[1:] for r in body]
     if len(body) > MAX_ROWS:
         raise ValueError(f"{len(body)} rows; the generator stops at {MAX_ROWS}")
-    clk = find_clock(ps)
+    clk = find_clock(ps, header)
     width = {n: w for _, n, w in ps}
     known = set(width)
     unknown = [h for h in header if h not in known]
@@ -71,9 +83,9 @@ def testbench(csv_text: str, top: str, ps: Sequence[Tuple[str, str, int]], name:
     o.append(f"  {top} dut (" + ", ".join(f".{n}({n})" for _, n, _ in ps) + ");")
     o += ["  integer cyc, fails, n;",
           "  initial begin",
-          f"    {clk} = 0; cyc = 0; fails = 0; n = 0;"]
+          f"    {clk + ' = 0; ' if clk else ''}cyc = 0; fails = 0; n = 0;"]
     o += [f"    {n} = 0;" for n in ins]
-    o += ["  end", f"  always #1 {clk} = !{clk};",
+    o += ["  end"] + ([f"  always #1 {clk} = !{clk};"] if clk else []) + [
           "  task check(input integer c);",
           "    begin",
           "      case (c)"]
@@ -92,8 +104,9 @@ def testbench(csv_text: str, top: str, ps: Sequence[Tuple[str, str, int]], name:
                      f"$display(\"MISMATCH cycle=%0d {n}=%0d expected {lit}\", c, {n}); end")
         o.append("        end")
     o += ["        default: ;", "      endcase", "    end", "  endtask",
-          f"  initial forever begin @(posedge {clk}); check(cyc); cyc = cyc + 1; end",
+          f"  initial forever begin @(posedge {clk}); check(cyc); cyc = cyc + 1; end" if clk else "",
           "  initial begin"]
+    wait = f"@(posedge {clk});" if clk else "#1 check(cyc); cyc = cyc + 1;"
     for i, r in enumerate(body):
         sets = []
         for n in ins:
@@ -102,8 +115,10 @@ def testbench(csv_text: str, top: str, ps: Sequence[Tuple[str, str, int]], name:
                 if v.lower() == "x" or v == "":
                     continue
                 sets.append(f"{n} <= {width[n]}'d{int(v)};")
-        o.append(f"    {' '.join(sets)} @(posedge {clk});" if sets else f"    @(posedge {clk});")
-    o += [f"    @(posedge {clk}); #0;",
+        if not clk:
+            sets = [s.replace(" <= ", " = ") for s in sets]
+        o.append(f"    {' '.join(sets)} {wait}" if sets else f"    {wait}")
+    o += [f"    @(posedge {clk}); #0;" if clk else "    #1;",
           '    if (fails == 0) $display("SIM_RESULT PASS n=%0d fails=0", n);',
           '    else $display("SIM_RESULT FAIL n=%0d fails=%0d", n, fails);',
           "    $finish;", "  end", "endmodule", ""]
