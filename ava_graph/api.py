@@ -688,6 +688,170 @@ def op_repair_decision(svc, a, b):
     return out
 
 
+# ── Day 18: verification closure and readiness (reads records; no op runs a tool) ─────────────────────
+READINESS_ID = r"RA-[0-9a-f]{16}"
+REQ_ID = r"REQ-[A-Z0-9-]{1,40}"
+WAIVER_ID = r"WV-[0-9a-f]{12}"
+NAME = r"[\w .@'-]{1,80}"
+DATE = r"\d{4}-\d{2}-\d{2}"
+INPUT_PATH = r"phase18/[\w./-]{1,120}\.json"
+
+
+def _readiness_root(svc):
+    if svc.campaign_root is None:
+        raise ApiError("forbidden", "this service has no campaign root", 403)
+    return svc.campaign_root / "readiness"
+
+
+def _readiness_dir(svc, a, key="assessment_id"):
+    d = _readiness_root(svc) / _s(a, key, True, READINESS_ID)
+    if not (d / "dossier.json").is_file():
+        raise ApiError("not_found", "no such readiness assessment", 404)
+    return d
+
+
+def _ld(d, n):
+    return json.loads((d / n).read_text(encoding="utf-8"))
+
+
+def _readiness_inputs(svc, a):
+    return {"catalog": _s(a, "catalog", False, INPUT_PATH) or "phase18/catalog.json",
+            "requirements": _s(a, "requirements", False, INPUT_PATH) or "phase18/requirements.json",
+            "policy": _s(a, "policy", False, INPUT_PATH) or "phase18/policy.json",
+            "as_of": _s(a, "as_of", True, DATE)}
+
+
+def _readiness_run(svc, ins):
+    from .readiness import service as RS
+    root = _readiness_root(svc)
+    dirs = [d for d in RS.find_campaigns(svc.campaign_root) if root not in d.parents]
+    mut = root / "mutation.json"
+    try:
+        return RS.run(svc.repo, ins["catalog"], ins["requirements"], ins["policy"], dirs, as_of=ins["as_of"],
+                      waiver_log=root / "waivers.jsonl", mutation_path=mut if mut.is_file() else None)
+    except (OSError, ValueError) as exc:
+        raise ApiError("bad_request", str(exc)[:900])
+
+
+def op_readiness_assess(svc, a, b):
+    """Assess the service's checkout against every Day 14 campaign under the campaign root (Day 18).
+    Reads records only; stores the assessment and dossier as RA-<digest>."""
+    from .readiness import service as RS
+    if svc.repo is None:
+        raise ApiError("forbidden", "this service has no repository", 403)
+    asm, d = _readiness_run(svc, _readiness_inputs(svc, a))
+    rid = "RA-" + d["dossier_digest"][:16]
+    with svc._lock:
+        RS.write(_readiness_root(svc) / rid, asm, d)
+    return {"assessment_id": rid, "state": d["assessment"]["readiness"]["state"], "forge_panel": RS.forge_panel(d, asm),
+            "executed": False}
+
+
+def op_readiness_list(svc, a, b):
+    root = _readiness_root(svc)
+    out = []
+    for d in sorted(root.glob("RA-*")) if root.is_dir() else []:
+        if (d / "dossier.json").is_file():
+            x = _ld(d, "dossier.json")
+            out.append({"assessment_id": d.name, "commit": x["identity"]["commit"],
+                        "state": x["assessment"]["readiness"]["state"], "policy": x["identity"]["policy"]})
+    return {"assessments": out}
+
+
+def op_readiness_dossier(svc, a, b):
+    from .readiness import service as RS
+    d = _readiness_dir(svc, a)
+    x, asm = _ld(d, "dossier.json"), _ld(d, "assessment.json")
+    return {"assessment_id": d.name, "dossier": x, "forge_panel": RS.forge_panel(x, asm),
+            "markdown": (d / "READINESS_REPORT.md").read_text(encoding="utf-8")}
+
+
+def op_readiness_trace(svc, a, b):
+    """One requirement: objectives, tests and their states, executions, properties, coverage, gaps, waivers."""
+    d = _readiness_dir(svc, a)
+    asm = _ld(d, "assessment.json")
+    rid = _s(a, "requirement", True, REQ_ID)
+    r = asm["requirements"].get(rid)
+    if r is None:
+        raise ApiError("not_found", "no such requirement", 404)
+    objs = list(r["objectives"])
+    return {"requirement": rid, "state": r["state"], "mapping": r["mapping"], "objectives": {
+        o: {"state": asm["objectives"][o]["state"], "tests": {t: {"state": asm["tests"][t]["state"],
+                                                                "executions": asm["tests"][t]["executions"]}
+                                                            for t in asm["objectives"][o]["tests"]},
+            "properties": {p: v["result"] for p, v in asm["properties"].items() if o in (v.get("objectives") or [])},
+            "coverage": [c["observation_id"] for c in asm["coverage"]["observations"] if o in c["objectives"]]}
+        for o in objs}, "gaps": [g for g in asm["gaps"] if rid in g["requirements"]],
+        "waivers": r["waived_objectives"]}
+
+
+def op_readiness_gaps(svc, a, b):
+    asm = _ld(_readiness_dir(svc, a), "assessment.json")
+    want = _s(a, "class", False, r"[A-Z_]{3,40}")
+    return {"gaps": [g for g in asm["gaps"] if want is None or g["class"] == want]}
+
+
+def op_readiness_coverage(svc, a, b):
+    asm = _ld(_readiness_dir(svc, a), "assessment.json")
+    c = asm["coverage"]
+    return {"observations": c["observations"], "availability": c["availability"], "findings": c["findings"],
+            "uncovered": c["uncovered"][:500]}
+
+
+def op_readiness_closure_plan(svc, a, b):
+    asm = _ld(_readiness_dir(svc, a), "assessment.json")
+    return {"plan": asm["closure_plan"], "executed": False,
+            "note": "runnable actions run as one Day 14 campaign outside this service "
+                    "(python -m ava_graph.readiness run-closure, by a named engineer)"}
+
+
+def op_readiness_verify(svc, a, b):
+    """Re-assess the stored inputs (same files, same as_of) and compare with the stored dossier."""
+    from .readiness import dossier as DS
+    d = _readiness_dir(svc, a)
+    x, old = _ld(d, "dossier.json"), _ld(d, "assessment.json")
+    paths = sorted(old["inputs"].get("files") or {})
+    pick = lambda w, dflt: next((p for p in paths if w in p), dflt)  # noqa: E731
+    ins = {"catalog": pick("catalog", "phase18/catalog.json"), "requirements": pick("requirements",
+                                                                                    "phase18/requirements.json"),
+           "policy": pick("policy", "phase18/policy.json"), "as_of": old["inputs"]["as_of"]}
+    asm, _ = _readiness_run(svc, ins)
+    return DS.verify(x, asm)
+
+
+def op_readiness_compare(svc, a, b):
+    from .readiness import service as RS
+    return RS.compare(_ld(_readiness_dir(svc, a, "old"), "dossier.json"), _ld(_readiness_dir(svc, a, "new"), "dossier.json"))
+
+
+def op_readiness_waiver(svc, a, b):
+    """Waiver lifecycle on the campaign root's hash-chained waiver log.  Names are recorded as given; the
+    admin token is the only access control enforced here."""
+    from .readiness import waivers as WV
+    log = WV.WaiverLog(_readiness_root(svc) / "waivers.jsonl")
+    action = _s(a, "action", True, r"request|approve|reject|revoke|list")
+    with svc._lock:
+        try:
+            if action == "list":
+                return {"waivers": log.states(_s(a, "as_of", True, DATE), _s(a, "policy_version", True,
+                                                                             r"\d+\.\d+\.\d+")),
+                        "chain": log.verify()}
+            if action == "request":
+                scope = {"gaps": _list(a, "gaps", r"GAP-[0-9a-f]{12}") or [],
+                         "objectives": _list(a, "objectives", r"[a-z][a-z0-9.-]{1,59}") or []}
+                ev = _list(a, "evidence", r"[\w:#.@/-]{1,120}") or []
+                wid = log.request(_s(a, "by", True, NAME), scope=scope, justification=_s(a, "justification", True),
+                                  risk=_s(a, "risk", True), evidence=ev,
+                                  policy_version=_s(a, "policy_version", True, r"\d+\.\d+\.\d+"),
+                                  review_by=_s(a, "review_by", True, DATE))
+                return {"waiver_id": wid, "state": "REQUESTED"}
+            wid = _s(a, "waiver_id", True, WAIVER_ID)
+            st = getattr(log, action)(wid, _s(a, "by", True, NAME), _s(a, "note", False) or "")
+            return {"waiver_id": wid, "state": st}
+        except WV.WaiverError as exc:
+            raise ApiError("conflict", str(exc), 409)
+
+
 OPS: Dict[str, Tuple[str, Op, Optional[str]]] = {
     "health": ("reader", op_health, None),
     # name: (role, function, list key that is paginated)
@@ -731,6 +895,16 @@ OPS: Dict[str, Tuple[str, Op, Optional[str]]] = {
     "repair_case": ("reader", op_repair_case, None),
     "repair_candidate": ("reader", op_repair_candidate, None),
     "repair_decision": ("admin", op_repair_decision, None),
+    "readiness_assess": ("admin", op_readiness_assess, None),
+    "readiness_list": ("reader", op_readiness_list, "assessments"),
+    "readiness_dossier": ("reader", op_readiness_dossier, None),
+    "readiness_trace": ("reader", op_readiness_trace, None),
+    "readiness_gaps": ("reader", op_readiness_gaps, "gaps"),
+    "readiness_coverage": ("reader", op_readiness_coverage, None),
+    "readiness_closure_plan": ("reader", op_readiness_closure_plan, None),
+    "readiness_verify": ("reader", op_readiness_verify, None),
+    "readiness_compare": ("reader", op_readiness_compare, None),
+    "readiness_waiver": ("admin", op_readiness_waiver, None),
     "save": ("admin", op_save, None),
 }
 
