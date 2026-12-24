@@ -36,6 +36,8 @@ KINDS = ("traceability", "requirement_verification", "mandatory_tests", "regress
          "evidence_integrity", "evidence_freshness", "code_coverage", "functional_coverage", "assertions",
          "formal", "critical_defects", "gap_closure", "mutation", "reproducibility", "human_review")
 VERSION = re.compile(r"^\d+\.\d+\.\d+$")
+# What an open traceability gap makes the gate.  Never PASS: an unmapped requirement has no evidence.
+UNMAPPED_OUTCOMES = ("FAIL", "INCOMPLETE")
 NOT_CLAIMED = ("tapeout or silicon signoff readiness", "timing closure", "DRC/LVS or physical verification",
                "complete formal verification", "design correctness")
 
@@ -59,6 +61,8 @@ def validate(pol: Any, catalog: Dict[str, Any]) -> List[str]:
         if g.get("kind") not in KINDS:
             errs.append(f"gate {g.get('id')}: kind must be one of {KINDS}")
         gids.append(g.get("id"))
+        if (g.get("params") or {}).get("unmapped_outcome", "FAIL") not in UNMAPPED_OUTCOMES:
+            errs.append(f"gate {g.get('id')}: unmapped_outcome must be one of {UNMAPPED_OUTCOMES}")
         for mod, req in ((g.get("params") or {}).get("minimum") or {}).items():
             for t, v in req.items():
                 if not isinstance(v, (int, float)) or not 0 <= v <= 100:
@@ -131,7 +135,8 @@ def evaluate(pol: Dict[str, Any], ctx: Dict[str, Any]) -> List[Dict[str, Any]]:
             out.append(_gap_gate(gate, pol, [g for g in gaps if any(r in bad for r in g["requirements"]) or
                                              g["subject"] in bad], ["REQUIREMENT_UNMAPPED", "OBJECTIVE_UNTESTED"],
                                  f"{scope} requirements MAPPED", {r: reqs[r]["mapping"] for r in sorted(reqs)}, [],
-                                 "FAIL", "every requirement in scope maps to objectives that have tests",
+                                 p.get("unmapped_outcome", "FAIL"),
+                                 "every requirement in scope maps to objectives that have tests",
                                  f"requirements not fully mapped: {bad}"))
         elif k == "requirement_verification":
             scope = p.get("scope", "mandatory")

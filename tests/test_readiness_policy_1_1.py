@@ -119,3 +119,11 @@ def test_under_1_1_0_an_unmapped_mandatory_requirement_still_fails(tmp_path):
         r["objectives"] = []
     a = _assess(tmp_path, POL_11, edit=unmap)
     assert a["readiness"]["state"] == "NOT_READY", a["readiness"]
+
+
+@pytest.mark.parametrize("val", ["PASS", "WAIVED", "NOT_APPLICABLE", "fail"])
+def test_validate_refuses_an_unmapped_outcome_that_could_pass(val):
+    p = json.loads(POL_11.read_text(encoding="utf-8"))
+    next(g for g in p["gates"] if g["id"] == "G01b-trace-all")["params"]["unmapped_outcome"] = val
+    errs = PO.validate(p, json.loads((ROOT / "phase18" / "catalog.json").read_text(encoding="utf-8")))
+    assert any("unmapped_outcome" in e for e in errs), errs
