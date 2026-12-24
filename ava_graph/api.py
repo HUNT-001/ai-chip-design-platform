@@ -694,7 +694,7 @@ REQ_ID = r"REQ-[A-Z0-9-]{1,40}"
 WAIVER_ID = r"WV-[0-9a-f]{12}"
 NAME = r"[\w .@'-]{1,80}"
 DATE = r"\d{4}-\d{2}-\d{2}"
-INPUT_PATH = r"phase18/[\w./-]{1,120}\.json"
+INPUT_PATH = r"phase18/(?:[\w-][\w.-]*/){0,8}[\w-][\w.-]{0,100}\.json"   # no segment starts with "."
 
 
 def _readiness_root(svc):
@@ -721,8 +721,20 @@ def _readiness_inputs(svc, a):
             "as_of": _s(a, "as_of", True, DATE)}
 
 
+def _inside_repo(svc, rel: str) -> str:
+    """``rel`` only if it names a file inside the repository: no ``..``, no symlink out of it."""
+    if svc.repo is None:
+        raise ApiError("forbidden", "this service has no repository", 403)
+    top = Path(svc.repo).resolve()
+    if ".." in Path(rel).parts or not (top / rel).resolve().is_relative_to(top):
+        raise ApiError("bad_request", f"{rel} is not a file inside the repository")
+    return rel
+
+
 def _readiness_run(svc, ins):
     from .readiness import service as RS
+    for k in ("catalog", "requirements", "policy"):   # also paths read back from a stored assessment
+        _inside_repo(svc, ins[k])
     root = _readiness_root(svc)
     dirs = [d for d in RS.find_campaigns(svc.campaign_root) if root not in d.parents]
     mut = root / "mutation.json"
@@ -1000,6 +1012,12 @@ class GraphService:
             need, fn, list_key = OPS[op]
             if ROLES[role] < ROLES[need]:
                 raise ApiError("forbidden", f"{op} needs the {need} role", 403)
+            if self.repo is not None:      # git must never run a command named by the repository itself
+                from .gitguard import commands_in_config
+                bad_git = commands_in_config(self.repo)
+                if bad_git:
+                    raise ApiError("forbidden", f"the repository's git config runs commands ({', '.join(bad_git)}); "
+                                   "this service will not run git in it", 403)
             args = request.get("args") or {}
             if not isinstance(args, dict):
                 raise ApiError("bad_request", "args must be an object")
