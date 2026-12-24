@@ -481,5 +481,6 @@ def test_a_testbench_that_checked_zero_vectors_is_not_a_pass(tmp_path, repo, fix
     r = next(r for r in a["results"] if r["stage"] == "vl-sim")
     assert "0" in r["reason"] and "vector" in r["reason"], r["reason"]
     # the control: the same stages with vectors are still PASS
+    (tmp_path / "ok").mkdir()
     _, ok = run(tmp_path / "ok", repo, load_spec(), fixture=fixture)
     assert cls(ok, "vl-sim") == ["PASS"] and cls(ok, "iv-sim") == ["PASS"]
