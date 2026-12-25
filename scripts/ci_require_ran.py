@@ -15,6 +15,11 @@ import xml.etree.ElementTree as ET
 from pathlib import PurePosixPath
 
 
+def _a(s) -> str:
+    """ASCII-escaped, so a skip reason in any language cannot crash a cp1252 console."""
+    return str(s).encode("ascii", "backslashreplace").decode("ascii")
+
+
 def _module(path: str) -> str:
     return ".".join(PurePosixPath(path.replace("\\", "/")).with_suffix("").parts)
 
@@ -27,7 +32,7 @@ def main(argv):
     try:
         root = ET.parse(report).getroot()
     except (OSError, ET.ParseError) as e:
-        print(f"INCOMPLETE: cannot read {report}: {e}")
+        print(_a(f"INCOMPLETE: cannot read {report}: {e}"))
         return 3
     cases = list(root.iter("testcase"))
     problems = []
@@ -44,9 +49,9 @@ def main(argv):
             problems.append(f"no test ran from {f}")
     for c in cases:
         state = "SKIP" if c.find("skipped") is not None else "ran "
-        print(f"  {state} {c.get('classname')}::{c.get('name')}")
+        print(_a(f"  {state} {c.get('classname')}::{c.get('name')}"))
     if problems:
-        print("\n".join(["FAIL:"] + [f"  {p}" for p in problems]))
+        print(_a("\n".join(["FAIL:"] + [f"  {p}" for p in problems])))
         return 1
     print(f"OK: {len(cases)} tests ran from {len(files)} files, none skipped")
     return 0
