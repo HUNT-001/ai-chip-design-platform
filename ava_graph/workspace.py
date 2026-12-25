@@ -42,6 +42,7 @@ class Workspace:
     def __init__(self, ws: Path, tokens: Dict[str, str], audit_log: Optional[Path] = None, rate: int = 240):
         self.ws = Path(ws).resolve()
         self.tokens = dict(tokens)
+        self.roles, _ = api.parse_tokens(self.tokens)   # an entry may also name its holder (#267)
         self.audit_log = Path(audit_log) if audit_log else None
         self.rate = rate
         self._svc: Dict[str, Any] = {}
@@ -78,7 +79,7 @@ class Workspace:
                 raise api.ApiError("rate_limited", "too many failed sign-ins from this client", 429)
         if token and isinstance(token, str) and len(token) <= 512:
             h = api.hash_token(token)
-            for known, role in self.tokens.items():
+            for known, role in self.roles.items():
                 if hmac.compare_digest(known, h):
                     return role
         with self._lock:

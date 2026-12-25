@@ -14,9 +14,11 @@ waiver in force.  Waivers never change a gap's class or a requirement's verifica
 state; they mark gaps ``waived`` and move a requirement to WAIVED, shown apart from
 VERIFIED_WITH_EVIDENCE.
 
-Identity: names are recorded as given.  There is no identity provider here, so a name is
-a recorded claim, not an authenticated role; the API restricts these operations to the
-admin token, which is the only access control that is actually enforced.
+Identity: through the API, the requester and the approver are the holders of the admin
+tokens that sent each request (a tokens file entry names its holder), so separation of
+duties is between two tokens (#267).  Every log entry's ``auth`` says which: an API entry
+carries the token id, and a CLI or library entry is labelled unauthenticated, because there
+the name is only what was typed.
 """
 from __future__ import annotations
 

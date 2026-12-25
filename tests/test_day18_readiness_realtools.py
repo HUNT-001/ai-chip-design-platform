@@ -18,7 +18,9 @@ from ava_graph.vcampaign import tools as T
 ROOT = Path(__file__).resolve().parents[1]
 NEED = ("verilator", "iverilog", "yosys", "yosys-smtbmc", "z3", "cocotb-config")
 pytestmark = pytest.mark.skipif(not all(T.available(n) for n in NEED), reason="EDA tools not installed")
-TOKENS = {api.hash_token("admin-token"): "admin", api.hash_token("read-token"): "reader"}
+# two admins: the waiver requester and approver are the two token holders, not typed names (#267)
+TOKENS = {api.hash_token("admin-token"): {"role": "admin", "name": "Asha"},
+          api.hash_token("ravi-token"): {"role": "admin", "name": "Ravi"}, api.hash_token("read-token"): "reader"}
 
 
 def _git(repo, *a):
@@ -85,11 +87,9 @@ def test_api_assesses_traces_and_records_waivers(repo, tmp_path):
         "action": "request", "by": "Asha", "objectives": ["mc.alu.formal"], "justification": "j", "risk": "r",
         "evidence": ["note"], "policy_version": "1.0.0", "review_by": "2027-01-31"}})
     wid = w["result"]["waiver_id"]
-    same = svc.handle("admin-token", {"op": "readiness_waiver", "args": {"action": "approve", "waiver_id": wid,
-                                                                         "by": "Asha"}})
+    same = svc.handle("admin-token", {"op": "readiness_waiver", "args": {"action": "approve", "waiver_id": wid}})
     assert not same["ok"] and same["error"]["code"] == "conflict"
-    ok = svc.handle("admin-token", {"op": "readiness_waiver", "args": {"action": "approve", "waiver_id": wid,
-                                                                       "by": "Ravi"}})
+    ok = svc.handle("ravi-token", {"op": "readiness_waiver", "args": {"action": "approve", "waiver_id": wid}})
     assert ok["result"]["state"] == "APPROVED"
     lst = svc.handle("read-token", {"op": "readiness_list", "args": {}})
     assert [x["assessment_id"] for x in lst["result"]["assessments"]] == [rid]

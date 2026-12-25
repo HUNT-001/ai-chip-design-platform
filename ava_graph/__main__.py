@@ -396,7 +396,8 @@ def main(argv=None) -> int:
 
     p = sub.add_parser("serve")
     p.add_argument("--graph", required=True)
-    p.add_argument("--tokens", required=True, help='JSON file {"<sha256 of token>": "reader|ingester|admin"}')
+    p.add_argument("--tokens", required=True, help='JSON file {"<sha256 of token>": "reader|ingester|admin"}, '
+                   'or {"<sha256>": {"role": "admin", "name": "<holder>"}}; only a named token can make decisions')
     p.add_argument("--audit-log", required=True)
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8765)
