@@ -36,6 +36,7 @@ def _table():
 def test_the_readme_has_no_hard_coded_test_count():
     assert not re.search(r"badge/tests-\d", README), "a test count in a badge goes stale"
     assert "actions/workflows/ci.yml/badge.svg" in README
+    assert "Tests badge" not in README, "the README still points at the removed badge"
 
 
 def test_the_comparator_limitation_matches_the_mutation_table():

@@ -234,7 +234,7 @@ cd voe_bench && python3 run_default_cached.py --mock
 ```
 
 Expected: the pipeline writes a JSON report under `sim_runs/`, the suite reports
-a clean pass with zero failures (the count is on the Tests badge), and the VOE runner prints a pre-registration digest
+a clean pass with zero failures (the count is in its last line), and the VOE runner prints a pre-registration digest
 followed by a verdict against the committed rule.
 
 ---
