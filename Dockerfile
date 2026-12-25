@@ -15,11 +15,21 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 # ── Stage 1: EDA toolchain builder ───────────────────────────────────────────
-FROM ubuntu:22.04 AS toolchain-builder
+# Every tool is pinned to a full commit and fetched by it, and each RUN checks that HEAD is that
+# commit; the base image is pinned by digest (ubuntu:22.04 as of 2026-12-16).  Tags can move.
+#
+# SPIKE_COMMIT is the commit validation/ibex's Spike was built from: validation/ibex pins the
+# binary's sha256 (PINNED_SPIKE_SHA256=e2c2f472...c478 in run_spike.sh), and that binary is the
+# build of a riscv-isa-sim clone at this commit.  Built here, with another compiler, the same
+# commit gives a different binary, so run_spike.sh will still refuse this image's Spike (#273).
+FROM ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f AS toolchain-builder
 
-ARG RISCV_VERSION=2024.02.02
-ARG VERILATOR_VERSION=v5.022
-ARG SPIKE_COMMIT=master
+# riscv-gnu-toolchain tag 2024.02.02
+ARG RISCV_GNU_TOOLCHAIN_COMMIT=59ab58e8a4aed4ed8f711ebab307757a5ebaa1f5
+# verilator tag v5.022
+ARG VERILATOR_COMMIT=2b4852048dba27d0fbde0fb0481f0278a38d2bbe
+# riscv-isa-sim master on 2026-05-02, the source of validation/ibex's Spike
+ARG SPIKE_COMMIT=20feb9c2bf2a7deab964d8190b0cbd4b4131bec3
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -32,16 +42,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Build RISC-V GNU toolchain (RV32IMAC bare-metal)
-RUN git clone --depth=1 --branch ${RISCV_VERSION} \
-    https://github.com/riscv-collab/riscv-gnu-toolchain /tmp/riscv-gnu-toolchain \
-    && cd /tmp/riscv-gnu-toolchain \
+RUN git init -q /tmp/riscv-gnu-toolchain && cd /tmp/riscv-gnu-toolchain \
+    && git fetch -q --depth=1 https://github.com/riscv-collab/riscv-gnu-toolchain ${RISCV_GNU_TOOLCHAIN_COMMIT} \
+    && git checkout -q FETCH_HEAD \
+    && test "$(git rev-parse HEAD)" = "${RISCV_GNU_TOOLCHAIN_COMMIT}" \
     && ./configure --prefix=/opt/riscv --with-arch=rv32im --with-abi=ilp32 \
     && make -j$(nproc) \
     && rm -rf /tmp/riscv-gnu-toolchain
 
 # Build Spike ISS
-RUN git clone --depth=1 https://github.com/riscv-software-src/riscv-isa-sim /tmp/spike \
-    && cd /tmp/spike \
+RUN git init -q /tmp/spike && cd /tmp/spike \
+    && git fetch -q --depth=1 https://github.com/riscv-software-src/riscv-isa-sim ${SPIKE_COMMIT} \
+    && git checkout -q FETCH_HEAD \
+    && test "$(git rev-parse HEAD)" = "${SPIKE_COMMIT}" \
     && mkdir build && cd build \
     && ../configure --prefix=/opt/riscv \
     && make -j$(nproc) \
@@ -49,9 +62,10 @@ RUN git clone --depth=1 https://github.com/riscv-software-src/riscv-isa-sim /tmp
     && rm -rf /tmp/spike
 
 # Build Verilator
-RUN git clone --depth=1 --branch ${VERILATOR_VERSION} \
-    https://github.com/verilator/verilator /tmp/verilator \
-    && cd /tmp/verilator \
+RUN git init -q /tmp/verilator && cd /tmp/verilator \
+    && git fetch -q --depth=1 https://github.com/verilator/verilator ${VERILATOR_COMMIT} \
+    && git checkout -q FETCH_HEAD \
+    && test "$(git rev-parse HEAD)" = "${VERILATOR_COMMIT}" \
     && autoconf \
     && ./configure --prefix=/opt/verilator \
     && make -j$(nproc) \
@@ -60,7 +74,7 @@ RUN git clone --depth=1 --branch ${VERILATOR_VERSION} \
 
 
 # ── Stage 2: Python runtime ───────────────────────────────────────────────────
-FROM ubuntu:22.04 AS runtime
+FROM ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f AS runtime
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PYTHONUNBUFFERED=1
