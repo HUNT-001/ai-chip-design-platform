@@ -313,7 +313,7 @@ def test_adaptive_rules_only_add_and_are_explained(world):
 
 # ---- API and Forge -----------------------------------------------------------------------------
 
-TOKENS = {api.hash_token("r"): "reader", api.hash_token("a"): "admin"}
+TOKENS = {api.hash_token("r"): "reader", api.hash_token("a"): {"role": "admin", "name": "Pavan"}}  # decisions need a named token (#267)
 
 
 def test_api_campaign_ops_and_roles(world, tmp_path):

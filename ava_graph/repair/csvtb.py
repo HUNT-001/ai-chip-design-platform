@@ -25,15 +25,19 @@ import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from .equiv import yosys_ident, yosys_path
+
 MAX_ROWS = 5000
 LINE = re.compile(r"^SIM_RESULT (PASS|FAIL) n=(\d+) fails=(\d+)\s*$", re.M)
 
 
 def ports(sources: Sequence[Path], top: str, include: Optional[Path] = None) -> List[Tuple[str, str, int]]:
+    yosys_ident(top)                                   # names become yosys commands otherwise (#259)
+    srcs = [yosys_path(Path(s)) for s in sources]
+    inc = f"-I{yosys_path(include)} " if include else ""
     with tempfile.TemporaryDirectory() as d:
-        out = Path(d) / "p.json"
-        inc = f"-I{include} " if include else ""
-        reads = "; ".join(f"read_verilog -sv {inc}{Path(s)}" for s in sources)
+        out = Path(yosys_path(Path(d) / "p.json"))
+        reads = "; ".join(f"read_verilog -sv {inc}{s}" for s in srcs)
         subprocess.run(["yosys", "-q", "-p", f"{reads}; hierarchy -top {top}; proc; write_json {out}"],
                        check=True, capture_output=True, text=True, timeout=300)
         mod = json.loads(out.read_text(encoding="utf-8"))["modules"][top]
