@@ -15,11 +15,12 @@ Of the 5 real FPGA bugs: history restored 2 (c4, d11); every other mode fixed no
 
 ## What this says
 
-- **On someone else's bugs, every fix again came from the baseline.** 12 restores, 11 proven equal to the original and 1 (the async FIFO, c4) byte-identical where yosys gave no proof.
+- **On someone else's bugs, every fix again came from the baseline.** 12 restores, 11 proven equivalent to the original by Yosys (what that check compares is below) and 1 (the async FIFO, c4) byte-identical where yosys gave no proof.
 - **Without the baseline the engine never reached a repairable tier.** One trace test per design gives one failing test and no second view, so the rules stop at WEAK or MULTIPLE_PLAUSIBLE. That is the correct abstention for that evidence, and it means no repair was attempted.
 - **Blind mode produced no RTL region at all** on any of the 33: the localiser's structural evidence (operation decode, unreset registers, objectives naming a module) does not exist for a single trace test.
-- **The catalogue fits 2 of 33**, the two it can express in one edit (`first_counter_overflow/buggy_overflow`, `fsm_full/buggy_num`); with the gate lifted it found both, proven correct.
+- **The catalogue fits 2 of 33**, the two it can express in one edit (`first_counter_overflow/buggy_overflow`, `fsm_full/buggy_num`); with the gate lifted it found both, and Yosys proved both equivalent to the reference (see the note below on what that check compares).
 - **Validation is weaker than "validated" suggests on thin tests.** With the gate lifted, 2 of the 4 catalogue patches that passed validation were not equal to the reference: `decoder_3_to_8/buggy_var` (a constant moved 8 -> 9) and the real bug `axis-frame-fifo/d11` (a reset value added). Both pass the one recorded trace. The evidence gate is what kept these from reaching review in the real modes.
+- **What "equal to the original" means here.** It is `ava_graph/repair/equiv.py`: Yosys's equivalence check (`equiv_make`, `equiv_simple`, `equiv_induct`, registers matched by name) on the one module, then a bounded miter search (`sat -seq 30`) from all-zero registers when the proof does not close. As its docstring says, both copies start with every register at zero, so a fault that only changes what a register holds before its first write (a missing reset value) can read as equal. It is equivalence to the reference module under those conditions, not a proof that either module meets its specification.
 
 ## Per case
 
