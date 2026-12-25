@@ -407,8 +407,12 @@ def history_entries(report: Dict[str, Any], impact: Dict[str, Any], revision: st
 
 
 def day14_executor(root: Path, repo: Path, engineer: str, probe: Optional[Callable[[str], Dict[str, Any]]] = None,
-                   workers: Optional[int] = None) -> Callable[[Dict[str, Any], str], Dict[str, Any]]:
-    """Run a spec as a Day 14 campaign: create, approve (named engineer), run, analyse."""
+                   workers: Optional[int] = None, isolation: Optional[Dict[str, Any]] = None
+                   ) -> Callable[[Dict[str, Any], str], Dict[str, Any]]:
+    """Run a spec as a Day 14 campaign: create, approve (named engineer), run, analyse.
+
+    ``isolation`` goes to every stage; without it the stages' default applies, which
+    requires the sandbox (``vcampaign.stages.ISOLATION``)."""
     from ..vcampaign import orchestrate as VO
     from ..vcampaign import tools as T
     pr = probe or T.probe
@@ -416,7 +420,7 @@ def day14_executor(root: Path, repo: Path, engineer: str, probe: Optional[Callab
     def run(spec: Dict[str, Any], nonce: str) -> Dict[str, Any]:
         cdir = VO.create(Path(root), spec, actor="ava-vplan", probe=pr, nonce=nonce)
         VO.approve(cdir, engineer, note=f"approved through Day 15 plan ({nonce})")
-        analysis = VO.run(cdir, Path(repo), probe=pr, workers=workers)
+        analysis = VO.run(cdir, Path(repo), probe=pr, workers=workers, isolation=isolation)
         return {"campaign_id": analysis["campaign_id"], "analysis": analysis, "records": VO.load_records(cdir),
                 "run_root": VO.run_root(cdir), "cdir": cdir}
     return run

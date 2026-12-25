@@ -85,6 +85,13 @@ def mini_spec(stages):
             "objectives": [{"id": o, "claim": "fixture"} for o in objs], "stages": stages}
 
 
+# These fixtures stand in for the tools with short Python commands; what they test is scheduling,
+# normalisation and lineage, not isolation.  They run without the sandbox, explicitly, so they behave
+# the same on every CI leg (Windows has no bubblewrap).  The sandbox has its own tests in
+# tests/test_tool_sandbox.py (#265).
+NO_SANDBOX = {"sandbox": "unsafe-no-sandbox"}
+
+
 def run_stages(spec, repo, tmp, probe=None, isolation=None):
     """Run each stage of ``spec`` in order through the Day 14 runner; return {stage: (record, work)}."""
     cdir = tmp / "camp"
@@ -137,7 +144,7 @@ def test_descriptors_cover_every_kind_and_validate():
     assert {d["kind"] for d in ds} == set(ST.KINDS)
     for d in ds:
         assert C.check_descriptor(d) == [], d["kind"]
-        assert d["isolation"]["sandbox"] is False  # no claim of a sandbox
+        assert d["isolation"]["sandbox"] == ST.ISOLATION["sandbox"] == "bwrap"  # the descriptor says what runs (#265)
     # Day 18: Verilator coverage is implemented (opt-in per stage); no other kind claims it
     assert {d["kind"] for d in ds if d["supports"]["coverage"]} == {"verilator_build", "verilator_run"}
 
@@ -331,7 +338,7 @@ def test_copied_build_directory_is_recorded_whole(tmp_path, repo, monkeypatch):
                                                                          "sources": ["phase3/rtl/alu.sv"]}},
                       {"id": "cc-test", "kind": "cocotb_test", "requires": ["cc-build"], "seed": 1,
                        "args": {"top": "alu", "test_dir": "phase3/cocotb", "test_module": "cocotb_alu"}}])
-    out = run_stages(spec, repo, tmp_path, probe=fake_probe())
+    out = run_stages(spec, repo, tmp_path, probe=fake_probe(), isolation=NO_SANDBOX)
     b = {a["path"] for a in out["cc-build"][0]["artifacts"] if a["role"] == "output"}
     t = {a["path"] for a in out["cc-test"][0]["artifacts"] if a["role"] == "input"}
     assert {"sim_build/alu", "sim_build/obj/lib.so"} <= b

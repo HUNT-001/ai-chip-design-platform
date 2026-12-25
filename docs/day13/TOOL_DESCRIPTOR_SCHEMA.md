@@ -14,6 +14,6 @@ Built from `vcampaign.stages.KINDS`, so there is one table. `contract.check_desc
 | `consumes` | kinds | upstream stage it copies from |
 | `required_args` | names | |
 | `supports` | `{build_diagnostics, coverage, waveform, test_level_results, counterexample?}` | only what is implemented and tested is true; coverage is false everywhere |
-| `isolation` | `{cpu_s, memory_mb, file_mb, env: allow-list, sandbox: false}` | |
+| `isolation` | `{cpu_s, memory_mb, file_mb, env: allow-list, sandbox: bwrap}` | `sandbox` is what every stage requires: bubblewrap, or the run is refused unless `--unsafe-no-sandbox` (#265) |
 
 Example: `docs/day13/raw/demo/A0_tools.json`.

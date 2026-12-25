@@ -225,6 +225,11 @@ def verilator_structure(files: Dict[str, str], top: str, order: Sequence[str]) -
             q.write_text(files[p], encoding="utf-8")
         cmd = [exe, "--xml-only", "-Wno-fatal", "-Wno-lint", "-Wno-style", "--top-module", top,
                "--xml-output", str(Path(td) / "out.xml"), *[str(Path(td) / p) for p in order]]
+        from ava_evidence import sandbox as SBX
+        sp = SBX.probe()
+        if not sp["usable"]:          # structure is optional evidence: without a sandbox it is not read (#265)
+            return {"ran": False, "reason": f"no usable sandbox for verilator: {sp['reason']}"}
+        cmd, _ = SBX.wrap(cmd, workdir=Path(td), tools=[exe])
         pr = subprocess.run(cmd, capture_output=True, text=True, timeout=120, cwd=td)
         if pr.returncode != 0 or not (Path(td) / "out.xml").is_file():
             return {"ran": True, "ok": False, "stderr": pr.stderr[-500:]}

@@ -43,6 +43,20 @@ jobs:
           pip install pytest pytest-asyncio
           pip install pydantic pydantic-settings python-dotenv pyyaml httpx tenacity loguru "jsonschema>=4.0" "ollama>=0.3.3"
 
+      # Tool stages run under bubblewrap (ava_evidence/sandbox.py, #265).  Ubuntu 24.04 runners block
+      # unprivileged user namespaces through AppArmor, so bwrap is installed and that restriction lifted for
+      # this job.  AVA_REQUIRE_BWRAP makes the sandbox tests fail here instead of skipping if it still
+      # cannot run; the Windows leg has no bubblewrap and tests the refusal instead.
+      - name: Install bubblewrap (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          bwrap --unshare-all --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib \
+                --symlink usr/lib64 /lib64 --proc /proc --dev /dev -- /bin/true
+          echo "AVA_REQUIRE_BWRAP=1" >> "$GITHUB_ENV"
+
       - name: Syntax check — all Python files
         run: |
           echo "Checking syntax of all .py files..."

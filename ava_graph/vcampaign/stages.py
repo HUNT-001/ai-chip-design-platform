@@ -31,7 +31,16 @@ from . import tools as T
 from ..eda import config as CFG
 
 DRIVERS = "ava_graph/vcampaign/drivers"
-ISOLATION = {"cpu_s": 900, "memory_mb": 4096, "file_mb": 512}
+# Every stage runs under bubblewrap (ava_evidence/sandbox.py), and is refused where none is usable.
+# Running without one takes an explicit {"sandbox": "unsafe-no-sandbox"}, which the record keeps (#265).
+ISOLATION = {"cpu_s": 900, "memory_mb": 4096, "file_mb": 512, "sandbox": "bwrap"}
+
+
+def sandboxed(isolation: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """``isolation`` with the sandbox required unless it names a mode itself."""
+    iso = dict(isolation or {})
+    iso.setdefault("sandbox", ISOLATION["sandbox"])
+    return iso
 
 
 class StageError(ValueError):
@@ -222,7 +231,7 @@ def make_runner(spec: Dict[str, Any], repo: Path, run_root: Path, cdir: Path,
                 isolation: Optional[Dict[str, Any]] = None) -> Callable:
     """A scheduler runner: ``run(task) -> (sealed record, work dir)``."""
     stages = {s["id"]: s for s in spec["stages"]}
-    iso = dict(ISOLATION if isolation is None else isolation)
+    iso = sandboxed(ISOLATION if isolation is None else isolation)
 
     def run(task: Dict[str, Any]) -> Tuple[Dict[str, Any], Path]:
         stage = stages[task["test"]]

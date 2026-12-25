@@ -367,9 +367,13 @@ def run_and_record(record: Dict[str, Any], command: Sequence[str], workdir: Path
 
     ``isolation`` (optional) runs the command with an allow-listed environment
     (``safe_env``) and, on POSIX, resource limits: ``cpu_s``, ``memory_mb``,
-    ``file_mb``.  What was applied is recorded in ``execution.isolation``.  This is
-    process hygiene, not a sandbox: the command can still read the file system and
-    use the network.  Without ``isolation`` the command inherits the caller's
+    ``file_mb``.  What was applied is recorded in ``execution.isolation``.  On its own
+    that is process hygiene, not a sandbox.  ``isolation["sandbox"]`` adds one
+    (``sandbox.py``): ``"bwrap"`` runs the command under bubblewrap (no network, one
+    writable directory, the work dir; no home), and **refuses** to run it when no
+    usable bwrap is here: the record then has no exit status and an error starting
+    ``tool unavailable``.  ``"unsafe-no-sandbox"`` runs it without one and records
+    ``unsafe_no_sandbox``.  Without ``isolation`` the command inherits the caller's
     environment, as before.
     """
     workdir = Path(workdir)
@@ -400,6 +404,24 @@ def run_and_record(record: Dict[str, Any], command: Sequence[str], workdir: Path
         iso_rec = {"env": "allow-list", "env_names": sorted(run_kw["env"]),
                    "limits": limits if applied else {}, "limits_requested": limits,
                    "sandbox": False, "network": "not restricted", "filesystem": "not restricted"}
+    refused: Optional[str] = None
+    mode = (isolation or {}).get("sandbox")
+    if mode is not None:
+        from . import sandbox as SBX
+        if mode not in SBX.MODES:
+            raise RecordError(f"unknown sandbox mode {mode!r}; one of {SBX.MODES}")
+        if mode == SBX.UNSAFE:
+            iso_rec["unsafe_no_sandbox"] = True
+        else:
+            p = SBX.probe()
+            if not p["usable"]:
+                refused = (f"tool unavailable: no usable sandbox ({p['reason']}); nothing was run. "
+                           f"Pass --unsafe-no-sandbox to run without one")
+                iso_rec.update(refused=True, sandbox_reason=p["reason"])
+            else:
+                argv, binds = SBX.wrap(argv, workdir=workdir, read_only=[repo] if repo is not None else [],
+                                       tools=[t["name"] for t in tools if t.get("name")])
+                iso_rec.update(binds, filesystem="read-only except the work dir")
     logs = Path(workdir) / ".evidence_logs" / rec["execution_id"]
     logs.mkdir(parents=True, exist_ok=True)
     # The child writes its output straight to the log files: nothing is held in memory here, and
@@ -409,20 +431,11 @@ def run_and_record(record: Dict[str, Any], command: Sequence[str], workdir: Path
     if os.name == "posix":
         run_kw["start_new_session"] = True
     with open(logs / "stdout.txt", "wb") as fo, open(logs / "stderr.txt", "wb") as fe:
-        try:
-            proc = subprocess.Popen(argv, cwd=workdir, stdout=fo, stderr=fe, **run_kw)
-        except OSError as exc:
-            exit_status, why = None, "could not start"
-            fe.write(str(exc).encode())
+        if refused:
+            fe.write(refused.encode())
+            exit_status, why = None, refused
         else:
-            try:
-                exit_status, why = proc.wait(timeout=timeout), None
-            except subprocess.TimeoutExpired:
-                _kill_tree(proc)
-                exit_status, why = None, "timeout"
-            except BaseException:
-                _kill_tree(proc)
-                raise
+            exit_status, why = _run_logged(argv, workdir, fo, fe, timeout, run_kw)
     ended = utc_now()
     for name in ("stdout.txt", "stderr.txt"):
         rel = (Path(".evidence_logs") / rec["execution_id"] / name).as_posix()
@@ -442,6 +455,23 @@ def run_and_record(record: Dict[str, Any], command: Sequence[str], workdir: Path
         if exit_status is not None and exit_status < 0 and iso_rec["limits"]:
             rec["execution"]["signal"] = -exit_status  # e.g. SIGXCPU or SIGKILL from a limit
     return seal(rec)
+
+
+def _run_logged(argv, workdir, fo, fe, timeout, run_kw):
+    """Start ``argv`` with its output going to ``fo``/``fe``; ``(exit status, error or None)``."""
+    try:
+        proc = subprocess.Popen(argv, cwd=workdir, stdout=fo, stderr=fe, **run_kw)
+    except OSError as exc:
+        fe.write(str(exc).encode())
+        return None, "could not start"
+    try:
+        return proc.wait(timeout=timeout), None
+    except subprocess.TimeoutExpired:
+        _kill_tree(proc)
+        return None, "timeout"
+    except BaseException:
+        _kill_tree(proc)
+        raise
 
 
 def _kill_tree(proc: "subprocess.Popen") -> None:
