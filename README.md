@@ -8,7 +8,6 @@
 
 [![CI](https://github.com/HUNT-001/ai-chip-design-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/HUNT-001/ai-chip-design-platform/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12-blue)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-2237%20passing-brightgreen)](#testing)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 [![Verilator](https://img.shields.io/badge/verilator-5.x-orange)](https://verilator.org)
 [![SymbiYosys](https://img.shields.io/badge/formal-SymbiYosys%20%2B%20z3-purple)](https://symbiyosys.readthedocs.io)
