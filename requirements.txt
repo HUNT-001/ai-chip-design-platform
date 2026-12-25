@@ -4,10 +4,12 @@ pydantic==2.9.2
 pydantic-settings==2.6.0
 python-dotenv==1.0.1
 pyyaml==6.0.2
+jsonschema==4.23.0       # schema validation; tests/test_spike_trap_tvec.py imports it
 
 # EDA / simulation
 cocotb==1.9.2          # de-duplicated: was listed twice (1.9.2 and 1.8.0); kept higher
 pytest==8.3.4
+pytest-asyncio==0.25.3   # run_tests.sh refuses to run without it (async tests)
 
 # Async / HTTP utilities
 httpx==0.28.1
@@ -16,6 +18,9 @@ asyncio-throttle==1.0.1  # pinned; was unpinned
 
 # Logging
 loguru==0.7.3
+
+# Local LLM backend client (optional at run time; tests/test_llm_handler_narrow.py imports it)
+ollama==0.4.7            # 0.3.x needs httpx < 0.28
 
 # ── Optional: LLM & ML layer ─────────────────────────────────────────────────
 # Install with: pip install -r requirements-ml.txt
