@@ -11,7 +11,7 @@
 | blind | 0 | - | 0 | 11 (+1 no patch passed) | 3 |
 | lifted (probe) | 0 | - | 0 | 6 (+6 no patch passed) | 8 |
 
-"Fixed" means validated for review and proven equal to the original module by yosys. Region top-1 counts mutants whose changed line is inside the top-ranked RTL region.
+"Fixed" means validated for review and proven equivalent to the original module by Yosys's equivalence check (`ava_graph/repair/equiv.py`: registers matched by name, both copies started with every register at zero, so a fault that only changes a register's value before its first write can read as equal; see `DAY_17_PUBLIC_BUG_RESULTS.md`). Region top-1 counts mutants whose changed line is inside the top-ranked RTL region.
 
 ## What this says
 

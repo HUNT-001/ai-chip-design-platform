@@ -225,7 +225,7 @@ def test_configuration_conclusion_gives_no_source_patch(world, report, tmp_path)
 
 # ---- API and Forge payload ---------------------------------------------------------------------
 
-TOKENS = {api.hash_token("r"): "reader", api.hash_token("a"): "admin"}
+TOKENS = {api.hash_token("r"): "reader", api.hash_token("a"): {"role": "admin", "name": "Pavan"}}  # decisions need a named token (#267)
 
 
 def test_api_ops_roles(world, proposal):

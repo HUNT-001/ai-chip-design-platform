@@ -5,7 +5,7 @@ PYTHON  ?= python3
 PYTEST  ?= $(PYTHON) -m pytest
 AVA     ?= $(PYTHON) ava_patched.py
 
-.PHONY: help install test test-full lint smoke clean push demo demo-clean workspace release-check test-platform
+.PHONY: help install test test-full lint smoke clean demo demo-clean workspace release-check test-platform
 
 help:
 	@echo "AVA Verification Platform"
@@ -16,7 +16,6 @@ help:
 	@echo "  make lint        Syntax-check all .py files"
 	@echo "  make smoke       Run AVA orchestrator smoke test"
 	@echo "  make clean       Remove generated run dirs and caches"
-	@echo "  make push        Stage all changes and push to GitHub"
 	@echo "  make test-platform  Graph, intelligence, campaign and Day 9/10 tests"
 	@echo "  make release-check  Supported suites with raw output (scripts/release_check.sh)"
 	@echo "  make demo        Fresh demo workspace and the four Day 10 scenarios (DEMO_WS=...)"
@@ -65,12 +64,6 @@ clean:
 	find . -name "*.pyc" -not -path "./_legacy/*" -delete 2>/dev/null || true
 	rm -rf sim_runs/ /tmp/ava_* 2>/dev/null || true
 	@echo "Clean done"
-
-push:
-	git add -A
-	git status --short
-	@read -p "Commit message: " msg; \
-	git commit -m "$$msg" && git push origin main
 
 # --- Day 10 ---------------------------------------------------------------------------------
 DEMO_WS ?= /tmp/ava-demo

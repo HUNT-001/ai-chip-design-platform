@@ -11,6 +11,7 @@
 - No threshold lives in code. A gate with `"enabled": false` is NOT_APPLICABLE.
 - Mandatory tests = the policy list, plus the catalog policy's `always_run`, plus its `release_gate` when `include_release_gate` is true.
 - `formal` params: `required_result` (default), `required` (per test), `min_bound` (per test).
+- `traceability` params: `scope` (`mandatory` or `all`), `unmapped_outcome` (`FAIL`, the default, or `INCOMPLETE`): what an open unmapped or untested gap in scope makes the gate. `validate` rejects anything else, so it can never be a pass.
 - Versions are MAJOR.MINOR.PATCH; a waiver applies only under the version it was granted for.
 - `validate` rejects unknown gate kinds, unknown mandatory tests, bad versions and percentages outside 0..100.
 

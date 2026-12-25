@@ -71,6 +71,35 @@ def hash_token(token: str) -> str:
     return hashlib.sha256(token.encode("utf-8")).hexdigest()
 
 
+def parse_tokens(tokens: Dict[str, Any]) -> Tuple[Dict[str, str], Dict[str, Optional[str]]]:
+    """``{sha256: role}`` or ``{sha256: {"role": r, "name": n}}`` -> (roles, names).  Raises on a bad entry."""
+    import re
+    roles: Dict[str, str] = {}
+    names: Dict[str, Optional[str]] = {}
+    for h, v in tokens.items():
+        role, name = (v, None) if isinstance(v, str) else ((v or {}).get("role"), (v or {}).get("name"))
+        if role not in ROLES:
+            raise ValueError(f"unknown role {role!r}")
+        if name is not None and not (isinstance(name, str) and re.fullmatch(r"[\w .@'-]{1,80}", name)):
+            raise ValueError(f"token holder name {name!r} is not a plain name")
+        roles[h], names[h] = role, name
+    return roles, names
+
+
+def _approver(a: Dict[str, Any], field: str = "engineer") -> str:
+    """The person making a decision: the authenticated token's holder, never a typed name (#267)."""
+    from .intel import patch as LOG
+    p = LOG.AUTH.get()
+    if not p or not p.get("name"):
+        raise ApiError("forbidden", "decisions need a token issued to a named person (a tokens file entry "
+                       "with a role and a name); this token names nobody", 403)
+    typed = a.get(field)
+    if typed is not None and typed != p["name"]:
+        raise ApiError("bad_request", f"{field} is taken from the authenticated token ({p['name']}); "
+                       "a different name is refused")
+    return p["name"]
+
+
 # ── argument checking ───────────────────────────────────────────────────
 def _s(args: Dict[str, Any], name: str, required: bool = True, pattern: Optional[str] = None
        ) -> Optional[str]:
@@ -347,9 +376,9 @@ def op_patch_status(svc, a, b):
 
 
 def op_patch_decision(svc, a, b):
+    engineer = _approver(a)
     pdir = _patch_dir(svc, a)
     action = _s(a, "action", True, r"approve_validation|accept|reject")
-    engineer = _s(a, "engineer", True, r"[\w .@'-]{1,80}")
     with svc._lock:
         try:
             state = IP.transition(pdir, engineer, action, {"via": "api", "note": _s(a, "note", False)})
@@ -427,9 +456,9 @@ def op_campaign_status(svc, a, b):
 
 def op_campaign_decision(svc, a, b):
     from .campaign import scheduler as S
+    engineer = _approver(a)
     cdir = _campaign_dir(svc, a)
     action = _s(a, "action", True, r"approve|cancel")
-    engineer = _s(a, "engineer", True, r"[\w .@'-]{1,80}")
     with svc._lock:
         try:
             st = (S.approve(cdir, engineer, allow_external=bool(a.get("allow_external")), note=_s(a, "note", False) or "")
@@ -616,9 +645,9 @@ def op_vplan_explain(svc, a, b):
 
 def op_vplan_decision(svc, a, b):
     from .planning import engine as PE
+    engineer = _approver(a)
     d = _vplan_dir(svc, a)
     action = _s(a, "action", True, r"approve|reject")
-    engineer = _s(a, "engineer", True, r"[\w .@'-]{1,80}")
     budget = a.get("expansion_budget_s")
     if budget is not None and (not isinstance(budget, (int, float)) or budget < 0):
         raise ApiError("bad_request", "expansion_budget_s must be a non-negative number")
@@ -674,12 +703,12 @@ def op_repair_candidate(svc, a, b):
 
 def op_repair_decision(svc, a, b):
     from .repair import assess as RA, repair as RR
+    engineer = _approver(a)
     case = _case_dir(svc, a)
     d = case / "candidates" / _s(a, "candidate_id", True, CANDIDATE_ID)
     if not (d / "candidate.json").is_file():
         raise ApiError("not_found", "no such candidate", 404)
     decision = _s(a, "decision", True, r"approve|reject")
-    engineer = _s(a, "engineer", True, r"[\w .@'-]{1,80}")
     with svc._lock:
         try:
             out = RA.decide(d, engineer, decision, _s(a, "note", False) or "", repo=svc.repo, case_dir=case)
@@ -837,11 +866,13 @@ def op_readiness_compare(svc, a, b):
 
 
 def op_readiness_waiver(svc, a, b):
-    """Waiver lifecycle on the campaign root's hash-chained waiver log.  Names are recorded as given; the
-    admin token is the only access control enforced here."""
+    """Waiver lifecycle on the campaign root's hash-chained waiver log.  The requester and the approver are
+    the holders of the tokens that sent the request and the decision (#267), so separation of duties is
+    between two tokens, not two typed names."""
     from .readiness import waivers as WV
-    log = WV.WaiverLog(_readiness_root(svc) / "waivers.jsonl")
     action = _s(a, "action", True, r"request|approve|reject|revoke|list")
+    who = _approver(a, "by") if action != "list" else None
+    log = WV.WaiverLog(_readiness_root(svc) / "waivers.jsonl")
     with svc._lock:
         try:
             if action == "list":
@@ -852,13 +883,13 @@ def op_readiness_waiver(svc, a, b):
                 scope = {"gaps": _list(a, "gaps", r"GAP-[0-9a-f]{12}") or [],
                          "objectives": _list(a, "objectives", r"[a-z][a-z0-9.-]{1,59}") or []}
                 ev = _list(a, "evidence", r"[\w:#.@/-]{1,120}") or []
-                wid = log.request(_s(a, "by", True, NAME), scope=scope, justification=_s(a, "justification", True),
+                wid = log.request(who, scope=scope, justification=_s(a, "justification", True),
                                   risk=_s(a, "risk", True), evidence=ev,
                                   policy_version=_s(a, "policy_version", True, r"\d+\.\d+\.\d+"),
                                   review_by=_s(a, "review_by", True, DATE))
                 return {"waiver_id": wid, "state": "REQUESTED"}
             wid = _s(a, "waiver_id", True, WAIVER_ID)
-            st = getattr(log, action)(wid, _s(a, "by", True, NAME), _s(a, "note", False) or "")
+            st = getattr(log, action)(wid, who, _s(a, "note", False) or "")
             return {"waiver_id": wid, "state": st}
         except WV.WaiverError as exc:
             raise ApiError("conflict", str(exc), 409)
@@ -928,12 +959,10 @@ class GraphService:
                  rate_per_minute: int = 120, budget: Optional[Dict[str, int]] = None,
                  patch_root: Optional[Path] = None, campaign_root: Optional[Path] = None,
                  campaign_catalog: Optional[Dict[str, Any]] = None):
-        """``tokens`` maps the sha256 of a token to a role."""
-        bad = [r for r in tokens.values() if r not in ROLES]
-        if bad:
-            raise ValueError(f"unknown roles {bad}")
+        """``tokens`` maps the sha256 of a token to a role, or to ``{"role": ..., "name": ...}`` naming the
+        person it was issued to.  Only a named token can make a decision (``_approver``)."""
         self.g = g
-        self.tokens = dict(tokens)
+        self.tokens, self.names = parse_tokens(tokens)
         self.audit_log = Path(audit_log) if audit_log else None
         self.snapshot = Path(snapshot) if snapshot else None
         self.ingest_root = Path(ingest_root).resolve() if ingest_root else None
@@ -945,6 +974,7 @@ class GraphService:
         self.rate = rate_per_minute
         self.budget = dict(budget or DEFAULT_BUDGET)
         self._lock = threading.RLock()
+        self._local = threading.local()
         self._hits: Dict[str, List[float]] = {}
         self._bad_auth: Dict[str, List[float]] = {}
         self.started = time.time()
@@ -959,6 +989,7 @@ class GraphService:
         h = hash_token(token)
         for known, role in self.tokens.items():
             if hmac.compare_digest(known, h):
+                self._local.name = self.names.get(known)
                 return h[:12], role
         raise ApiError("unauthorized", "unknown token", 401)
 
@@ -1024,6 +1055,9 @@ class GraphService:
             page = _i(args, "page", 1, 1, 100000)
             page_size = _i(args, "page_size", 50, 1, PAGE_SIZE_MAX)
             b = Q.Budget(**self.budget)
+            # every log entry this request writes names the token that authenticated it (#267)
+            auth = IP.AUTH.set({"authenticated": True, "via": "api", "token_id": tid, "role": role,
+                                "name": getattr(self._local, "name", None)})
             with self._lock:
                 try:
                     with IH.memoized(self.g):
@@ -1034,6 +1068,8 @@ class GraphService:
                     missing = str(e).startswith("no ")
                     raise ApiError("not_found" if missing else "bad_request", str(e),
                                    404 if missing else 400)
+                finally:
+                    IP.AUTH.reset(auth)
             meta = {"revision": self.g.revision, "visited": b.visited}
             if list_key and isinstance(result.get(list_key), list):
                 items = result[list_key]

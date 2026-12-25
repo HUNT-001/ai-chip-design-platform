@@ -8,3 +8,5 @@
 6. Gate G01 (traceability) applies rules 1 to the policy's scope (mandatory requirements in `phase18/policy.json`); non-mandatory gaps stay listed as open gaps.
 
 In this repository REQ-TOP-02 (throughput) names `mc.top.throughput`, which the catalog does not have, so it is UNMAPPED and an open REQUIREMENT_UNMAPPED gap in every assessment. It is deliberately not mandatory in policy 1.0.0.
+
+That left a gap: under 1.0.0 no gate looks at REQ-TOP-02, so the Day 18 run reached READY_FOR_ENGINEERING_REVIEW with it unmapped (`raw/e2e/assessment-3-with-mutation`, #255). `phase18/policy-1.1.0.json` is 1.0.0 plus gate G01b (`traceability`, `scope: all`, `unmapped_outcome: INCOMPLETE`): any unmapped requirement leaves readiness INCOMPLETE, and a waiver in force for its gap gives CONDITIONALLY_READY at most. An unmapped mandatory requirement still FAILs G01. Policy 1.0.0 is unchanged and stays the CLI default.

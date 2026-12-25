@@ -32,6 +32,7 @@ States::
 """
 from __future__ import annotations
 
+import contextvars
 import datetime as dt
 import hashlib
 import json
@@ -93,10 +94,19 @@ def _canon(o: Any) -> bytes:
     return json.dumps(o, sort_keys=True, separators=(",", ":")).encode()
 
 
+# Who caused a log entry.  The API sets AUTH for the length of one request from the token it checked;
+# anything else (a CLI, a script, a library call) leaves it unset, and the entry says the actor is only
+# the name that was typed (#267).
+AUTH: "contextvars.ContextVar[Optional[Dict[str, Any]]]" = contextvars.ContextVar("ava_auth", default=None)
+UNAUTHENTICATED = {"authenticated": False, "via": "local",
+                   "note": "the actor is the name as typed (CLI, script or library call); nothing verified it"}
+
+
 def append_log(path: Path, actor: str, action: str, data: Dict[str, Any]) -> Dict[str, Any]:
     entries = read_log(path)
     prev = entries[-1]["hash"] if entries else "0" * 64
-    e = {"seq": len(entries), "at": _now(), "actor": actor, "action": action, "data": data, "prev": prev}
+    e = {"seq": len(entries), "at": _now(), "actor": actor, "action": action, "data": data,
+         "auth": dict(AUTH.get() or UNAUTHENTICATED), "prev": prev}
     e["hash"] = _sha(_canon(e))
     with path.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(e, sort_keys=True) + "\n")
