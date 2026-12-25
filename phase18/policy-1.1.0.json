@@ -1,0 +1,160 @@
+{
+ "schema": "ava-verification-policy/1.0",
+ "id": "minicore-readiness",
+ "version": "1.1.0",
+ "description": "Policy 1.0.0 plus gate G01b: every requirement, mandatory or not, must map to tested objectives. An unmapped one leaves readiness INCOMPLETE; a waiver in force for its gap gives CONDITIONALLY_READY at most. The 1.0.0 gates and thresholds are unchanged. Added after the Day 18 run reached READY_FOR_ENGINEERING_REVIEW with REQ-TOP-02 unmapped (#255).",
+ "mandatory_tests": [
+  "t_top_smoke",
+  "t_alu_formal",
+  "t_fifo_formal",
+  "t_ctrl_formal",
+  "t_rst_sim"
+ ],
+ "include_release_gate": true,
+ "require_same_tool_versions": false,
+ "gates": [
+  {
+   "id": "G01-trace",
+   "kind": "traceability",
+   "params": {
+    "scope": "mandatory"
+   }
+  },
+  {
+   "id": "G01b-trace-all",
+   "kind": "traceability",
+   "params": {
+    "scope": "all",
+    "unmapped_outcome": "INCOMPLETE"
+   }
+  },
+  {
+   "id": "G02-requirements",
+   "kind": "requirement_verification",
+   "params": {
+    "scope": "mandatory"
+   }
+  },
+  {
+   "id": "G03-mandatory-tests",
+   "kind": "mandatory_tests"
+  },
+  {
+   "id": "G04-regression",
+   "kind": "regression"
+  },
+  {
+   "id": "G05-evidence-complete",
+   "kind": "evidence_completeness"
+  },
+  {
+   "id": "G06-evidence-integrity",
+   "kind": "evidence_integrity"
+  },
+  {
+   "id": "G07-freshness",
+   "kind": "evidence_freshness"
+  },
+  {
+   "id": "G08-code-coverage",
+   "kind": "code_coverage",
+   "params": {
+    "minimum": {
+     "mc_alu": {
+      "line": 90.0,
+      "branch": 80.0
+     },
+     "mc_regfile": {
+      "line": 90.0,
+      "branch": 80.0
+     },
+     "mc_fifo": {
+      "line": 90.0,
+      "branch": 80.0
+     },
+     "mc_ctrl": {
+      "line": 90.0,
+      "branch": 80.0
+     },
+     "mc_rst_sync": {
+      "line": 90.0,
+      "branch": 80.0
+     },
+     "mc_top": {
+      "line": 90.0,
+      "branch": 80.0
+     }
+    }
+   }
+  },
+  {
+   "id": "G09-functional-coverage",
+   "kind": "functional_coverage",
+   "params": {
+    "minimum": {}
+   }
+  },
+  {
+   "id": "G10-assertions",
+   "kind": "assertions"
+  },
+  {
+   "id": "G11-formal",
+   "kind": "formal",
+   "params": {
+    "required_result": "PROVEN",
+    "required": {
+     "t_alu_formal": "PROVEN",
+     "t_fifo_formal": "BOUNDED_PROVEN",
+     "t_ctrl_formal": "BOUNDED_PROVEN"
+    },
+    "min_bound": {
+     "t_fifo_formal": 12,
+     "t_ctrl_formal": 10
+    },
+    "note": "t_fifo_formal and t_ctrl_formal are bmc harnesses in the catalog; this policy accepts their bounded result at the catalog depth and reports it as BOUNDED_PROVEN, never as a proof"
+   }
+  },
+  {
+   "id": "G12-critical-defects",
+   "kind": "critical_defects",
+   "params": {
+    "criticality": [
+     "critical",
+     "high"
+    ]
+   }
+  },
+  {
+   "id": "G13-gap-closure",
+   "kind": "gap_closure",
+   "params": {
+    "severity": [
+     "critical",
+     "high"
+    ]
+   }
+  },
+  {
+   "id": "G14-mutation",
+   "kind": "mutation",
+   "params": {
+    "min_score": 0.8
+   }
+  },
+  {
+   "id": "G15-reproducibility",
+   "kind": "reproducibility",
+   "params": {
+    "required": false
+   }
+  },
+  {
+   "id": "G16-human-review",
+   "kind": "human_review",
+   "params": {
+    "required": false
+   }
+  }
+ ]
+}

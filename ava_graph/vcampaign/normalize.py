@@ -207,6 +207,10 @@ def _norm_sim(rec, work, stage, spec, cid, oc) -> Dict[str, Any]:
         r["reason"] = f"{len(hits)} SIM_RESULT lines in sim.log (expected 1)"
         return r
     verdict, n, fails = hits[0][0], int(hits[0][1]), int(hits[0][2])
+    if n == 0:      # the testbench compared nothing: no verdict either way (#257)
+        r["tool_specific"] = {"vectors": 0, "fails": fails, "result_line": f"SIM_RESULT {verdict} n=0 fails={fails}"}
+        r["reason"] = "the testbench checked 0 vectors"
+        return r
     r["classification"] = "PASS" if verdict == "PASS" and fails == 0 else "FAIL"
     r["tool_specific"] = {"vectors": n, "fails": fails, "result_line": f"SIM_RESULT {verdict} n={n} fails={fails}"}
     r["failure_signatures"] = sorted({_sig(stage.get("check"), m[1]) for m in SIM_MISMATCH.findall(text)})
