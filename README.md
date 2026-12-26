@@ -8,7 +8,6 @@
 
 [![CI](https://github.com/HUNT-001/ai-chip-design-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/HUNT-001/ai-chip-design-platform/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12-blue)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-2237%20passing-brightgreen)](#testing)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 [![Verilator](https://img.shields.io/badge/verilator-5.x-orange)](https://verilator.org)
 [![SymbiYosys](https://img.shields.io/badge/formal-SymbiYosys%20%2B%20z3-purple)](https://symbiyosys.readthedocs.io)
@@ -160,7 +159,7 @@ is not the crash. It is the green result that means nothing.
 | **Pipeline agents** | 12 (`AGENT_A` … `AGENT_L`) + 66 `AGENT_H` modules imported by the orchestrator (73 files in `AGENT_H/`) |
 | **Runs without EDA tools** | Yes — core loop and most agents are pure Python |
 | **Real tools when present** | Verilator, Spike ISS, Yosys, SymbiYosys + z3, RISC-V GCC |
-| **Test suite** | see the [Tests badge](#testing) (`./run_tests.sh`; CI has no toolchain and skips more) |
+| **Test suite** | the last line of `./run_tests.sh` (CI has no toolchain and skips more) |
 | **VOE experiments** | 17 ledger records — 9 promoted, 4 rejected, 2 underpowered, 1 not evaluable, 1 not met |
 | **Verification corpus** | 10 design boards, incl. cv32e40p FIFO, Ibex ALU, and two stochastic benchmarks |
 | **Python** | 3.10, 3.11, 3.12 |
@@ -235,7 +234,7 @@ cd voe_bench && python3 run_default_cached.py --mock
 ```
 
 Expected: the pipeline writes a JSON report under `sim_runs/`, the suite reports
-a clean pass with zero failures (the count is on the Tests badge), and the VOE runner prints a pre-registration digest
+a clean pass with zero failures (the count is in its last line), and the VOE runner prints a pre-registration digest
 followed by a verdict against the committed rule.
 
 ---
@@ -631,7 +630,7 @@ them:
 
 | Claim | Command | Expected | Tools |
 |---|---|---|---|
-| The suite passes | `./run_tests.sh` | zero failures; the count is on the Tests badge | none |
+| The suite passes | `./run_tests.sh` | zero failures; the count is in its last line | none |
 | `sat_mac` is a valid stochastic benchmark | `cd voe_stoch && python3 characterise.py --seeds 40` | `ELIGIBLE`, 0 < P(detect) < 1, controls pass | Verilator |
 | `pfifo` is a valid stochastic benchmark | `cd voe_stoch2 && python3 characterise.py --seeds 24` | `ELIGIBLE` at 256–4096 cycles, table above | Verilator |
 | The two boards are one regime, not two | `cd voe_bench && python3 run_stoch_transfer.py --real --seeds 24` | `ONE REGIME` — gate does not pass | Verilator |
