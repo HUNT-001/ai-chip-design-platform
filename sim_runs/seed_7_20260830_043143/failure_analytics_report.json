@@ -1,7 +1,0 @@
-{
-  "schema_version": "2.1.0",
-  "agent": "failure_analytics",
-  "status": "skipped",
-  "reason": "no failures",
-  "pass": true
-}

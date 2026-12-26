@@ -1,7 +1,0 @@
-{
-  "schema_version": "2.1.0",
-  "agent": "vsm4_verifier",
-  "status": "skipped",
-  "reason": "no vsm4_trace",
-  "pass": true
-}

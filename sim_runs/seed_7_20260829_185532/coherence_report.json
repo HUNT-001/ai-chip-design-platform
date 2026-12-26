@@ -1,7 +1,0 @@
-{
-  "schema_version": "2.1.0",
-  "agent": "coherence_verifier",
-  "status": "skipped",
-  "reason": "no coherence_trace",
-  "pass": true
-}
