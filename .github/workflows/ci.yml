@@ -284,3 +284,49 @@ jobs:
 
           asyncio.run(main())
           EOF
+
+  # The tests in tests/*_realtools.py drive Verilator, Icarus, Yosys and z3 for real and skip
+  # themselves when any is missing, which on the jobs above is always (#271).  This job installs
+  # the tools and fails when those tests skip: scripts/ci_require_ran.py reads the JUnit report and
+  # fails on any skip, on an empty report, and on a file that produced no test.  It is not a
+  # required check, so a tool install that breaks upstream does not block merges, but it has no
+  # continue-on-error either: a failure here shows as a red check.
+  realtools:
+    name: Real EDA tools (not required)
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install the tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends verilator iverilog yosys z3 bubblewrap make g++
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          python -m pip install --upgrade pip
+          pip install pytest pytest-asyncio "cocotb==2.0.1"
+          pip install pydantic pydantic-settings python-dotenv pyyaml httpx tenacity loguru "jsonschema>=4.0"
+          echo "AVA_REQUIRE_BWRAP=1" >> "$GITHUB_ENV"
+
+      - name: Tool versions
+        run: |
+          for t in verilator iverilog yosys yosys-smtbmc z3 cocotb-config bwrap; do
+            printf '%-14s %s\n' "$t" "$(command -v "$t" || echo MISSING)"
+          done
+          verilator --version; iverilog -V 2>&1 | head -1; yosys -V; z3 --version
+          cocotb-config --version; bwrap --version
+
+      - name: Run the real-tools tests
+        run: |
+          python -m pytest tests/*_realtools.py --import-mode=importlib -p no:cacheprovider \
+            --tb=short -rs --junitxml=realtools-junit.xml
+
+      - name: Fail if any real-tools test skipped
+        if: success() || failure()
+        run: python scripts/ci_require_ran.py realtools-junit.xml tests/*_realtools.py
