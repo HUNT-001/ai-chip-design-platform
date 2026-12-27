@@ -6,6 +6,10 @@ thing.  The synthetic index has the shape ``evidence.load`` produces; it is a fi
 not a record of any tool run, and the reports say so.
 
     for s in SCENARIOS: got = run_scenario(s, repo, tmp)   # -> {"ok", "expected", "got"}
+
+The expectations in ``SCENARIOS`` were fixed under policy 1.0.0 and still hold when it is named.  Policy 1.1.0
+(the default since #281) caps readiness at INCOMPLETE while a requirement is unmapped; REQ-TOP-02 is unmapped
+and unwaived in every scenario, so ``EXPECT_UNDER`` lowers the three states that were above INCOMPLETE.
 """
 from __future__ import annotations
 
@@ -20,16 +24,17 @@ from ava_evidence import manifest as M
 from ..vcampaign import stages as ST
 from . import assess as AS
 from . import waivers as WV
+from .policy import DEFAULT_POLICY
 
-CAT, REQ, POL = "phase18/catalog.json", "phase18/requirements.json", "phase18/policy.json"
+CAT, REQ, POL = "phase18/catalog.json", "phase18/requirements.json", DEFAULT_POLICY
 STRENGTH = {"verilator_build": "build", "icarus_build": "build", "cocotb_build": "build", "verilator_run": "sampled",
             "icarus_run": "sampled", "cocotb_test": "sampled"}
 AS_OF = "2026-12-24"
 
 
-def load_inputs(repo: Path) -> Dict[str, Any]:
+def load_inputs(repo: Path, policy: str = POL) -> Dict[str, Any]:
     ld = lambda p: json.loads((Path(repo) / p).read_text(encoding="utf-8"))  # noqa: E731
-    return {"catalog": ld(CAT), "requirements": ld(REQ), "policy": ld(POL)}
+    return {"catalog": ld(CAT), "requirements": ld(REQ), "policy": ld(policy)}
 
 
 def synthetic_index(repo: Path, catalog: Dict[str, Any], work: Optional[Path] = None) -> Dict[str, Any]:
@@ -360,6 +365,20 @@ SCENARIOS = [
       {"state": "NOT_READY", "gate": {"G06-evidence-integrity": "FAIL"}, "coverage_finding": "HASH_MISMATCH"}),
 ]
 
+# Per policy file: keys that replace a scenario's 1.0.0 expectation.  Under 1.1.0 the open REQUIREMENT_UNMAPPED
+# gap for REQ-TOP-02 makes gate G01b INCOMPLETE, so no scenario can be above INCOMPLETE.
+EXPECT_UNDER: Dict[str, Dict[str, Dict[str, Any]]] = {
+    "phase18/policy-1.1.0.json": {
+        "S01": {"state": "INCOMPLETE", "gate": {"G01b-trace-all": "INCOMPLETE"}, "gap": "REQUIREMENT_UNMAPPED"},
+        "S14": {"state": "INCOMPLETE"},
+        "S20": {"state": "INCOMPLETE"},
+    },
+}
+
+
+def expected(s: Dict[str, Any], policy: str = POL) -> Dict[str, Any]:
+    return {**s["expect"], **EXPECT_UNDER.get(policy, {}).get(s["id"], {})}
+
 
 def prepare(repo: Path, tmp: Path) -> Path:
     """A scratch copy of what the scenarios read (catalog sources and the phase18 files)."""
@@ -371,13 +390,13 @@ def prepare(repo: Path, tmp: Path) -> Path:
     return dst
 
 
-def run_scenario(s: Dict[str, Any], repo: Path, tmp: Path) -> Dict[str, Any]:
+def run_scenario(s: Dict[str, Any], repo: Path, tmp: Path, policy: str = POL) -> Dict[str, Any]:
     work = Path(tmp) / s["id"]
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True)
     r = prepare(repo, work)
-    ins = load_inputs(r)
+    ins = load_inputs(r, policy)
     ctx = {"repo": r, "work": work / "runs", "idx": synthetic_index(r, ins["catalog"]), "waivers": {}, "mutation": None,
            **copy.deepcopy(ins)}
     ctx["work"].mkdir()
@@ -389,8 +408,8 @@ def run_scenario(s: Dict[str, Any], repo: Path, tmp: Path) -> Dict[str, Any]:
     return {"assessment": a, "ctx": ctx}
 
 
-def check(s: Dict[str, Any], a: Dict[str, Any]) -> Dict[str, Any]:
-    e, got, bad = s["expect"], {}, []
+def check(s: Dict[str, Any], a: Dict[str, Any], policy: str = POL) -> Dict[str, Any]:
+    e, got, bad = expected(s, policy), {}, []
     gates = {g["gate_id"]: g["outcome"] for g in a["gates"]}
     got["state"] = a["readiness"]["state"]
     if "state" in e and got["state"] != e["state"]:
@@ -442,7 +461,7 @@ def check(s: Dict[str, Any], a: Dict[str, Any]) -> Dict[str, Any]:
     return {"ok": not bad, "problems": bad, "got": got, "expected": e}
 
 
-def run_all(repo: Path, out: Path) -> List[Dict[str, Any]]:
+def run_all(repo: Path, out: Path, policy: str = POL) -> List[Dict[str, Any]]:
     """Every scenario; S23 compares S01's assessment (older revision) with S17's (newer)."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -450,23 +469,24 @@ def run_all(repo: Path, out: Path) -> List[Dict[str, Any]]:
     for s in SCENARIOS:
         if s["id"] == "S23":
             continue
-        res = run_scenario(s, repo, out / "work")
+        res = run_scenario(s, repo, out / "work", policy)
         a = res["assessment"]
         kept[s["id"]] = a
-        c = check(s, a)
+        c = check(s, a, policy)
         rows.append({"id": s["id"], "name": s["name"], **c, "gates": {g["gate_id"]: g["outcome"] for g in a["gates"]},
                      "gap_classes": sorted({g["class"] for g in a["gaps"]}), "assessment_digest": a["assessment_digest"]})
     old, new = kept["S01"], kept["S17"]
     ch = sorted(t for t in old["tests"] if old["tests"][t]["state"] != new["tests"][t]["state"])
     exp = ["t_alu_cocotb", "t_alu_formal", "t_alu_sim", "t_top_random_iv", "t_top_random_vl", "t_top_smoke"]
-    ok = (old["readiness"]["state"] == "READY_FOR_ENGINEERING_REVIEW" and new["readiness"]["state"] == "INCOMPLETE"
+    old_exp = expected(SCENARIOS[0], policy)["state"]
+    ok = (old["readiness"]["state"] == old_exp and new["readiness"]["state"] == "INCOMPLETE"
           and old["inputs"]["target"]["design_sources"] != new["inputs"]["target"]["design_sources"] and ch == exp)
     rows.insert(22, {"id": "S23", "name": next(s["name"] for s in SCENARIOS if s["id"] == "S23"), "ok": ok,
                      "problems": [] if ok else [f"changed tests {ch} != {exp}"],
                      "got": {"old": old["readiness"]["state"], "new": new["readiness"]["state"], "tests_changed": ch},
-                     "expected": {"old": "READY_FOR_ENGINEERING_REVIEW", "new": "INCOMPLETE", "tests_changed": exp}})
+                     "expected": {"old": old_exp, "new": "INCOMPLETE", "tests_changed": exp}})
     # reproducibility: the same scenario twice gives the same assessment digest
-    again = run_scenario(SCENARIOS[0], repo, out / "work2")["assessment"]
+    again = run_scenario(SCENARIOS[0], repo, out / "work2", policy)["assessment"]
     rows.append({"id": "R01", "name": "same inputs, same assessment digest (S01 run twice)",
                  "ok": False, "problems": [], "got": {"a": kept["S01"]["assessment_digest"],
                                                       "b": again["assessment_digest"]}, "expected": "equal"})

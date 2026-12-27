@@ -20,6 +20,7 @@ from pathlib import Path
 from . import closure as CL
 from . import dossier as DS
 from . import mutation as MT
+from . import policy as PO
 from . import service as SV
 from . import waivers as WV
 
@@ -32,7 +33,7 @@ def _inputs(ap):
     ap.add_argument("--repo", default=".")
     ap.add_argument("--catalog", default="phase18/catalog.json")
     ap.add_argument("--requirements", default="phase18/requirements.json")
-    ap.add_argument("--policy", default="phase18/policy.json")
+    ap.add_argument("--policy", default=PO.DEFAULT_POLICY)
     ap.add_argument("--campaigns", action="append", default=[], help="a campaign root (searched for vspec.json)")
     ap.add_argument("--waivers")
     ap.add_argument("--mutation")
