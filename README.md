@@ -221,13 +221,14 @@ No EDA toolchain required for any of these.
 ```bash
 git clone https://github.com/HUNT-001/ai-chip-design-platform.git
 cd ai-chip-design-platform
+python3 -m venv .venv && . .venv/bin/activate   # Ubuntu 24.04 refuses pip into the system Python (PEP 668)
 pip install -r requirements.txt
 
-# 1. Run the pipeline against an RTL file
-python ava_patched.py --rtl path/to/your_core.sv --microarch in_order
+# 1. Run the pipeline against an RTL file (any .sv; this one is in the repository)
+python ava_patched.py --rtl phase15/rtl/mc_top.sv --microarch in_order
 
 # 2. Run the test suite
-./run_tests.sh
+bash run_tests.sh
 
 # 3. Run a VOE experiment in mock mode (no tools needed)
 cd voe_bench && python3 run_default_cached.py --mock
@@ -236,6 +237,13 @@ cd voe_bench && python3 run_default_cached.py --mock
 Expected: the pipeline writes a JSON report under `sim_runs/`, the suite reports
 a clean pass with zero failures (the count is in its last line), and the VOE runner prints a pre-registration digest
 followed by a verdict against the committed rule.
+
+Here is what those steps give on a machine without EDA tools. I measured it from a fresh clone on Ubuntu 24.04 (#279).
+
+- Step 1 exits 3 and prints `Status: incomplete`. No simulator ran, so no verifier observed anything; that is the correct verdict, not a broken install. The report is still written to `sim_runs/<run>/`.
+- Step 2 uses the first Python that has both pytest and pytest-asyncio, trying `/usr/bin/python3` first. In a fresh venv that is the venv's Python. The suite takes about 10 minutes.
+- If Verilator is installed, install bubblewrap too (`sudo apt install bubblewrap`). Tool stages refuse to run without a sandbox (#265), so two real-Verilator tests fail.
+- If the Ibex fusesoc venv is set up, `test_ibex_rvfi_tracer.py::test_end_to_end_on_the_real_simulator` fails until you run `bash validation/ibex/build_ibex.sh`. That is on purpose: it does not skip when the tools are there.
 
 ---
 
