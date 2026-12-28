@@ -45,6 +45,7 @@ from .intel import clusters as IC, explain as IE, history as IH, impact as II
 from .intel import investigate as IV, recommend as IR
 from .intel import debug as ID, patch as IP
 from .ingest import design, git as gitin, records
+from .readiness.policy import DEFAULT_POLICY
 from .store import GraphStore
 
 ROLES = {"reader": 1, "ingester": 2, "admin": 3}
@@ -746,7 +747,7 @@ def _ld(d, n):
 def _readiness_inputs(svc, a):
     return {"catalog": _s(a, "catalog", False, INPUT_PATH) or "phase18/catalog.json",
             "requirements": _s(a, "requirements", False, INPUT_PATH) or "phase18/requirements.json",
-            "policy": _s(a, "policy", False, INPUT_PATH) or "phase18/policy.json",
+            "policy": _s(a, "policy", False, INPUT_PATH) or DEFAULT_POLICY,
             "as_of": _s(a, "as_of", True, DATE)}
 
 
@@ -855,7 +856,7 @@ def op_readiness_verify(svc, a, b):
     pick = lambda w, dflt: next((p for p in paths if w in p), dflt)  # noqa: E731
     ins = {"catalog": pick("catalog", "phase18/catalog.json"), "requirements": pick("requirements",
                                                                                     "phase18/requirements.json"),
-           "policy": pick("policy", "phase18/policy.json"), "as_of": old["inputs"]["as_of"]}
+           "policy": pick("policy", DEFAULT_POLICY), "as_of": old["inputs"]["as_of"]}
     asm, _ = _readiness_run(svc, ins)
     return DS.verify(x, asm)
 

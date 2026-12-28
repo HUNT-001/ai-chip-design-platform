@@ -29,6 +29,9 @@ import re
 from typing import Any, Dict, List, Optional
 
 SCHEMA = "ava-verification-policy/1.0"
+# The policy a run uses when none is named (#281). 1.1.0 leaves readiness INCOMPLETE while any requirement is
+# unmapped; 1.0.0 (phase18/policy.json) is unchanged and still loads when named.
+DEFAULT_POLICY = "phase18/policy-1.1.0.json"
 OUTCOMES = ("PASS", "FAIL", "BLOCKED", "INCOMPLETE", "WAIVED", "NOT_APPLICABLE", "UNKNOWN")
 READINESS = ("NOT_ASSESSED", "BLOCKED", "INCOMPLETE", "NOT_READY", "CONDITIONALLY_READY",
              "READY_FOR_ENGINEERING_REVIEW")

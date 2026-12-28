@@ -20,8 +20,9 @@ sys.path.insert(0, str(ROOT))
 
 from ava_graph.planning import engine as PE  # noqa: E402
 from ava_graph.readiness import closure as CL, dossier as DS, service as RS  # noqa: E402
+from ava_graph.readiness.policy import DEFAULT_POLICY  # noqa: E402
 
-CAT, REQ, POL = "phase18/catalog.json", "phase18/requirements.json", "phase18/policy.json"
+CAT, REQ, POL = "phase18/catalog.json", "phase18/requirements.json", DEFAULT_POLICY
 AS_OF = "2026-12-24"
 PARTIAL = ["t_top_smoke", "t_rst_sim", "t_alu_sim", "t_fifo_sim"]     # a reduced first round, as a quick check would
 
