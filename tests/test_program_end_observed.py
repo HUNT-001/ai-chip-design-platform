@@ -145,3 +145,53 @@ def test_an_rtl_interrupt_is_incomplete_for_the_interrupt_only(tmp_path):
 def test_short_clean_runs_pass_once_they_end(tmp_path, n):
     o, a = _both(tmp_path, *with_ending(_log(n), _log(n)))
     assert o["verdict"] == "pass" and a["exit"] == 0, (o, a)
+
+
+# ── validation/ibex/compare.py's views of the recorded Ibex runs ─────────────
+
+PROGRAMS = ("arith_branch", "csr", "loadstore", "muldiv")
+#: The fields the Ibex trace cannot report, skipped as the validation runs them.
+IBEX_SKIPS = ("--skip-fields", "privilege", "csr_writes", "trap")
+
+
+def _ibex_pair(prog):
+    val = REPO_ROOT / "validation" / "ibex"
+    ibex = _load(f"pe_trace_{prog}", val / "trace_to_commitlog.py")
+    spike = _load(f"pe_spike_{prog}", val / "spike_to_commitlog.py")
+    fix = val / "fixtures"
+    return (ibex.declared_log(ibex.convert_file(str(fix / f"{prog}.ibex.log"))),
+            spike.declared_log(spike.convert((fix / f"{prog}.spike.log").read_text(encoding="utf-8"),
+                                             fix / f"{prog}.elf")))
+
+
+@pytest.mark.parametrize("prog", PROGRAMS)
+def test_every_cut_view_of_a_recorded_ibex_run_passes(prog):
+    """The view cut at the ISS loop and the view cut at the halt store both end
+    with no loop left; the Ibex declared halt is what shows the program ended."""
+    res = cmp_.compare_pair(*_ibex_pair(prog), IBEX_SKIPS)
+    for view in ("agent_d_raw", "agent_d_cut", "agent_d_at_halt"):
+        assert res[view]["exit"] == 0, (prog, view, res[view])
+
+
+@pytest.mark.parametrize("prog", PROGRAMS)
+def test_the_cut_view_does_not_pass_an_rtl_log_that_misses_the_halt_store(prog):
+    """The RTL log stops one record before its halt store.  No view may pass."""
+    rtl, iss = _ibex_pair(prog)
+    res = cmp_.compare_pair(rtl[:-1], iss, IBEX_SKIPS)
+    for view in ("orchestrator", "agent_d_raw", "agent_d_cut"):
+        v = res[view]
+        assert v.get("verdict", {0: "pass"}.get(v.get("exit"))) != "pass", (prog, view, v)
+
+
+# ── one log empty: never a pass (the orchestrator) ───────────────────────────
+
+@pytest.mark.parametrize("side", ["rtl", "iss"])
+def test_the_orchestrator_calls_one_empty_log_incomplete(tmp_path, side):
+    rtl, iss = with_ending(_log(), _log())
+    if side == "rtl":
+        rtl = []
+    else:
+        iss = []
+    o = cmp_.orchestrator(rtl, iss, tmp_path / "o")
+    assert (o["verdict"], o["findings"]) == ("incomplete", []), o
+    assert REASON in o["unobserved"], o

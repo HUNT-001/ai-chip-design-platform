@@ -162,7 +162,9 @@ def compare_pair(rtl, iss, agent_d_extra: Sequence[str] = ()) -> Dict[str, Any]:
             "agent_d_raw": agent_d(rtl, iss, td, agent_d_extra, IBEX_RTL_ENDED),
             "cut": {"summary": summary, "finding": finding.description if finding else None,
                     "rtl_entries": len(split(rc)[1]), "iss_entries": len(split(ic)[1])},
-            "agent_d_cut": agent_d(rc, ic, td, agent_d_extra),
+            # Cut at the ISS loop: no loop is left on either side, so the
+            # declaration is what shows the program ended (#283).
+            "agent_d_cut": agent_d(rc, ic, td, agent_d_extra, IBEX_RTL_ENDED),
         }
         h = cut_at_halt(rtl, iss)
         res["halt_cut"] = None if h is None else h[2]
