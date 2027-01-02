@@ -90,6 +90,10 @@ def pair(prog, view):
     return copy.deepcopy(cut[0]), copy.deepcopy(cut[1])
 
 
+#: The Ibex testbench's declared stop (validation/ibex/compare.py).
+HALT = cmp_.IBEX_RTL_ENDED
+
+
 def run(comparator, rtl, iss, agent_d_extra=(), rtl_ended=None):
     with tempfile.TemporaryDirectory() as td:
         if comparator == "orchestrator":
@@ -99,10 +103,10 @@ def run(comparator, rtl, iss, agent_d_extra=(), rtl_ended=None):
 
 @functools.lru_cache(maxsize=None)
 def _result(prog, view, comparator):
-    # The harness declares why the Ibex log stopped; only the raw view needs it
-    # (the halt view has no Spike self-loop left to align on).
-    declared = cmp_.IBEX_RTL_ENDED if view == "raw" else None
-    return run(comparator, *pair(prog, view), rtl_ended=declared)
+    # The harness declares why the Ibex log stopped.  The raw view aligns on it;
+    # the halt view has no Spike self-loop left, so the declaration is what shows
+    # the program ended (#283).
+    return run(comparator, *pair(prog, view), rtl_ended=HALT)
 
 
 def result(prog, view, comparator):
@@ -322,14 +326,14 @@ ORCH_DECLARED_GAPS = frozenset({"field_not_reported:trap:rtl", "field_not_report
 
 
 def detects(comparator, rtl, iss):
-    res = run(comparator, rtl, iss, AGENT_D_EXTRA)
+    res = run(comparator, rtl, iss, AGENT_D_EXTRA, HALT)
     if comparator == "orchestrator":
         return bool(res["findings"]) or bool(set(res["unobserved"]) - ORCH_DECLARED_GAPS)
     return res["exit"] in (1, 3)
 
 
 def test_c_the_orchestrators_declared_gaps_are_exactly_trap_csrs_and_privilege():
-    res = run("orchestrator", *pair(BASE_PROG, "halt"))
+    res = run("orchestrator", *pair(BASE_PROG, "halt"), rtl_ended=HALT)
     assert not res["findings"] and set(res["unobserved"]) == ORCH_DECLARED_GAPS, res
 
 
@@ -340,7 +344,7 @@ def test_c_detection_matches_the_spike_table(row, comparator):
     if row in table.FINDING_ROWS:
         # Both headers list mem_writes, so null is "no store" (#192): a store
         # mismatch, not the "could not compare" detects() would also accept.
-        res = run(comparator, rtl, iss, AGENT_D_EXTRA)
+        res = run(comparator, rtl, iss, AGENT_D_EXTRA, HALT)
         assert has_mismatch(comparator, res), (row, comparator, res)
         return
     spike_detects = (row, comparator) not in table.KNOWN_GAPS
@@ -369,7 +373,7 @@ def test_c_the_declared_skips_are_exactly_what_the_channel_cannot_report(tmp_pat
     skipped = set(AGENT_D_EXTRA[1:])
     assert AGENT_D_EXTRA[0] == "--skip-fields" and skipped <= set(SKIP_REPORTED_AS), skipped
 
-    bare = run("agent_d", rtl, iss)
+    bare = run("agent_d", rtl, iss, rtl_ended=HALT)
     assert bare["exit"] == 3, bare
     named = {reason.split(":")[1] for reason in bare["incomplete_reasons"]}
     assert named == {SKIP_REPORTED_AS[f] for f in skipped}, (named, skipped)
@@ -379,7 +383,7 @@ def test_c_the_declared_skips_are_exactly_what_the_channel_cannot_report(tmp_pat
     r, i = tmp_path / "rtl.jsonl", tmp_path / "iss.jsonl"
     for path, log in ((r, rtl), (i, iss)):
         path.write_text("".join(json.dumps(e) + "\n" for e in log), encoding="utf-8")
-    result = cc.compare_logs(str(r), str(i), cfg=cc.CompareConfig(skip_fields=frozenset(skipped)),
+    result = cc.compare_logs(str(r), str(i), cfg=cc.CompareConfig(skip_fields=frozenset(skipped), rtl_ended=HALT),
                              stop_on_first=False)
     assert result.passed and result.incomplete_reasons == [], result.incomplete_reasons
     assert set(result.config["skip_fields"]) == skipped, result.config["skip_fields"]

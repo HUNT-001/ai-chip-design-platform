@@ -162,13 +162,17 @@ def compare_pair(rtl, iss, agent_d_extra: Sequence[str] = ()) -> Dict[str, Any]:
             "agent_d_raw": agent_d(rtl, iss, td, agent_d_extra, IBEX_RTL_ENDED),
             "cut": {"summary": summary, "finding": finding.description if finding else None,
                     "rtl_entries": len(split(rc)[1]), "iss_entries": len(split(ic)[1])},
-            "agent_d_cut": agent_d(rc, ic, td, agent_d_extra),
+            # Cut at the ISS loop: no loop is left on either side, so the
+            # declaration is what shows the program ended (#283).
+            "agent_d_cut": agent_d(rc, ic, td, agent_d_extra, IBEX_RTL_ENDED),
         }
         h = cut_at_halt(rtl, iss)
         res["halt_cut"] = None if h is None else h[2]
         if h is not None:
-            res["orchestrator_at_halt"] = orchestrator(h[0], h[1], td / "orch_halt")
-            res["agent_d_at_halt"] = agent_d(h[0], h[1], td, agent_d_extra)
+            # Both logs end on the halt store with no self-loop left: the
+            # declaration is what shows the program ended (#283).
+            res["orchestrator_at_halt"] = orchestrator(h[0], h[1], td / "orch_halt", IBEX_RTL_ENDED)
+            res["agent_d_at_halt"] = agent_d(h[0], h[1], td, agent_d_extra, IBEX_RTL_ENDED)
         return res
 
 

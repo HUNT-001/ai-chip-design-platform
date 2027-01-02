@@ -25,6 +25,8 @@ from pathlib import Path
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from log_ending import ended, with_ending  # noqa: E402,F401
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
@@ -52,7 +54,7 @@ def _pair(rtl_w, iss_w, at=3):
     iss = [_e(i, [_w()]) for i in range(N)]
     rtl[at] = _e(at, rtl_w)
     iss[at] = _e(at, iss_w)
-    return rtl, iss
+    return with_ending(rtl, iss)
 
 
 # name -> (rtl, iss, expected_to_fail)  -- expectation from the schema.
@@ -64,8 +66,8 @@ CASES = {
     "missing_store_rtl": (*_pair([], [_w()]), True),
     "missing_store_iss": (*_pair([_w()], []), True),
     "one_sided_key": (
-        [_e(i, [_w()]) for i in range(N)],
-        [_e(i, [_w()]) if i != 3 else _e(i) for i in range(N)], True),
+        *with_ending([_e(i, [_w()]) for i in range(N)],
+                     [_e(i, [_w()]) if i != 3 else _e(i) for i in range(N)]), True),
     "hex_vs_int_same_value": (
         *_pair([_w(addr=0x80001000, data=42)], [_w()]), False),
 }
@@ -129,7 +131,7 @@ def _instr_pair(rtl_word, iss_word="0x00a12023", at=3):
     rtl = [_e(i) for i in range(N)]
     iss = [_e(i) for i in range(N)]
     rtl[at]["instr"], iss[at]["instr"] = rtl_word, iss_word
-    return rtl, iss
+    return with_ending(rtl, iss)
 
 
 # name -> (rtl, iss, expected_to_fail)  -- expectation from the schema.
@@ -489,7 +491,7 @@ def _pt(rtl=None, iss=None, drop_rtl=(), drop_iss=(), trap=None, declared=None):
                 e["schema_version"] = "2.2.0"
             logs[n] = [{"_header": {"schema_version": "2.2.0",
                                     "fields_reported": list(fields)}}] + recs
-    return logs[0], logs[1]
+    return with_ending(logs[0], logs[1])
 
 
 ALL = ("csrs", "priv", "regs", "trap")

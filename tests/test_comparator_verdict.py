@@ -28,6 +28,8 @@ import sys
 import pytest
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from log_ending import ended, with_ending  # noqa: E402,F401
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
@@ -57,8 +59,9 @@ _PCS = [f"0x{0x80000000 + 4 * i:08x}" for i in range(_N)]
 
 
 def _log(pcs, regs=None):
-    return [{"pc": p, "instr": "0x00000013", "regs": dict(regs or {})}
-            for p in pcs]
+    """The records, then the program's `j .`, so a clean run is seen to end (#283)."""
+    return ended([{"pc": p, "instr": "0x00000013", "regs": dict(regs or {})}
+                  for p in pcs])
 
 
 def _stub_sims(monkeypatch, rtl_log):

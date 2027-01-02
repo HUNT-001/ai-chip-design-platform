@@ -39,6 +39,8 @@ from pathlib import Path
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from log_ending import ended, with_ending  # noqa: E402,F401
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
@@ -86,8 +88,8 @@ def _canonical(name, upto):
     return out
 
 
-SMOKE = _canonical("rv32im_smoke", 68)      # through the terminal self-loop
-TRAP = _canonical("csr_trap", 18)           # through the machine ecall
+SMOKE = ended(_canonical("rv32im_smoke", 68))   # through the terminal self-loop, retired twice
+TRAP = ended(_canonical("csr_trap", 18))    # through the machine ecall, then `j .`
 
 
 def _trap_index(log):
@@ -153,7 +155,7 @@ DECLARABLE = (_schema()["$defs"]["log_header"]["properties"]["_header"]
 # ── the inputs ───────────────────────────────────────────────────────────────
 
 def test_the_fixtures_are_what_the_cases_assume():
-    assert len(SMOKE) == 68 and not any(e["trap"] for e in SMOKE)
+    assert len(SMOKE) == 69 and not any(e["trap"] for e in SMOKE)    # 68 recorded + one more `j .`
     assert sum(1 for e in TRAP if e["trap"]) == 1
     assert sorted({k for e in TRAP for k in e} & set(DECLARABLE)) == SPIKE_FIELDS
 
@@ -310,7 +312,9 @@ def test_a_real_ibex_pair_names_the_trap_channel_once_declared(tmp_path):
     iss = spike.convert((fx / "muldiv.spike.log").read_text(encoding="utf-8"), fx / "muldiv.elf")
     cut = cmp_.cut_at_halt(rtl, iss)
     rtl, iss = cut[0], cut[1]
-    skips = ("--skip-fields", "privilege", "csr_writes")      # as the Ibex validation runs it
+    # As the Ibex validation runs it: its skips, and its declared halt, which is
+    # what shows the halt-cut logs ended (#283).
+    skips = ("--skip-fields", "privilege", "csr_writes", "--rtl-ended", json.dumps(cmp_.IBEX_RTL_ENDED))
     rc0, legacy, out0 = run(tmp_path, rtl, iss, *skips)
     assert rc0 == EXIT_PASS, out0
     ibex_fields = sorted({k for e in rtl for k in e} & set(DECLARABLE))

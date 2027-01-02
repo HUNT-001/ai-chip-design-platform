@@ -37,6 +37,8 @@ from pathlib import Path
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from log_ending import ended, with_ending  # noqa: E402,F401
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
@@ -154,7 +156,7 @@ def _pair(rtl_csrs, iss_csrs):
     rtl = [_rec(i, {"mscratch": f"0x{i:08x}"}) for i in range(N)]
     iss = copy.deepcopy(rtl)
     rtl[AT]["csrs"], iss[AT]["csrs"] = copy.deepcopy(rtl_csrs), copy.deepcopy(iss_csrs)
-    return rtl, iss
+    return with_ending(rtl, iss)
 
 
 @pytest.mark.parametrize("comparator", COMPARATORS)

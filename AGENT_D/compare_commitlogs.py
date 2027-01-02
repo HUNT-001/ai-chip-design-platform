@@ -1976,6 +1976,12 @@ def _reader_thread(
 #: terminal self-loop: its testbench halted on a store to `addr` (#178).
 HALT_WRITE = "halt_write"
 RTL_STOPPED_BEFORE_LOOP = "rtl_stopped_before_terminal_loop"
+#: Both logs ended together with no terminal self-loop on either side and no
+#: declared stop that holds: the program was not seen to end, so the run is
+#: incomplete (#283).  With no ISS loop, a declared halt holds only if both logs
+#: end on a store to its address.  The same rule as
+#: `ava_patched.program_end_not_observed`.
+PROGRAM_END_NOT_OBSERVED = "program_end_not_observed"
 
 
 class _DeclaredStop:
@@ -2146,6 +2152,32 @@ def compare(
     stop = _DeclaredStop(cfg.rtl_ended) if cfg.rtl_ended is not None else None
     stop_checked = False
     program_end: Optional[Dict[str, Any]] = None
+    # Each side's last entry, and whether it has two consecutive entries at one
+    # PC (a terminal self-loop) (#283).
+    last_seen: Dict[str, Any] = {"RTL": None, "ISS": None}
+    # The PC of each side's first self-loop, and whether the log then left it:
+    # only a loop that runs to the end of the log is the program's end (#283).
+    loop_pc: Dict[str, Any] = {"RTL": None, "ISS": None}
+    left_loop: Dict[str, bool] = {"RTL": False, "ISS": False}
+
+    def _see_pc(side: str, e: "CommitEntry") -> None:
+        if loop_pc[side] is not None:
+            if e.pc != loop_pc[side]:
+                left_loop[side] = True
+        elif last_seen[side] is not None and e.pc == last_seen[side].pc:
+            loop_pc[side] = e.pc
+        last_seen[side] = e
+
+    def _ends_in_loop(side: str) -> bool:
+        return loop_pc[side] is not None and not left_loop[side]
+
+    def _end_not_observed() -> bool:
+        if _ends_in_loop("RTL") or _ends_in_loop("ISS"):
+            return False
+        if stop is None or stop.problems():
+            return True
+        last_iss = last_seen["ISS"]
+        return last_iss is None or int(str(stop.declared["addr"]), 0) not in last_iss.store_addrs
 
     def _add(m: Mismatch) -> None:
         m.repro_cmd      = repro_cmd
@@ -2237,6 +2269,7 @@ def compare(
                     rtl_done = True
                 else:
                     r = item
+                    _see_pc("RTL", r)
                     if stop is not None:
                         stop.see_rtl(r)
 
@@ -2246,6 +2279,7 @@ def compare(
                     iss_done = True
                 else:
                     i = item
+                    _see_pc("ISS", i)
                     if stop is not None:
                         stop.see_iss(i)
 
@@ -2422,6 +2456,8 @@ def compare(
 
     if rtl_hdr.get("interrupted"):
         not_reported.add(INTERRUPT_NOT_MODELLED)
+    elif both_ended and not _limit() and _end_not_observed():
+        not_reported.add(PROGRAM_END_NOT_OBSERVED)
 
     stats.elapsed_s = time.perf_counter() - t0
     _log.info(
@@ -2952,6 +2988,9 @@ def generate_sample_logs(output_dir: str = ".") -> None:
         _mk(7, 0x1018, mem_op="store", mem_addr=0x80000000, mem_val=0xDEAD,
             disasm="sw x3,0(x5)"),
         _mk(8, 0x101C, privilege="M", disasm="nop"),
+        # The program's end: `j .`, retired twice, as Spike does (#283).
+        _mk(9, 0x1020, 0x0000006F, disasm="j ."),
+        _mk(10, 0x1020, 0x0000006F, disasm="j ."),
     ]
 
     def _w(name: str, entries: List[Dict]) -> None:
@@ -3005,9 +3044,27 @@ class _TC:
     expect_type:     Optional[MismatchType] = None
     expect_field:    Optional[str]          = None
     cfg:             Optional[CompareConfig] = None
+    # Incomplete (exit 3, no mismatch) rather than passed or failed (#283).
+    expect_incomplete: bool                 = False
+
+
+def _ended(tc: _TC) -> _TC:
+    """A clean case as a complete run: both logs end in the same `j .`, retired
+    twice, or the run is not seen to end and is incomplete (#283)."""
+    if not tc.expect_pass or not tc.rtl or len(tc.rtl) != len(tc.iss):
+        return tc
+    step, pc = tc.iss[-1]["step"] + 1, int(tc.iss[-1]["pc"], 16) + 4
+    loop = [_mk(step, pc, 0x0000006F, disasm="j ."), _mk(step + 1, pc, 0x0000006F, disasm="j .")]
+    tc.rtl = tc.rtl + [dict(e) for e in loop]
+    tc.iss = tc.iss + [dict(e) for e in loop]
+    return tc
 
 
 def _build_tests() -> List[_TC]:
+    return [_ended(tc) for tc in _cases()]
+
+
+def _cases() -> List[_TC]:
     nop = lambda s, p: _mk(s, p)
     return [
         _TC("identical_pass",
@@ -3151,8 +3208,9 @@ def _build_tests() -> List[_TC]:
             expect_pass=True,
             cfg=CompareConfig(ignored_csrs=frozenset({0xC00}))),
 
-        _TC("empty_logs_pass",
-            rtl=[], iss=[], expect_pass=True),
+        _TC("empty_logs_incomplete",
+            # No program at all, so no end was seen: never a pass (#283).
+            rtl=[], iss=[], expect_pass=False, expect_incomplete=True),
 
         _TC("single_commit_pass",
             rtl=[_mk(1,0x1000,rd=1,rd_val=1)],
@@ -3243,6 +3301,11 @@ def run_self_tests(verbose: bool = False) -> bool:
                 ok  = False
                 why = (f"expected passed={tc.expect_pass} "
                        f"got passed={result.passed}")
+            elif tc.expect_incomplete:
+                if result.status != "incomplete" or result.mismatches:
+                    ok  = False
+                    why = (f"expected incomplete, got {result.status} with "
+                           f"{len(result.mismatches)} mismatches")
             elif not tc.expect_pass:
                 if not result.mismatches:
                     ok  = False

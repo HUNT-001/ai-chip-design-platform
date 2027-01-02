@@ -23,6 +23,8 @@ from pathlib import Path
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from log_ending import ended, with_ending  # noqa: E402,F401
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
@@ -38,6 +40,7 @@ def _e(i, instr="0x00a00293"):
 
 
 def _run(tmp_path, rtl, iss):
+    rtl, iss = with_ending(rtl, iss)
     sim = SpikeISS(timeout=30, run_dir=tmp_path / "orch")
     c = asyncio.run(sim._compare_results(
         {"commit_log": copy.deepcopy(rtl), "instructions": len(rtl)},

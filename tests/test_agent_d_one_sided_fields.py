@@ -26,6 +26,8 @@ from pathlib import Path
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from log_ending import ended, with_ending  # noqa: E402,F401
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
@@ -72,8 +74,8 @@ def _first(log, pred):
     return next(i for i, e in enumerate(log) if pred(e))
 
 
-SMOKE = _canonical("rv32im_smoke", 68)          # through the terminal self-loop at 67
-TRAP = _canonical("csr_trap", 18)               # through the machine ecall at 15
+SMOKE = ended(_canonical("rv32im_smoke", 68))   # through the terminal self-loop at 67, retired twice
+TRAP = ended(_canonical("csr_trap", 18))        # through the machine ecall at 15, then `j .`
 
 
 def _store_entry(log):

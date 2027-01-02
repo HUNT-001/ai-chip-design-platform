@@ -216,8 +216,10 @@ def _pair(prog):
 
 
 def _agent_d(rtl, iss, *extra):
+    """AGENT_D on a halt-cut pair, with the Ibex testbench's declared halt: both
+    logs end on that store, which is what shows the program ended (#283)."""
     with tempfile.TemporaryDirectory() as td:
-        return cmp_.agent_d(rtl, iss, Path(td), extra)
+        return cmp_.agent_d(rtl, iss, Path(td), extra, cmp_.IBEX_RTL_ENDED)
 
 
 def test_the_real_pairs_are_what_the_cases_assume():
