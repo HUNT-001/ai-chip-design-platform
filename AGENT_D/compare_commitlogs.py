@@ -2155,15 +2155,24 @@ def compare(
     # Each side's last entry, and whether it has two consecutive entries at one
     # PC (a terminal self-loop) (#283).
     last_seen: Dict[str, Any] = {"RTL": None, "ISS": None}
-    self_loop: Dict[str, bool] = {"RTL": False, "ISS": False}
+    # The PC of each side's first self-loop, and whether the log then left it:
+    # only a loop that runs to the end of the log is the program's end (#283).
+    loop_pc: Dict[str, Any] = {"RTL": None, "ISS": None}
+    left_loop: Dict[str, bool] = {"RTL": False, "ISS": False}
 
     def _see_pc(side: str, e: "CommitEntry") -> None:
-        if last_seen[side] is not None and e.pc == last_seen[side].pc:
-            self_loop[side] = True
+        if loop_pc[side] is not None:
+            if e.pc != loop_pc[side]:
+                left_loop[side] = True
+        elif last_seen[side] is not None and e.pc == last_seen[side].pc:
+            loop_pc[side] = e.pc
         last_seen[side] = e
 
+    def _ends_in_loop(side: str) -> bool:
+        return loop_pc[side] is not None and not left_loop[side]
+
     def _end_not_observed() -> bool:
-        if any(self_loop.values()):
+        if _ends_in_loop("RTL") or _ends_in_loop("ISS"):
             return False
         if stop is None or stop.problems():
             return True

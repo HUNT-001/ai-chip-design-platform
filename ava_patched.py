@@ -1319,11 +1319,22 @@ def declared_stop_problems(
 PROGRAM_END_NOT_OBSERVED = "program_end_not_observed"
 
 
+def ends_in_self_loop(log: List[Dict[str, Any]]) -> bool:
+    """True when the log's terminal self-loop runs to its end: every record
+    from the loop's start to the last has the loop PC.  A repeat the log then
+    leaves is not the program's end (#283)."""
+    start = terminal_self_loop(log)
+    if start is None:
+        return False
+    pc = log[start].get("pc")
+    return all(e.get("pc") == pc for e in log[start:])
+
+
 def program_end_not_observed(
     rtl_log: List[Dict[str, Any]], iss_log: List[Dict[str, Any]], rtl_ended: Any = None,
 ) -> bool:
     """True when the logs do not show the program ending: a log is empty, or
-    both end together with no terminal self-loop on either side and no declared
+    both end together with neither ending in its terminal self-loop and no declared
     stop that holds.  With no ISS loop, a declared halt holds only if both logs
     end on a store to its address.  Logs of different lengths are a finding
     elsewhere, not this.  The same rule as AGENT_D's `compare_logs` (#283)."""
@@ -1331,7 +1342,7 @@ def program_end_not_observed(
         return True
     if len(rtl_log) != len(iss_log):
         return False
-    if terminal_self_loop(iss_log) is not None or terminal_self_loop(rtl_log) is not None:
+    if ends_in_self_loop(iss_log) or ends_in_self_loop(rtl_log):
         return False
     if rtl_ended is None or declared_stop_problems(rtl_log, iss_log, None, rtl_ended):
         return True
