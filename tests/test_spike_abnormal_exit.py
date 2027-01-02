@@ -117,3 +117,60 @@ def test_a_partial_spike_log_is_incomplete_not_an_rtl_bug(tmp_path, end):
     assert any(u.startswith("iss_simulation:") for u in reasons), reasons
     status = ava_patched.verdict_from_reports(ava_patched.with_unobserved({}, reasons), r.bugs)
     assert ava_patched.exit_code_for_status(status) == 3, status
+
+
+# ── the records both logs have are still compared ───────────────────────────
+#
+# Spike's last record may be partly written, so it is left out; everything
+# before it that the RTL log also has is compared.  A mismatch there is a
+# finding (failed/1) and the exit reason is still recorded.  Lengths and the
+# program's end are not findings, since Spike may have stopped early.
+
+WRONG = {"x6": "0x00000bad"}
+
+
+def _status(r):
+    reasons = r.metadata["unobserved"]
+    return ava_patched.exit_code_for_status(
+        ava_patched.verdict_from_reports(ava_patched.with_unobserved({}, reasons), r.bugs))
+
+
+def _wrong_reg_at_3(rtl):
+    rtl = [dict(e) for e in rtl]
+    assert rtl[3]["regs"] == {"x6": "0x00006000"}
+    rtl[3]["regs"] = dict(WRONG)
+    return rtl
+
+
+ENDS = [{"exit_code": 1}, {"kill": "SIGKILL"}]
+
+
+@pytest.mark.parametrize("lines", [None, PARTIAL_LINES], ids=["full", "partial"])
+@pytest.mark.parametrize("end", ENDS, ids=["exit_1", "SIGKILL"])
+def test_a_wrong_register_before_spike_stops_is_a_finding(tmp_path, end, lines):
+    rtl = _wrong_reg_at_3(_full_log(tmp_path))
+    r = _tandem(tmp_path, rtl, _stub(tmp_path, lines=lines, **end))
+    assert r.bugs, "the register mismatch at record 3 was not reported"
+    assert all("x6" in str(b) or "reg" in str(b.get("type", "")).lower() for b in r.bugs), r.bugs
+    assert not any("length" in str(b).lower() or "more entries" in str(b) for b in r.bugs), r.bugs
+    assert any(u.startswith("iss_simulation:") for u in r.metadata["unobserved"]), r.metadata["unobserved"]
+    assert _status(r) == 1
+
+
+@pytest.mark.parametrize("end", ENDS, ids=["exit_1", "SIGKILL"])
+def test_a_clean_partial_log_is_incomplete_after_it_is_compared(tmp_path, end):
+    partial = _iss(tmp_path / "p", _stub(tmp_path, lines=PARTIAL_LINES))["commit_log"]
+    r = _tandem(tmp_path, _full_log(tmp_path), _stub(tmp_path, lines=PARTIAL_LINES, **end))
+    assert r.bugs == [] and _status(r) == 3, (r.bugs, r.metadata["unobserved"])
+    said = [w for w in r.warnings if "Spike did not exit normally" in w]
+    assert said and f"compared the {len(partial) - 1} records" in said[0], r.warnings
+
+
+def test_spikes_last_record_is_not_compared(tmp_path):
+    """The RTL differs only at the last record Spike printed: not a finding."""
+    partial = _iss(tmp_path / "p", _stub(tmp_path, lines=PARTIAL_LINES))["commit_log"]
+    rtl = [dict(e) for e in _full_log(tmp_path)]
+    last = len(partial) - 1
+    rtl[last]["regs"] = {"x31": "0x0000dead"}
+    r = _tandem(tmp_path, rtl, _stub(tmp_path, lines=PARTIAL_LINES, exit_code=1))
+    assert r.bugs == [] and _status(r) == 3, r.bugs
