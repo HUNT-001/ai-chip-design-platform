@@ -8,8 +8,13 @@ logs hold.
 
 Every case here is a pair of logs that match and end properly (`j .` at one PC
 twice), with unreadable lines on one side or both.  None may pass, and each
-side with a skipped line is named with its count.  Where the skip leaves
-nothing else to report, the run is incomplete (exit 3).
+side with a skipped line is named with its count.
+
+The logs are compared only up to the first unreadable record on either side.
+A mismatch before it is a finding (exit 1).  Nothing after it is reported as a
+bug, since the two logs may no longer line up there: not the `seq` gap the skip
+leaves, not a length difference, not a field mismatch.  Otherwise the run is
+incomplete (exit 3).
 """
 import json
 import subprocess
@@ -38,12 +43,19 @@ UNREADABLE = {
     "no_instr": lambda e: json.dumps({k: v for k, v in e.items() if k != "instr"}),
     "insn_key": lambda e: json.dumps({**{k: v for k, v in e.items() if k != "instr"}, "insn": "0x13"}),
 }
-WHERE = {"first": {0}, "first_two": {0, 1}, "one_mid": {3}, "several_mid": {2, 3, 5}}
+WHERE = {"first": {0}, "first_two": {0, 1}, "one_mid": {3}, "several_mid": {2, 3, 5},
+         "last": {N + 1}}
 
 
-def _text(bad, kind):
+def _text(bad, kind, log=None):
     return "".join((UNREADABLE[kind](e) if i in bad else json.dumps(e)) + "\n"
-                   for i, e in enumerate(_log()))
+                   for i, e in enumerate(log or _log()))
+
+
+def _reg_at(k, value):
+    log = _log()
+    log[k]["regs"] = {"x5": value}
+    return log
 
 
 def _run(tmp_path, rtl_text, iss_text):
@@ -70,7 +82,7 @@ def test_an_unreadable_record_is_never_a_pass(tmp_path, kind, where, sides):
     rtl = _text(bad if sides in ("rtl", "both") else set(), kind)
     iss = _text(bad if sides in ("iss", "both") else set(), kind)
     rc, rep = _run(tmp_path, rtl, iss)
-    assert rc != 0, (kind, where, sides, rep)
+    assert (rc, rep["mismatches"], rep["status"]) == (3, [], "incomplete"), (kind, where, sides, rep)
     for side in (("rtl", "iss") if sides == "both" else (sides,)):
         assert f"records_unreadable:{side}:{len(bad)}" in rep["incomplete_reasons"], rep["incomplete_reasons"]
 
@@ -83,3 +95,31 @@ def test_a_skip_that_leaves_the_logs_aligned_is_incomplete(tmp_path, kind, where
     bad = WHERE[where]
     rc, rep = _run(tmp_path, _text(bad, kind), _text(bad, kind))
     assert (rc, rep["mismatches"], rep["status"]) == (3, [], "incomplete"), rep
+
+
+@pytest.mark.parametrize("sides", ["rtl", "iss", "both"])
+def test_a_mismatch_before_the_first_skip_is_a_finding(tmp_path, sides):
+    """A register differs at record 1; the first unreadable record is at 3."""
+    bad = WHERE["one_mid"]
+    rtl = _text(bad if sides in ("rtl", "both") else set(), "not_json", _reg_at(1, "0x00000bad"))
+    iss = _text(bad if sides in ("iss", "both") else set(), "not_json", _reg_at(1, "0x00000001"))
+    rc, rep = _run(tmp_path, rtl, iss)
+    assert rc == 1, rep
+    assert [m["mismatch_type"] for m in rep["mismatches"]] == ["REGMISMATCH"], rep["mismatches"]
+    assert rep["mismatches"][0]["step"] == 1, rep["mismatches"]
+
+
+@pytest.mark.parametrize("sides", ["rtl", "iss", "both"])
+def test_nothing_after_the_first_skip_is_reported(tmp_path, sides):
+    """The first unreadable record is at 3; a register differs at record 6."""
+    bad = WHERE["one_mid"]
+    rtl = _text(bad if sides in ("rtl", "both") else set(), "not_json", _reg_at(6, "0x00000bad"))
+    iss = _text(bad if sides in ("iss", "both") else set(), "not_json", _reg_at(6, "0x00000001"))
+    rc, rep = _run(tmp_path, rtl, iss)
+    assert (rc, rep["mismatches"]) == (3, []), rep
+
+
+def test_the_skip_on_one_side_stops_the_comparison_on_both(tmp_path):
+    """Records before the skip are compared on both sides; none after it."""
+    rc, rep = _run(tmp_path, _text({3}, "not_json"), _text(set(), "not_json"))
+    assert (rc, rep["total_steps"] if "total_steps" in rep else rep["stats"]["total_steps"]) == (3, 3), rep
