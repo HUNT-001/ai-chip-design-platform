@@ -1417,7 +1417,9 @@ def _iter_commits(
       yielded; a headerless log puts LEGACY_FIELDS_REPORTED there.  Under a
       header every record is held to it, and a record or header that breaks
       it raises MalformedLogError whatever max_parse_errors says
-    * Malformed JSON: warn-and-skip up to max_parse_errors, then stop
+    * Malformed JSON: warn-and-skip up to max_parse_errors, then stop.  The
+      number of entries yielded before the first skipped line goes into
+      ``header_box["first_unreadable"]`` before any later entry is yielded
     * CommitEntry validation failures: same tolerance
     * x0 invariant violations: sets entry.x0_violation, increments stats
     """
@@ -1425,6 +1427,7 @@ def _iter_commits(
     first = True
     declared: Optional[FrozenSet[str]] = None
     n_records = 0
+    yielded = 0     # entries yielded so far: where the first skip falls (#285)
     box = header_box if header_box is not None else {}
     for lineno, raw in enumerate(fh, 1):
         stripped = raw.strip()
@@ -1439,6 +1442,7 @@ def _iter_commits(
                 first = False
                 box["fields"] = LEGACY_FIELDS_REPORTED
             parse_errors += 1
+            box.setdefault("first_unreadable", yielded)
             _log.warning("[%s] %s:%d: JSON error: %s", side, path, lineno, exc)
             if stats is not None:
                 if side == "RTL":
@@ -1480,6 +1484,7 @@ def _iter_commits(
             entry = CommitEntry.from_dict(d, xlen=xlen, lineno=lineno, source=path)
         except (KeyError, ValueError, TypeError) as exc:
             parse_errors += 1
+            box.setdefault("first_unreadable", yielded)
             _log.warning("[%s] %s:%d: Entry error: %s", side, path, lineno, exc)
             if stats is not None:
                 if side == "RTL":
@@ -1518,6 +1523,7 @@ def _iter_commits(
             entry.unreported = entry.unreported - {"stores"}
 
         n_records += 1
+        yielded += 1
         yield entry
 
     if first:
@@ -2225,6 +2231,7 @@ def compare(
     try:
         rtl_done = iss_done = False
         both_ended = False
+        cut_at_unreadable = False
 
         while not _limit():
             # ── dequeue one entry from each side ─────────────────────────────
@@ -2248,6 +2255,16 @@ def compare(
                     i = item
                     if stop is not None:
                         stop.see_iss(i)
+
+            # Nothing from the first record a reader skipped onward is
+            # compared, on either side: the logs may no longer line up there,
+            # so a gap, a length or a field there is not a finding.  The
+            # skipped records already make the run incomplete (#285).
+            if any(h.get("first_unreadable") is not None
+                   and stats.total_steps >= h["first_unreadable"]
+                   for h in (rtl_hdr, iss_hdr)):
+                cut_at_unreadable = True
+                break
 
             if rtl_done and iss_done:
                 # Final thread-error check before exit
@@ -2371,6 +2388,18 @@ def compare(
                 ))
                 if _limit():
                     break
+
+        if cut_at_unreadable:
+            # Read both logs to their end, so every unreadable line is counted.
+            for q_obj, ended, err_box, label in ((rtl_q, rtl_done, rtl_err, "RTL"),
+                                                 (iss_q, iss_done, iss_err, "ISS")):
+                if not ended:
+                    while q_obj.get() is not _QUEUE_SENTINEL:
+                        pass
+                if err_box[0] is not None:
+                    raise LogFormatError(
+                        f"{label} reader thread failed: {err_box[0]}") from err_box[0]
+            rtl_done = iss_done = True
 
         # A declared log is read to its end even when the comparison stopped
         # early (first mismatch, a short peer): a record that breaks its header
