@@ -1241,6 +1241,19 @@ class CommitLogComparator:
         return rtl_idx + 1, iss_idx + 1
 
 
+def iss_exit_reason(returncode: Optional[int]) -> Optional[str]:
+    """Why Spike's run cannot be trusted to be whole, or None for a normal end.
+
+    Spike exits with the program's tohost code (tohost=1 exits 0, tohost=3
+    exits 1), so only 0 is normal.  A negative code is the signal that killed
+    it (#287)."""
+    if returncode in (0, None):
+        return None
+    if returncode < 0:
+        return f"iss_simulation:killed_by_signal_{-returncode}"
+    return f"iss_simulation:exit_{returncode}"
+
+
 def terminal_self_loop(log: List[Dict[str, Any]]) -> Optional[int]:
     """Index of the program's end: the first entry whose next entry repeats its
     PC (a terminal self-loop, `j .`), or None if the log has none (#165)."""
@@ -1969,7 +1982,8 @@ class SpikeISS:
             )
             rtl_results, iss_results = await asyncio.gather(rtl_task, iss_task)
 
-            # Differential comparison
+            # Differential comparison.  A Spike that did not end normally is
+            # compared only on the records both logs have (#287).
             comparison = await self._compare_results(rtl_results, iss_results)
 
             # Real coverage
@@ -2307,8 +2321,13 @@ class SpikeISS:
         else:
             commit_log = self._parse_spike_log_fallback(stderr + "\n" + stdout)
 
-        if proc.returncode not in (0, None) and proc.returncode != 1:
-            logger.warning("Spike exited rc=%d", proc.returncode)
+        # Spike exits with the program's tohost code: tohost=1 exits 0, so 0 is
+        # the only normal end.  Anything else, or a signal, may have stopped it
+        # part way through its log (#287).
+        abnormal = iss_exit_reason(proc.returncode)
+        if abnormal is not None:
+            logger.warning("Spike did not exit normally (%s); only the records both logs have are compared", abnormal)
+            incomplete_reasons.append(abnormal)
 
         return {
             "instructions":       len(commit_log),
@@ -2316,6 +2335,7 @@ class SpikeISS:
             "state_snapshots":    commit_log,
             "exceptions":         [],
             "incomplete_reasons": incomplete_reasons,
+            "exit_reason":        abnormal,
         }
 
     # ── Differential comparison ────────────────────────────────────────────
@@ -2382,14 +2402,28 @@ class SpikeISS:
             # the comparator checks that against the log (#178).
             irq = first_interrupt(rtl_log,
                                   64 if self.isa.lower().startswith("rv64") else 32)
-            if irq is None:
+            spike_stopped = iss_results.get("exit_reason")
+            if spike_stopped:
+                # Spike did not end normally, so its log may stop part way and
+                # its last record may be partly written.  Only the records both
+                # logs have before that one are compared: a mismatch there is a
+                # finding, while the lengths and the program's end are not
+                # (#287).  The exit reason keeps the run from passing.
+                n = min(len(rtl_log), len(iss_log) - 1)
+                if irq is not None:
+                    n = min(n, irq)
+                rtl_cmp, iss_cmp, end_finding = rtl_log[:n], iss_log[:n], None
+                warnings.append(
+                    f"Spike did not exit normally ({spike_stopped}); compared the "
+                    f"{n} records both logs have, not counting Spike's last")
+            elif irq is None:
                 rtl_cmp, iss_cmp, program_end, end_finding = align_program_end(
                     rtl_log, iss_log, rtl_results.get("rtl_ended"))
             else:
                 # Only what came before the interrupt; the program's end is
                 # past it and is not looked for.
                 rtl_cmp, iss_cmp, end_finding = rtl_log[:irq], iss_log[:irq], None
-            if end_finding is None:
+            if end_finding is None and not spike_stopped:
                 end_finding = one_sided_remainder_finding(rtl_cmp, iss_cmp)
             if program_end:
                 logger.info(
