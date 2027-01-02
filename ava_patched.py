@@ -1241,6 +1241,19 @@ class CommitLogComparator:
         return rtl_idx + 1, iss_idx + 1
 
 
+def iss_exit_reason(returncode: Optional[int]) -> Optional[str]:
+    """Why Spike's run cannot be trusted to be whole, or None for a normal end.
+
+    Spike exits with the program's tohost code (tohost=1 exits 0, tohost=3
+    exits 1), so only 0 is normal.  A negative code is the signal that killed
+    it (#287)."""
+    if returncode in (0, None):
+        return None
+    if returncode < 0:
+        return f"iss_simulation:killed_by_signal_{-returncode}"
+    return f"iss_simulation:exit_{returncode}"
+
+
 def terminal_self_loop(log: List[Dict[str, Any]]) -> Optional[int]:
     """Index of the program's end: the first entry whose next entry repeats its
     PC (a terminal self-loop, `j .`), or None if the log has none (#165)."""
@@ -1969,8 +1982,16 @@ class SpikeISS:
             )
             rtl_results, iss_results = await asyncio.gather(rtl_task, iss_task)
 
-            # Differential comparison
-            comparison = await self._compare_results(rtl_results, iss_results)
+            # Differential comparison.  A Spike that did not end normally left
+            # a log that may stop part way: comparing it would report the
+            # missing tail as an RTL bug.  Its exit reason makes the run
+            # incomplete instead (#287).
+            if iss_results.get("exit_reason"):
+                comparison = {"bugs": [], "unobserved": [], "warnings": [
+                    f"Spike did not exit normally ({iss_results['exit_reason']}); "
+                    "the logs were not compared"]}
+            else:
+                comparison = await self._compare_results(rtl_results, iss_results)
 
             # Real coverage
             coverage = self._calculate_coverage(rtl_results)
@@ -2307,8 +2328,13 @@ class SpikeISS:
         else:
             commit_log = self._parse_spike_log_fallback(stderr + "\n" + stdout)
 
-        if proc.returncode not in (0, None) and proc.returncode != 1:
-            logger.warning("Spike exited rc=%d", proc.returncode)
+        # Spike exits with the program's tohost code: tohost=1 exits 0, so 0 is
+        # the only normal end.  Anything else, or a signal, may have stopped it
+        # part way through its log (#287).
+        abnormal = iss_exit_reason(proc.returncode)
+        if abnormal is not None:
+            logger.warning("Spike did not exit normally (%s); its log is not compared", abnormal)
+            incomplete_reasons.append(abnormal)
 
         return {
             "instructions":       len(commit_log),
@@ -2316,6 +2342,7 @@ class SpikeISS:
             "state_snapshots":    commit_log,
             "exceptions":         [],
             "incomplete_reasons": incomplete_reasons,
+            "exit_reason":        abnormal,
         }
 
     # ── Differential comparison ────────────────────────────────────────────
