@@ -1982,16 +1982,9 @@ class SpikeISS:
             )
             rtl_results, iss_results = await asyncio.gather(rtl_task, iss_task)
 
-            # Differential comparison.  A Spike that did not end normally left
-            # a log that may stop part way: comparing it would report the
-            # missing tail as an RTL bug.  Its exit reason makes the run
-            # incomplete instead (#287).
-            if iss_results.get("exit_reason"):
-                comparison = {"bugs": [], "unobserved": [], "warnings": [
-                    f"Spike did not exit normally ({iss_results['exit_reason']}); "
-                    "the logs were not compared"]}
-            else:
-                comparison = await self._compare_results(rtl_results, iss_results)
+            # Differential comparison.  A Spike that did not end normally is
+            # compared only on the records both logs have (#287).
+            comparison = await self._compare_results(rtl_results, iss_results)
 
             # Real coverage
             coverage = self._calculate_coverage(rtl_results)
@@ -2333,7 +2326,7 @@ class SpikeISS:
         # part way through its log (#287).
         abnormal = iss_exit_reason(proc.returncode)
         if abnormal is not None:
-            logger.warning("Spike did not exit normally (%s); its log is not compared", abnormal)
+            logger.warning("Spike did not exit normally (%s); only the records both logs have are compared", abnormal)
             incomplete_reasons.append(abnormal)
 
         return {
@@ -2409,14 +2402,28 @@ class SpikeISS:
             # the comparator checks that against the log (#178).
             irq = first_interrupt(rtl_log,
                                   64 if self.isa.lower().startswith("rv64") else 32)
-            if irq is None:
+            spike_stopped = iss_results.get("exit_reason")
+            if spike_stopped:
+                # Spike did not end normally, so its log may stop part way and
+                # its last record may be partly written.  Only the records both
+                # logs have before that one are compared: a mismatch there is a
+                # finding, while the lengths and the program's end are not
+                # (#287).  The exit reason keeps the run from passing.
+                n = min(len(rtl_log), len(iss_log) - 1)
+                if irq is not None:
+                    n = min(n, irq)
+                rtl_cmp, iss_cmp, end_finding = rtl_log[:n], iss_log[:n], None
+                warnings.append(
+                    f"Spike did not exit normally ({spike_stopped}); compared the "
+                    f"{n} records both logs have, not counting Spike's last")
+            elif irq is None:
                 rtl_cmp, iss_cmp, program_end, end_finding = align_program_end(
                     rtl_log, iss_log, rtl_results.get("rtl_ended"))
             else:
                 # Only what came before the interrupt; the program's end is
                 # past it and is not looked for.
                 rtl_cmp, iss_cmp, end_finding = rtl_log[:irq], iss_log[:irq], None
-            if end_finding is None:
+            if end_finding is None and not spike_stopped:
                 end_finding = one_sided_remainder_finding(rtl_cmp, iss_cmp)
             if program_end:
                 logger.info(
