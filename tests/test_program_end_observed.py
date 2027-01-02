@@ -195,3 +195,38 @@ def test_the_orchestrator_calls_one_empty_log_incomplete(tmp_path, side):
     o = cmp_.orchestrator(rtl, iss, tmp_path / "o")
     assert (o["verdict"], o["findings"]) == ("incomplete", []), o
     assert REASON in o["unobserved"], o
+
+
+# ── a repeat mid-log is not the program's end ───────────────────────────────
+
+def _repeat_at(k, n=8):
+    """n records where record k+1 repeats record k's PC (say, a retried
+    instruction), and the log then runs on to other PCs and stops."""
+    log = _log(n)
+    for e in log[k + 1:]:
+        e["pc"] = f"0x{int(e['pc'], 16) - 4:08x}"
+    return log
+
+
+@pytest.mark.parametrize("k", [0, 2, 5])
+def test_a_mid_log_repeat_then_a_cut_is_incomplete(tmp_path, k):
+    """Two records at one PC that the log then leaves are not a terminal loop."""
+    log = _repeat_at(k)
+    assert log[k]["pc"] == log[k + 1]["pc"] != log[-1]["pc"]
+    _incomplete_for(*_both(tmp_path, log, copy.deepcopy(log)), REASON)
+
+
+def test_a_loop_the_log_then_leaves_is_not_an_ending(tmp_path):
+    """The loop PC twice, then one record at another PC: the log did not end in the loop."""
+    rtl, iss = with_ending(_log(), _log())
+    tail = _r(len(rtl))
+    rtl, iss = rtl + [copy.deepcopy(tail)], iss + [copy.deepcopy(tail)]
+    _incomplete_for(*_both(tmp_path, rtl, iss), REASON)
+
+
+def test_the_orchestrator_rule_on_its_own():
+    import ava_patched as ap
+    log = _repeat_at(2)
+    assert ap.program_end_not_observed(log, copy.deepcopy(log)) is True
+    rtl, iss = with_ending(_log(), _log())
+    assert ap.program_end_not_observed(rtl, iss) is False
