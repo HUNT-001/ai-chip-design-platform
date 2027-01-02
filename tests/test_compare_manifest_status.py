@@ -71,7 +71,10 @@ def test_unparseable_commit_log_records_infra_error_in_phase_and_top_level(tmp_p
 
 
 def test_identical_logs_record_passed(tmp_path):
-    rc, m = _run(tmp_path, {}, rtl=_entry(1) + "\n", iss=_entry(1) + "\n")
+    # A record AGENT_D reads: `instr`, not the `insn` of _entry, which it skips
+    # as unreadable, so this passed on 0 records compared (#285).
+    clean = json.dumps({"seq": 1, "pc": "0x00001004", "instr": "0x00000013"}) + "\n"
+    rc, m = _run(tmp_path, {}, rtl=clean, iss=clean)
     assert rc == 0
     assert m["phases"]["compare"]["status"] == "passed"
     assert m["status"] == "passed"
