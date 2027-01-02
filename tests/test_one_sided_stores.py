@@ -23,6 +23,8 @@ from pathlib import Path
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from log_ending import ended  # noqa: E402
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
@@ -160,15 +162,17 @@ def test_a_reported_empty_list_on_both_sides_is_compared_and_clean(tmp_path, mon
 
 # both None -> recorded as not compared
 def test_a_field_neither_side_reports_is_recorded_as_not_compared(tmp_path):
-    iss = [{"pc": "0x80000000", "instr": "0x00000013", "rd": "", "rd_val": ""},
-           {"pc": "0x80000004", "instr": "0x00000013", "rd": "", "rd_val": ""}]
+    iss = ended([{"pc": "0x80000000", "instr": "0x00000013", "rd": "", "rd_val": ""},
+                 {"pc": "0x80000004", "instr": "0x00000013", "rd": "", "rd_val": ""}])
     rtl = [dict(e) for e in iss]
     sim = SpikeISS(timeout=30, run_dir=tmp_path / "cmp")
     comparison = asyncio.run(sim._compare_results(
-        {"commit_log": rtl, "instructions": 2}, {"commit_log": iss, "instructions": 2}))
+        {"commit_log": rtl, "instructions": len(rtl)}, {"commit_log": iss, "instructions": len(iss)}))
     assert comparison["bugs"] == []
     assert comparison.get("unobserved") == []
-    assert (comparison.get("fields_not_compared") or {}).get("stores") == 2, comparison
+    # Every compared record: the two, and the `j .` they end on (its repeat is dropped).
+    compared = len(iss) - 1
+    assert (comparison.get("fields_not_compared") or {}).get("stores") == compared, comparison
 
 
 def test_a_changed_spike_store_is_read_by_the_comparator_though_the_ratchet_probe_hits_a_load():

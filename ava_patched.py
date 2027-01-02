@@ -1312,6 +1312,34 @@ def declared_stop_problems(
     return problems
 
 
+#: Why a run whose logs never show the program ending is never a pass (#283).
+#: Both logs end together, neither reaches a terminal self-loop and no declared
+#: stop holds, or a log is empty: both may have been cut at the same point (a
+#: timeout, an instruction limit, a truncated file).
+PROGRAM_END_NOT_OBSERVED = "program_end_not_observed"
+
+
+def program_end_not_observed(
+    rtl_log: List[Dict[str, Any]], iss_log: List[Dict[str, Any]], rtl_ended: Any = None,
+) -> bool:
+    """True when the logs do not show the program ending: a log is empty, or
+    both end together with no terminal self-loop on either side and no declared
+    stop that holds.  With no ISS loop, a declared halt holds only if both logs
+    end on a store to its address.  Logs of different lengths are a finding
+    elsewhere, not this.  The same rule as AGENT_D's `compare_logs` (#283)."""
+    if not rtl_log or not iss_log:
+        return True
+    if len(rtl_log) != len(iss_log):
+        return False
+    if terminal_self_loop(iss_log) is not None or terminal_self_loop(rtl_log) is not None:
+        return False
+    if rtl_ended is None or declared_stop_problems(rtl_log, iss_log, None, rtl_ended):
+        return True
+    addr = int(str(rtl_ended.get("addr")), 0)
+    stores = CommitLogComparator._stores(iss_log[-1]) or []
+    return not any(isinstance(s, tuple) and s[0] == addr for s in stores)
+
+
 #: Why a run whose DUT took an interrupt is never a pass: the ISS is not
 #: interrupt-injected, so nothing from there on can be compared.
 INTERRUPT_NOT_MODELLED = "interrupt_timing_not_modelled"
@@ -2376,12 +2404,17 @@ class SpikeISS:
         fields_not_compared: Dict[str, Any] = {}
         if malformed:
             unobserved = sorted(malformed)
+        elif not rtl_log or not iss_log:
+            # Nothing to compare on at least one side: never a pass (#283).
+            unobserved = [PROGRAM_END_NOT_OBSERVED]
         elif rtl_log and iss_log:
             # Compare the program, not Spike's tohost spin after it (#165).
             # A DUT whose testbench halts on a store says so beside its log;
             # the comparator checks that against the log (#178).
             irq = first_interrupt(rtl_log,
                                   64 if self.isa.lower().startswith("rv64") else 32)
+            no_end = irq is None and program_end_not_observed(
+                rtl_log, iss_log, rtl_results.get("rtl_ended"))
             if irq is None:
                 rtl_cmp, iss_cmp, program_end, end_finding = align_program_end(
                     rtl_log, iss_log, rtl_results.get("rtl_ended"))
@@ -2410,6 +2443,8 @@ class SpikeISS:
             unobserved = list(field_report["not_reported"])
             if irq is not None:
                 unobserved.append(INTERRUPT_NOT_MODELLED)
+            if no_end:
+                unobserved.append(PROGRAM_END_NOT_OBSERVED)
             fields_not_compared = dict(field_report["not_compared"])
             if end_finding is not None:
                 bug_reports = [end_finding] + list(bug_reports)

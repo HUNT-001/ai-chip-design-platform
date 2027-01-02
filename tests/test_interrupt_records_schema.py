@@ -27,6 +27,8 @@ from AGENT_A.commitlog_validator import validate_records
 from AGENT_A.semantic_analyzer import validate_record
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from log_ending import ended  # noqa: E402
 IBEX = REPO_ROOT / "validation" / "ibex"
 RVFI_FIX = REPO_ROOT / "tests" / "fixtures" / "rvfi"
 SCHEMA = json.loads((REPO_ROOT / "AGENT_A" / "commitlog.schema.json").read_text(encoding="utf-8"))
@@ -150,7 +152,7 @@ def test_the_semantic_analyzer_takes_a_2_3_0_header():
 
 def test_agent_d_takes_a_2_3_0_header(tmp_path):
     compare = _load("irq_compare", IBEX / "compare.py")
-    log = [_head(), _rec(instr="0x00000073", trap=EXCEPTION)]
+    log = ended([_head(), _rec(instr="0x00000073", trap=EXCEPTION)])    # then `j .` (#283)
     got = compare.agent_d(log, copy.deepcopy(log), tmp_path)
     assert got["exit"] == 0, got
 

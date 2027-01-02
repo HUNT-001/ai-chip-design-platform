@@ -28,6 +28,8 @@ from pathlib import Path
 from typing import Any, Dict, List, NamedTuple, Optional
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from log_ending import ended as with_loop  # noqa: E402
 VAL = REPO_ROOT / "validation" / "ibex"
 SPIKE_FIX = REPO_ROOT / "tests" / "fixtures" / "spike"
 SCHEMA = REPO_ROOT / "AGENT_A" / "commitlog.schema.json"
@@ -242,7 +244,7 @@ def build_cases() -> Dict[str, Case]:
 
     # trap values: a real machine ecall (tests/fixtures/spike/csr_trap), both
     # sides listing trap.  Spike vs itself, so only the mutated field differs.
-    trap_log = spike_canonical("csr_trap", 18)
+    trap_log = with_loop(spike_canonical("csr_trap", 18))     # then `j .`, so the run ends (#283)
     t = next(n for n, e in enumerate(trap_log) if e["trap"])
 
     def trap_pair(mutate):

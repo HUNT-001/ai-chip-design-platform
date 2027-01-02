@@ -11,6 +11,7 @@ import asyncio
 import json
 import logging
 import re
+import sys
 import types
 from pathlib import Path
 
@@ -25,6 +26,8 @@ from ava_patched import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from log_ending import ended  # noqa: E402
 
 
 # ── the outcome of one report ──────────────────────────────────────────────
@@ -134,8 +137,9 @@ def test_classify_verifier_report(report, state):
 
 # ── end to end, simulators stubbed, everything after them real ─────────────
 
-_LOG = [{"pc": f"0x{0x80000000 + 4 * i:08x}", "instr": "0x00000013", "regs": {}}
-        for i in range(20)]
+# Twenty instructions, then the program's `j .` (#283).
+_LOG = ended([{"pc": f"0x{0x80000000 + 4 * i:08x}", "instr": "0x00000013", "regs": {}}
+              for i in range(20)])
 _RTL = "module riscv_core(input wire clk, input wire rst); reg [31:0] fetch_pc; endmodule\n"
 
 

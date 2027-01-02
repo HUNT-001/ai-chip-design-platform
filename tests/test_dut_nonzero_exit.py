@@ -22,6 +22,8 @@ from pathlib import Path
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from log_ending import ended, with_ending  # noqa: E402,F401
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
@@ -40,7 +42,10 @@ module riscv_core (
 endmodule
 """
 
-PCS = [f"0x{0x80000000 + 4 * i:08x}" for i in range(20)]
+# Twenty instructions, then the program's `j .`, retired twice, so the run is
+# seen to end (#283).
+PCS = [e["pc"] for e in ended([{"pc": f"0x{0x80000000 + 4 * i:08x}", "instr": "0x00000013"}
+                              for i in range(20)])]
 
 
 def _run_with_dut(tmp_path, monkeypatch, exit_code):

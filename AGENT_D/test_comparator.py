@@ -40,6 +40,9 @@ from unittest.mock import patch
 # ── resolve sibling modules ────────────────────────────────────────────────
 _HERE = Path(__file__).parent.resolve()
 sys.path.insert(0, str(_HERE))
+# tests/log_ending.py: a clean pair ends in `j .`, or the run is not seen to end (#283).
+sys.path.insert(0, str(_HERE.parent / "tests"))
+from log_ending import ended, with_ending  # noqa: E402
 
 from compare_commitlogs import (
     CommitEntry,
@@ -243,8 +246,8 @@ class _LogPair:
     """Context manager: write two JSONL log files, clean up on exit."""
 
     def __init__(self, rtl: List[Dict], iss: List[Dict]) -> None:
-        self._rtl = rtl
-        self._iss = iss
+        # A pair of equal length ends in the same `j .`; others are written as given.
+        self._rtl, self._iss = with_ending(rtl, iss)
         self.rtl_path = ""
         self.iss_path = ""
 
@@ -263,6 +266,11 @@ class _LogPair:
                 os.unlink(path)
             except OSError:
                 pass
+
+
+def _end_lines(last: Dict) -> str:
+    """JSONL for the `j .` a clean log of `last` ends on (#283)."""
+    return "".join(json.dumps(e) + "\n" for e in ended([last])[1:])
 
 
 def _compare(rtl: List[Dict], iss: List[Dict], **cfg_kwargs) -> CompareResult:
@@ -505,8 +513,8 @@ class TestManifestMode(unittest.TestCase):
             out = Path(td) / "outputs"
             out.mkdir()
             e = _mk(1, 0x1000, rd=1, rd_val=1)
-            (out / "rtlcommit.jsonl").write_text(json.dumps(e) + "\n", encoding="utf-8")
-            (out / "isscommitlog.jsonl").write_text(json.dumps(e) + "\n", encoding="utf-8")
+            (out / "rtlcommit.jsonl").write_text(json.dumps(e) + "\n" + _end_lines(e), encoding="utf-8")
+            (out / "isscommitlog.jsonl").write_text(json.dumps(e) + "\n" + _end_lines(e), encoding="utf-8")
             mp = self._write_manifest(td)
 
             rc = main_manifest(mp)
@@ -711,7 +719,7 @@ class TestThreadedReader(unittest.TestCase):
         with _LogPair(entries, entries) as p:
             result = compare(p.rtl_path, p.iss_path)
         self.assertTrue(result.passed)
-        self.assertEqual(result.stats.total_steps, N)
+        self.assertEqual(result.stats.total_steps, N + 2)   # and `j .` twice
 
     def test_rtl_thread_error_surfaces(self):
         """LogFormatError must be raised when RTL log file is missing."""
@@ -732,7 +740,7 @@ class TestThreadedReader(unittest.TestCase):
             result = compare(p.rtl_path, p.iss_path,
                              cfg=CompareConfig(stop_on_first=True))
         self.assertTrue(result.passed)
-        self.assertEqual(result.stats.total_steps, N)
+        self.assertEqual(result.stats.total_steps, N + 2)   # and `j .` twice
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -1017,10 +1025,14 @@ class TestCLIIntegration(unittest.TestCase):
 
 class TestCorrectnessEdgeCases(unittest.TestCase):
 
-    def test_empty_logs_pass(self):
+    def test_empty_logs_are_incomplete(self):
+        """Two empty logs show no program at all, let alone its end: incomplete,
+        never a pass (#283)."""
         with _LogPair([], []) as p:
             result = compare(p.rtl_path, p.iss_path)
-        self.assertTrue(result.passed)
+        self.assertFalse(result.passed)
+        self.assertEqual(result.status, "incomplete")
+        self.assertIn("program_end_not_observed", result.incomplete_reasons)
         self.assertEqual(result.stats.total_steps, 0)
 
     def test_xlen32_masks_high_bits(self):
@@ -1067,7 +1079,8 @@ class TestCorrectnessEdgeCases(unittest.TestCase):
 
     def test_bom_stripped(self):
         """UTF-8 BOM at start of file must be handled silently."""
-        entry = json.dumps(_mk(1, 0x1000, rd=1, rd_val=1))
+        e = _mk(1, 0x1000, rd=1, rd_val=1)
+        entry = json.dumps(e) + "\n" + _end_lines(e).rstrip("\n")
         with tempfile.NamedTemporaryFile(suffix=".jsonl", delete=False) as f:
             f.write(b"\xef\xbb\xbf" + entry.encode() + b"\n")
             rtl_path = f.name
@@ -1084,8 +1097,9 @@ class TestCorrectnessEdgeCases(unittest.TestCase):
         """max_parse_errors=5: malformed lines are skipped, valid entries compare."""
         valid1 = json.dumps(_mk(1, 0x1000))
         valid2 = json.dumps(_mk(2, 0x1004))
-        rtl_content = f"{valid1}\nNOT JSON\n\n{valid2}\n"
-        iss_content = f"{valid1}\n{valid2}\n"
+        end = _end_lines(_mk(2, 0x1004))
+        rtl_content = f"{valid1}\nNOT JSON\n\n{valid2}\n{end}"
+        iss_content = f"{valid1}\n{valid2}\n{end}"
         with tempfile.NamedTemporaryFile(suffix=".jsonl", mode="w", delete=False) as f:
             f.write(rtl_content); rtl_path = f.name
         with tempfile.NamedTemporaryFile(suffix=".jsonl", mode="w", delete=False) as f:
@@ -1100,7 +1114,8 @@ class TestCorrectnessEdgeCases(unittest.TestCase):
 
     def test_comment_lines_skipped(self):
         """Lines starting with # or // are treated as comments."""
-        valid = json.dumps(_mk(1, 0x1000))
+        e = _mk(1, 0x1000)
+        valid = json.dumps(e) + "\n" + _end_lines(e).rstrip("\n")
         content = f"# this is a comment\n// another comment\n{valid}\n"
         with tempfile.NamedTemporaryFile(suffix=".jsonl", mode="w", delete=False) as f:
             f.write(content); p1 = f.name
@@ -1115,7 +1130,8 @@ class TestCorrectnessEdgeCases(unittest.TestCase):
     def test_gzip_log(self):
         """Gzip-compressed logs must be read transparently."""
         import gzip as _gzip
-        entry = json.dumps(_mk(1, 0x1000, rd=1, rd_val=1))
+        e = _mk(1, 0x1000, rd=1, rd_val=1)
+        entry = json.dumps(e) + "\n" + _end_lines(e).rstrip("\n")
         with tempfile.NamedTemporaryFile(suffix=".jsonl.gz", delete=False) as f:
             rtl_path = f.name
         with tempfile.NamedTemporaryFile(suffix=".jsonl.gz", delete=False) as f:

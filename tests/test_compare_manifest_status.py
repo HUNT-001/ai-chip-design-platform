@@ -7,9 +7,12 @@ Each case builds the smallest manifest that reaches one write site.
 """
 import importlib.util
 import json
+import sys
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from log_ending import ended, with_ending  # noqa: E402,F401
 
 
 def _comparator():
@@ -71,7 +74,11 @@ def test_unparseable_commit_log_records_infra_error_in_phase_and_top_level(tmp_p
 
 
 def test_identical_logs_record_passed(tmp_path):
-    rc, m = _run(tmp_path, {}, rtl=_entry(1) + "\n", iss=_entry(1) + "\n")
+    # Records AGENT_D reads (`instr`, not the `insn` of _entry, which it skips as
+    # a parse error), ending in `j .`: a clean run it compares and sees end (#283).
+    clean = "".join(json.dumps(e) + "\n" for e in ended(
+        [{"seq": 1, "pc": "0x00001004", "instr": "0x00000013"}]))
+    rc, m = _run(tmp_path, {}, rtl=clean, iss=clean)
     assert rc == 0
     assert m["phases"]["compare"]["status"] == "passed"
     assert m["status"] == "passed"

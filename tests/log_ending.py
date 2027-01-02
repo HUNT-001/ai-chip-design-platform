@@ -11,7 +11,9 @@ on each side, because `terminal_self_loop` finds the end as a record whose next
 record repeats its PC.  Each side's loop records copy that side's last record,
 so a side keeps exactly the keys it had (a one-sided field stays one-sided, and
 a declared log still matches its header), with every reported effect emptied.
-The loop PC follows the ISS's last record, the same on both sides.
+The loop PC follows the ISS's last record, the same on both sides.  A pair
+whose last records are already that `j .`, at one PC (a recording cut right
+after the loop's first retirement), gets one more retirement of it instead.
 
 A pair whose lengths differ, or with an empty side, comes back unchanged: it is
 not a complete run, and an ending would move where the two logs part.
@@ -36,6 +38,13 @@ def _split(log):
 
 def _pc(v) -> int:
     return v if isinstance(v, int) else int(str(v), 16)
+
+
+def _word(e) -> int:
+    try:
+        return _pc(e.get("instr", ""))
+    except (TypeError, ValueError):
+        return -1
 
 
 def _like(v, n: int):
@@ -71,10 +80,16 @@ def with_ending(rtl: List[Dict[str, Any]], iss: List[Dict[str, Any]]
     (rh, rr), (ih, ir) = _split(rtl), _split(iss)
     if not rr or not ir or len(rr) != len(ir):
         return copy.deepcopy(rtl), copy.deepcopy(iss)
-    pc = _pc(ir[-1]["pc"]) + 4
+    at_loop = all(_word(r[-1]) == int(J_SELF, 16) for r in (rr, ir)) and rr[-1]["pc"] == ir[-1]["pc"]
+    pc = _pc(ir[-1]["pc"]) + (0 if at_loop else 4)
     out = []
     for head, recs in ((rh, rr), (ih, ir)):
         last = recs[-1]
-        out.append(copy.deepcopy(head) + copy.deepcopy(recs)
-                   + [_loop_record(last, pc, 1), _loop_record(last, pc, 2)])
+        loop = [_loop_record(last, pc, k) for k in ((1,) if at_loop else (1, 2))]
+        out.append(copy.deepcopy(head) + copy.deepcopy(recs) + loop)
     return out[0], out[1]
+
+
+def ended(log: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """`log` ending in a terminal self-loop, for a log both sides share."""
+    return with_ending(log, log)[1]

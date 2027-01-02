@@ -12,6 +12,8 @@ from pathlib import Path
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from log_ending import ended, with_ending  # noqa: E402,F401
 CLI = str(REPO_ROOT / "AGENT_D" / "compare_commitlogs.py")
 N = 6
 
@@ -28,6 +30,7 @@ def _log(size_at_3, other=4):
 
 
 def _run(tmp_path, rtl, iss):
+    rtl, iss = with_ending(rtl, iss)
     paths = []
     for tag, log in (("rtl", rtl), ("iss", iss)):
         p = tmp_path / f"{tag}.jsonl"

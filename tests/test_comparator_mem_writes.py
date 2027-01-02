@@ -10,6 +10,8 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from log_ending import ended, with_ending  # noqa: E402,F401
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
@@ -42,7 +44,7 @@ def _logs(corrupt_data=None, corrupt_addr=None):
         rtl[7] = _entry(7, data=corrupt_data)
     if corrupt_addr:
         rtl[7] = _entry(7, addr=corrupt_addr)
-    return rtl, iss
+    return with_ending(rtl, iss)
 
 
 def test_identical_stores_are_clean():

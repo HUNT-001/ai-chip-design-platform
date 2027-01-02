@@ -38,6 +38,8 @@ from pathlib import Path
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from log_ending import ended  # noqa: E402
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
@@ -191,7 +193,7 @@ def test_a_headerless_log_without_a_trap_key_is_labelled_not_judged(tmp_path):
     """A COMMIT-text DUT cannot express a trap: no finding against a trapping
     ISS, and the verdict says traps were not compared.  With the key on every
     record of both logs, traps are compared and there is no label."""
-    iss = fc.spike_canonical("csr_trap", 18)
+    iss = ended(fc.spike_canonical("csr_trap", 18))
     assert any(e["trap"] for e in iss)
     dut = [{k: v for k, v in e.items() if k != "trap"} for e in iss]
     rc, c = orchestrate(tmp_path, dut, iss)

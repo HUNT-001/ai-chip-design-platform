@@ -35,6 +35,8 @@ import sys
 import pytest
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from log_ending import ended, with_ending  # noqa: E402,F401
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
@@ -67,7 +69,7 @@ async def _good_sim(self, tb_suite, semantic_map):
         "cycles": 1000, "instructions": 900,
         "coverage_data": dict(_COVERAGE_OK),
         "performance": {"ipc": 0.9, "branch_predictions": 100, "branch_correct": 95},
-        "commit_log": [dict(_OBSERVED)], "state_snapshots": [], "seed": 1,
+        "commit_log": ended([dict(_OBSERVED)]), "state_snapshots": [], "seed": 1,
     }
 
 
@@ -76,12 +78,12 @@ _OBSERVED = {"pc": "0x80000000", "instr": "0x00000013", "regs": {}}
 
 
 async def _good_iss(self, semantic_map, stimulus, tb_suite):
-    return {"instructions": 1, "commit_log": [dict(_OBSERVED)], "seed": 1}
+    return {"instructions": 1, "commit_log": ended([dict(_OBSERVED)]), "seed": 1}
 
 
 def _save_one_record(self, run_dir, results):
     """One identical record on both sides, so every log-gated stage is reached."""
-    line = json.dumps(REC) + "\n"
+    line = "".join(json.dumps(e) + "\n" for e in ended([dict(REC)]))
     rtl, iss = run_dir / "rtl_commit.jsonl", run_dir / "iss_commit.jsonl"
     rtl.write_text(line, encoding="utf-8")
     iss.write_text(line, encoding="utf-8")
