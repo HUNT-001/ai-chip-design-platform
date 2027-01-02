@@ -2422,6 +2422,11 @@ def compare(
 
     if rtl_hdr.get("interrupted"):
         not_reported.add(INTERRUPT_NOT_MODELLED)
+    # A line a reader skipped (bad JSON, a record it rejects) was never
+    # compared, so the run cannot pass; the side and count are named (#285).
+    for label_, n_ in (("rtl", stats.rtl_parse_warnings), ("iss", stats.iss_parse_warnings)):
+        if n_:
+            not_reported.add(f"records_unreadable:{label_}:{n_}")
 
     stats.elapsed_s = time.perf_counter() - t0
     _log.info(

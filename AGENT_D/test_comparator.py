@@ -1081,7 +1081,9 @@ class TestCorrectnessEdgeCases(unittest.TestCase):
             os.unlink(rtl_path); os.unlink(iss_path)
 
     def test_malformed_json_tolerance(self):
-        """max_parse_errors=5: malformed lines are skipped, valid entries compare."""
+        """max_parse_errors=5: malformed lines are skipped and the valid entries
+        compare, but the skipped line was never compared, so the run is
+        incomplete, not passed (#285)."""
         valid1 = json.dumps(_mk(1, 0x1000))
         valid2 = json.dumps(_mk(2, 0x1004))
         rtl_content = f"{valid1}\nNOT JSON\n\n{valid2}\n"
@@ -1093,7 +1095,10 @@ class TestCorrectnessEdgeCases(unittest.TestCase):
         try:
             result = compare(rtl_path, iss_path,
                              cfg=CompareConfig(max_parse_errors=5))
-            self.assertTrue(result.passed)
+            self.assertFalse(result.passed)
+            self.assertEqual((result.status, result.mismatches), ("incomplete", []))
+            self.assertEqual(result.incomplete_reasons, ["records_unreadable:rtl:1"])
+            self.assertEqual(result.stats.total_steps, 2)
             self.assertEqual(result.stats.rtl_parse_warnings, 1)
         finally:
             os.unlink(rtl_path); os.unlink(iss_path)
